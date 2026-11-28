@@ -122,7 +122,7 @@
   .wd.sat .dd b { color: #1f6fe5; } .wd.sun .dd b { color: #d6302b; }
   .wd .ww { display: flex; align-items: center; gap: 6px; } .wd .ww svg { width: 62px; height: 62px; flex: none; }
   .wd .tt { font-size: 30px; font-weight: 900; white-space: nowrap; } .wd .tt span { font-size: 22px; color: var(--sub); }
-  .wd .rest { display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 800; color: var(--sub); } .wd .rest img { height: 92px; width: auto; margin: -8px 0; }
+  .wd .rest { display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 800; color: var(--sub); } .wd .rest img { height: 104px; width: auto; margin: -8px 0; }
   .wd .ee { display: grid; gap: 4px; min-width: 0; }
   .wd .e { display: flex; gap: 12px; align-items: baseline; font-size: 27px; font-weight: 800; white-space: nowrap; overflow: hidden; }
   .wd .e .t { flex: none; min-width: 84px; font-size: 23px; color: var(--acc); font-weight: 900; }
@@ -295,7 +295,7 @@ const S = {
     return `<div class="wk7">` + s.days.map(d => { const t = new Date(d.date + "T12:00:00"), w = d.wx;
       return `<div class="p wd${t.getDay() === 6 ? " sat" : t.getDay() === 0 ? " sun" : ""}"><div class="dd"><b>${KO ? WDK[t.getDay()] : WDE[t.getDay()]}</b><span>${t.getMonth() + 1}/${t.getDate()}</span></div>
         <div class="ww">${w ? `${wxIcon(w.icon)}<div class="tt num">${w.hi}°<span>/${w.lo}°</span></div>` : ""}</div>
-        <div class="ee">${d.ev.length ? d.ev.map(e => `<div class="e ${tag[e.k] || ""}"><span class="t num">${esc(e.t || "")}</span><span class="n">${esc(e.n)}</span></div>`).join("") : `<div class="rest"><img src="../assets/poses/${REST[(ri++) % REST.length]}.png"><span>${KO ? "큰 일정 없음 · 레드덴바는 휴양 중" : "Nothing big · Red Denva is off"}</span></div>`}</div></div>`; }).join("") + "</div>";
+        <div class="ee">${d.ev.length ? d.ev.map(e => `<div class="e ${tag[e.k] || ""}"><span class="t num">${esc(e.t || "")}</span><span class="n">${esc(e.n)}</span></div>`).join("") : `<div class="rest"><img src="../assets/poses/${REST[(ri++) % REST.length]}.png"></div>`}</div></div>`; }).join("") + "</div>";
   },
   news(s) {
     return `<div class="p news">` + s.items.map((n, i) => `<div class="nw"><i>${i + 1}</i><div><div class="h">${esc(n.head)}</div><div class="l">${esc(n.line)}</div></div></div>`).join("") + "</div>";
