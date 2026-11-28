@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-11-28T21:05:47Z",
+ "updated": "2026-11-28T22:01:51Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "다음 주 일정",
+   "date": "2026-11-29",
+   "date_label": "2026.11.29 (일)",
+   "title": "금요일 미국 고용보고서 나와요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-11-29.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
