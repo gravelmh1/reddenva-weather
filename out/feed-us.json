@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-11-28T19:46:56Z",
+ "updated": "2026-11-28T21:01:59Z",
  "categories": [
   {
    "series": "books",
@@ -65,6 +65,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-11-28.jpg"
+   ]
+  },
+  {
+   "series": "facts",
+   "label": "Animal facts",
+   "date": "2026-11-28",
+   "date_label": "Sat, Nov 28, 2026",
+   "title": "Wombat: Its poop is cube-shaped.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-us-2026-11-28.jpg"
    ]
   },
   {
