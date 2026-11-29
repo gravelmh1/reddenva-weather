@@ -1,0 +1,10 @@
+name: probe
+# 자료 출처 확인용 (게시 안 함). ref 브랜치의 tools/probe.py 실행
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python tools/probe.py
