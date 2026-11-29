@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-11-29T14:07:24Z",
+ "updated": "2026-11-29T14:32:04Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Week Ahead",
+   "date": "2026-11-29",
+   "date_label": "Sun, Nov 29, 2026",
+   "title": "Fri 8:30 am jobs report. Whatever.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-11-29.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
