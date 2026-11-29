@@ -387,7 +387,9 @@ def kr_morning(now):
     usd = dt.date.fromisoformat(idx[0]["date"])
     et = now.astimezone(ET_)  # 한국 07시 = 뉴욕 전날 17시 → 방금 끝난 미국 장은 뉴욕 날짜 그대로
     exp = (et if et.hour >= 16 else et - dt.timedelta(days=1)).date()
+    nightly = exp
     while exp.weekday() >= 5: exp -= dt.timedelta(days=1)
+    when = "간밤" if exp == nightly else f"{WD[exp.weekday()]}요일"  # 주말 지나면 '간밤'이 아니라 '금요일'
     hol = exp in NYSE_HOL and usd < exp
     half = exp in NYSE_HALF and usd == exp
     lead = max(idx, key=lambda q: abs(q["pct"]))
@@ -403,10 +405,10 @@ def kr_morning(now):
          "foot": "자료: Yahoo Finance, 네이버 증권 · 투자 권유 아님"}
     # 형: 휴장이면 휴장이라고 크게 (헷갈리니까)
     if hol:
-        d["closed"] = {"big": "간밤 미국 증시 휴장", "small": f"{HOL_NAME.get(exp, ('휴장',))[0]} · 아래 숫자는 {lab(usd)} 종가"}
+        d["closed"] = {"big": f"{when} 미국 증시 휴장", "small": f"{HOL_NAME.get(exp, ('휴장',))[0]} · 아래 숫자는 {lab(usd)} 종가"}
         d["sections"][0]["title"] = f"미국 증시 · {lab(usd)} 종가 (간밤 휴장)"; d["facts"]["간밤 미국 증시"] = f"휴장 ({HOL_NAME.get(exp, ('휴일',))[0]}) — 숫자는 {lab(usd)} 종가"
     elif half:
-        d["closed"] = {"big": "간밤 미국 증시 조기 폐장", "small": f"{HOL_NAME.get(exp, ('',))[0]} · 오후 1시(뉴욕) 마감"}
+        d["closed"] = {"big": f"{when} 미국 증시 조기 폐장", "small": f"{HOL_NAME.get(exp, ('',))[0]} · 오후 1시(뉴욕) 마감"}
         d["facts"]["간밤 미국 증시"] = "조기 폐장 (오후 1시 마감, 거래 한산)"
     return d
 
