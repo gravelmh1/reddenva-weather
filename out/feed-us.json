@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-11-29T14:32:04Z",
+ "updated": "2026-11-29T21:02:06Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "netflix",
+   "label": "Netflix",
+   "date": "2026-11-29",
+   "date_label": "Sun, Nov 29, 2026",
+   "title": "Last week's #1 series on Netflix US: The Body",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-11-29.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "Week Ahead",
