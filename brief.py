@@ -360,36 +360,55 @@ def safe(f, *a, **k):
     except Exception as e: print("  건너뜀:", a[1] if len(a) > 1 else a, type(e).__name__, e); return None
 
 
+def k200_night(now):
+    """코스피200 야간선물 (KRX 야간장 18:00~06:00). 트레이딩뷰 KRX:K2I1! — 값은 야간장 종가, 등락은 정규장 종가 대비 (20분 지연)."""
+    r = requests.post("https://scanner.tradingview.com/futures/scan", timeout=20, headers={**H, "Origin": "https://www.tradingview.com", "Referer": "https://www.tradingview.com/"},
+                      json={"symbols": {"tickers": ["KRX:K2I1!"]}, "columns": ["close", "change_abs", "open"]})
+    r.raise_for_status(); d = r.json()["data"][0]["d"]; last, chg, op = d
+    print("야간선물", d)
+    if last is None or chg is None or op is None: return None  # 야간장 없음(휴장)
+    et = now.astimezone(KST) - dt.timedelta(hours=7)  # 07시 기준 → 전날 밤 세션
+    q = mk("코스피200 야간선물", last, last - chg, et.date(), [], "", 2); q["hl"] = True
+    return q
+
+
 def kr_morning(now):
     us = lambda s, n, **k: safe(yahoo, s, now, n, **k)
     idx = [x for x in (us("^GSPC", "S&P 500"), us("^IXIC", "나스닥"), us("^SOX", "필라델피아 반도체")) if x]
     chips = [x for x in (us("NVDA", "엔비디아", unit="$"), us("MU", "마이크론", unit="$"), safe(naver, "005930", now, "삼성전자", "원", 0), safe(naver, "000660", now, "SK하이닉스", "원", 0),
                          us("TSM", "TSMC", unit="$"), us("AVGO", "브로드컴", unit="$")) if x]
+    night = safe(k200_night, now)  # 형: 한국 모닝에선 야간선물이 중요
+    koru = us("KORU", "KORU 한국 3배", unit="$")
+    pre = [q for q in (night, koru) if q]
+    for q in pre: q["hl"] = True
     macro = [x for x in (us("EWY", "한국 ETF(EWY)", unit="$"), us("KRW=X", "원/달러", unit="원", session=False),
                          us("^TNX", "美 국채 10년", unit="%", dp=3, kind="bp"), us("^VIX", "VIX", kind="pt"),
                          us("CL=F", "WTI 유가", unit="$", session=False), us("GC=F", "금", unit="$", dp=1, session=False)) if x]
     usd = dt.date.fromisoformat(idx[0]["date"])
     et = now.astimezone(ET_)  # 한국 07시 = 뉴욕 전날 17시 → 방금 끝난 미국 장은 뉴욕 날짜 그대로
     exp = (et if et.hour >= 16 else et - dt.timedelta(days=1)).date()
+    nightly = exp
     while exp.weekday() >= 5: exp -= dt.timedelta(days=1)
+    when = "간밤" if exp == nightly else f"{WD[exp.weekday()]}요일"  # 주말 지나면 '간밤'이 아니라 '금요일'
     hol = exp in NYSE_HOL and usd < exp
     half = exp in NYSE_HALF and usd == exp
     lead = max(idx, key=lambda q: abs(q["pct"]))
-    facts = {q["name"]: f"{q['pct']:+.2f}%" for q in idx + chips[:4]}
+    facts = {q["name"]: f"{q['pct']:+.2f}%" for q in pre + idx + chips[:4]}
     mood = "holiday" if hol else mood_of(idx[1]["pct"] if len(idx) > 1 else idx[0]["pct"])
     d = {"region": "kr", "kind": "morning", "title": "모닝 브리프", "kicker": "MORNING BRIEF",
          "sub": (f"미국 {HOL_NAME.get(exp, ('휴장',))[0]} 휴장 · {lab(usd)} 종가 기준" if hol else f"{lab(usd)} 미국 장 마감 기준"),
          "mood": mood, "pose": POSE[mood], "facts": facts,
-         "sections": [{"type": "mini", "title": "간밤 미국 증시", "items": [q for q in idx if q["name"] != "필라델피아 반도체"] + [q for q in macro if q["name"] in ("美 국채 10년", "WTI 유가", "VIX", "금")], "cols": 3, "spark": True},
+         "sections": [{"type": "mini", "title": "간밤 시장" if pre else "간밤 미국 증시", "small": "주황 = 오늘 한국 장 미리보기" if pre else "",
+                       "items": pre + [q for q in idx if q["name"] != "필라델피아 반도체"] + [q for q in macro if q["name"] in ("美 국채 10년", "VIX", "WTI 유가", "금")], "cols": 4 if pre else 3, "spark": True},
                       {"type": "rows", "title": "반도체 종목", "items": chips, "card": False}],
-         "hook": {"kicker": "간밤 미국", "lines": [f"{q['name'].replace('필라델피아 ', '')} {pct_rich(q['pct'])}" for q in idx[1:3]] if not hol else ["미국 증시", "[[acc:휴장]]"]},
+         "hook": {"kicker": "간밤 미국", "lines": [f"{q['name'].replace('필라델피아 ', '').replace('코스피200 ', '')} {pct_rich(q['pct'])}" for q in ([night] if night else []) + idx[1:3]][:2] if not hol else ["미국 증시", "[[acc:휴장]]"]},
          "foot": "자료: Yahoo Finance, 네이버 증권 · 투자 권유 아님"}
     # 형: 휴장이면 휴장이라고 크게 (헷갈리니까)
     if hol:
-        d["closed"] = {"big": "간밤 미국 증시 휴장", "small": f"{HOL_NAME.get(exp, ('휴장',))[0]} · 아래 숫자는 {lab(usd)} 종가"}
+        d["closed"] = {"big": f"{when} 미국 증시 휴장", "small": f"{HOL_NAME.get(exp, ('휴장',))[0]} · 아래 숫자는 {lab(usd)} 종가"}
         d["sections"][0]["title"] = f"미국 증시 · {lab(usd)} 종가 (간밤 휴장)"; d["facts"]["간밤 미국 증시"] = f"휴장 ({HOL_NAME.get(exp, ('휴일',))[0]}) — 숫자는 {lab(usd)} 종가"
     elif half:
-        d["closed"] = {"big": "간밤 미국 증시 조기 폐장", "small": f"{HOL_NAME.get(exp, ('',))[0]} · 오후 1시(뉴욕) 마감"}
+        d["closed"] = {"big": f"{when} 미국 증시 조기 폐장", "small": f"{HOL_NAME.get(exp, ('',))[0]} · 오후 1시(뉴욕) 마감"}
         d["facts"]["간밤 미국 증시"] = "조기 폐장 (오후 1시 마감, 거래 한산)"
     return d
 
