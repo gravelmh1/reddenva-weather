@@ -78,6 +78,8 @@
   .mini .c { font-size: 24px; font-weight: 900; white-space: nowrap; }
   .mini.c6 .p { padding: 10px 12px; } .mini.c6 .n { font-size: 19px; } .mini.c6 .v { font-size: 27px; } .mini.c6 .c { font-size: 21px; }
   .mini.c4 .v { font-size: 30px; }
+  .mini.big3.c4 .v { font-size: 35px; } .mini.big3.c4 .n { font-size: 20px; } .mini.big3.c4 .p { padding: 6px 14px; }
+  .mini .p.hl { background: #fff4e8; border-color: #f3a35c; box-shadow: inset 0 0 0 2px #f3a35c; } .mini .p.hl .n { color: #b4571a; font-weight: 900; }
   .mini.big3 .v { font-size: 42px; line-height: 1.05; } .mini.big3 .c { font-size: 24px; line-height: 1.1; } .mini.big3 .n { font-size: 22px; line-height: 1.2; } .mini.big3 .p { padding: 6px 18px; }
   .c43 { display: flex; justify-content: center; }
   .row .r .v2 { font-size: 32px; font-weight: 900; } .row .r .c { font-size: 24px !important; }
@@ -254,7 +256,7 @@ const S = {
   },
   mini(s) {
     const c = s.cols || 3;
-    return `<div class="mini ${c >= 6 ? "c6" : c >= 4 ? "c4" : ""}${s.spark ? " big3" : ""}" style="grid-template-columns:repeat(${c},1fr)">` + s.items.map(q => `<div class="p"><div class="n">${esc(q.name)}</div>
+    return `<div class="mini ${c >= 6 ? "c6" : c >= 4 ? "c4" : ""}${s.spark ? " big3" : ""}" style="grid-template-columns:repeat(${c},1fr)">` + s.items.map(q => `<div class="p${q.hl ? " hl" : ""}"><div class="n">${esc(q.name)}</div>
       <div class="v num">${val(q)}</div><div class="c num">${chg(q, c >= 4)}</div></div>`).join("") + "</div>";
   },
   hero(s) {

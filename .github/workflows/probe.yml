@@ -1,10 +1,16 @@
 name: probe
-# 자료 출처 확인용 (게시 안 함). ref 브랜치의 tools/probe.py 실행
+# 자료 출처·카드 시험용 (게시 안 함). ref 브랜치의 tools/probe.sh 실행
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python tools/probe.py
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash tools/probe.sh
