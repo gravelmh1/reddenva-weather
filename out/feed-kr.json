@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-11-30T04:01:32Z",
+ "updated": "2026-11-30T07:01:34Z",
  "categories": [
   {
    "series": "books",
@@ -76,6 +76,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-11-30.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-11-30",
+   "date_label": "2026.11.30 (월)",
+   "title": "하이닉스 8.01% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-11-30.jpg"
    ]
   },
   {
