@@ -1,34 +1,36 @@
 {
  "used": [
   "pbv:222837",
-  "pbv:127159"
+  "pbv:127159",
+  "pbv:81204"
  ],
  "recent": [
-  "beagle puppy"
+  "beagle puppy",
+  "baby rabbit"
  ],
  "pick": {
-  "week": "kr-2026-11-28",
-  "id": "pbv:127159",
-  "artist": "Somo_Photography",
+  "week": "kr-2026-11-30",
+  "id": "pbv:81204",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.58,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.49,
+  "focus_y": 0.38,
+  "name_ko": "아기 토끼",
+  "name_en": "Baby bunny",
   "lines_ko": [
-   "바다를 배경으로 서 있는 중.",
-   "아침 노을을 즐기는 모습."
+   "초록 풀밭 위에서 의젓함.",
+   "봄날의 작은 주인공."
   ],
   "lines_en": [
-   "Standing proudly by the sea.",
-   "Enjoying the morning sunrise."
+   "Sitting pretty in the grass.",
+   "Springtime cuteness overload."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/08/08/127159-737736891_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 17
+  "video": "https://cdn.pixabay.com/video/2021/07/12/81204-575216196_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 19
  }
 }
