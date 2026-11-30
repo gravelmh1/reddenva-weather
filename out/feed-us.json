@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-11-30T14:05:53Z",
+ "updated": "2026-11-30T14:32:15Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-11-30",
+   "date_label": "Mon, Nov 30, 2026",
+   "title": "Nasdaq up 2.31%. Still rather nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-30.jpg"
+   ]
+  },
   {
    "series": "netflix",
    "label": "Netflix",
