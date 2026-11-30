@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-11-29T22:01:46Z",
+ "updated": "2026-11-30T00:31:46Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2026-11-30",
+   "date_label": "2026.11.30 (월)",
+   "title": "오늘의 아기 동물: 아기 토끼",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-11-30.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "모닝 브리프",
