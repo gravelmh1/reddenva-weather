@@ -407,7 +407,7 @@ def open_scene(kind, region, day=None):
     size = "s" if len(re.sub(r"\[\[\w+:|\]\]", "", title)) > (7 if region == "kr" else 11) else ""
     if first is None: size = "" if region == "kr" else "s"
     return dict(type="open", band=band, day=str(day.day), lines=[x for x in (first, title) if x], size=size,
-                handle=f"@reddenva.{region}", pose="a00", poseh=230, dur=2.3)
+                handle=f"@reddenva.{region}", pose="a00", poseh=230, dur=1.0)  # 형: 첫 화면(표지)은 짧게 — 0초부터 완성된 모습이라 1초면 충분
 
 
 def build(kind, region):
