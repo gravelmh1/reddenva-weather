@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-01T03:31:07Z",
+ "updated": "2026-12-01T04:02:05Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "news",
+   "label": "좋은 뉴스",
+   "date": "2026-12-01",
+   "date_label": "2026.12.01 (화)",
+   "title": "이번 주 좋은 뉴스 TOP 3 · 2026.12.01",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-kr-2026-12-01.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
