@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-01T18:51:02Z",
+ "updated": "2026-12-01T21:03:11Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "news",
+   "label": "Good news",
+   "date": "2026-12-01",
+   "date_label": "Tue, Dec 1, 2026",
+   "title": "This week's good news: Top 3 · Dec 01, 2026",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-12-01.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
