@@ -2,34 +2,36 @@
  "used": [
   "pbv:215062",
   "pbv:219571",
-  "pbv:217511"
+  "pbv:217511",
+  "pbv:4740"
  ],
  "recent": [
-  "koala joey"
+  "koala joey",
+  "border collie puppy"
  ],
  "pick": {
-  "week": "us-2026-11-28",
-  "id": "pbv:217511",
-  "artist": "xBriantcx",
+  "week": "us-2026-11-30",
+  "id": "pbv:4740",
+  "artist": "Coverr-Free-Footage",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.35,
-  "name_ko": "아기 코알라",
-  "name_en": "Koala joey",
+  "focus_x": 0.88,
+  "focus_y": 0.22,
+  "name_ko": "아기 강아지",
+  "name_en": "Puppy",
   "lines_ko": [
-   "유칼립투스 잎 하나에 진지함.",
-   "세상에서 가장 느린 식사 시간."
+   "노을 속에서 장난감 문 채로 신남.",
+   "모래사장 위 작은 발걸음."
   ],
   "lines_en": [
-   "Serious about a single leaf.",
-   "The slowest meal in the world."
+   "Carrying a toy into the sunset glow.",
+   "Small steps on the sandy beach."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/06/20/217511_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 17
+  "aside_ko": "부럽다",
+  "aside_en": "Jealous",
+  "video": "https://cdn.pixabay.com/video/2016/08/22/4740-179738694_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 15
  }
 }
