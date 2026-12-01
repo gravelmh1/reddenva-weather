@@ -474,8 +474,15 @@ def main():
     if not meta.get("image_url"): print("오늘 올릴 카드 없음"); return
     name = os.path.basename(meta["image_url"])
     kind = a.kind or next((k for k in KINDS if name.startswith(k + "-")), "weather")
+    os.makedirs("reel_out", exist_ok=True)
+    if not reel_data.load(kind, a.region):  # 이번 실행에서 카드를 안 만들었으면(다시 올리기 등) 오늘 이미 만든 영상을 그대로 씀
+        import requests
+        base = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'gravelmh1/reddenva-weather')}/releases/download/reels/{kind}-{a.region}-{meta['date']}"
+        if requests.head(base + ".mp4", allow_redirects=True, timeout=30).ok:
+            json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": base + ".mp4", "cover_url": base + ".jpg"},
+                      open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8")); print("오늘 만든 영상 다시 사용:", base + ".mp4"); return
     data = build(kind, a.region)
-    os.makedirs("reel_out", exist_ok=True); stem = f"reel_out/{kind}-{a.region}-{meta['date']}"
+    stem = f"reel_out/{kind}-{a.region}-{meta['date']}"
     t = time.time(); dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
     print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
     vu, cu = upload([stem + ".mp4", stem + ".jpg"])
