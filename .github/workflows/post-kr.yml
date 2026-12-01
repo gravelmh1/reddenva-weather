@@ -18,6 +18,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write   # 10시 아기 동물(baby-daily) 깨우기
 concurrency:
   group: post-kr
   cancel-in-progress: false
@@ -167,3 +168,8 @@ jobs:
         with:
           name: post-card-kr
           path: out/*.jpg
+      - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
+        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
