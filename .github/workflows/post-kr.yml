@@ -168,6 +168,17 @@ jobs:
         with:
           name: post-card-kr
           path: out/*.jpg
+      - name: (날씨) 아침 날씨가 빠졌으면 다시 깨우기 (날씨 서버가 잠깐 죽어 06:05 카드가 안 만들어졌을 때 대비)
+        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase -q || true
+          today=$(TZ=Asia/Seoul date +%F)
+          if [ "$(cat state/kr_ig_weather.txt 2>/dev/null)" != "$today" ]; then
+            echo "오늘 날씨가 아직 안 올라감 → 다시 깨움"
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/post-kr.yml/dispatches -f ref=main -f 'inputs[slot]=weather' -F 'inputs[ig]=true' -F 'inputs[dry_run]=false' || true
+          else echo "오늘 날씨 이미 게시됨"; fi
       - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
         if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
         env:

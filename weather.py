@@ -23,14 +23,15 @@ def fetch(region: str) -> dict:
     if key:
         params["apikey"] = key
     last = None
-    for i in range(5):  # 일시적인 지연/오류는 몇 번 다시 시도해요
+    tries = 9  # 일시적인 지연/오류는 다시 시도해요 (12/1 미국 06:05에 서버가 1분 가까이 503이라 더 길게: 최대 약 6분)
+    for i in range(tries):
         try:
             resp = requests.get(f"{host}/v1/forecast", params=params, timeout=12)
             resp.raise_for_status()
             return resp.json()
         except requests.RequestException as e:
             last = e
-            if i < 4: time.sleep(4 * (i + 1))
+            if i < tries - 1: time.sleep(min(60, 5 * (i + 1)))
     raise last
 
 
