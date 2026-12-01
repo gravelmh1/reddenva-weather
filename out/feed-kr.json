@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-01T07:01:16Z",
+ "updated": "2026-12-01T21:05:40Z",
  "categories": [
   {
    "series": "books",
@@ -324,17 +324,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/puppy-kr-2026-11-18.jpg"
-   ]
-  },
-  {
-   "series": "news",
-   "label": "좋은 뉴스",
-   "date": "2026-11-17",
-   "date_label": "2026.11.17 (화)",
-   "title": "이번 주 좋은 뉴스 TOP 3 · 2026.11.17",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-kr-2026-11-17.jpg"
    ]
   }
  ]
