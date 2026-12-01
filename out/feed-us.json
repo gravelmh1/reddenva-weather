@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-01T14:06:16Z",
+ "updated": "2026-12-01T14:36:34Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-01",
+   "date_label": "Tue, Dec 1, 2026",
+   "title": "A decent day up. I'm still not buying coffee.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-01.jpg"
+   ]
+  },
   {
    "series": "books",
    "label": "Book of the week",
