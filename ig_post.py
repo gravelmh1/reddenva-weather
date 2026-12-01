@@ -26,7 +26,9 @@ def main():
     token = os.environ.get(f"IG_TOKEN_{R}", "").strip()
     if not token:
         raise SystemExit(f"IG_TOKEN_{R} 비밀값이 없어요. 게시하지 못함")
-    meta = json.load(open(f"out/{a.region}-post.json", encoding="utf-8"))
+    # 아기 동물은 자기 카드 파일을 직접 읽는다. post.json은 다른 실행(날씨 다시 올리기 등)이 기다리는 사이 덮어쓸 수 있음 (12/1 미국: 10시에 아기 동물 대신 날씨 카드가 올라감)
+    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot == "baby" else f"out/{a.region}-post.json"
+    meta = json.load(open(mp, encoding="utf-8")); meta.setdefault("image_url2", ""); meta.setdefault("image_url3", "")
     if meta.get("date") != day or not meta.get("image_url"):
         print(f"오늘 올릴 카드 없음({meta.get('date')}). 건너뜀"); return
     sf = f"state/{a.region}_ig_{a.slot}.txt"
