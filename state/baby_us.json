@@ -3,35 +3,37 @@
   "pbv:215062",
   "pbv:219571",
   "pbv:217511",
-  "pbv:4740"
+  "pbv:4740",
+  "pbv:29874"
  ],
  "recent": [
   "koala joey",
-  "border collie puppy"
+  "border collie puppy",
+  "chick baby chicken"
  ],
  "pick": {
-  "week": "us-2026-11-30",
-  "id": "pbv:4740",
-  "artist": "Coverr-Free-Footage",
+  "week": "us-2026-12-01",
+  "id": "pbv:29874",
+  "artist": "Dan_Kaesler",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.88,
-  "focus_y": 0.22,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.58,
+  "focus_y": 0.35,
+  "name_ko": "병아리",
+  "name_en": "Chick",
   "lines_ko": [
-   "노을 속에서 장난감 문 채로 신남.",
-   "모래사장 위 작은 발걸음."
+   "알을 깨고 나와서 세상 구경 중.",
+   "첫 걸음마를 내딛는 발걸음."
   ],
   "lines_en": [
-   "Carrying a toy into the sunset glow.",
-   "Small steps on the sandy beach."
+   "Stepping out to see the wide world.",
+   "Taking the very first tiny steps."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2016/08/22/4740-179738694_large.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2019/12/06/29874-377759949_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 15
+  "dur": 25
  }
 }
