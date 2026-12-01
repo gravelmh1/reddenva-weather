@@ -3,36 +3,38 @@
   "pbv:222837",
   "pbv:127159",
   "pbv:81204",
-  "pbv:154300"
+  "pbv:154300",
+  "pbv:156930"
  ],
  "recent": [
   "beagle puppy",
   "baby rabbit",
-  "calf highland cattle"
+  "calf highland cattle",
+  "lamb"
  ],
  "pick": {
-  "week": "kr-2026-12-01",
-  "id": "pbv:154300",
+  "week": "kr-2026-12-02",
+  "id": "pbv:156930",
   "artist": "Matthias_Groeneveld",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.49,
-  "focus_y": 0.53,
-  "name_ko": "아기 소",
-  "name_en": "Highland calf",
+  "focus_x": 0.32,
+  "focus_y": 0.28,
+  "name_ko": "아기 양",
+  "name_en": "Lamb",
   "lines_ko": [
-   "초원을 걸어오는 작은 발걸음.",
-   "호기심 가득한 눈망울."
+   "초원 위에서 의젓하게 서 있는 중.",
+   "세상에서 제일 동글동글한 귀여움."
   ],
   "lines_en": [
-   "A tiny step across the field.",
-   "Eyes full of sweet curiosity."
+   "Standing tall in the sunny meadow.",
+   "Pure fluffiness from head to toe."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/03/11/154300-807362281_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2023/03/31/156930-813735462_large.mp4",
   "vw": 1080,
   "vh": 1920,
-  "dur": 40
+  "dur": 29
  }
 }
