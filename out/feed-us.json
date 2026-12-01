@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-01T18:01:05Z",
+ "updated": "2026-12-01T18:47:10Z",
  "categories": [
   {
    "series": "books",
@@ -102,17 +102,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Nasdaq at +1.45% and my nap got interrupted.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-11-30",
    "date_label": "Mon, Nov 30, 2026",
@@ -120,6 +109,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-30.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-11-30",
+   "date_label": "Mon, Nov 30, 2026",
+   "title": "Nasdaq at +1.45% and my nap got interrupted.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-11-30.jpg"
    ]
   },
   {
