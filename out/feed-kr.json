@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-02T07:02:36Z",
+ "updated": "2026-12-02T21:05:37Z",
  "categories": [
   {
    "series": "books",
@@ -357,17 +357,6 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-19-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-19-2.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "아기 동물",
-   "date": "2026-11-18",
-   "date_label": "2026.11.18 (수)",
-   "title": "이번 주 아기 동물: 아기 코알라",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/puppy-kr-2026-11-18.jpg"
    ]
   }
  ]
