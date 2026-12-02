@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-02T21:03:21Z",
+ "updated": "2026-12-02T21:17:17Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   },
   {
    "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Dow gained 0.63% while tech dropped 0.89%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -116,7 +127,7 @@
    "label": "Morning Brief",
    "date": "2026-12-01",
    "date_label": "Tue, Dec 1, 2026",
-   "title": "A decent day up. I'm still not buying coffee.",
+   "title": "Tech added 2.28% today. My paws stay on the keyboard.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-01.jpg"
@@ -346,17 +357,6 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-19-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-19-2.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Baby animal",
-   "date": "2026-11-18",
-   "date_label": "Wed, Nov 18, 2026",
-   "title": "Baby animal of the week: Koala joey",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/puppy-us-2026-11-18.jpg"
    ]
   }
  ]
