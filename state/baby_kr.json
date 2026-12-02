@@ -4,37 +4,39 @@
   "pbv:127159",
   "pbv:81204",
   "pbv:154300",
-  "pbv:156930"
+  "pbv:156930",
+  "pbv:83228"
  ],
  "recent": [
   "beagle puppy",
   "baby rabbit",
   "calf highland cattle",
-  "lamb"
+  "lamb",
+  "duckling"
  ],
  "pick": {
-  "week": "kr-2026-12-02",
-  "id": "pbv:156930",
-  "artist": "Matthias_Groeneveld",
+  "week": "kr-2026-12-03",
+  "id": "pbv:83228",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.32,
-  "focus_y": 0.28,
-  "name_ko": "아기 양",
-  "name_en": "Lamb",
+  "focus_x": 0.52,
+  "focus_y": 0.55,
+  "name_ko": "아기 오리",
+  "name_en": "Duckling",
   "lines_ko": [
-   "초원 위에서 의젓하게 서 있는 중.",
-   "세상에서 제일 동글동글한 귀여움."
+   "물살 가르며 헤엄치는 중.",
+   "작고 소중한 발걸음."
   ],
   "lines_en": [
-   "Standing tall in the sunny meadow.",
-   "Pure fluffiness from head to toe."
+   "Paddling gently through the water.",
+   "Every tiny ripple is adorable."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/03/31/156930-813735462_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 29
+  "video": "https://cdn.pixabay.com/video/2021/07/30/83228-581349035_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 23
  }
 }
