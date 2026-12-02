@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-02T21:05:37Z",
+ "updated": "2026-12-02T22:02:45Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-03",
+   "date_label": "2026.12.03 (목)",
+   "title": "필반선이 2.59% 밀렸네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-03.jpg"
+   ]
+  },
   {
    "series": "coin",
    "label": "동전 던지기",
@@ -124,17 +135,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-01",
-   "date_label": "2026.12.01 (화)",
-   "title": "코스피 5,284.58 올랐네요. 눈 감겨요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-01.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-01",
    "date_label": "2026.12.01 (화)",
@@ -142,6 +142,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-01.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-01",
+   "date_label": "2026.12.01 (화)",
+   "title": "코스피 5,284.58 올랐네요. 눈 감겨요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-01.jpg"
    ]
   },
   {
@@ -269,17 +280,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-11-27",
-   "date_label": "2026.11.27 (금)",
-   "title": "마감 브리프 · 11/27 (금) 한국 장 마감 15:30 기준",
-   "text": "🐾 코스피 4,915.68 올랐네요 투자 권유 아님 · 자료 네이버 증권, Yahoo Finance",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-11-27.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-11-27",
    "date_label": "2026.11.27 (금)",
@@ -287,6 +287,17 @@
    "text": "🐾 코스피 4,915.68 올랐네요 투자 권유 아님 · 자료 네이버 증권, Yahoo Finance",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-11-27.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-11-27",
+   "date_label": "2026.11.27 (금)",
+   "title": "마감 브리프 · 11/27 (금) 한국 장 마감 15:30 기준",
+   "text": "🐾 코스피 4,915.68 올랐네요 투자 권유 아님 · 자료 네이버 증권, Yahoo Finance",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-11-27.jpg"
    ]
   },
   {
