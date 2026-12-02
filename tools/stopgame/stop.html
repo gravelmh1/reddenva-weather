@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:"Noto Sans CJK KR","Noto Sans CJK JP",sans-serif;color:#fff;letter-spacing:-.02em;
+ background:radial-gradient(1200px 1000px at 50% 30%,#4a3c74 0%,#3b2f5c 50%,#2a2044 100%)}
+.abs{position:absolute}
+.col{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.dtile{width:300px;border-radius:40px;overflow:hidden;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:center}
+.dtile .band{background:#e0482a;color:#fff;font-size:58px;font-weight:900;padding:16px 0 14px;letter-spacing:.02em;white-space:nowrap}
+.dtile .day{color:#14284d;font-size:210px;font-weight:900;line-height:1.08;letter-spacing:-.06em;padding:4px 0 18px}
+.kick{font-size:56px;font-weight:900;color:#ffc86b;letter-spacing:.04em;margin-top:44px}
+.otitle b{color:#ffc86b}
+.otitle{font-size:140px;font-weight:900;line-height:1.04;letter-spacing:-.05em}
+.osub{font-size:70px;font-weight:900;color:#2a2044;background:#ffc86b;padding:16px 40px;border-radius:24px;margin-top:40px;letter-spacing:-.03em;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.handle{font-size:44px;font-weight:700;color:#b9addb;margin-top:34px}
+.step{display:flex;align-items:center;gap:30px;width:940px;padding:34px 44px;border-radius:40px;background:rgba(255,255,255,.08);
+ border:2px solid rgba(255,255,255,.1);text-align:left;margin-top:30px}
+.step .n{flex:none;width:96px;height:96px;border-radius:50%;background:#ffc86b;color:#3b2f5c;font-size:56px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step .t{font-size:62px;font-weight:900;line-height:1.2}
+.step .s{font-size:40px;font-weight:500;color:#c9c0e6;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:24px 50px;border-radius:999px;background:#fff;color:#2a2044;font-size:62px;font-weight:900;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.scene{position:absolute;inset:0}
+/* coin */
+.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2200px}
+.coin{position:absolute;left:220px;top:440px;width:640px;height:640px;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:64px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 34% 28%,#ffe9a8 0%,#f5c04a 42%,#d39a24 78%,#b07a14 100%);border:18px solid #a8701a;
+ box-shadow:inset 0 0 0 26px rgba(255,255,255,.16),inset 0 -20px 40px rgba(120,70,0,.35)}
+.face .ring{position:absolute;inset:44px;border-radius:40px;border:8px dashed rgba(120,74,10,.35)}
+.face .w{font-size:200px;font-weight:900;letter-spacing:-.05em;line-height:1;text-shadow:0 5px 0 rgba(255,255,255,.45)}
+.face .a{font-size:90px;font-weight:900;line-height:1;margin-bottom:6px}
+.face .e{font-size:40px;font-weight:900;letter-spacing:.12em;color:rgba(90,58,8,.7);margin-top:14px}
+.f0{transform:translateZ(185px)}.f1{transform:rotateY(120deg) translateZ(185px)}.f2{transform:rotateY(240deg) translateZ(185px)}
+.rim{position:absolute;left:290px;top:0;width:60px;height:640px;border-radius:30px;transform:rotateY(90deg);
+ background:repeating-linear-gradient(180deg,#b9801c 0 10px,#d9a032 10px 20px);border:4px solid #8a5a10}
+.shadow{position:absolute;left:300px;top:1130px;width:480px;height:60px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(12px)}
+.res{position:absolute;left:0;width:1080px;top:1190px;text-align:center;font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.bar{position:absolute;left:140px;width:800px;top:368px;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:#ffc86b;border-radius:8px}
+.foot{font-size:36px;font-weight:500;color:#a99cd0}
+.cm{position:absolute;filter:drop-shadow(0 14px 24px rgba(0,0,0,.35))}
+.cm svg{display:block;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.big2{font-size:118px;font-weight:900;line-height:1.1;letter-spacing:-.045em}
+.opt{display:flex;flex-direction:column;gap:22px;margin-top:50px}
+.opt div{width:900px;padding:0;font-size:52px;font-weight:700;color:#fff;line-height:1.35;white-space:nowrap;box-shadow:none!important;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+</style></head><body>
+<div id="root"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const P=(t,a,b,f=easeOut)=>f((t-a)/(b-a));
+const D=window.DATA;
+const T={open:[0,1.5],how:[1.5,3.8],ready:[3.8,5.0],spin:[5.0,17.0],end:[17.0,21.0]};
+window.TOTAL=T.end[1];
+// 회전 속도(초당 바퀴): 빠르다 느려졌다(애태우기) 다시 빨라짐. 같은 t면 같은 화면.
+const KN=[[0,0.6],[0.8,2.2],[2.2,3.2],[3.4,1.1],[4.2,0.55],[5.0,2.6],[6.4,3.4],[7.2,1.4],[7.9,0.7],[8.6,2.8],[10.2,3.3],[11.0,1.6],[12,2.4]];
+function omega(s){for(let i=1;i<KN.length;i++){if(s<=KN[i][0]){const[a,va]=KN[i-1],[b,vb]=KN[i];const k=(s-a)/(b-a);const e=k*k*(3-2*k);return va+(vb-va)*e}}return KN[KN.length-1][1]}
+const ANG=[0];for(let i=1;i<=12*600;i++){ANG.push(ANG[i-1]+omega(i/600)*1.35*360/600)}
+const ang=s=>ANG[Math.round(clamp(s,0,12)*600)];
+const pose=(n,h)=>`<img src="${D.poses[n]}" style="height:${h}px">`;
+function html(){
+ const k=D.kr;
+ return `
+ <div class="scene" id="s-open"><div class="col" style="top:250px">
+   <div class="dtile" id="o-tile"><div class="band" style="font-size:${D.band.length>6?46:58}px">${D.band}</div><div class="day">${D.day}</div></div>
+   <div class="kick" id="o-k">${D.kick}</div>
+   <div class="otitle" id="o-t">${D.title}</div>
+   <div class="osub">${D.sub}</div>
+   <div class="handle">${D.handle}</div>
+ </div>
+ <div class="cm" id="o-c" style="left:130px;top:1290px;width:240px">${D.chimp.replace('<svg','<svg width="240"')}</div>
+ <div class="cm" id="o-r" style="left:690px;top:1310px">${pose('a16',210)}</div></div>
+
+ <div class="scene" id="s-how"><div class="col" style="top:560px">
+   <div class="big2" id="h1" style="font-size:${D.howS||150}px">${D.howT}</div>
+ </div>
+ <div class="cm" id="h-c" style="left:390px;top:1120px;width:300px">${D.chimp.replace('<svg','<svg width="300"')}</div></div>
+
+ <div class="scene" id="s-ready"><div class="col" style="top:640px">
+   <div class="big2" id="r-t" style="font-size:300px">3</div>
+   <div class="kick" id="r-s">${D.readyS}</div></div></div>
+
+ <div class="scene" id="s-spin">
+   <div class="col" style="top:230px"><span class="pill" id="sp-p">${D.stop}</span></div>
+   <div class="bar"><i id="sp-bar"></i></div>
+   <div class="shadow" id="sp-sh"></div>
+   <div class="stage"><div class="coin" id="coin">
+     <div class="face f0"><div class="ring"></div><div class="a" style="color:${D.buyC}">▲</div><div class="w" style="color:${D.buyC}">${D.buy}</div><div class="e">${D.buyE}</div></div>
+     <div class="face f1"><div class="ring"></div><div class="a" style="color:${D.sellC}">▼</div><div class="w" style="color:${D.sellC}">${D.sell}</div><div class="e">${D.sellE}</div></div>
+     <div class="face f2"><div class="ring"></div><div class="a">🍌</div><div class="w" style="color:${D.holdC}">${D.holdW}</div><div class="e">${D.holdE}</div></div>
+     </div></div>
+   <div class="res" id="sp-r"></div>
+   <div class="cm" id="sp-c" style="left:20px;top:1250px;width:260px">${D.chimp.replace('<svg','<svg width="260"')}</div>
+   <div class="cm" id="sp-rd" style="left:840px;top:1330px">${pose('a12',190)}</div>
+ </div>
+
+ <div class="scene" id="s-end"><div class="col" style="top:600px">
+   <div class="big2" id="e-t" style="font-size:130px;line-height:1.15">${D.endT}</div>
+   
+ </div>
+ <div class="cm" id="e-c" style="left:200px;top:1030px;width:250px">${D.chimp.replace('<svg','<svg width="250"')}</div>
+ <div class="cm" id="e-r" style="left:620px;top:1050px">${pose('a04',240)}</div></div></div>`;
+}
+const $=s=>document.getElementById(s);
+function vis(id,a,b,t){const el=$(id);const on=t>=a&&t<b;el.style.display=on?'block':'none';return on}
+function tf(id,{x=0,y=0,s=1,o=1,r=0}={}){const e=$(id);e.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.opacity=o}
+const br=(t,a=6,p=2.4)=>Math.sin(t/p*Math.PI*2)*a;
+window.render=function(t){
+ // 표지: 0초부터 완성 화면(섬네일)
+ if(vis('s-open',...T.open,t)){tf('o-c',{y:br(t,5)});tf('o-r',{y:br(t+1,5)});}
+ if(vis('s-how',...T.how,t)){const u=t-T.how[0];
+   {const k=P(u,0,.45,back);tf('h1',{s:.85+.15*k,o:clamp(k*1.5)});}
+   const k=P(u,.2,.7,back);tf('h-c',{y:(1-k)*300+br(u,5),s:.9+.1*k});}
+ if(vis('s-ready',...T.ready,t)){const u=t-T.ready[0];const n=Math.min(2,Math.floor(u/.4));$('r-t').textContent=[3,2,1][n];
+   const k=(u-n*.4)/.4;tf('r-t',{s:1.35-.35*easeOut(k*2),o:1-clamp((k-.75)*4)});tf('r-s',{o:P(u,0,.3)});}
+ if(vis('s-spin',...T.spin,t)){const u=t-T.spin[0];
+   const a=ang(u)+D.off;const th=((a%360)+360)%360;const c=Math.cos((((th+60)%120)-60)*Math.PI/180*1.5);
+   const bob=Math.sin(u*2.2)*18;
+   $('coin').style.transform=`translateZ(-185px) translateY(${bob}px) rotateY(${-a}deg)`;
+   $('sp-sh').style.transform=`scaleX(${.8+.2*Math.abs(c)})`;
+   const r=$('sp-r');const fi=Math.round(th/120)%3;const L=[[D.buy,D.buyC],[D.sell,D.sellC],[D.hold,D.holdC]][fi];
+   r.innerHTML=L[0];r.style.color=L[1];
+   $('sp-bar').style.width=(100*(1-u/12))+'%';
+   tf('sp-p',{s:1+.035*Math.sin(u*6)});
+   tf('sp-c',{y:br(u,6,1.6),r:Math.sin(u*3)*3});tf('sp-rd',{y:br(u+.7,5)});}
+ if(vis('s-end',...T.end,t)){const u=t-T.end[0];
+   const k=P(u,.05,.6,back);tf('e-t',{s:.85+.15*k,o:clamp(k*1.5)});
+   tf('e-c',{y:(1-P(u,.3,.8,back))*300+br(u,5)});tf('e-r',{y:(1-P(u,.45,.95,back))*300+br(u+1,5)});}
+};
+$('root').innerHTML=html();
+Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready).then(()=>{window.render(0);window.READY=true});
+</script></body></html>
