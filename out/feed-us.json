@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-02T14:05:44Z",
+ "updated": "2026-12-02T14:32:51Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
+   ]
+  },
   {
    "series": "news",
    "label": "Good news",
