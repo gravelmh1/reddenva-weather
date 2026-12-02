@@ -1,0 +1,51 @@
+name: stopgame
+# 스탑 게임 릴스 "침팬지 매매법" — 형이 원할 때 손으로 실행(Actions → stopgame → Run workflow). 예약 없음.
+# Instagram만 올림(Threads는 영상을 꾹 눌러 멈추기가 어려워서 안 올림). 같은 날 두 번 안 올림(state/{region}_ig_stopgame.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "kr / us"
+        type: choice
+        options: [kr, us]
+        default: kr
+      dry_run:
+        description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: stopgame
+  cancel-in-progress: false
+jobs:
+  stopgame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 준비
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          pip install -r requirements.txt playwright imageio-ffmpeg
+      - name: 영상 만들기 (+ 게시)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          GH_TOKEN: ${{ github.token }}
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: python tools/stopgame/stopgame.py --region ${{ inputs.region }} --out reel_out ${{ inputs.dry_run && ' ' || '--post' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stopgame-${{ inputs.region }}
+          path: reel_out/*
+      - name: 게시 기록
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git add state
+          git diff --cached --quiet || (git commit -q -m "${{ inputs.region }} stopgame instagram posted" && git pull --rebase -q && git push -q)

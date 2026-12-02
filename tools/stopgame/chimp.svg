@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470">
+  <defs>
+    <g id="mask">
+      <circle cx="160" cy="178" r="56"/><circle cx="260" cy="178" r="56"/>
+      <ellipse cx="210" cy="250" rx="96" ry="66"/>
+    </g>
+  </defs>
+  <g stroke="#2e1a10" stroke-width="12" stroke-linejoin="round">
+    <!-- body -->
+    <path d="M70 470 C70 360 120 318 210 318 C300 318 350 360 350 470 Z" fill="#5b3a26"/>
+    <!-- ears -->
+    <circle cx="72" cy="190" r="50" fill="#5b3a26"/><circle cx="348" cy="190" r="50" fill="#5b3a26"/>
+  </g>
+  <circle cx="74" cy="192" r="28" fill="#eab98d"/><circle cx="346" cy="192" r="28" fill="#eab98d"/>
+  <!-- shirt + tie -->
+  <path d="M168 322 L210 380 L252 322 Z" fill="#fff" stroke="#2e1a10" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M198 336 L222 336 L216 352 L230 420 L210 440 L190 420 L204 352 Z" fill="#e0482a" stroke="#2e1a10" stroke-width="7" stroke-linejoin="round"/>
+  <!-- head -->
+  <ellipse cx="210" cy="190" rx="138" ry="132" fill="#5b3a26" stroke="#2e1a10" stroke-width="12"/>
+  <path d="M176 66 Q190 40 206 62 Q218 36 236 62" fill="none" stroke="#2e1a10" stroke-width="10" stroke-linecap="round"/>
+  <!-- face mask: outline then fill -->
+  <use href="#mask" fill="#2e1a10" stroke="#2e1a10" stroke-width="20"/>
+  <use href="#mask" fill="#f2cda6"/>
+  <!-- blush -->
+  <ellipse cx="130" cy="236" rx="22" ry="12" fill="#ef9a86" opacity=".55"/>
+  <ellipse cx="290" cy="236" rx="22" ry="12" fill="#ef9a86" opacity=".55"/>
+  <!-- sleepy eyes -->
+  <path d="M132 186 Q160 200 188 186" fill="none" stroke="#2e1a10" stroke-width="9" stroke-linecap="round"/>
+  <path d="M232 186 Q260 200 288 186" fill="none" stroke="#2e1a10" stroke-width="9" stroke-linecap="round"/>
+  <path d="M142 191 Q160 214 178 191 Z" fill="#2e1a10"/>
+  <path d="M242 191 Q260 214 278 191 Z" fill="#2e1a10"/>
+  <!-- brows -->
+  <path d="M130 158 Q160 146 186 156" fill="none" stroke="#2e1a10" stroke-width="8" stroke-linecap="round"/>
+  <path d="M234 156 Q260 146 290 158" fill="none" stroke="#2e1a10" stroke-width="8" stroke-linecap="round"/>
+  <!-- nose + mouth -->
+  <ellipse cx="198" cy="236" rx="6" ry="8" fill="#2e1a10"/><ellipse cx="222" cy="236" rx="6" ry="8" fill="#2e1a10"/>
+  <path d="M180 272 Q210 290 240 272" fill="none" stroke="#2e1a10" stroke-width="8" stroke-linecap="round"/>
+</svg>
