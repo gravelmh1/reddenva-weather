@@ -4,36 +4,38 @@
   "pbv:219571",
   "pbv:217511",
   "pbv:4740",
-  "pbv:29874"
+  "pbv:29874",
+  "pbv:222838"
  ],
  "recent": [
   "koala joey",
   "border collie puppy",
-  "chick baby chicken"
+  "chick baby chicken",
+  "schnauzer puppy"
  ],
  "pick": {
-  "week": "us-2026-12-01",
-  "id": "pbv:29874",
-  "artist": "Dan_Kaesler",
+  "week": "us-2026-12-02",
+  "id": "pbv:222838",
+  "artist": "goutamdasg6",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.35,
-  "name_ko": "병아리",
-  "name_en": "Chick",
+  "focus_x": 0.52,
+  "focus_y": 0.55,
+  "name_ko": "아기 강아지",
+  "name_en": "Puppy",
   "lines_ko": [
-   "알을 깨고 나와서 세상 구경 중.",
-   "첫 걸음마를 내딛는 발걸음."
+   "잔디밭에서 즐거운 장난.",
+   "멈출 수 없는 호기심."
   ],
   "lines_en": [
-   "Stepping out to see the wide world.",
-   "Taking the very first tiny steps."
+   "Playing together on the grass.",
+   "Curiosity that never ends."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2019/12/06/29874-377759949_large.mp4",
+  "aside_ko": "인정",
+  "aside_en": "Respect",
+  "video": "https://cdn.pixabay.com/video/2024/07/24/222838_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 25
+  "dur": 24
  }
 }
