@@ -26,6 +26,8 @@ jobs:
         run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
       - run: pip install -r requirements.txt matplotlib numpy
       - name: 파생 카드 만들기 (요일 무시)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           python deriv_kr.py --force
