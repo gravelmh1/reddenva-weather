@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-03T14:10:30Z",
+ "updated": "2026-12-03T14:32:35Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Dow futures down 0.82%. Still raining.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
+   ]
+  },
   {
    "series": "coin",
    "label": "Coin flip",
