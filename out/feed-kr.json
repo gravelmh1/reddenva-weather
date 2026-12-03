@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-03T21:05:33Z",
+ "updated": "2026-12-03T22:02:59Z",
  "categories": [
   {
    "series": "books",
@@ -66,6 +66,17 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-04-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-04-2.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-04",
+   "date_label": "2026.12.04 (금)",
+   "title": "마이크론이 5.78% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-04.jpg"
    ]
   },
   {
