@@ -70,11 +70,14 @@ def fetch(base):
     body = {"dmSearch": {"tmpV40": "1000000", "tmpV41": "1", "tmpV1": "D", "tmpV45": (base - dt.timedelta(days=366)).strftime("%Y%m%d"),
                          "tmpV46": base.strftime("%Y%m%d"), "OBJ_NM": "STATSCU0100000070BO"}}
     d["credit"] = credit(body)
+    d["credit_news"] = CREDIT_NEWS[0]
     print("선물", max(d["fut"]), "· 국고채", d["ktb"][0], "· VIX", d["vix"][-1], "· 신용", d["credit"][-1], len(d["credit"]))
     return d
 
 
 CREDIT_CACHE = "out/deriv-kr-credit.json"
+CREDIT_NEWS_FILE = "data/deriv-kr-credit-news.json"  # 기사에서 모은 값 (형 12/3: 금투협 막히면 기사에 있음)
+CREDIT_NEWS = [False]
 
 
 def credit(body):
@@ -94,6 +97,9 @@ def credit(body):
     if os.path.exists(CREDIT_CACHE):
         print("금투협 접속 안 됨 → 지난번 받아둔 신용잔고로 만듦")
         return [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(CREDIT_CACHE))]
+    if os.path.exists(CREDIT_NEWS_FILE):  # 캐시도 없으면: 기사에 나온 금투협 수치(시장별·날짜 명시된 것만)
+        print("금투협 접속 안 됨 → 기사에서 모은 신용잔고로 만듦"); CREDIT_NEWS[0] = True
+        return [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(CREDIT_NEWS_FILE))]
     raise RuntimeError("금투협 신용잔고를 못 받았고 저장해 둔 값도 없음")
 
 
@@ -225,24 +231,23 @@ def render(D, base, out1, out2):
     y3 = 790
     cl, cp = CREDIT[-1], CREDIT[-2]; pk = max(CREDIT, key=lambda r: r[1] + r[2])
     T(0.055, y3, "신용거래융자 잔고", 21, "black")
-    T(0.055, y3 + 36, f"최근 1년 · 단위 조원 · 금융투자협회 · {lab(cl[0])} 기준", 13, c=GR)
+    T(0.055, y3 + 36, f"최근 1년 · 단위 조원 · 금융투자협회{'(기사 인용)' if D.get('credit_news') else ''} · {lab(cl[0])} 기준", 13, c=GR)
     for i, (name, v, dv, c) in enumerate((("코스피", cl[1], cl[1] - cp[1], WH), ("코스닥", cl[2], cl[2] - cp[2], PU))):
         T(0.055 + i * 0.3, y3 + 72, name, 15, "bold", GR); T(0.055 + i * 0.3, y3 + 96, f"{v:.2f}", 30, "black", c)
-        s, cc = chg(dv * 10000, "억", nd=0); T(0.055 + i * 0.3 + 0.13, y3 + 108, s, 15, "bold", cc)
+        if (cl[0] - cp[0]).days <= 5:  # 기사 값처럼 직전 기록이 오래됐으면 '하루 변화'로 오해되니 안 씀
+            s, cc = chg(dv * 10000, "억", nd=0); T(0.055 + i * 0.3 + 0.13, y3 + 108, s, 15, "bold", cc)
     tot = (cl[1] + cl[2]) - (pk[1] + pk[2])
     if pk[0] != cl[0]:
         T(0.655, y3 + 72, f"합계 · {str(pk[0].year)[2:]}.{pk[0].month}.{pk[0].day} 고점 대비", 15, "bold", GR); T(0.655, y3 + 96, f"{tot:+.2f}조", 30, "black", UP if tot > 0 else DN)
     else:
         T(0.655, y3 + 72, "합계 · 1년 최고치", 15, "bold", GR); T(0.655, y3 + 96, f"{cl[1] + cl[2]:.2f}조", 30, "black", GOLD)
-    ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 300 / Hp]); cx3 = list(range(len(CREDIT)))
+    ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 300 / Hp]); cx3 = [r[0].toordinal() for r in CREDIT]  # 날짜 간격대로 (기사 값처럼 듬성듬성해도 모양 유지)
     ax3.plot(cx3, [r[1] for r in CREDIT], color=WH, lw=2.6, label="코스피 (좌)")
     ax3b = ax3.twinx(); ax3b.plot(cx3, [r[2] for r in CREDIT], color=PU, lw=2.2, label="코스닥 (우)")
     for a in (ax3, ax3b): style(a, a is ax3)
-    ct, seen = [], set()
-    for i, r in enumerate(CREDIT):
-        k = (r[0].year, r[0].month)
-        if k not in seen and r[0].month % 2 == 1: seen.add(k); ct.append(i)
-    ax3.set_xticks(ct); ax3.set_xticklabels([f"{str(CREDIT[i][0].year)[2:]}.{CREDIT[i][0].month}" for i in ct], color=GR); ax3.set_xlim(-1, len(CREDIT) + 1)
+    ct = [dt.date(y, m, 1) for y in (CREDIT[0][0].year, CREDIT[-1][0].year) for m in range(1, 13, 2)]
+    ct = sorted({k for k in ct if CREDIT[0][0] <= k <= CREDIT[-1][0]})
+    ax3.set_xticks([k.toordinal() for k in ct]); ax3.set_xticklabels([f"{str(k.year)[2:]}.{k.month}" for k in ct], color=GR); ax3.set_xlim(cx3[0] - 3, cx3[-1] + 3)
     h1, l1 = ax3.get_legend_handles_labels(); h2, l2 = ax3b.get_legend_handles_labels()
     ax3.legend(h1 + h2, l1 + l2, loc="lower center", frameon=False, fontsize=12, ncol=2, labelcolor=WH)
     T(0.055, Hp - 34, "자료: 네이버 증권(투자자별 선물 순매수), 금융투자협회 FreeSIS(신용공여)  ·  투자 권유 아님", 11.5, c=GR)
