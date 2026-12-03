@@ -1,0 +1,45 @@
+name: deriv-kr-late
+# 목요일 한국 파생 브리핑이 빠졌을 때 늦게라도 올리는 수동 실행 (금요일 아침에 돌려도 됨).
+# 주간 슬롯 상태(state/kr_ig_weekly.txt)를 건드리지 않아 금요일 13시 여행 카드는 그대로 올라간다.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: post-kr
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 폰트 설치
+        run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
+      - run: pip install -r requirements.txt matplotlib numpy
+      - name: 파생 카드 만들기 (요일 무시)
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          python deriv_kr.py --force
+      - name: Instagram (별도 상태 kr_ig_deriv.txt)
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+        run: |
+          git pull --rebase -q || true
+          cp out/deriv-kr-latest.json out/kr-post.json
+          python -c "import json;p='out/kr-post.json';m=json.load(open(p));m.setdefault('image_url3','');json.dump(m,open(p,'w'),ensure_ascii=False)"
+          python ig_post.py --region kr --slot deriv
+      - name: Threads
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+        run: python threads_post.py --region kr --kind deriv-
+      - name: 오늘 주간 카드로 다시 뽑히지 않게 날짜를 어제로 + 저장
+        if: ${{ always() }}
+        run: |
+          python -c "import json,datetime as d;p='out/deriv-kr-latest.json';m=json.load(open(p));m['date']=(d.date.fromisoformat(m['date'])-d.timedelta(1)).isoformat();json.dump(m,open(p,'w'),ensure_ascii=False)"
+          python post_slot.py kr --clear
+          git add out state
+          git diff --cached --quiet || (git commit -q -m "deriv kr late post" && git pull --rebase -q && git push -q)
