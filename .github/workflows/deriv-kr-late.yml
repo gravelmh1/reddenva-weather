@@ -61,4 +61,4 @@ jobs:
           python -c "import json,datetime as d;p='out/deriv-kr-latest.json';m=json.load(open(p));m['date']=(d.date.fromisoformat(m['date'])-d.timedelta(1)).isoformat();json.dump(m,open(p,'w'),ensure_ascii=False)"
           python post_slot.py kr --clear
           git add out state
-          git diff --cached --quiet || (git commit -q -m "deriv kr late post" && git pull --rebase -q && git push -q)
+          git diff --cached --quiet || (git commit -q -m "deriv kr late post" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

@@ -43,7 +43,7 @@ jobs:
         run: |
           python post_slot.py kr --clear
           git add out
-          git diff --cached --quiet || (git commit -q -m "kr post cleared" && git pull --rebase -q && git push -q)
+          git diff --cached --quiet || (git commit -q -m "kr post cleared" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: 폰트 설치
         run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
       - run: pip install -r requirements.txt
@@ -104,7 +104,7 @@ jobs:
           python post_slot.py kr --write ${{ steps.slot.outputs.slot }}
           python feed.py kr || true
           git add out
-          git diff --cached --quiet || (git commit -q -m "kr post.json" && git pull --rebase -q && git push -q)
+          git diff --cached --quiet || (git commit -q -m "kr post.json" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: (릴스) 영상 만들기 (reels.json에서 켠 지역만. 실패하면 그냥 카드 이미지로 게시)
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
@@ -139,7 +139,7 @@ jobs:
           git pull --rebase -q || true
           python ig_post.py --region kr --slot ${{ steps.slot.outputs.slot }}
           git add state
-          git diff --cached --quiet || (git commit -q -m "kr instagram posted" && git pull --rebase -q && git push -q)
+          git diff --cached --quiet || (git commit -q -m "kr instagram posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: Threads 게시
         if: ${{ !inputs.dry_run }}
         env:
@@ -148,7 +148,7 @@ jobs:
           if [ "${{ steps.slot.outputs.slot }}" = "morning" ] || [ "${{ steps.slot.outputs.slot }}" = "close" ] || [ "${{ steps.slot.outputs.slot }}" = "wrap" ] || [ "${{ steps.slot.outputs.slot }}" = "ahead" ]; then python threads_post.py --region kr --kind ${{ steps.slot.outputs.slot }}-;
           elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region kr; else python threads_post.py --region kr --kind books-; python threads_post.py --region kr --kind news-; python threads_post.py --region kr --kind dart-; python threads_post.py --region kr --kind puppy-; python threads_post.py --region kr --kind deriv-; python threads_post.py --region kr --kind trip-; python threads_post.py --region kr --kind facts-; python threads_post.py --region kr --kind netflix-; fi
           git add state
-          git diff --cached --quiet || (git commit -q -m "kr threads posted" && git pull --rebase -q && git push -q)
+          git diff --cached --quiet || (git commit -q -m "kr threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: (릴스) 테스트 영상 만들기 (dry-run일 때, 게시 안 함)
         if: ${{ inputs.dry_run }}
         continue-on-error: true
