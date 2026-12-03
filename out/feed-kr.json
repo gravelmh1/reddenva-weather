@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-03T22:02:59Z",
+ "updated": "2026-12-03T22:11:50Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2026-12-04",
+   "date_label": "2026.12.04 (금)",
+   "title": "오늘의 아기 동물: 아기 퍼그",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-04.jpg"
+   ]
+  },
   {
    "series": "deriv",
    "label": "파생 브리핑",
