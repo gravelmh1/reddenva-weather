@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-03T04:03:04Z",
+ "updated": "2026-12-03T07:01:29Z",
  "categories": [
   {
    "series": "books",
@@ -69,6 +69,17 @@
   },
   {
    "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-03",
+   "date_label": "2026.12.03 (목)",
+   "title": "하이닉스 5.69% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-03.jpg"
+   ]
+  },
+  {
+   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-03",
    "date_label": "2026.12.03 (목)",
@@ -105,7 +116,7 @@
    "label": "마감 브리프",
    "date": "2026-12-02",
    "date_label": "2026.12.02 (수)",
-   "title": "코스피 5,348.86이네요. 잠와요.",
+   "title": "마이크론 5.96% 올랐네요",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-02.jpg"
