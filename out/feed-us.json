@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-03T14:32:35Z",
+ "updated": "2026-12-03T14:39:45Z",
  "categories": [
   {
    "series": "books",
@@ -56,6 +56,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Today's baby animal: Fawn",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-03.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "Morning Brief",
