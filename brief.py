@@ -474,14 +474,14 @@ MAG7 = [("AAPL", "Apple"), ("MSFT", "Microsoft"), ("NVDA", "Nvidia"), ("AMZN", "
 
 def us_close(now):
     y = lambda s, n, **k: safe(yahoo, s, now, n, **k)
-    spx = yahoo("^GSPC", now, "S&P 500"); day = dt.date.fromisoformat(spx["date"])
-    idx = [x for x in (y("^IXIC", "Nasdaq"), y("^DJI", "Dow", dp=0), y("^RUT", "Russell 2000"), y("^SOX", "Semis (SOX)")) if x]
+    ndx = yahoo("^IXIC", now, "Nasdaq"); day = dt.date.fromisoformat(ndx["date"])  # 형 12/3: 마감 대표 지수 = 나스닥 (S&P 500 X)
+    idx = [x for x in (y("^DJI", "Dow", dp=0), y("^SOX", "Semis (SOX)"), y("^RUT", "Russell 2000")) if x]
     sec = [x for x in (y(s, n, unit="$") for s, n in SECTORS) if x]
     mag = sorted([x for x in (y(s, n, unit="$") for s, n in MAG7) if x], key=lambda q: -q["pct"])
     macro = [x for x in (y("^TNX", "10-yr Treasury", unit="%", dp=3, kind="bp"), y("^VIX", "VIX", kind="pt"), y("CL=F", "WTI crude", unit="$", session=False),
                          y("GC=F", "Gold", unit="$", dp=1, session=False), y("BTC-USD", "Bitcoin", unit="$", dp=0, session=False), y("DX-Y.NYB", "Dollar index", session=False)) if x]
-    mood = mood_of(spx["pct"])
-    facts = {"S&P 500": f"{spx['last']:,.2f} ({spx['pct']:+.2f}%)", **{q["name"]: f"{q['pct']:+.2f}%" for q in idx[:2]},
+    mood = mood_of(ndx["pct"])
+    facts = {"Nasdaq": f"{ndx['last']:,.2f} ({ndx['pct']:+.2f}%)", **{q["name"]: f"{q['pct']:+.2f}%" for q in idx[:2]},
              "best sector": f"{max(sec, key=lambda q: q['pct'])['name']} {max(q['pct'] for q in sec):+.2f}%" if sec else "",
              "worst sector": f"{min(sec, key=lambda q: q['pct'])['name']} {min(q['pct'] for q in sec):+.2f}%" if sec else ""}
     best = max(sec, key=lambda q: q["pct"]) if sec else None
@@ -489,10 +489,10 @@ def us_close(now):
     if half: facts["session"] = "half day, closed at 1 p.m. ET (light volume)"
     return {"region": "us", "kind": "close", "title": "Closing Brief", "kicker": "CLOSING BRIEF", "sub": f"{lab(day, False)} · U.S. close, {'1' if half else '4'} p.m. ET",
             **({"closed": {"big": "Half day · closed at 1 p.m.", "small": f"{HOL_NAME.get(day, ('',))[1]} · light trading"}} if half else {}),
-            "mood": mood, "pose": POSE[mood], "facts": facts, "hero": spx,
-            "sections": [{"type": "charts", "title": "Indexes today", "items": [spx] + [q for q in idx if q["name"] in ("Nasdaq", "Semis (SOX)")], "hero": spx},
+            "mood": mood, "pose": POSE[mood], "facts": facts, "hero": ndx,
+            "sections": [{"type": "charts", "title": "Indexes today", "items": [ndx] + [q for q in idx if q["name"] in ("Dow", "Semis (SOX)")], "hero": ndx},
                          {"type": "heat", "title": "Sectors", "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"])}], "sectors": sec, "mag": mag,
-            "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"S&P 500 {pct_rich(spx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
+            "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"Nasdaq {pct_rich(ndx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
             "foot": "Source: Yahoo Finance · not investment advice"}
 
 
@@ -526,7 +526,7 @@ def render_card(d, out):
 def caption(d):
     ko = d["region"] == "kr"; tag = {"kr": {"morning": "#모닝브리프 #미국증시 #반도체 #나스닥 #레드덴바", "close": "#마감브리프 #코스피 #증시 #외국인 #레드덴바",
                                              "wrap": "#주간정리 #코스피 #나스닥 #반도체 #레드덴바", "ahead": "#다음주일정 #경제지표 #실적발표 #증시 #레드덴바"},
-                                      "us": {"morning": "#stockmarket #futures #premarket #investing #reddenva", "close": "#stockmarket #SP500 #Nasdaq #investing #reddenva",
+                                      "us": {"morning": "#stockmarket #futures #premarket #investing #reddenva", "close": "#stockmarket #Nasdaq #investing #reddenva",
                                              "wrap": "#weeklyrecap #stockmarket #SP500 #Nasdaq #reddenva", "ahead": "#weekahead #economy #earnings #stockmarket #reddenva"}}
     # 형: 캡션은 짧게 — 핵심 한 줄 + 해시태그 (정보는 그림에 다 있음, "투자 권유 아님"도 뺌)
     return f"🐾 {d['comment']}\n\n{tag[d['region']][d['kind']]}"
