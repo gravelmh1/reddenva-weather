@@ -69,10 +69,32 @@ def fetch(base):
         d["vix"] = [(dt.date.fromisoformat(a), float(b)) for a, b in (ln.split(",") for ln in r.text.strip().splitlines()[1:]) if b not in (".", "")]
     body = {"dmSearch": {"tmpV40": "1000000", "tmpV41": "1", "tmpV1": "D", "tmpV45": (base - dt.timedelta(days=366)).strftime("%Y%m%d"),
                          "tmpV46": base.strftime("%Y%m%d"), "OBJ_NM": "STATSCU0100000070BO"}}
-    r = requests.post("https://freesis.kofia.or.kr/meta/getMetaDataList.do", json=body, headers=dict(H, Referer="https://freesis.kofia.or.kr/"), timeout=40); r.raise_for_status()
-    d["credit"] = sorted((D8(x["TMPV1"]), x["TMPV3"] / 1e6, x["TMPV4"] / 1e6) for x in r.json()["ds1"])  # 백만원 → 조원 (코스피, 코스닥)
+    d["credit"] = credit(body)
     print("선물", max(d["fut"]), "· 국고채", d["ktb"][0], "· VIX", d["vix"][-1], "· 신용", d["credit"][-1], len(d["credit"]))
     return d
+
+
+CREDIT_CACHE = "out/deriv-kr-credit.json"
+
+
+def credit(body):
+    """금투협 신용잔고. 이 서버가 GitHub에서 자주 멈춤(12/3 목 접속 타임아웃으로 카드 누락) →
+    여러 번 다시 시도하고, 끝까지 안 되면 지난번 받아둔 값으로 카드를 만든다(누락보다 낫다)."""
+    for i in range(5):
+        try:
+            r = requests.post("https://freesis.kofia.or.kr/meta/getMetaDataList.do", json=body,
+                              headers=dict(H, Referer="https://freesis.kofia.or.kr/"), timeout=30); r.raise_for_status()
+            c = sorted((D8(x["TMPV1"]), x["TMPV3"] / 1e6, x["TMPV4"] / 1e6) for x in r.json()["ds1"])  # 백만원 → 조원 (코스피, 코스닥)
+            if c:
+                json.dump([[k.isoformat(), a, b] for k, a, b in c], open(CREDIT_CACHE, "w"))
+                return c
+        except Exception as e:
+            print(f"금투협 신용잔고 실패 {i + 1}/5:", e)
+        time.sleep(20)
+    if os.path.exists(CREDIT_CACHE):
+        print("금투협 접속 안 됨 → 지난번 받아둔 신용잔고로 만듦")
+        return [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(CREDIT_CACHE))]
+    raise RuntimeError("금투협 신용잔고를 못 받았고 저장해 둔 값도 없음")
 
 
 def mock(base):
