@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-03T21:16:21Z",
+ "updated": "2026-12-03T21:20:44Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Tech gained 1.84% today. I need a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-03.jpg"
+   ]
+  },
+  {
    "series": "coin",
    "label": "Coin flip",
    "date": "2026-12-02",
@@ -117,7 +128,7 @@
    "label": "Closing Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
-   "title": "Dow gained 0.63% while tech dropped 0.89%.",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
