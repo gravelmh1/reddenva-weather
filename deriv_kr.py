@@ -283,7 +283,8 @@ def render(D, base, out1, out2):
             T(0.655, y3 + 72, f"합계 · {str(pk[0].year)[2:]}.{pk[0].month}.{pk[0].day} 고점 대비", 15, "bold", GR); T(0.655, y3 + 96, f"{tot:+.2f}조", 30, "black", UP if tot > 0 else DN)
         else:
             T(0.655, y3 + 72, "합계 · 1년 최고치", 15, "bold", GR); T(0.655, y3 + 96, f"{cl[1] + cl[2]:.2f}조", 30, "black", GOLD)
-        ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 300 / Hp]); cx3 = [r[0].toordinal() for r in CREDIT]  # 날짜 간격대로 (기사 값처럼 듬성듬성해도 모양 유지)
+        ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 262 / Hp]); cx3 = [r[0].toordinal() for r in CREDIT]  # 날짜 간격대로 (기사 값처럼 듬성듬성해도 모양 유지)
+        ax3.plot(cx3, [r[1] + r[2] for r in CREDIT], color=GOLD, lw=3.4, label="합계 (좌)")  # 형 12/3: 총합도 그래프에
         ax3.plot(cx3, [r[1] for r in CREDIT], color=WH, lw=2.6, label="코스피 (좌)")
         ax3b = ax3.twinx(); ax3b.plot(cx3, [r[2] for r in CREDIT], color=PU, lw=2.2, label="코스닥 (우)")
         for a in (ax3, ax3b): style(a, a is ax3)
@@ -291,8 +292,9 @@ def render(D, base, out1, out2):
         ct = sorted({k for k in ct if CREDIT[0][0] <= k <= CREDIT[-1][0]})
         ax3.set_xticks([k.toordinal() for k in ct]); ax3.set_xticklabels([f"{str(k.year)[2:]}.{k.month}" for k in ct], color=GR); ax3.set_xlim(cx3[0] - 3, cx3[-1] + 3)
         h1, l1 = ax3.get_legend_handles_labels(); h2, l2 = ax3b.get_legend_handles_labels()
-        ax3.legend(h1 + h2, l1 + l2, loc="lower center", frameon=False, fontsize=12, ncol=2, labelcolor=WH)
-    T(0.055, Hp - 34, "자료: 네이버 증권(투자자별 선물 순매수), 금융투자협회 FreeSIS(신용공여)  ·  투자 권유 아님", 11.5, c=GR)
+        ax3.legend(h1 + h2, l1 + l2, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, fontsize=14, ncol=3, labelcolor=WH)
+        for a in (ax3, ax3b): a.tick_params(labelsize=13)
+    T(0.055, Hp - 34, "자료: 네이버 증권(투자자별 선물 순매수), 금융투자협회 FreeSIS(신용공여)", 11.5, c=GR)
     fig.savefig("/tmp/_k2.png", facecolor=BG); plt.close(fig); stamp_png("/tmp/_k2.png", "kr")
     for src, dst in (("/tmp/_k1.png", out1), ("/tmp/_k2.png", out2)): Image.open(src).convert("RGB").save(dst, quality=92)
     import reel_data  # 릴스용 숫자
