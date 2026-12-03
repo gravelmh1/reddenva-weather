@@ -5,37 +5,39 @@
   "pbv:217511",
   "pbv:4740",
   "pbv:29874",
-  "pbv:222838"
+  "pbv:222838",
+  "pbv:53488"
  ],
  "recent": [
   "koala joey",
   "border collie puppy",
   "chick baby chicken",
-  "schnauzer puppy"
+  "schnauzer puppy",
+  "fawn deer"
  ],
  "pick": {
-  "week": "us-2026-12-02",
-  "id": "pbv:222838",
-  "artist": "goutamdasg6",
+  "week": "us-2026-12-03",
+  "id": "pbv:53488",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.52,
-  "focus_y": 0.55,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.41,
+  "focus_y": 0.22,
+  "name_ko": "아기 사슴",
+  "name_en": "Fawn",
   "lines_ko": [
-   "잔디밭에서 즐거운 장난.",
-   "멈출 수 없는 호기심."
+   "나무 뒤에서 힐끔 돌아봄.",
+   "호기심 가득한 눈빛."
   ],
   "lines_en": [
-   "Playing together on the grass.",
-   "Curiosity that never ends."
+   "Peeking back from the tree.",
+   "Eyes full of curiosity."
   ],
-  "aside_ko": "인정",
-  "aside_en": "Respect",
-  "video": "https://cdn.pixabay.com/video/2024/07/24/222838_large.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2020/10/27/53488-473869665_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 24
+  "dur": 19
  }
 }
