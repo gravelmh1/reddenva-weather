@@ -3,6 +3,11 @@ name: deriv-kr-late
 # 주간 슬롯 상태(state/kr_ig_weekly.txt)를 건드리지 않아 금요일 13시 여행 카드는 그대로 올라간다.
 on:
   workflow_dispatch:
+    inputs:
+      redo_ig:
+        description: "인스타를 지우고 다시 올릴 때 체크 (오늘 인스타 게시 기록을 지우고 다시 올림)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -24,13 +29,27 @@ jobs:
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           python deriv_kr.py --force
-      - name: Instagram (별도 상태 kr_ig_deriv.txt)
-        env:
-          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+      - name: 게시할 카드 지정
         run: |
           git pull --rebase -q || true
           cp out/deriv-kr-latest.json out/kr-post.json
           python -c "import json;p='out/kr-post.json';m=json.load(open(p));m.setdefault('image_url3','');json.dump(m,open(p,'w'),ensure_ascii=False)"
+          if [ "${{ inputs.redo_ig }}" = "true" ]; then rm -f state/kr_ig_deriv.txt; fi
+      - name: 릴스 영상 만들기 (인스타는 릴스로. 실패하면 카드 이미지로)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q playwright imageio-ffmpeg
+          CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$CHROME_PATH" ] && CHROME_PATH="$CHROME_PATH" python reel.py --region kr; then exit 0; fi
+          python -m playwright install --with-deps chromium && python reel.py --region kr
+      - name: Instagram (별도 상태 kr_ig_deriv.txt)
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+        run: |
+          [ -f reel_out/kr-video.json ] || { echo "::error::릴스 영상이 없어 인스타 게시 안 함 (카드 이미지로 올리지 않음)"; exit 1; }
           python ig_post.py --region kr --slot deriv
       - name: Threads
         env:
