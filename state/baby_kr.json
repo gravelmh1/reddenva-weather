@@ -5,38 +5,35 @@
   "pbv:81204",
   "pbv:154300",
   "pbv:156930",
-  "pbv:83228"
+  "pbv:83228",
+  "wm:File:My \"Lucky\" pug (9599634482).jpg"
  ],
  "recent": [
-  "beagle puppy",
   "baby rabbit",
   "calf highland cattle",
   "lamb",
-  "duckling"
+  "duckling",
+  "pug puppy"
  ],
  "pick": {
-  "week": "kr-2026-12-03",
-  "id": "pbv:83228",
-  "artist": "NickyPe",
-  "license": "",
-  "src": "Pixabay",
-  "focus_x": 0.52,
-  "focus_y": 0.55,
-  "name_ko": "아기 오리",
-  "name_en": "Duckling",
+  "week": "kr-2026-12-04",
+  "id": "wm:File:My \"Lucky\" pug (9599634482).jpg",
+  "artist": "Blue Stahli Luân",
+  "license": "CC BY 2.0",
+  "src": "Wikimedia Commons",
+  "focus_x": 0.55,
+  "focus_y": 0.38,
+  "name_ko": "아기 퍼그",
+  "name_en": "Pug puppy",
   "lines_ko": [
-   "물살 가르며 헤엄치는 중.",
-   "작고 소중한 발걸음."
+   "의자 밑에서 혀를 쏙 내밈.",
+   "호기심 가득한 눈빛."
   ],
   "lines_en": [
-   "Paddling gently through the water.",
-   "Every tiny ripple is adorable."
+   "Peeking out with a tiny tongue.",
+   "Full of pure curiosity."
   ],
   "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/07/30/83228-581349035_large.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 23
+  "aside_en": "Adorable"
  }
 }
