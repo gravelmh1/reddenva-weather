@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-04T21:54:44Z",
+ "updated": "2026-12-04T21:56:47Z",
  "categories": [
   {
    "series": "books",
@@ -96,7 +96,7 @@
    "label": "Closing Brief",
    "date": "2026-12-04",
    "date_label": "Fri, Dec 4, 2026",
-   "title": "Nasdaq 100 futures down 1.90%. Wake me later.",
+   "title": "Semis dropped 6.40%. Too early for a nap.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
