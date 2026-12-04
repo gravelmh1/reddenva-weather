@@ -1,0 +1,20 @@
+name: ig-check
+# Instagram 최근 게시물 확인 (읽기만, 게시 안 함)
+on:
+  workflow_dispatch:
+    inputs:
+      region: { type: string, default: kr }
+      media_id: { type: string, default: "" }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: python ig_check.py "${{ inputs.region }}" "${{ inputs.media_id }}"
