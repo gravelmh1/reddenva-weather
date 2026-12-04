@@ -69,7 +69,7 @@ def fetch(base):
         d["vix"] = [(dt.date.fromisoformat(a), float(b)) for a, b in (ln.split(",") for ln in r.text.strip().splitlines()[1:]) if b not in (".", "")]
     body = {"dmSearch": {"tmpV40": "1000000", "tmpV41": "1", "tmpV1": "D", "tmpV45": (base - dt.timedelta(days=366)).strftime("%Y%m%d"),
                          "tmpV46": base.strftime("%Y%m%d"), "OBJ_NM": "STATSCU0100000070BO"}}
-    d["credit"] = credit(body)
+    d["credit"] = credit(body, base)
     d["credit_news"] = CREDIT_NEWS[0]
     print("선물", max(d["fut"]), "· 국고채", d["ktb"][0], "· VIX", d["vix"][-1], "· 신용", d["credit"][-1], len(d["credit"]))
     return d
@@ -80,9 +80,9 @@ CREDIT_NEWS_FILE = "data/deriv-kr-credit-news.json"  # 기사에서 모은 값 (
 CREDIT_NEWS = [False]
 
 
-def credit(body):
-    """금투협 신용잔고. 이 서버가 GitHub에서 자주 멈춤(12/3 목 접속 타임아웃으로 카드 누락) →
-    여러 번 다시 시도하고, 끝까지 안 되면 지난번 받아둔 값으로 카드를 만든다(누락보다 낫다)."""
+def credit(body, base=None):
+    """신용잔고. 형 12/3: 거래소(금투협)에 없으면 기사라도 찾고, 기사도 없으면 그 칸만 보류(나머지는 정시 게시).
+    순서: 금투협 → (저장해 둔 값 또는 기사 모음) + 최신 기사 검색 → 그래도 최근 값이 없으면 [] (카드에서 보류 표시)."""
     for i in range(5):
         try:
             r = requests.post("https://freesis.kofia.or.kr/meta/getMetaDataList.do", json=body,
@@ -94,13 +94,51 @@ def credit(body):
         except Exception as e:
             print(f"금투협 신용잔고 실패 {i + 1}/5:", e)
         time.sleep(20)
-    if os.path.exists(CREDIT_CACHE):
-        print("금투협 접속 안 됨 → 지난번 받아둔 신용잔고로 만듦")
-        return [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(CREDIT_CACHE))]
-    if os.path.exists(CREDIT_NEWS_FILE):  # 캐시도 없으면: 기사에 나온 금투협 수치(시장별·날짜 명시된 것만)
-        print("금투협 접속 안 됨 → 기사에서 모은 신용잔고로 만듦"); CREDIT_NEWS[0] = True
-        return [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(CREDIT_NEWS_FILE))]
-    raise RuntimeError("금투협 신용잔고를 못 받았고 저장해 둔 값도 없음")
+    CREDIT_NEWS[0] = True
+    c = []
+    for f in (CREDIT_CACHE, CREDIT_NEWS_FILE):
+        if os.path.exists(f):
+            c = [(dt.date.fromisoformat(k), a, b) for k, a, b in json.load(open(f))]
+            if f == CREDIT_CACHE: CREDIT_NEWS[0] = False
+            break
+    base = base or dt.date.today()
+    try:
+        n = credit_from_news(base)
+        if n and (not c or n[0] > c[-1][0]):
+            c = sorted(c + [n]); CREDIT_NEWS[0] = True; print("기사에서 최신 신용잔고:", n)
+            hist = json.load(open(CREDIT_NEWS_FILE)) if os.path.exists(CREDIT_NEWS_FILE) else []
+            if n[0].isoformat() not in {h[0] for h in hist}:  # 다음 주를 위해 기사 모음에도 쌓아 둠
+                os.makedirs(os.path.dirname(CREDIT_NEWS_FILE), exist_ok=True)
+                json.dump(sorted(hist + [[n[0].isoformat(), n[1], n[2]]]), open(CREDIT_NEWS_FILE, "w"), indent=0)
+    except Exception as e:
+        print("기사 검색 실패:", e)
+    if len(c) < 2 or (base - c[-1][0]).days > 14:
+        print("신용잔고: 거래소·기사 모두 최근 값 없음 → 이번 주는 그 칸만 보류"); return []
+    print("금투협 접속 안 됨 → 저장값/기사 수치로 만듦")
+    return c
+
+
+def credit_from_news(base):
+    """Gemini + 구글 검색으로 최근 기사 속 금투협 신용거래융자 잔고(코스피·코스닥, 날짜)를 찾는다. 못 찾으면 None."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: print("GEMINI_API_KEY 없음 → 기사 검색 건너뜀"); return None
+    from books import models
+    prompt = (f"오늘은 {base.isoformat()}이다. 한국 뉴스 기사에서 금융투자협회 집계 '신용거래융자 잔고'의 가장 최근 수치를 찾아라. "
+              "유가증권시장(코스피)과 코스닥 시장별 금액과 그 기준일이 기사에 모두 적혀 있어야 한다. 추정·계산 금지, 기사에 쓰인 숫자만. "
+              'JSON 한 줄만 답: {"date": "YYYY-MM-DD", "kospi_jo": 숫자(조원, 예 19.1041), "kosdaq_jo": 숫자, "url": "기사 주소"} . 못 찾으면 {"date": null}')
+    for m in models(key)[:4]:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key}, timeout=60,
+                          json={"contents": [{"parts": [{"text": prompt}]}], "tools": [{"google_search": {}}], "generationConfig": {"temperature": 0}})
+        if not r.ok: print("모델 건너뜀:", m, r.status_code); continue
+        try:
+            t = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            j = json.loads(re.search(r"\{.*\}", t, re.S).group(0))
+            if not j.get("date"): print("기사에서 못 찾음:", m); continue
+            d, a, b = dt.date.fromisoformat(j["date"]), float(j["kospi_jo"]), float(j["kosdaq_jo"])
+            assert base - dt.timedelta(days=21) <= d <= base and 5 <= a <= 60 and 1 <= b <= 30, (d, a, b)
+            print("기사:", j.get("url")); return (d, a, b)
+        except Exception as e: print("기사 결과 검증 실패:", m, e)
+    return None
 
 
 def mock(base):
@@ -229,28 +267,34 @@ def render(D, base, out1, out2):
     style(ax2); ax2.set_xticks(ti); ax2.set_xticklabels([f"{inv[i][0].month}/{inv[i][0].day}" for i in ti], color=GR); ax2.set_xlim(-0.6, len(inv) + 1)
     ax2.yaxis.set_major_formatter(ticker.FuncFormatter(lambda v, p: f"{int(v):,}")); ax2.legend(loc="best", frameon=False, fontsize=12, ncol=3, labelcolor=WH)
     y3 = 790
-    cl, cp = CREDIT[-1], CREDIT[-2]; pk = max(CREDIT, key=lambda r: r[1] + r[2])
-    T(0.055, y3, "신용거래융자 잔고", 21, "black")
-    T(0.055, y3 + 36, f"최근 1년 · 단위 조원 · 금융투자협회{'(기사 인용)' if D.get('credit_news') else ''} · {lab(cl[0])} 기준", 13, c=GR)
-    for i, (name, v, dv, c) in enumerate((("코스피", cl[1], cl[1] - cp[1], WH), ("코스닥", cl[2], cl[2] - cp[2], PU))):
-        T(0.055 + i * 0.3, y3 + 72, name, 15, "bold", GR); T(0.055 + i * 0.3, y3 + 96, f"{v:.2f}", 30, "black", c)
-        if (cl[0] - cp[0]).days <= 5:  # 기사 값처럼 직전 기록이 오래됐으면 '하루 변화'로 오해되니 안 씀
-            s, cc = chg(dv * 10000, "억", nd=0); T(0.055 + i * 0.3 + 0.13, y3 + 108, s, 15, "bold", cc)
-    tot = (cl[1] + cl[2]) - (pk[1] + pk[2])
-    if pk[0] != cl[0]:
-        T(0.655, y3 + 72, f"합계 · {str(pk[0].year)[2:]}.{pk[0].month}.{pk[0].day} 고점 대비", 15, "bold", GR); T(0.655, y3 + 96, f"{tot:+.2f}조", 30, "black", UP if tot > 0 else DN)
+    if len(CREDIT) < 2:  # 형 12/3: 거래소·기사 모두 없으면 이 칸만 보류
+        T(0.055, y3, "신용거래융자 잔고", 21, "black")
+        T(0.055, y3 + 60, "이번 주는 자료가 늦어져 다음 주에 함께 보여드릴게요", 17, c=GR)
     else:
-        T(0.655, y3 + 72, "합계 · 1년 최고치", 15, "bold", GR); T(0.655, y3 + 96, f"{cl[1] + cl[2]:.2f}조", 30, "black", GOLD)
-    ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 300 / Hp]); cx3 = [r[0].toordinal() for r in CREDIT]  # 날짜 간격대로 (기사 값처럼 듬성듬성해도 모양 유지)
-    ax3.plot(cx3, [r[1] for r in CREDIT], color=WH, lw=2.6, label="코스피 (좌)")
-    ax3b = ax3.twinx(); ax3b.plot(cx3, [r[2] for r in CREDIT], color=PU, lw=2.2, label="코스닥 (우)")
-    for a in (ax3, ax3b): style(a, a is ax3)
-    ct = [dt.date(y, m, 1) for y in (CREDIT[0][0].year, CREDIT[-1][0].year) for m in range(1, 13, 2)]
-    ct = sorted({k for k in ct if CREDIT[0][0] <= k <= CREDIT[-1][0]})
-    ax3.set_xticks([k.toordinal() for k in ct]); ax3.set_xticklabels([f"{str(k.year)[2:]}.{k.month}" for k in ct], color=GR); ax3.set_xlim(cx3[0] - 3, cx3[-1] + 3)
-    h1, l1 = ax3.get_legend_handles_labels(); h2, l2 = ax3b.get_legend_handles_labels()
-    ax3.legend(h1 + h2, l1 + l2, loc="lower center", frameon=False, fontsize=12, ncol=2, labelcolor=WH)
-    T(0.055, Hp - 34, "자료: 네이버 증권(투자자별 선물 순매수), 금융투자협회 FreeSIS(신용공여)  ·  투자 권유 아님", 11.5, c=GR)
+        cl, cp = CREDIT[-1], CREDIT[-2]; pk = max(CREDIT, key=lambda r: r[1] + r[2])
+        T(0.055, y3, "신용거래융자 잔고", 21, "black")
+        T(0.055, y3 + 36, f"최근 1년 · 단위 조원 · 금융투자협회{'(기사 인용)' if D.get('credit_news') else ''} · {lab(cl[0])} 기준", 13, c=GR)
+        for i, (name, v, dv, c) in enumerate((("코스피", cl[1], cl[1] - cp[1], WH), ("코스닥", cl[2], cl[2] - cp[2], PU))):
+            T(0.055 + i * 0.3, y3 + 72, name, 15, "bold", GR); T(0.055 + i * 0.3, y3 + 96, f"{v:.2f}", 30, "black", c)
+            if (cl[0] - cp[0]).days <= 5:  # 기사 값처럼 직전 기록이 오래됐으면 '하루 변화'로 오해되니 안 씀
+                s, cc = chg(dv * 10000, "억", nd=0); T(0.055 + i * 0.3 + 0.13, y3 + 108, s, 15, "bold", cc)
+        tot = (cl[1] + cl[2]) - (pk[1] + pk[2])
+        if pk[0] != cl[0]:
+            T(0.655, y3 + 72, f"합계 · {str(pk[0].year)[2:]}.{pk[0].month}.{pk[0].day} 고점 대비", 15, "bold", GR); T(0.655, y3 + 96, f"{tot:+.2f}조", 30, "black", UP if tot > 0 else DN)
+        else:
+            T(0.655, y3 + 72, "합계 · 1년 최고치", 15, "bold", GR); T(0.655, y3 + 96, f"{cl[1] + cl[2]:.2f}조", 30, "black", GOLD)
+        ax3 = fig.add_axes([0.11, fy(y3 + 470), 0.74, 262 / Hp]); cx3 = [r[0].toordinal() for r in CREDIT]  # 날짜 간격대로 (기사 값처럼 듬성듬성해도 모양 유지)
+        ax3.plot(cx3, [r[1] + r[2] for r in CREDIT], color=GOLD, lw=3.4, label="합계 (좌)")  # 형 12/3: 총합도 그래프에
+        ax3.plot(cx3, [r[1] for r in CREDIT], color=WH, lw=2.6, label="코스피 (좌)")
+        ax3b = ax3.twinx(); ax3b.plot(cx3, [r[2] for r in CREDIT], color=PU, lw=2.2, label="코스닥 (우)")
+        for a in (ax3, ax3b): style(a, a is ax3)
+        ct = [dt.date(y, m, 1) for y in (CREDIT[0][0].year, CREDIT[-1][0].year) for m in range(1, 13, 2)]
+        ct = sorted({k for k in ct if CREDIT[0][0] <= k <= CREDIT[-1][0]})
+        ax3.set_xticks([k.toordinal() for k in ct]); ax3.set_xticklabels([f"{str(k.year)[2:]}.{k.month}" for k in ct], color=GR); ax3.set_xlim(cx3[0] - 3, cx3[-1] + 3)
+        h1, l1 = ax3.get_legend_handles_labels(); h2, l2 = ax3b.get_legend_handles_labels()
+        ax3.legend(h1 + h2, l1 + l2, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, fontsize=14, ncol=3, labelcolor=WH)
+        for a in (ax3, ax3b): a.tick_params(labelsize=13)
+    T(0.055, Hp - 34, "자료: 네이버 증권(투자자별 선물 순매수), 금융투자협회 FreeSIS(신용공여)", 11.5, c=GR)
     fig.savefig("/tmp/_k2.png", facecolor=BG); plt.close(fig); stamp_png("/tmp/_k2.png", "kr")
     for src, dst in (("/tmp/_k1.png", out1), ("/tmp/_k2.png", out2)): Image.open(src).convert("RGB").save(dst, quality=92)
     import reel_data  # 릴스용 숫자
@@ -276,7 +320,7 @@ def main():
     cap = render(mock(base) if a.mock else fetch(base), base, *rel); print(cap)
     if a.dry_run or a.mock: print("(dry-run) 카드 저장:", rel); return
     from books import git_push
-    git_push(["out"], f"deriv kr {day} cards")
+    git_push(["out", "data"], f"deriv kr {day} cards")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     urls = [f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{sha}/{r}" for r in rel]
     for u in urls:
