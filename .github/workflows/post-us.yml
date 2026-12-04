@@ -92,6 +92,7 @@ jobs:
         if: ${{ steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}   # 무료 주소가 429(너무 많은 요청)로 막혀 날씨 칸이 빠진 적 있음 (12/4 미국 마감)
         run: |
           pip install -q playwright
           export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"

@@ -250,9 +250,21 @@ def sky(code, ko):
 def today_wx(region, day, when="today"):
     import weather
     r = weather.REGIONS[region]; ko = region == "kr"
-    j = get("https://api.open-meteo.com/v1/forecast", params={"latitude": r["lat"], "longitude": r["lon"], "timezone": r["tz"],
-            "start_date": day.isoformat(), "end_date": day.isoformat(), "temperature_unit": "celsius" if ko else "fahrenheit",
-            "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code"}).json()["daily"]
+    key = os.environ.get("OPEN_METEO_API_KEY", "").strip()
+    params = {"latitude": r["lat"], "longitude": r["lon"], "timezone": r["tz"],
+              "start_date": day.isoformat(), "end_date": day.isoformat(), "temperature_unit": "celsius" if ko else "fahrenheit",
+              "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code"}
+    # 날씨는 카드 필수 칸: 유료 키 주소 → 무료 주소 순서로, 429(요청 많음)면 조금씩 더 기다렸다 다시 (12/4 미국 마감에 날씨 칸이 빠졌음)
+    hosts = (["https://customer-api.open-meteo.com"] if key else []) + ["https://api.open-meteo.com"]
+    j, last = None, None
+    for wait in (0, 10, 30, 60):
+        time.sleep(wait)
+        for h in hosts:
+            try:
+                j = get(f"{h}/v1/forecast", params={**params, **({"apikey": key} if "customer" in h else {})}).json()["daily"]; break
+            except Exception as e: last = e
+        if j: break
+    if j is None: raise last
     code = int(j["weather_code"][0] or 0); txt, ic = sky(code, ko)
     hi, lo, rain = j["temperature_2m_max"][0], j["temperature_2m_min"][0], int(j["precipitation_probability_max"][0] or 0)
     if rain >= 60 and ic in ("sun", "part", "cloud", "fog"): txt, ic = ("비 소식" if ko else "Rain likely"), "rain"
