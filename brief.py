@@ -414,7 +414,7 @@ def kr_morning(now):
                        "items": pre + [q for q in idx if q["name"] != "필라델피아 반도체"] + [q for q in macro if q["name"] in ("美 국채 10년", "VIX", "WTI 유가", "금")], "cols": 4 if pre else 3, "spark": True},
                       {"type": "rows", "title": "반도체 종목", "items": chips, "card": False}],
          "hook": {"kicker": "간밤 미국", "lines": [f"{q['name'].replace('필라델피아 ', '').replace('코스피200 ', '')} {pct_rich(q['pct'])}" for q in ([night] if night else []) + idx[1:3]][:2] if not hol else ["미국 증시", "[[acc:휴장]]"]},
-         "foot": "자료: Yahoo Finance, 네이버 증권 · 투자 권유 아님"}
+         "foot": "자료: Yahoo Finance, 네이버 증권"}
     # 형: 휴장이면 휴장이라고 크게 (헷갈리니까)
     if hol:
         d["closed"] = {"big": f"{when} 미국 증시 휴장", "small": f"{HOL_NAME.get(exp, ('휴장',))[0]} · 아래 숫자는 {lab(usd)} 종가"}
@@ -454,7 +454,7 @@ def kr_close(now):
     else: hl = [f"코스피 {pct_rich(kospi['pct'])}"]
     return {"region": "kr", "kind": "close", "title": "마감 브리프", "kicker": "CLOSING BRIEF", "sub": f"{lab(day)} 한국 장 마감 15:30 기준",
             "mood": mood, "pose": POSE[mood], "facts": facts, "sections": secs, "hero": kospi, "flows": fl,
-            "hook": {"kicker": f"{lab(day)} 마감", "lines": hl}, "foot": "자료: 네이버 증권, Yahoo Finance · 투자 권유 아님"}
+            "hook": {"kicker": f"{lab(day)} 마감", "lines": hl}, "foot": "자료: 네이버 증권, Yahoo Finance"}
 
 
 def us_morning(now):
@@ -475,7 +475,7 @@ def us_morning(now):
             "sections": [{"type": "mini", "title": "Futures right now", "items": fut[:2] + [q for q in macro if q["name"] in ("10-yr Treasury", "WTI crude", "VIX", "Gold")], "cols": 3, "spark": True},
                          {"type": "rows", "title": f"Chip stocks · {lab(usd, False)} close", "items": chipst, "card": False}],
             "hook": {"kicker": "Before the bell", "lines": [f"{q['name'].replace(' futures', '')} {pct_rich(q['pct'], us=True)}" for q in fut[:2]], "sub": "Futures vs. yesterday's settle"},
-            "foot": "Source: Yahoo Finance · not investment advice",
+            "foot": "Source: Yahoo Finance",
             **({"closed": {"big": "Half day today", "small": f"{HOL_NAME.get(nl.date(), ('',))[1]} · stocks close at 1 p.m. ET"}} if nl.date() in NYSE_HALF else {})}
 
 
@@ -505,7 +505,7 @@ def us_close(now):
             "sections": [{"type": "charts", "title": "Indexes today", "items": [ndx] + [q for q in idx if q["name"] in ("Dow", "Semis (SOX)")], "hero": ndx},
                          {"type": "heat", "title": "Sectors", "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"])}], "sectors": sec, "mag": mag,
             "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"Nasdaq {pct_rich(ndx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
-            "foot": "Source: Yahoo Finance · not investment advice"}
+            "foot": "Source: Yahoo Finance"}
 
 
 def pct_rich(p, us=False):
