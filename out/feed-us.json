@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-04T14:05:49Z",
+ "updated": "2026-12-04T14:33:08Z",
  "categories": [
   {
    "series": "books",
@@ -57,6 +57,17 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-04",
+   "date_label": "Fri, Dec 4, 2026",
+   "title": "Nasdaq 100 futures down 1.90%. Wake me later.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
+   ]
+  },
+  {
    "series": "animal",
    "label": "Today's baby animal",
    "date": "2026-12-03",
@@ -84,7 +95,7 @@
    "label": "Morning Brief",
    "date": "2026-12-03",
    "date_label": "Thu, Dec 3, 2026",
-   "title": "Dow futures down 0.82%. Still raining.",
+   "title": "Tech gained 1.84% today. I need a nap.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
@@ -125,17 +136,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -143,6 +143,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
    ]
   },
   {
