@@ -53,7 +53,7 @@ def kr_wrap(now):
             "sections": [{"type": "mini", "title": "이번 주 성적", "small": "지난주 금요일 종가 대비", "items": top[:6], "cols": 3, "spark": True},
                          {"type": "rows", "title": "미국·원자재", "items": us + mac, "card": False}],
             "hook": {"kicker": "이번 주 성적", "lines": [f"{q['name']} {pct_rich(q['pct'])}" for q in top[:2]]},
-            "foot": "자료: 네이버 증권, Yahoo Finance, DRAMeXchange, SemiAnalysis · 투자 권유 아님"}
+            "foot": "자료: 네이버 증권, Yahoo Finance, DRAMeXchange, SemiAnalysis"}
 
 
 def us_wrap(now):
@@ -70,7 +70,7 @@ def us_wrap(now):
             "sections": [{"type": "mini", "title": "This week", "small": "vs. last Friday's close", "items": top[:6], "cols": 3, "spark": True},
                          {"type": "rows", "title": "Chip stocks · week", "items": chip + mac, "card": False}],
             "hook": {"kicker": "This week", "lines": [f"{q['name']} {pct_rich(q['pct'], us=True)}" for q in idx[:2]]},
-            "foot": "Source: Yahoo Finance, DRAMeXchange, SemiAnalysis · not investment advice"}
+            "foot": "Source: Yahoo Finance, DRAMeXchange, SemiAnalysis"}
 
 
 # ------------------------------------------------------------------ 다음 주 일정 (나스닥 공개 달력)
