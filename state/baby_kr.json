@@ -6,34 +6,39 @@
   "pbv:154300",
   "pbv:156930",
   "pbv:83228",
-  "wm:File:My \"Lucky\" pug (9599634482).jpg"
+  "wm:File:My \"Lucky\" pug (9599634482).jpg",
+  "pbv:154301"
  ],
  "recent": [
-  "baby rabbit",
   "calf highland cattle",
   "lamb",
   "duckling",
-  "pug puppy"
+  "pug puppy",
+  "calf"
  ],
  "pick": {
-  "week": "kr-2026-12-04",
-  "id": "wm:File:My \"Lucky\" pug (9599634482).jpg",
-  "artist": "Blue Stahli Luân",
-  "license": "CC BY 2.0",
-  "src": "Wikimedia Commons",
-  "focus_x": 0.55,
+  "week": "kr-2026-12-05",
+  "id": "pbv:154301",
+  "artist": "Matthias_Groeneveld",
+  "license": "",
+  "src": "Pixabay",
+  "focus_x": 0.48,
   "focus_y": 0.38,
-  "name_ko": "아기 퍼그",
-  "name_en": "Pug puppy",
+  "name_ko": "아기 소",
+  "name_en": "Calf",
   "lines_ko": [
-   "의자 밑에서 혀를 쏙 내밈.",
-   "호기심 가득한 눈빛."
+   "초원의 바람을 느끼는 중.",
+   "부드러운 털이 매력."
   ],
   "lines_en": [
-   "Peeking out with a tiny tongue.",
-   "Full of pure curiosity."
+   "Enjoying the gentle breeze.",
+   "Soft fur standing out."
   ],
   "aside_ko": "심쿵",
-  "aside_en": "Adorable"
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2023/03/11/154301-807362284_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 29
  }
 }
