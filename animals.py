@@ -174,11 +174,22 @@ Example of tone — lines_ko: ["코에 눈 묻은 채로 당당함.", "오늘의
     raise RuntimeError(f"Gemini 실패: {last}")
 
 
+# 영상 예비 목록: 무료 영상이 많은 동물(Pixabay에서 늘 쓸 만한 게 나옴). 차례 동물(견종·해달 등)에서 영상을 못 찾으면 여기서 고른다.
+# 12/4: 퍼그·해달·몰티즈·물범·골든리트리버가 연달아 탈락해 사진 카드로 나간 일이 있어서 추가.
+SAFE_VIDEO = [("puppy", "Puppy", "아기 강아지"), ("kitten", "Kitten", "아기 고양이"), ("duckling", "Duckling", "아기 오리"), ("lamb", "Lamb", "아기 양"),
+              ("baby goat", "Baby goat", "아기 염소"), ("chick", "Chick", "병아리"), ("piglet", "Piglet", "아기 돼지"), ("bunny", "Baby bunny", "아기 토끼"),
+              ("foal", "Foal", "아기 말"), ("calf", "Calf", "아기 소")]
+
+
 def choose(year, week_no, used, video=False, avoid=()):
-    """이번 주 차례의 동물부터 순서대로(최대 5종) 후보를 받아 고른다. video=True면 영상 후보(Pixabay 우선)."""
+    """이번 주 차례의 동물부터 순서대로 후보를 받아 고른다. video=True면 영상 후보(Pixabay 우선),
+    차례 동물에서 못 찾으면 SAFE_VIDEO(영상 많은 동물)에서 날마다 다른 순서로 더 찾는다 → 사진으로 떨어지는 일이 없게."""
     key = os.environ.get("PEXELS_API_KEY", "").strip(); pkey = os.environ.get("PIXABAY_API_KEY", "").strip(); t0 = time.time(); idx = order(year)
-    for k in range(8):
-        q, en, ko = SUBJECTS[idx[(week_no + k) % len(idx)]]
+    subs = [(SUBJECTS[idx[(week_no + k) % len(idx)]], False) for k in range(8)]
+    if video: subs += [(SAFE_VIDEO[(week_no + k) % len(SAFE_VIDEO)], True) for k in range(len(SAFE_VIDEO))]
+    for (q, en, ko), safe in subs:
+        if not safe and time.time() - t0 > 80: continue  # 차례 동물은 80초까지만, 그다음은 예비 목록
+        if time.time() - t0 > 300: break
         if q in avoid: continue  # 최근 며칠 안에 나온 동물은 건너뜀
         if video:  # 영상: Pixabay → (키 있으면) Pexels → 위키미디어 공용
             src = (pixabay_videos(q, pkey) if pkey else []) or (pexels_videos(q, key) if key else []) or commons_videos(q)
@@ -196,7 +207,6 @@ def choose(year, week_no, used, video=False, avoid=()):
                 c = got[int(j["best"])]
                 if c.get("broad") == "puppy" and j["name_ko"] == ko: j.update(name_ko="아기 강아지", name_en="Puppy")  # 넓혀 찾은 영상은 견종을 모름
                 c["q"] = q; return c, j
-        if time.time() - t0 > 80: break
     raise RuntimeError("쓸 만한 아기 동물 사진을 못 찾음 → 이번 주는 올리지 않음")
 
 
