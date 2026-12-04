@@ -1,0 +1,32 @@
+name: ig-redo-reel
+# 릴스 대신 그림으로 올라간 Instagram 게시물을 지우고 같은 영상으로 릴스를 다시 올린다 (수동 실행).
+on:
+  workflow_dispatch:
+    inputs:
+      region: { description: "kr / us", type: string, default: kr }
+      kind: { description: "영상 종류 (weather, morning, close …)", type: string, default: weather }
+      latest: { description: "캡션 파일 (비우면 out/{region}-latest.json)", type: string, default: "" }
+      slot: { description: "링크 저장용 이름", type: string, default: weather }
+      delete_id: { description: "지울 그림 게시물 번호 (비우면 안 지움)", type: string, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: post-${{ inputs.region }}
+  cancel-in-progress: false
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: |
+          python ig_redo.py --region "${{ inputs.region }}" --kind "${{ inputs.kind }}" --slot "${{ inputs.slot }}" --latest "${{ inputs.latest }}" --delete-id "${{ inputs.delete_id }}"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add state
+          git diff --cached --quiet || (git commit -q -m "${{ inputs.region }} instagram reel redo" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

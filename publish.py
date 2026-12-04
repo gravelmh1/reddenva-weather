@@ -40,20 +40,36 @@ def _ig_wait(c: str, token: str):
 
 
 def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) -> str:
-    """세로 영상을 릴스로. 영상 처리(FINISHED)까지 최대 ~5분 기다린 뒤 게시. 피드에도 보이게 share_to_feed."""
+    """세로 영상을 릴스로. 피드에도 보이게 share_to_feed.
+    Instagram 쪽 영상 처리가 가끔 5분을 넘김(12/5 한국 아침 날씨가 그래서 그림으로 올라감) →
+    한 번에 최대 12분 기다리고, 안 끝나거나 오류면 새 컨테이너로 한 번 더(최대 10분)."""
     uid, token = os.environ[f"IG_USER_ID_{region.upper()}"], os.environ[f"IG_TOKEN_{region.upper()}"]
     B = ig_base(token)
     data = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
     if cover_url: data["cover_url"] = cover_url
-    c = _post(f"{B}/{uid}/media", data, token)["id"]
-    for _ in range(60):
-        s = requests.get(f"{B}/{c}", params={"fields": "status_code,status"}, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
-        if s.get("status_code") == "FINISHED": break
-        if s.get("status_code") == "ERROR": raise RuntimeError(f"릴스 영상 처리 오류: {s}")
-        time.sleep(5)
-    else:
-        raise RuntimeError("릴스 영상 처리가 5분 안에 안 끝남")
-    return _post(f"{B}/{uid}/media_publish", {"creation_id": c}, token)["id"]
+    last = None
+    for attempt, minutes in ((1, 12), (2, 10)):
+        c = _post(f"{B}/{uid}/media", data, token)["id"]
+        t0 = time.time()
+        while time.time() - t0 < minutes * 60:
+            s = requests.get(f"{B}/{c}", params={"fields": "status_code,status"}, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+            if s.get("status_code") == "FINISHED":
+                return _post(f"{B}/{uid}/media_publish", {"creation_id": c}, token)["id"]
+            if s.get("status_code") == "ERROR":
+                last = f"릴스 영상 처리 오류: {s}"; break
+            time.sleep(10)
+        else:
+            last = f"릴스 영상 처리가 {minutes}분 안에 안 끝남"
+        print(f"릴스 {attempt}번째 시도 실패: {last}")
+    raise RuntimeError(last)
+
+
+def instagram_delete(region: str, media_id: str) -> bool:
+    """잘못 올라간 게시물 지우기 (릴스 대신 그림으로 올라갔을 때 바꿔 올리기용)."""
+    token = os.environ[f"IG_TOKEN_{region.upper()}"]
+    r = requests.delete(f"{ig_base(token)}/{media_id}", headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    print("삭제 응답:", r.status_code, r.text[:300])
+    return r.ok
 
 
 def instagram_carousel(region: str, image_urls: list, caption: str) -> str:
