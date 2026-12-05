@@ -165,6 +165,19 @@ jobs:
           elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region kr; else python threads_post.py --region kr --kind books-; python threads_post.py --region kr --kind news-; python threads_post.py --region kr --kind dart-; python threads_post.py --region kr --kind puppy-; python threads_post.py --region kr --kind deriv-; python threads_post.py --region kr --kind trip-; python threads_post.py --region kr --kind facts-; python threads_post.py --region kr --kind netflix-; fi
           git add state
           git diff --cached --quiet || (git commit -q -m "kr threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: YouTube Shorts 게시 (어울리는 시리즈만, 연결 전엔 건너뜀)
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+        run: |
+          git pull --rebase -q || true
+          python yt_post.py --region kr --slot ${{ steps.slot.outputs.slot }}
+          git add state
+          git diff --cached --quiet || (git commit -q -m "kr youtube posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: (릴스) 테스트 영상 만들기 (dry-run일 때, 게시 안 함)
         if: ${{ inputs.dry_run }}
         continue-on-error: true
