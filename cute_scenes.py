@@ -610,8 +610,9 @@ def baby_reel(d, ko):
     return meta, S
 
 
-MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["campfire", "bonfire"], ["rain window", "rain"], ["snow cabin", "cabin"], ["snowy mountains", "snow"],
-                      ["fireplace", "candle"], ["snowflakes", "snowing"], ["winter lake", "frozen lake"], ["coffee rain", "hot coffee"]],
+MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["snowing night", "snow night"], ["snow cabin", "cabin snow"], ["snowy mountains", "snow mountains"],
+                      ["snowflakes", "snowing"], ["snowy village", "snow village"], ["winter lake", "frozen lake"], ["campfire snow", "campfire"],
+                      ["christmas lights snow", "christmas snow"], ["snowy trees", "snow trees"]],  # 형: 비 말고 눈 많이
           "spring": [["cherry blossom", "blossom"], ["flower field", "flowers"], ["spring rain", "rain"], ["green meadow", "meadow"], ["butterfly", "flowers"], ["picnic", "park"]],
           "summer": [["ocean waves", "beach"], ["summer night", "fireflies"], ["camping lake", "lake"], ["rain forest", "rain"], ["sunset beach", "sunset"], ["stars night sky", "night sky"]],
           "fall": [["autumn leaves", "autumn"], ["autumn forest", "fall"], ["campfire", "bonfire"], ["rain window", "rain"], ["foggy morning", "fog"], ["coffee", "cozy"]]}
@@ -622,12 +623,12 @@ def mood_reel(d, ko):
     import random
     day = _day(d, "day"); m = day.month
     season = "winter" if m in (12, 1, 2) else "spring" if m in (3, 4, 5) else "summer" if m in (6, 7, 8) else "fall"
-    rnd = random.Random(day.toordinal() * (5 if ko else 7)); qs = MOOD_Q[season][:]; rnd.shuffle(qs); qs = qs[:6]
-    sub = {"winter": ("눈, 불멍, 그리고 빗소리", "SNOW, FIRE & RAIN"), "spring": ("꽃 피는 주말", "SPRING THINGS"), "summer": ("여름밤", "SUMMER NIGHTS"),
+    rnd = random.Random(day.toordinal() * (5 if ko else 7)); qs = MOOD_Q[season][:]; rnd.shuffle(qs); qs = qs[:5]
+    sub = {"winter": ("눈 내리는 주말", "SNOWY WEEKEND"), "spring": ("꽃 피는 주말", "SPRING THINGS"), "summer": ("여름밤", "SUMMER NIGHTS"),
            "fall": ("가을 산책", "AUTUMN WALK")}[season]
     meta = _m(ko, "mood", day, "주말 감성" if ko else "WEEKEND MOOD", ("주말", "감성") if ko else ("WEEKEND", "MOOD"), sub[0 if ko else 1],
               pose="a18", mood="calm"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
-    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=4.6) for q in qs] + [dict(type="outro", say="", q=qs[0], min=2.4)]
+    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=8.0) for q in qs]  # 형: 4초는 짧음 → 8초 + [dict(type="outro", say="", q=qs[0], min=2.4)]
     return meta, S
 
 

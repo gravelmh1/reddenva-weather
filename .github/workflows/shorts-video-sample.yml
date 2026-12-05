@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
-          for k in ${KINDS:-babymix-kr baby-kr facts-kr trip-kr}; do
+          for k in ${KINDS:-mood-kr babymix-kr baby-kr facts-kr trip-kr}; do
             kind=${k%-*}; r=${k##*-}
             if [ "$kind" = mood ]; then echo '{"day": "2026-12-05"}' > reel_in/mood-$r.json; fi
             if [ "$kind" = babymix ]; then if [ $r = kr ]; then echo '{"day": "2026-12-05", "animal": "아기 오리"}' > reel_in/babymix-$r.json; else echo '{"day": "2026-12-05", "animal": "Kitten"}' > reel_in/babymix-$r.json; fi; fi
