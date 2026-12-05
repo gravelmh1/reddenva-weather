@@ -109,14 +109,14 @@ jobs:
           git add out
           git diff --cached --quiet || (git commit -q -m "kr post.json" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: (새 컨셉 릴스) 한국어 목소리 모델 캐시
-        if: ${{ always() && inputs.ig && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
         uses: actions/cache@v4
         with:
           path: ~/.supertonic
           key: supertonic3-aafc6e3
-      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모닝·마감). 실패하면 기존 릴스
-        if: ${{ always() && inputs.ig && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모든 시리즈). 실패하면 기존 릴스
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
         timeout-minutes: 8
         run: bash tools/cute_setup.sh kr

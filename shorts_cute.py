@@ -82,6 +82,17 @@ def tag(text, bg=ORANGE, size=40, fg=(255, 255, 255)):
     return im
 
 
+def wrap(text, size, maxw):
+    """글자 폭 기준 줄바꿈 (한글은 주아체 기준)."""
+    if not text: return []
+    f = TF(text, size); d0 = ImageDraw.Draw(Image.new("L", (1, 1))); out, cur = [], ""
+    for w in text.split():
+        tr = (cur + " " + w).strip()
+        if d0.textlength(tr, font=f) > maxw and cur: out.append(cur); cur = w
+        else: cur = tr
+    return out + ([cur] if cur else [])
+
+
 def date_tile(day, size, ko):
     im = Image.new("RGBA", (size + 40, size + 40), (0, 0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 30, 20 + size, 30 + size], int(size * .16), fill=(0, 0, 0, 140))
@@ -312,6 +323,34 @@ class Painter:
             w = self.c(("aw", sc["i"], i), lambda: tag(when, ORANGE if i == 0 else BLUE, 34)); pop_in(cv, w, 100, y, t, dl)
             n = self.c(("an", sc["i"], i), lambda: fit_spr(what, 46, 880 - 130 - w.width, fill=NAVY)); put(cv, n, 100 + w.width + 14, y - 8, t, dl + 0.05, 0.3, 16)
 
+    # --- 취미 시리즈 (아기 동물·넷플릭스·책·여행·좋은 뉴스 등)
+    def bare(self, cv, t, sc):
+        """영상이 주인공: 위 헤더·레드덴바·말풍선만."""
+
+    def spot(self, cv, t, sc):
+        """위쪽 작은 이름표: 배지 + 큰 이름 (+ 한 줄). 영상·사진이 잘 보이게 작게."""
+        def mk():
+            nm = fit_spr(ko_clean(sc["name"]), 104 if len(sc["name"]) <= 12 else 80, 820, fill=NAVY, big=not self.ko)
+            ln = [spr(ko_clean(x), 42, SOFT) for x in wrap(sc.get("line") or "", 42, 820)[:2]]
+            h = 150 + nm.height - 12 + sum(l.height - 22 for l in ln) + 30
+            C = card(920, h); C.alpha_composite(tag(ko_clean(sc["badge"]), sc.get("badge_bg", ORANGE), 38), (100, 70))
+            y = 140; C.alpha_composite(nm, (84, y)); y += nm.height - 12
+            for l in ln: C.alpha_composite(l, (84, y)); y += l.height - 22
+            return C
+        C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
+
+    def text(self, cv, t, sc):
+        """라벨 + 짧은 글(최대 5줄)."""
+        def mk():
+            f = 54 if len(sc["body"]) < 70 else 46; ls = wrap(ko_clean(sc["body"]), f, 780)[:5]
+            sp = [spr(l, f, NAVY) for l in ls]; h = 170 + sum(x.height - 26 for x in sp) + 40
+            if sc.get("by"): h += 60
+            C = card(920, h); C.alpha_composite(tag(ko_clean(sc["label"]), sc.get("label_bg", NAVY), 38), (100, 70)); y = 160
+            for x in sp: C.alpha_composite(x, (84, y)); y += x.height - 26
+            if sc.get("by"): C.alpha_composite(spr(ko_clean(sc["by"]), 36, SOFT), (84, y + 6))
+            return C
+        C = self.c(("tx", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
+
     def chips(self, cv, t, sc):
         """D램 현물가 + GPU 임대료 (MarketBrief 최우선 칸)."""
         dram, gpu = sc["data"]; C = self.c("cc", lambda: card(920, 330 + 96 * len(gpu))); pop_in(cv, C, 0, 280, t, 0.05)
@@ -380,6 +419,24 @@ def pop_wav(path):
     run("-f", "lavfi", "-i", "aevalsrc='0.6*sin(2*PI*(420+1600*t)*t)*exp(-38*t)':s=44100:d=0.16", "-af", "afade=t=out:st=0.1:d=0.06", path)
 
 
+def own_clip(src, ss, secs, fx, out):
+    """시리즈 영상 → 1080x1920 (주인공 쪽 fx 기준으로 자름). 짧으면 마지막 장면에서 멈춤."""
+    vf = (f"scale=-2:{H}:flags=lanczos,crop={W}:{H}:'max(0,min(iw-{W},iw*{fx:.3f}-{W // 2}))':0,fps={FPS},"
+          f"eq=saturation=1.06:contrast=1.03,tpad=stop_mode=clone:stop_duration={secs:.2f},format=yuv420p")
+    n = duration(src) or 0
+    if n and ss > n - 1: ss = ss % max(1.0, n - 1)  # 영상보다 길면 처음부터 다시
+    run("-stream_loop", "-1", "-ss", f"{ss:.2f}", "-i", src, "-t", f"{secs:.3f}", "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out)
+
+
+def own_photo(src, secs, fx, fy, out):
+    """사진 → 세로 화면 가득, 아주 느린 확대(흐리게 하지 않음)."""
+    n = int(round(secs * FPS))
+    vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,"
+          f"crop={W * 2}:{H * 2}:'max(0,min(iw-{W * 2},iw*{fx:.3f}-{W}))':'max(0,min(ih-{H * 2},ih*{fy:.3f}-{H}))',"
+          f"zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},format=yuv420p")
+    run("-loop", "1", "-i", src, "-t", f"{secs:.3f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", out)
+
+
 def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaNeural"):
     ko = meta["ko"]; tmp = tempfile.mkdtemp(prefix="cute-")
     import shorts_video as _sv
@@ -391,9 +448,15 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko); print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
-    used, parts, first_src = set(), [], None
+    used, parts, first_src, acc0 = set(), [], None, 0.0
     for i, sc in enumerate(S):
-        part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0
+        part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
+        if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
+            try: own_clip(sc["clip"], at if sc.get("cont") else sc.get("ss", 0.0), sc["dur"], sc.get("fx", .5), part); parts.append(part); continue
+            except Exception as e: print("  자체 영상 실패:", e)
+        if sc.get("photo") and os.path.exists(sc["photo"]):  # 시리즈 사진(책 표지·여행지 등) — 천천히 확대
+            try: own_photo(sc["photo"], sc["dur"], sc.get("fx", .5), sc.get("fy", .5), part); parts.append(part); continue
+            except Exception as e: print("  사진 실패:", e)
         if sc.get("q") and not offline:
             try: src, sl = pixabay(sc["q"], sc["dur"] + 3, used, tmp, i)
             except Exception as e: print("  배경 실패:", e)
@@ -424,7 +487,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1
     music = None
     try:
-        import bgm; bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); bgm.render(f"{meta['day']}-{meta['kind']}-cute", total, music, "light")
+        import bgm; bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); bgm.render(f"{meta['day']}-{meta['kind']}-cute", total, music, meta.get("mood", "light"))
     except Exception as e: print("배경음악 건너뜀:", e)
     if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume=1.5,apad[m]")
     mix = "".join(f"[a{j}]" for j in range(k)) + ("[m]" if music else "")
@@ -438,18 +501,18 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
 def make(kind, region, d, out, cover=None, offline=False):
     import cute_scenes
     meta, S = cute_scenes.build(kind, region, d)
-    card_path = (d.get("cards") or [None])[0]
+    card_path = (d.get("cards") or [d.get("card")])[0]
     return render(meta, S, card_path, out, cover, offline)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kind", required=True); ap.add_argument("--json", required=True); ap.add_argument("--card"); ap.add_argument("--out", required=True)
-    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--offline", action="store_true"); ap.add_argument("--region")
     a = ap.parse_args(); d = json.load(open(a.json, encoding="utf-8"))
     if a.card: d["cards"] = [os.path.abspath(a.card)]
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    make(a.kind, d.get("region", "us"), d, a.out, offline=a.offline)
+    make(a.kind, a.region or d.get("region", "us"), d, a.out, offline=a.offline)
 
 
 if __name__ == "__main__":
