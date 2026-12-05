@@ -108,7 +108,7 @@ def scenes(d):
         hi, rain, ic = wx["hi"], wx["rain"], wx["icon"]
         wear = "Grab an umbrella!" if rain >= 50 or ic in ("rain", "storm") else "Sunscreen time!" if hi >= 85 else "Hoodie weather!" if hi <= 68 else "T-shirt weather!"
         S.append(dict(id="wx", say=f"Tomorrow in L.A., {wx['sky'].lower()}, high of {hi}. {wear}", pose=wx.get("pose", "w03"), q=WX_Q.get(ic, ["los angeles"]) + ["los angeles"], data=wx))
-    S.append(dict(id="outro", say="That's a wrap! Follow for more, and see you at the next bell!", pose="a23", q=None, min=3.4))
+    S.append(dict(id="outro", say="That's a wrap! Follow for more, and see you at the next bell!", pose="a23", q=None, min=4.5))
     return day, S
 
 
@@ -264,19 +264,20 @@ class Painter:
         cv.alpha_composite(self.c("odim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 80))))
         if self.card_path:
             def mk():
-                im = Image.open(self.card_path).convert("RGBA"); k = 620 / im.width; im = im.resize((620, int(im.height * k)), Image.LANCZOS)
-                m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 30, fill=255); im.putalpha(m)
-                o = card(im.width, im.height, 30, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
-            c = self.c("oc", mk); pop_in(cv, c, center_x(c), 230, t, 0.05, 0.5)
-        fl = self.c("of", lambda: tag("Follow @reddenva.us", ORANGE, 44)); pop_in(cv, fl, center_x(fl), 120, t, 0.6)
+                im = Image.open(self.card_path).convert("RGBA"); k = 1040 / im.width; im = im.resize((1040, int(im.height * k)), Image.LANCZOS)
+                m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
+                o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
+            c = self.c("oc", mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 브리프 시트는 화면 가득 (글자가 작아서)
+        fl = self.c("of", lambda: tag("Follow @reddenva.us", ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)
 
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["id"])(cv, ts, sc)
         if sc["id"] != "title":
             if sc["id"] != "outro": self.header(cv)
-            self.host(cv, sc, ts)
-            sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
+            if sc["id"] != "outro":  # 끝 장면은 브리프 시트만 크게
+                self.host(cv, sc, ts)
+                sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
         return cv
 
 
