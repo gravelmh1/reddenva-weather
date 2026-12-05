@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-05T14:07:05Z",
+ "updated": "2026-12-05T14:32:49Z",
  "categories": [
   {
    "series": "books",
@@ -57,6 +57,17 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "Weekly Recap",
+   "date": "2026-12-05",
+   "date_label": "Sat, Dec 5, 2026",
+   "title": "Micron at +12.39%. Yawn.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-us-2026-12-05.jpg"
+   ]
+  },
+  {
    "series": "animal",
    "label": "Today's baby animal",
    "date": "2026-12-04",
@@ -82,17 +93,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-04",
-   "date_label": "Fri, Dec 4, 2026",
-   "title": "Semis dropped 6.40%. Too early for a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-04",
    "date_label": "Fri, Dec 4, 2026",
@@ -100,6 +100,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-04",
+   "date_label": "Fri, Dec 4, 2026",
+   "title": "Semis dropped 6.40%. Too early for a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
    ]
   },
   {
@@ -171,17 +182,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -189,6 +189,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
    ]
   },
   {
