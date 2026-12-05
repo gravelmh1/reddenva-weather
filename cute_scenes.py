@@ -587,8 +587,29 @@ def animal_doc(d, ko):
     return meta, S
 
 
+BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppies"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["duckling", "ducklings"]),
+             ("아기 염소", "Baby goat", ["baby goat", "goat kid"]), ("아기 양", "Lamb", ["lamb", "lambs"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
+             ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chick", "chicks"]), ("아기 말", "Foal", ["foal"]),
+             ("아기 소", "Calf", ["calf", "calves"]), ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 판다", "Panda cub", ["panda cub", "baby panda"]),
+             ("아기 사자", "Lion cub", ["lion cub", "lion cubs"]), ("아기 여우", "Fox cub", ["fox cub", "baby fox"]), ("아기 곰", "Bear cub", ["bear cub", "bear cubs"]),
+             ("아기 수달", "Baby otter", ["baby otter", "otter pup"]), ("아기 펭귄", "Penguin chick", ["penguin chick", "baby penguin"]), ("아기 다람쥐", "Baby squirrel", ["baby squirrel"])]
+
+
+def baby_reel(d, ko):
+    """오늘의 아기 동물 (형 12/5): 설명·목소리 없이 여러 아기 동물을 3초씩 쭉, 이름표만, 음악만."""
+    import random
+    day = _day(d, "day"); rnd = random.Random(day.toordinal() * (2 if ko else 3)); picks = rnd.sample(BABY_POOL, 8)
+    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMALS", ("오늘의", "아기 동물") if ko else ("BABY", "ANIMALS"),
+              " · ".join(p[0] if ko else p[1] for p in picks[:3]) + (" 그리고..." if ko else " & MORE"), pose="a11", mood="cute"); meta["nopop"] = True
+    S = [dict(type="title", say="", q=picks[0][2], min=2.0)]
+    for k, (kn, en, q) in enumerate(picks):
+        S.append(dict(type="nametag", say="", name=kn if ko else en, q=q, min=3.0))
+    S.append(dict(type="outro", say="", q=picks[0][2], min=2.0))
+    return meta, S
+
+
 HOBBY = {"baby": lambda d, ko: animal(d, ko, "baby"), "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "babymix": baby_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
 KINDS |= set(HOBBY)
 
 

@@ -221,6 +221,7 @@ def supertonic(text, wav, voice="F2"):
 
 
 def speak(sc, ko, i, tmp, offline, voice):
+    if not sc.get("say"): return None, [], 0.0   # 말 없는 장면 (아기 동물 쭉 보여주기)
     if offline: return (None, *fake_words(sc["say"]))
     if ko:
         wav = os.path.join(tmp, f"v{i}.wav"); words, L = supertonic(sc["say"], wav); return wav, words, L
@@ -366,6 +367,10 @@ class Painter:
             n = self.c(("an", sc["i"], i), lambda: fit_spr(what, 46, 880 - 130 - w.width, fill=NAVY)); put(cv, n, 100 + w.width + 14, y - 8, t, dl + 0.05, 0.3, 16)
 
     # --- 취미 시리즈 (아기 동물·넷플릭스·책·여행·좋은 뉴스 등)
+    def nametag(self, cv, t, sc):
+        """말 없이 영상만: 아래쪽에 작은 이름표 하나."""
+        tg = self.c(("nt", sc["i"]), lambda: tag(ko_clean(sc["name"]), ORANGE, 46)); pop_in(cv, tg, 60, 1560, t, 0.15)
+
     def bare(self, cv, t, sc):
         """영상이 주인공: 위 헤더·레드덴바·말풍선만."""
 
@@ -533,8 +538,8 @@ class Painter:
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["type"])(cv, ts, sc)
         if sc["type"] not in ("title", "outro"):
-            self.header(cv); self.host(cv, sc, ts)
-            sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
+            self.header(cv)
+            if sc.get("say"): self.host(cv, sc, ts); sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
         return cv
 
 
@@ -570,7 +575,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
-        sc["bub"] = Bubble(align(sc["say"], words), ko); print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
+        sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0 = set(), [], None, 0.0
     for i, sc in enumerate(S):
@@ -606,7 +611,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
             flt.append(f"[{k + 1}:a]aresample=44100,adelay={ms}|{ms},apad[a{k}]"); k += 1
-        if i > 0:
+        if i > 0 and not meta.get("nopop"):
             ins += ["-i", pop]; ms = int(starts[i] * 1000) + 40
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1
     music = None
