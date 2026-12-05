@@ -300,8 +300,9 @@ class Painter:
         cv.alpha_composite(t2, (190 - 16 + 6, 108 + t1.height + 2))
 
     def host(self, cv, sc, ts):
-        st = self.c(("st", sc["pose"]), lambda: sticker(sc["pose"], 360))
-        if st: pop_in(cv, st, 30, 1170 + int(7 * math.sin(ts * 3.4)), ts, 0.0, 0.45)
+        lt = self.m.get("see")  # 형 12/5: 영상이 주인공인 시리즈는 레드덴바·글을 작게, 아래로 (영상 가리지 않게)
+        st = self.c(("st", sc["pose"]), lambda: sticker(sc["pose"], 230 if lt else 360))
+        if st: pop_in(cv, st, 24, (1420 if lt else 1170) + int(7 * math.sin(ts * 3.4)), ts, 0.0, 0.45)
 
     # --- 공통 섬네일 틀 (모든 시리즈 같은 자리)
     def title(self, cv, t, sc):
@@ -384,7 +385,10 @@ class Painter:
             y = 140; C.alpha_composite(nm, (84, y)); y += nm.height - 12
             for l in ln: C.alpha_composite(l, (84, y)); y += l.height - 22
             return C
-        C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
+        if self.m.get("see"):
+            C = self.c(("sps", sc["i"]), lambda: (lambda c: c.resize((int(c.width * .7), int(c.height * .7)), Image.LANCZOS))(mk())); pop_in(cv, C, 40, 230, t, 0.05)
+        else:
+            C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
 
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
@@ -538,8 +542,10 @@ class Painter:
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["type"])(cv, ts, sc)
         if sc["type"] not in ("title", "outro"):
-            self.header(cv)
-            if sc.get("say"): self.host(cv, sc, ts); sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
+            if not self.m.get("clean"): self.header(cv)
+            if sc.get("say"):
+                self.host(cv, sc, ts); see = self.m.get("see")
+                sc["bub"].draw(cv, ts - sc["v0"], 250 if see else 360, 1620 if see else 1400)
         return cv
 
 

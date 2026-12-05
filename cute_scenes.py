@@ -363,9 +363,12 @@ def _day(d, *keys):
     return dt.date.today()
 
 
+SEE = {"baby", "puppy", "facts", "doc", "trip", "babymix", "mood"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5)
+
+
 def _m(ko, kind, day, series, title, sub, pose="a05", key=None, mood="light"):
     return dict(ko=ko, day=day, kind=kind, series=series, handle="@reddenva.kr" if ko else "@reddenva.us", title=title, sub=sub, key=key,
-                pose=pose, follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us", mood=mood)
+                pose=pose, follow="@reddenva.kr" if ko else "@reddenva.us", mood=mood, see=kind in SEE, clean=kind in ("babymix", "mood"))
 
 
 def _end(s, ko):
@@ -589,10 +592,10 @@ def animal_doc(d, ko):
 
 # Pixabay에 영상이 넉넉한 아기 동물만 (tools/pixabay_probe.py로 12/5 확인, 15개 이상)
 BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppy dog"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["ducklings", "duckling"]),
-             ("아기 염소", "Baby goat", ["goat kid", "kid goat"]), ("아기 양", "Lamb", ["lamb", "lambs"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
+             ("아기 염소", "Baby goat", ["goat kid", "kid goat"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
              ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chicks", "chick"]), ("아기 말", "Foal", ["foal"]),
              ("아기 소", "Calf", ["calf", "calves"]), ("아기 사슴", "Fawn", ["fawn"]), ("아기 백조", "Cygnet", ["cygnet"]),
-             ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 곰", "Bear cub", ["bear cub", "cub"]), ("아기 리트리버", "Golden retriever puppy", ["golden retriever puppy", "puppy"])]
+             ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 곰", "Bear cub", ["bear cub"]), ("아기 리트리버", "Golden retriever puppy", ["golden retriever puppy", "puppy"])]
 
 
 def baby_reel(d, ko):
