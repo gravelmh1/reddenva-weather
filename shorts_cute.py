@@ -300,6 +300,16 @@ class Painter:
             bw = int(540 * abs(v) / mx * ease((t - dl - 0.1) / 0.6))
             if bw > 2: ImageDraw.Draw(cv).rounded_rectangle([100, y + 64, 100 + bw, y + 82], 9, fill=col(v) + (255,))
 
+    def agenda(self, cv, t, sc):
+        """일정표: data = [(언제, 무엇)]"""
+        rows = sc["data"]; C = self.c(("ac", sc["i"]), lambda: card(920, 150 + 118 * len(rows))); pop_in(cv, C, 0, 280, t, 0.05)
+        if t < 0.2: return
+        lab = self.c(("al", sc["i"]), lambda: tag(sc["label"], NAVY, 40)); pop_in(cv, lab, 100, 370, t, 0.2)
+        for i, (when, what) in enumerate(rows):
+            y = 475 + i * 118; dl = 0.3 + i * 0.15
+            w = self.c(("aw", sc["i"], i), lambda: tag(when, ORANGE if i == 0 else BLUE, 34)); pop_in(cv, w, 100, y, t, dl)
+            n = self.c(("an", sc["i"], i), lambda: fit_spr(what, 46, 880 - 130 - w.width, fill=NAVY)); put(cv, n, 100 + w.width + 14, y - 8, t, dl + 0.05, 0.3, 16)
+
     def chips(self, cv, t, sc):
         """D램 현물가 + GPU 임대료 (MarketBrief 최우선 칸)."""
         dram, gpu = sc["data"]; C = self.c("cc", lambda: card(920, 330 + 96 * len(gpu))); pop_in(cv, C, 0, 280, t, 0.05)

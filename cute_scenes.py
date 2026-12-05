@@ -6,7 +6,7 @@
 """
 import datetime as dt
 
-KINDS = {"morning", "close"}
+KINDS = {"morning", "close", "wrap", "ahead"}
 KO_WD = "월화수목금토일"
 EN_SECTOR = {"Tech": "tech", "Health": "health care", "Comm.": "communication stocks", "Discret.": "shopping stocks", "Staples": "consumer staples",
              "Financials": "banks", "Industrials": "industrials", "Energy": "energy", "Materials": "materials", "Utilities": "utilities", "Real estate": "real estate"}
@@ -222,7 +222,88 @@ def kr_morning(d):
     return meta, S
 
 
-BUILD = {("us", "close"): us_close, ("us", "morning"): us_morning, ("kr", "close"): kr_close, ("kr", "morning"): kr_morning}
+# ------------------------------------------------------------------ 주말 (토: 이번 주 정리 / 일: 다음 주 일정)
+def wrap(d, ko):
+    day = day_of(d); mini = items(d, "mini"); rows = items(d, "rows")
+    hero = find(mini, "코스피") if ko else find(mini, "S&P 500")
+    meta = dict(ko=ko, day=day, kind="wrap", series="주간 정리" if ko else "WEEKLY RECAP", handle="@reddenva.kr" if ko else "@reddenva.us",
+                title=("주간", "정리") if ko else ("WEEKLY", "RECAP"), sub=(d.get("sub") or "").replace("·", " "),
+                key=((hero["name"] if ko else "S&P 500"), hero["pct"]) if hero else None, pose=d.get("pose", "a05"),
+                follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us")
+    if ko:
+        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 이번 주 성적표 나왔어요!", pose="a05", q=["seoul skyline", "seoul city"], min=2.6)]
+        if hero:
+            p = hero["pct"]
+            s = (f"이번 주 코스피는 {p1(p)}% 올랐어요. 한 주 동안 수고 많았어요!" if p > .05 else f"이번 주 코스피는 {p1(p)}% 쉬어 갔어요. 다음 주엔 힘내요!" if p < -.05
+                 else "이번 주 코스피는 제자리였어요. 평화로운 한 주!")
+            S.append(dict(type="big", data=hero, label="코스피 · 이번 주", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["seoul night", "seoul skyline"]))
+        others = [q for q in mini if q is not hero][:5]
+        if others:
+            best = max(others, key=lambda q: q["pct"])
+            S.append(dict(type="rows", label="이번 주 성적표", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in others],
+                          say=f"이번 주 1등은 {josa(best['name'], '이에요', '예요')}! {p1(best['pct'])}% {ko_verb(best['pct'])}." if best["pct"] > 0 else "이번 주는 다 같이 쉬어 갔어요.",
+                          pose="a16", q=["skyscrapers", "city skyline"]))
+        S.append(chips_scene(d, True))
+        if rows:
+            S.append(dict(type="rows", label="미국·원자재", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]],
+                          say=f"미국은 나스닥이 {p1(find(rows, '나스닥')['pct'])}% {ko_verb(find(rows, '나스닥')['pct'])}." if find(rows, "나스닥") else "미국 성적도 볼까요?",
+                          pose="a14", q=["manhattan skyline", "new york night"]))
+        S += [news_scene(d, True), wx_scene(d.get("wx"), True, "오늘", "Today"),
+              dict(type="outro", say="주말 푹 쉬세요! 내일은 다음 주 일정으로 만나요!", min=4.5)]
+        return meta, S
+    S = [dict(type="title", say="Hi, it's Red Denva! Your weekly report card is here!", pose="a05", q=["manhattan skyline", "new york skyline"], min=2.6)]
+    if hero:
+        p = hero["pct"]
+        s = (f"The S&P 500 gained {p1(p)} percent this week. Great job, everyone!" if p > .05 else f"The S&P 500 eased {p1(p)} percent this week. Fresh start next week!" if p < -.05
+             else "The S&P 500 finished the week flat. Nice and calm.")
+        S.append(dict(type="big", data=hero, label="S&P 500 · WEEK", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["manhattan night", "new york night"]))
+    others = [q for q in mini if q is not hero][:5]
+    if others:
+        best = max(others, key=lambda q: q["pct"])
+        S.append(dict(type="rows", label="THIS WEEK", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in others],
+                      say=f"Star of the week: {best['name']}, up {p1(best['pct'])} percent!" if best["pct"] > 0 else "Everything took a breather this week.",
+                      pose="a16", q=["skyscrapers", "city skyline"]))
+    S.append(chips_scene(d, False))
+    if rows:
+        best = max(rows, key=lambda q: q["pct"])
+        S.append(dict(type="rows", label="CHIP STOCKS · WEEK", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]],
+                      say=f"Among chip stocks, {best['name']} led the week, up {p1(best['pct'])} percent." if best["pct"] > 0 else "Chip stocks rested this week.",
+                      pose="a14", q=["circuit board", "technology"]))
+    S += [news_scene(d, False), wx_scene(d.get("wx"), False, "오늘", "Today"),
+          dict(type="outro", say="Enjoy your weekend! Tomorrow, I'll show you the week ahead.", min=4.5)]
+    return meta, S
+
+
+def ahead(d, ko):
+    day = day_of(d); wk = sec(d, "week") or {}; days = wk.get("days") or []
+    evs = []
+    for dd in days:
+        dte = dt.date.fromisoformat(dd["date"])
+        for e in dd.get("ev") or []:
+            when = (f"{KO_WD[dte.weekday()]} {e['t']}" if ko else f"{dte.strftime('%a')} {e['t']}")
+            evs.append((e.get("r", 0), dte, when, e["n"]))
+    top = sorted(evs, key=lambda x: (-x[0], x[1]))[:4]; top.sort(key=lambda x: (x[1], x[2]))
+    star = max(evs, key=lambda x: x[0]) if evs else None
+    meta = dict(ko=ko, day=day, kind="ahead", series="다음 주 일정" if ko else "WEEK AHEAD", handle="@reddenva.kr" if ko else "@reddenva.us",
+                title=("다음 주", "일정") if ko else ("WEEK", "AHEAD"), sub=(d.get("sub") or "").replace("·", " "), key=None, pose=d.get("pose", "a05"),
+                follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us")
+    if ko:
+        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 다음 주 달력 미리 볼까요?", pose="a05", q=["calendar", "seoul skyline"], min=2.6)]
+        if top:
+            S.append(dict(type="agenda", label="꼭 볼 일정", data=[(w, n) for _, _, w, n in top],
+                          say=f"다음 주 제일 큰 일정은 {KO_WD[star[1].weekday()]}요일 {josa(star[3], '이에요', '예요')}!", pose="a08", q=["calendar", "office building"]))
+        S.append(dict(type="outro", say="다음 주도 같이 힘내요! 팔로우하고 월요일에 만나요!", min=4.5))
+        return meta, S
+    S = [dict(type="title", say="Hi, it's Red Denva! Let's peek at next week's calendar.", pose="a05", q=["calendar", "manhattan skyline"], min=2.6)]
+    if top:
+        S.append(dict(type="agenda", label="DON'T MISS", data=[(w, n) for _, _, w, n in top],
+                      say=f"The big one: {star[3]} on {star[1].strftime('%A')}. Mark your calendar!", pose="a08", q=["calendar", "office building"]))
+    S.append(dict(type="outro", say="Have a great week! Follow, and see you Monday.", min=4.5))
+    return meta, S
+
+
+BUILD = {("us", "wrap"): lambda d: wrap(d, False), ("kr", "wrap"): lambda d: wrap(d, True), ("us", "ahead"): lambda d: ahead(d, False), ("kr", "ahead"): lambda d: ahead(d, True),
+("us", "close"): us_close, ("us", "morning"): us_morning, ("kr", "close"): kr_close, ("kr", "morning"): kr_morning}
 
 
 def build(kind, region, d):

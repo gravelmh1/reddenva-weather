@@ -25,7 +25,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           mkdir -p sv
-          for k in close-kr morning-kr close-us morning-us; do
+          for k in ${KINDS:-wrap-kr ahead-kr wrap-us ahead-us}; do
             J=$(ls -t out/$k-2026-*.json | head -1); kind=${k%-*}
             /usr/bin/time -f "%e초" python shorts_cute.py --kind $kind --json $J --card ${J%.json}.jpg --out sv/cute-$k.mp4 || echo "실패 $k"
           done
@@ -35,4 +35,4 @@ jobs:
           mkdir /tmp/s && cp -r sv /tmp/s/
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           git fetch -q origin samples; git checkout -q -f -B samples origin/samples
-          rm -rf shorts-video && cp -r /tmp/s/sv shorts-video && git add shorts-video && git commit -qm "cute reels samples" && git push -q origin samples
+          mkdir -p shorts-video && cp /tmp/s/sv/* shorts-video/ && git add shorts-video && git commit -qm "cute reels samples" && git push -q origin samples
