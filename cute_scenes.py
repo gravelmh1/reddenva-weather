@@ -598,6 +598,27 @@ BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppy dog"]), ("아기 고
              ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 곰", "Bear cub", ["bear cub"]), ("아기 리트리버", "Golden retriever puppy", ["golden retriever puppy", "puppy"])]
 
 
+# 끝에 레드덴바 한마디 (형 12/5: 그냥 끝나면 썰렁) — 긍정·귀엽게, 경제 말장난 살짝
+BABY_END = {
+    "Puppy": ("오늘 귀여움 지수, 상한가예요.", "Cuteness index: limit up."),
+    "Kitten": ("이 정도면 귀여움 배당 받은 거예요.", "That was a cuteness dividend."),
+    "Duckling": ("줄 서는 실력은 우리보다 낫네요.", "Better at lining up than us."),
+    "Baby goat": ("점프력은 성장주예요.", "Pure growth stock energy."),
+    "Piglet": ("저금통 말고 진짜 돼지 등장.", "Not a piggy bank. A real piggy."),
+    "Bunny": ("오늘 하루도 깡총, 상승 마감 가요.", "Hop on, close higher."),
+    "Chick": ("작아도 존재감은 대형주예요.", "Small cap, big presence."),
+    "Foal": ("다리 길이는 이미 장기 투자감.", "Those legs are a long-term hold."),
+    "Calf": ("음매 한 번에 마음이 녹았어요.", "One moo and I melted."),
+    "Fawn": ("오늘 마음의 변동성, 0이에요.", "Volatility today: zero."),
+    "Cygnet": ("지금은 회색, 나중엔 백조. 장기 보유각.", "Gray now, swan later. Long hold."),
+    "Baby elephant": ("귀여움도 덩치만큼 커요.", "Cuteness, at full scale."),
+    "Bear cub": ("이런 곰이면 매일 와도 좋아요.", "The only bear I'm happy to see."),
+    "Golden retriever puppy": ("미소가 복리로 불어나요.", "Smiles, compounding daily."),
+}
+MOOD_END = {"winter": ("따뜻한 차 한 잔 하고 가요.", "Grab something warm."), "spring": ("창문 열고 봄바람 한 모금.", "Open a window. Spring's here."),
+            "summer": ("시원한 거 하나 드세요.", "Stay cool out there."), "fall": ("산책하기 딱 좋은 날이에요.", "Perfect day for a walk.")}
+
+
 def baby_reel(d, ko):
     """오늘의 아기 동물 (형 12/5): 그날 동물 하나(예: 아기 수달)를 여러 컷으로 설명·목소리 없이 쭉, 음악만."""
     import random
@@ -606,7 +627,9 @@ def baby_reel(d, ko):
     kn, en, q = pick
     meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", kn) if ko else ("TODAY'S", en.upper()),
               "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
-    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)] + [dict(type="outro", say="", q=q, min=2.0)]
+    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)]
+    line = BABY_END.get(en, ("오늘도 귀여움 충전 완료!", "Cuteness recharged!"))[0 if ko else 1]
+    S += [dict(type="bare", say=line, q=q, pose="a16", end=True, min=3.0), dict(type="outro", say="", q=q, min=1.6)]
     return meta, S
 
 
@@ -628,7 +651,9 @@ def mood_reel(d, ko):
            "fall": ("가을 산책", "AUTUMN WALK")}[season]
     meta = _m(ko, "mood", day, "주말 감성" if ko else "WEEKEND MOOD", ("주말", "감성") if ko else ("WEEKEND", "MOOD"), sub[0 if ko else 1],
               pose="a18", mood="calm"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
-    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=8.0) for q in qs]  # 형: 4초는 짧음 → 8초 + [dict(type="outro", say="", q=qs[0], min=2.4)]
+    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=8.0) for q in qs]  # 형: 4초는 짧음 → 8초
+    S += [dict(type="bare", say=MOOD_END[season][0 if ko else 1] + (" 즐거운 주말 되세요." if ko else " Have a lovely weekend."), q=qs[-1], pose="a18", end=True, min=3.5),
+          dict(type="outro", say="", q=qs[0], min=1.6)]
     return meta, S
 
 

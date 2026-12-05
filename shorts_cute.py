@@ -300,7 +300,7 @@ class Painter:
         cv.alpha_composite(t2, (190 - 16 + 6, 108 + t1.height + 2))
 
     def host(self, cv, sc, ts):
-        lt = self.m.get("see")  # 형 12/5: 영상이 주인공인 시리즈는 레드덴바·글을 작게, 아래로 (영상 가리지 않게)
+        lt = self.m.get("see") and not sc.get("end")  # 끝인사는 크게. 형 12/5: 영상이 주인공인 시리즈는 레드덴바·글을 작게, 아래로 (영상 가리지 않게)
         st = self.c(("st", sc["pose"]), lambda: sticker(sc["pose"], 230 if lt else 360))
         if st: pop_in(cv, st, 24, (1420 if lt else 1170) + int(7 * math.sin(ts * 3.4)), ts, 0.0, 0.45)
 
@@ -536,7 +536,7 @@ class Painter:
                 m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
                 o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
             c = self.c("oc", mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
-        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44))  # 형: 팔로우·영업 멘트 X; pop_in(cv, fl, center_x(fl), 130, t, 0.6)
+        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)  # 형: 팔로우·영업 멘트 X, 계정 이름만
 
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
@@ -544,7 +544,7 @@ class Painter:
         if sc["type"] not in ("title", "outro"):
             if not self.m.get("clean"): self.header(cv)
             if sc.get("say"):
-                self.host(cv, sc, ts); see = self.m.get("see")
+                self.host(cv, sc, ts); see = self.m.get("see") and not sc.get("end")
                 sc["bub"].draw(cv, ts - sc["v0"], 250 if see else 360, 1620 if see else 1400)
         return cv
 
