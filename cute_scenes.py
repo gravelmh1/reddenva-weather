@@ -587,12 +587,12 @@ def animal_doc(d, ko):
     return meta, S
 
 
-BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppies"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["duckling", "ducklings"]),
-             ("아기 염소", "Baby goat", ["baby goat", "goat kid"]), ("아기 양", "Lamb", ["lamb", "lambs"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
-             ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chick", "chicks"]), ("아기 말", "Foal", ["foal"]),
-             ("아기 소", "Calf", ["calf", "calves"]), ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 판다", "Panda cub", ["panda cub", "baby panda"]),
-             ("아기 사자", "Lion cub", ["lion cub", "lion cubs"]), ("아기 여우", "Fox cub", ["fox cub", "baby fox"]), ("아기 곰", "Bear cub", ["bear cub", "bear cubs"]),
-             ("아기 수달", "Baby otter", ["baby otter", "otter pup"]), ("아기 펭귄", "Penguin chick", ["penguin chick", "baby penguin"]), ("아기 다람쥐", "Baby squirrel", ["baby squirrel"])]
+# Pixabay에 영상이 넉넉한 아기 동물만 (tools/pixabay_probe.py로 12/5 확인, 15개 이상)
+BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppy dog"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["ducklings", "duckling"]),
+             ("아기 염소", "Baby goat", ["goat kid", "kid goat"]), ("아기 양", "Lamb", ["lamb", "lambs"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
+             ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chicks", "chick"]), ("아기 말", "Foal", ["foal"]),
+             ("아기 소", "Calf", ["calf", "calves"]), ("아기 사슴", "Fawn", ["fawn"]), ("아기 백조", "Cygnet", ["cygnet"]),
+             ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 곰", "Bear cub", ["bear cub", "cub"]), ("아기 리트리버", "Golden retriever puppy", ["golden retriever puppy", "puppy"])]
 
 
 def baby_reel(d, ko):
@@ -607,8 +607,29 @@ def baby_reel(d, ko):
     return meta, S
 
 
+MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["campfire", "bonfire"], ["rain window", "rain"], ["snow cabin", "cabin"], ["snowy mountains", "snow"],
+                      ["fireplace", "candle"], ["snowflakes", "snowing"], ["winter lake", "frozen lake"], ["coffee rain", "hot coffee"]],
+          "spring": [["cherry blossom", "blossom"], ["flower field", "flowers"], ["spring rain", "rain"], ["green meadow", "meadow"], ["butterfly", "flowers"], ["picnic", "park"]],
+          "summer": [["ocean waves", "beach"], ["summer night", "fireflies"], ["camping lake", "lake"], ["rain forest", "rain"], ["sunset beach", "sunset"], ["stars night sky", "night sky"]],
+          "fall": [["autumn leaves", "autumn"], ["autumn forest", "fall"], ["campfire", "bonfire"], ["rain window", "rain"], ["foggy morning", "fog"], ["coffee", "cozy"]]}
+
+
+def mood_reel(d, ko):
+    """주말 감성 영상 (형 12/5, 주말 마감 자리): 계절 장면 4~5초씩, 말·글자 없이 잔잔한 음악."""
+    import random
+    day = _day(d, "day"); m = day.month
+    season = "winter" if m in (12, 1, 2) else "spring" if m in (3, 4, 5) else "summer" if m in (6, 7, 8) else "fall"
+    rnd = random.Random(day.toordinal() * (5 if ko else 7)); qs = MOOD_Q[season][:]; rnd.shuffle(qs); qs = qs[:6]
+    sub = {"winter": ("눈, 불멍, 그리고 빗소리", "SNOW, FIRE & RAIN"), "spring": ("꽃 피는 주말", "SPRING THINGS"), "summer": ("여름밤", "SUMMER NIGHTS"),
+           "fall": ("가을 산책", "AUTUMN WALK")}[season]
+    meta = _m(ko, "mood", day, "주말 감성" if ko else "WEEKEND MOOD", ("주말", "감성") if ko else ("WEEKEND", "MOOD"), sub[0 if ko else 1],
+              pose="a18", mood="calm"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
+    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=4.6) for q in qs] + [dict(type="outro", say="", q=qs[0], min=2.4)]
+    return meta, S
+
+
 HOBBY = {"baby": lambda d, ko: animal(d, ko, "baby"), "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
 KINDS |= set(HOBBY)
 
 
