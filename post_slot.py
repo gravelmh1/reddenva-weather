@@ -28,7 +28,10 @@ if len(sys.argv) == 2:
         slot = ("wrap" if now.weekday() == 5 else "ahead" if now.weekday() == 6 else "morning") if et.hour == 17 else "close" if et.hour in (2, 3) else "weekly" if now.hour in (12, 13) else "weather"
     else:
         slot = ("wrap" if now.weekday() == 5 else "ahead" if now.weekday() == 6 else "morning") if et.hour == 9 and et.minute >= 20 else "close" if et.hour == 16 and et.minute >= 10 else "weekly" if now.hour in (12, 13) else "weather"
-    print("slot=" + slot)
+    if slot == "close" and now.weekday() >= 5:  # 주말엔 마감이 없음 → 그 자리에 "주말 감성" 영상 (형 12/5). 다른 게시 단계는 건너뛰게 slot은 비움
+        print("slot="); print("mood=1")
+    else:
+        print("slot=" + slot)
 elif sys.argv[2] == "--clear":
     json.dump(NONE, open(post, "w", encoding="utf-8")); print("post.json 비움")
 elif sys.argv[2] == "--write":

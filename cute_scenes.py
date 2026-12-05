@@ -559,8 +559,7 @@ def weather(d, ko):
                   say=f"오늘은 {sky}, 최고 {hi}예요. " + (_end(head, True) if head else ko_wear(w)))]
         if alert: S.append(dict(type="text", label=alert[0], label_bg=(235, 64, 52), body=alert[1] if len(alert) > 1 else alert[0], pose=w["pose"], q=WX_Q.get(icon, ["clouds"]),
                                 say=f"{alert[0]}! " + _end((alert[1] if len(alert) > 1 else "").replace(" · ", ", "), True)))
-        if nxt: S.append(dict(type="agenda", label="이번 주", data=[(x["d"], f"{x['hi']}° / {x['lo']}°   {_wx_word(x['code'], True)[1]}" + (f" {x['rain']}%" if x.get("rain", 0) >= 40 else "")) for x in nxt],
-                              pose="a05", q=["city sky", "clouds"], say=f"내일은 {_wx_word(nxt[0]['code'], True)[1]}, 최고 {nxt[0]['hi']}도예요. " + ko_wear(dict(w, hi=nxt[0]["hi"], rain=nxt[0].get("rain", 0), icon=_wx_word(nxt[0]["code"], True)[0]))))
+        if nxt: S.append(dict(type="week", data=wk, pose="a05", q=["city sky", "clouds"], say=f"내일은 {_wx_word(nxt[0]['code'], True)[1]}, 최고 {nxt[0]['hi']}도예요. " + ko_wear(dict(w, hi=nxt[0]["hi"], rain=nxt[0].get("rain", 0), icon=_wx_word(nxt[0]["code"], True)[0]))))
         S.append(dict(type="outro", say="오늘도 좋은 하루 보내세요!", min=3.2))
         return meta, S
     meta = _m(False, "weather", day, "LA WEATHER", ("TODAY", "LA WEATHER"), f"{d.get('wd', '')}, {d.get('mon_en', '')} {d.get('day', '')}".upper(), pose=w["pose"])
@@ -569,8 +568,7 @@ def weather(d, ko):
               say=f"{sky}, high of {w['hi']}. " + (_end(head, False) if head else en_wear(w)))]
     rows = [r for r in (d.get("rows") or []) if r and r[1]][:2]
     if alert: S.append(dict(type="text", label=alert[0], label_bg=(235, 64, 52), body=alert[1] if len(alert) > 1 else alert[0], pose=w["pose"], q=["clouds"], say=f"{alert[0]}! Stay safe."))
-    if nxt: S.append(dict(type="agenda", label="THIS WEEK", data=[(x["d"], f"{x['hi']}° / {x['lo']}°   {_wx_word(x['code'], False)[1]}" + (f" {x['rain']}%" if x.get("rain", 0) >= 40 else "")) for x in nxt],
-                          pose="a05", q=["palm trees", "los angeles"], say=(_end(rows[-1][1], False) if rows else en_wear(w))))
+    if nxt: S.append(dict(type="week", data=wk, pose="a05", q=["palm trees", "los angeles"], say=(_end(rows[-1][1], False) if rows else en_wear(w))))
     S.append(dict(type="outro", say="Have a great day!", min=3.2))
     return meta, S
 
@@ -657,7 +655,26 @@ def mood_reel(d, ko):
     return meta, S
 
 
-HOBBY = {"baby": lambda d, ko: animal(d, ko, "baby"), "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
+def _pool_pick(name):
+    n = (name or "").strip().lower()
+    if not n: return None
+    return next((p for p in BABY_POOL if n in (p[0].lower(), p[1].lower())), None) or \
+        next((p for p in BABY_POOL if p[1].lower() in n or p[0].replace("아기 ", "") in n), None)
+
+
+def daily_baby(d, ko):
+    """매일 10시 (형 12/5 OK): 그날 고른 동물을 여러 컷으로 쭉 + 끝에 레드덴바 한마디. 목록에 없는 동물이면 기존 한 컷 영상."""
+    p = _pool_pick((d.get("c") or {}).get("name"))
+    if not p: return animal(d, ko, "baby")
+    meta, S = baby_reel(dict(d, animal=p[0]), ko)
+    v = d.get("video")
+    if v and str(v).endswith(".mp4"):  # 그날 고른 영상(사진 카드와 같은 영상)을 첫 컷으로
+        fx = ((d.get("c") or {}).get("focus") or [.5, .5])[0]
+        S[1] = dict(S[1], clip=v, cont=False, fx=fx, min=4.0)
+    return meta, S
+
+
+HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
          "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
 KINDS |= set(HOBBY)
 

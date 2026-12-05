@@ -146,6 +146,63 @@ def date_tile(day, size, ko):
     return im
 
 
+def wx_icon(kind, s=110):
+    """간단한 날씨 아이콘 (해·구름·비·눈·번개·안개)."""
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0)); d = ImageDraw.Draw(im); k = s / 110
+    SUN, CL, DCL, RAIN = (255, 186, 40), (200, 208, 222), (150, 160, 182), (70, 140, 230)
+    def sun(cx, cy, r):
+        for a in range(0, 360, 45):
+            x, y = math.cos(math.radians(a)), math.sin(math.radians(a))
+            d.line([cx + x * (r + 6 * k), cy + y * (r + 6 * k), cx + x * (r + 16 * k), cy + y * (r + 16 * k)], fill=SUN, width=int(6 * k))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=SUN)
+    def cloud(y0, col):
+        d.ellipse([18 * k, y0 + 14 * k, 58 * k, y0 + 50 * k], fill=col); d.ellipse([38 * k, y0, 86 * k, y0 + 48 * k], fill=col)
+        d.ellipse([66 * k, y0 + 16 * k, 98 * k, y0 + 50 * k], fill=col); d.rounded_rectangle([24 * k, y0 + 30 * k, 92 * k, y0 + 50 * k], int(10 * k), fill=col)
+    if kind == "sun": sun(55 * k, 55 * k, 24 * k)
+    elif kind == "part": sun(40 * k, 38 * k, 18 * k); cloud(42 * k, CL)
+    elif kind in ("cloud", "fog"):
+        cloud(26 * k, DCL if kind == "cloud" else CL)
+        if kind == "fog":
+            for y in (88, 100): d.line([22 * k, y * k, 92 * k, y * k], fill=CL, width=int(6 * k))
+    else:
+        cloud(14 * k, DCL)
+        for i, x in enumerate((34, 56, 78)):
+            if kind == "snow": d.ellipse([(x - 6) * k, (80 + i % 2 * 10) * k, (x + 6) * k, (92 + i % 2 * 10) * k], fill=RAIN)
+            elif kind == "storm" and i == 1: d.polygon([(60 * k, 70 * k), (46 * k, 92 * k), (58 * k, 92 * k), (50 * k, 108 * k), (70 * k, 84 * k), (58 * k, 84 * k)], fill=SUN)
+            else: d.line([x * k, 74 * k, (x - 7) * k, 96 * k], fill=RAIN, width=int(7 * k))
+    return im
+
+
+def week_card(wk, ko):
+    """어제·오늘·주간을 한 장에: 요일 / 아이콘 / 최고 / 온도 막대 / 최저 / 비 확률. 오늘 칸 강조, 어제는 흐리게."""
+    wk = wk[:7]; n = len(wk); cw = 132; W0 = cw * n + 20; H0 = 700; O = 40  # card() 그림자 여백
+    C = card(W0, H0, 46, (255, 255, 255)); d = ImageDraw.Draw(C)
+    lo_all = min(x["lo"] for x in wk); hi_all = max(x["hi"] for x in wk); span = max(1, hi_all - lo_all)
+    y_top, y_bot = O + 330, O + 520   # 막대 영역
+    RED, LO, GRAY = (214, 70, 40), (50, 100, 200), (150, 156, 170)
+    for i, x in enumerate(wk):
+        x0 = O + 10 + i * cw; cx = x0 + cw // 2; f = x.get("faded"); tod = x.get("today")
+        if tod: d.rounded_rectangle([x0 + 4, O + 16, x0 + cw - 4, O + H0 - 16], 30, fill=(255, 232, 214))
+        lab = x["d"] if ko else {"어제": "Yday", "오늘": "Today"}.get(x["d"], x["d"])
+        a = fit_spr(lab, 50 if ko else 44, cw - 12, fill=ORANGE if tod else (GRAY if f else NAVY)); C.alpha_composite(a, (cx - a.width // 2, O + 30))
+        ic = wx_icon(_wx_kind(x["code"]), 112)
+        if f: ic.putalpha(ic.getchannel("A").point(lambda v: v * 0.55))
+        C.alpha_composite(ic, (cx - 56, O + 116))
+        yh = y_top + (hi_all - x["hi"]) / span * (y_bot - y_top); yl = y_top + (hi_all - x["lo"]) / span * (y_bot - y_top)
+        bar = GRAY if f else (240, 150, 90)
+        d.rounded_rectangle([cx - 11, yh, cx + 11, max(yl, yh + 22)], 11, fill=bar)
+        h = spr(f"{x['hi']}°", 46, GRAY if f else RED, big=True); C.alpha_composite(h, (cx - h.width // 2, int(yh) - h.height + 6))
+        l = spr(f"{x['lo']}°", 46, GRAY if f else LO, big=True); C.alpha_composite(l, (cx - l.width // 2, int(max(yl, yh + 22)) - 6))
+        if x.get("rain", 0) >= 40 and not f:
+            r = spr(f"{x['rain']}%", 38, BLUE); C.alpha_composite(r, (cx - r.width // 2, O + H0 - 96))
+    return C
+
+
+def _wx_kind(code):
+    c = int(code or 0)
+    return "sun" if c <= 1 else "part" if c == 2 else "cloud" if c == 3 else "fog" if c in (45, 48) else "snow" if 71 <= c <= 77 or c in (85, 86) else "storm" if c >= 95 else "rain"
+
+
 def pop_in(canvas, sprite, x, y, t, delay=0.0, dur=0.42):
     p = (t - delay) / dur
     if p <= 0: return
@@ -517,6 +574,10 @@ class Painter:
                 if src: d.text((100, 40 + top + 30 + len(lines) * lh), src, font=TF(src, 28, "Bold"), fill=SOFT)
                 return C
             C = self.c(("nc", sc["i"], i), mk); pop_in(cv, C, 0, y - 40, t, 0.05 + i * 0.45); y += C.height - 50
+
+    def week(self, cv, t, sc):
+        """주간 날씨 그림 (형 12/5: 글자 목록 말고 어제~주간을 한눈에). data = brief week 목록."""
+        C = self.c(("wkc", sc["i"]), lambda: week_card(sc["data"], self.ko)); pop_in(cv, C, center_x(C), 300, t, 0.05, 0.5)
 
     def wx(self, cv, t, sc):
         w = sc["data"]; C = self.c("wc", lambda: card(920, 560)); pop_in(cv, C, 0, 280, t, 0.05)
