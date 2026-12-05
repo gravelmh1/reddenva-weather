@@ -40,7 +40,7 @@ def JUA(size): return _ttf("Jua.ttf", size)
 def ko_clean(text):
     """주아체에 없는 글자(·, ° 등) 바꾸기."""
     if not HANGUL.search(text): return text
-    for a, b in (("美 ", "미국 "), ("美", "미국 "), (" – ", " ~ "), ("–", "~"), ("—", "~"), (" · ", "   "), ("·", ", "), ("°", "도"), ("…", "...")): text = text.replace(a, b)
+    for a, b in (("美 ", "미국 "), ("美", "미국 "), (" – ", " ~ "), ("–", "~"), ("—", "~"), (" · ", "   "), ("·", "/"), ("°", "도"), ("…", "...")): text = text.replace(a, b)
     return text
 
 
@@ -93,6 +93,32 @@ def wrap(text, size, maxw):
     return out + ([cur] if cur else [])
 
 
+def chg_pill(q, size=64):
+    """등락 알약: 금리처럼 bp로 보는 지표는 bp, 나머지는 %."""
+    if q.get("kind") == "bp" and q.get("bp") is not None:
+        bp = q["bp"]; t = tag(f"{bp:+.1f}bp", col(bp), int(size * .82)); return t
+    return pct_pill(q["pct"], size)
+
+
+GPU_COL = [(255, 120, 60), (52, 120, 235), (46, 170, 110), (150, 90, 220)]
+
+
+def multi_chart(series, w, h, prog=1.0):
+    """여러 선을 시작=100으로 맞춰 한 차트에 (GPU 임대료). series = [(이름, 값들, 색)]"""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    reb = [(n, [x / v[0] * 100 for x in v if x], c) for n, v, c in series if v and v[0]]
+    allv = [x for _, v, _ in reb for x in v]
+    if not allv: return im
+    lo, hi = min(allv), max(allv); rng = (hi - lo) or 1
+    for k in range(4):
+        y = 12 + k * (h - 24) / 3; d.line([(10, y), (w - 10, y)], fill=(200, 200, 210, 120), width=2)
+    for n, v, c in reb:
+        pts = [(i / (len(v) - 1) * (w - 20) + 10, 12 + (1 - (x - lo) / rng) * (h - 24)) for i, x in enumerate(v)]
+        pts = pts[:max(2, int(len(pts) * prog))]
+        d.line(pts, fill=c + (255,), width=6, joint="curve"); x, y = pts[-1]; d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=c + (255,))
+    return im
+
+
 def date_tile(day, size, ko):
     im = Image.new("RGBA", (size + 40, size + 40), (0, 0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 30, 20 + size, 30 + size], int(size * .16), fill=(0, 0, 0, 140))
@@ -141,11 +167,13 @@ def ko_num(s):
 
 
 ALPHA = [("D램", "디램"), ("DDR5", "디디알 파이브"), ("GPU", "지피유"), ("H100", "에이치 백"), ("B200", "비 이백"), ("A100", "에이 백"), ("SK", "에스케이"),
-         ("KORU", "코루"), ("S&P", "에스앤피"), ("AI", "에이아이"), ("VIX", "빅스"), ("TSMC", "티에스엠씨"), ("LA", "엘에이"), ("K200", "코스피 이백")]
+         ("KORU", "코루"), ("S&P", "에스앤피"), ("AI", "에이아이"), ("VIX", "빅스"), ("TSMC", "티에스엠씨"), ("LA", "엘에이"), ("K200", "코스피 이백"), ("美", "미국 "), ("WTI", "더블유티아이"), ("SOX", "삭스")]
 
 
 def ko_speak(text):
     for k, v in ALPHA: text = text.replace(k, v)
+    text = re.sub(r"([+-]?\d+(?:\.\d+)?)\s*bp", lambda m: ko_num(m.group(1).lstrip("+-")) + " 비피", text)
+    text = re.sub(r"(\d[\d,]*)\s*억", lambda m: ko_num(m.group(1)) + " 억", text)
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*%", lambda m: ko_num(m.group(1)) + " 퍼센트", text)
     text = re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*°", lambda m: ko_num(m.group(1)) + " 도", text)
     text = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", lambda m: ko_num(m.group(1)) + " 달러", text)
@@ -282,12 +310,12 @@ class Painter:
         if t < 0.2: return
         lab = self.c(("bl", sc["i"]), lambda: tag(sc["label"], NAVY, 44)); pop_in(cv, lab, 110, 380, t, 0.2)
         k = ease((t - 0.3) / 0.9); val = q["prev"] + (q["last"] - q["prev"]) * k
-        dp = 0 if q["last"] >= 100000 else 2
-        num = fit_spr(f"{val:,.{dp}f}", 150, 800, fill=NAVY, big=True); put(cv, num, 100, 470, t, 0.25, 0.3, 20)
-        pp = self.c(("bp", sc["i"]), lambda: pct_pill(q["pct"], 70)); pop_in(cv, pp, 110, 650, t, 0.7)
+        dp = 0 if q["last"] >= 100000 else 3 if q.get("kind") == "bp" else 2
+        num = fit_spr(f"{val:,.{dp}f}" + ("%" if q.get("kind") == "bp" else ""), 150, 800, fill=NAVY, big=True); put(cv, num, 100, 470, t, 0.25, 0.3, 20)
+        pp = self.c(("bp", sc["i"]), lambda: chg_pill(q, 70)); pop_in(cv, pp, 110, 650, t, 0.7)
         if sc.get("extra"):
             ex = self.c(("bx", sc["i"]), lambda: fit_spr(sc["extra"], 46, 760 - pp.width, fill=SOFT)); put(cv, ex, 110 + pp.width + 24 - 16, 660, t, 0.8, 0.3, 20)
-        if t > 0.9 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 820, 150, q["pct"], ease((t - 0.9) / 1.0)), (90, 760))
+        if t > 0.9 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 820, 150, q.get("bp", q["pct"]), ease((t - 0.9) / 1.0)), (90, 760))
 
     def pair(self, cv, t, sc):
         for i, (lab_t, q) in enumerate(sc["data"]):
@@ -295,10 +323,10 @@ class Painter:
             C = self.c("pc", lambda: card(920, 290)); pop_in(cv, C, 0, y - 40, t, dl)
             if t < dl + 0.15: continue
             lab = self.c(("pl", sc["i"], i), lambda: tag(lab_t, NAVY if i == 0 else ORANGE, 38)); pop_in(cv, lab, 100, y + 40, t, dl + 0.15)
-            dp = 0 if q["last"] >= 10000 else 2
-            num = self.c(("pn", sc["i"], i), lambda: fit_spr(f"{q['last']:,.{dp}f}", 104, 470, fill=NAVY, big=True)); put(cv, num, 92, y + 110, t, dl + 0.2, 0.3, 20)
-            pp = self.c(("pp", sc["i"], i), lambda: pct_pill(q["pct"], 54)); pop_in(cv, pp, 590, y + 46, t, dl + 0.45)
-            if t > dl + 0.5 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 330, 150, q["pct"], ease((t - dl - 0.5) / 0.9), line=6), (580, y + 125))
+            dp = 0 if q["last"] >= 10000 else 3 if q.get("kind") == "bp" else 2
+            num = self.c(("pn", sc["i"], i), lambda: fit_spr(f"{q['last']:,.{dp}f}" + ("%" if q.get("kind") == "bp" else ""), 104, 470, fill=NAVY, big=True)); put(cv, num, 92, y + 110, t, dl + 0.2, 0.3, 20)
+            pp = self.c(("pp", sc["i"], i), lambda: chg_pill(q, 54)); pop_in(cv, pp, 590, y + 46, t, dl + 0.45)
+            if t > dl + 0.5 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 330, 150, q.get("bp", q["pct"]), ease((t - dl - 0.5) / 0.9), line=6), (580, y + 125))
 
     def rows(self, cv, t, sc):
         """이름 + 값(색) + 막대. data = [(이름, 표시값, 부호값)]"""
@@ -350,6 +378,46 @@ class Painter:
             if sc.get("by"): C.alpha_composite(spr(ko_clean(sc["by"]), 36, SOFT), (84, y + 6))
             return C
         C = self.c(("tx", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
+
+    def dram(self, cv, t, sc):
+        """D램 현물가: 값 + 1주 변동 + 큰 차트 (형: 반도체 현물가는 꼭 차트)."""
+        q = sc["data"]; C = self.c("dc", lambda: card(920, 720)); pop_in(cv, C, 0, 280, t, 0.05)
+        if t < 0.2: return
+        lab = self.c("dl", lambda: tag(sc["label"], NAVY, 40)); pop_in(cv, lab, 100, 370, t, 0.2)
+        val = self.c("dv", lambda: spr(f"${q['last']:.2f}", 130, NAVY, big=True)); put(cv, val, 84, 450, t, 0.3, 0.3, 20)
+        pv = q.get("w1") if q.get("w1") is not None else q["pct"]
+        pp = self.c("dp", lambda: pct_pill(pv, 56)); pop_in(cv, pp, 600, 478, t, 0.5)
+        wk = self.c("dw", lambda: spr(sc["week"], 34, SOFT)); put(cv, wk, 600 - 16, 556, t, 0.6, 0.3, 10)
+        if t > 0.7 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 820, 330, pv, ease((t - 0.7) / 1.2)), (90, 630))
+        rng = self.c("dr", lambda: spr(sc.get("span", ""), 30, SOFT)); put(cv, rng, 84, 950, t, 0.9, 0.3, 10)
+
+    def gpu(self, cv, t, sc):
+        """GPU 임대료: 시작=100 한 차트 + 종류별 시간당 값 (원래 카드 차트처럼)."""
+        G = sc["data"]; C = self.c("gc", lambda: card(920, 640 + 70 * len(G))); pop_in(cv, C, 0, 280, t, 0.05)
+        if t < 0.2: return
+        lab = self.c("gl", lambda: tag(sc["label"], NAVY, 40)); pop_in(cv, lab, 100, 370, t, 0.2)
+        ser = [(g["name"], g.get("spark") or [], GPU_COL[i % 4]) for i, g in enumerate(G)]
+        if t > 0.3: cv.alpha_composite(multi_chart(ser, 820, 330, ease((t - 0.3) / 1.2)), (90, 450))
+        rng = self.c("gr", lambda: spr(sc.get("span", ""), 30, SOFT)); put(cv, rng, 84, 790, t, 0.5, 0.3, 10)
+        for i, g in enumerate(G):
+            y = 850 + i * 70; dl = 0.6 + i * 0.12
+            ImageDraw.Draw(cv).rounded_rectangle([100, y + 22, 128, y + 50], 8, fill=GPU_COL[i % 4] + (255,)) if t > dl else None
+            nm = self.c(("gn", i), lambda: spr(f"{g['name']}  {sc['per_hour'].format(g['last'])}", 44, NAVY)); put(cv, nm, 130, y, t, dl, 0.3, 20)
+            pv = self.c(("gp", i), lambda: spr(f"{g['pct']:+.2f}%", 44, col(g["pct"]), "Black")); put(cv, pv, 940 - pv.width + 16, y, t, dl, 0.3, 20)
+
+    def topic(self, cv, t, sc):
+        """핵심 뉴스 한 꼭지: 번호 + 굵은 제목 + 내용 2~3줄 + 출처."""
+        def mk():
+            hd = [spr(ko_clean(x), 62, NAVY, "Black") for x in wrap(ko_clean(sc["head"]), 62, 780)[:2]]
+            bd = [spr(ko_clean(x), 44, (70, 74, 90)) for x in wrap(ko_clean(sc.get("body") or ""), 44, 780)[:4]]
+            h = 160 + sum(x.height - 22 for x in hd) + 16 + sum(x.height - 22 for x in bd) + 70
+            C = card(920, h); C.alpha_composite(tag(sc["label"], ORANGE, 36), (100, 70)); y = 150
+            for x in hd: C.alpha_composite(x, (84, y)); y += x.height - 22
+            y += 16
+            for x in bd: C.alpha_composite(x, (84, y)); y += x.height - 22
+            if sc.get("src"): C.alpha_composite(spr(ko_clean(sc["src"]), 28, SOFT, "Bold"), (84, y + 4))
+            return C
+        C = self.c(("tp", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
 
     def chips(self, cv, t, sc):
         """D램 현물가 + GPU 임대료 (MarketBrief 최우선 칸)."""
@@ -403,7 +471,7 @@ class Painter:
                 m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
                 o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
             c = self.c("oc", mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
-        fl = self.c("of", lambda: tag(self.m["follow"], ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)
+        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44))  # 형: 팔로우·영업 멘트 X; pop_in(cv, fl, center_x(fl), 130, t, 0.6)
 
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
