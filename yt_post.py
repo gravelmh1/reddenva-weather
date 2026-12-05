@@ -1,0 +1,112 @@
+"""Instagram에 올린 릴스 영상(mp4)을 YouTube Shorts에도 그대로 올린다.
+
+- ig_post.py와 같은 영상(reel_out/{region}-video.json)만 사용. 오늘 같은 카드의 영상이 없으면 건너뜀(카드 이미지는 쇼츠로 안 올림).
+- 비밀값(YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_{KR,US})이 없으면 조용히 건너뜀 → 연결 전엔 아무 일도 안 일어남.
+- state/{region}_yt_{slot}.txt 에 오늘 날짜가 있으면 다시 올리지 않는다(중복 금지).
+- 실패해도 Instagram/Threads에는 영향 없음(워크플로에서 continue-on-error).
+
+  python yt_post.py --region kr --slot weather
+"""
+import argparse, datetime as dt, json, os, re, sys
+from zoneinfo import ZoneInfo
+import requests
+import weather
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+
+
+def access_token(region: str) -> str:
+    cid, sec = os.environ.get("YT_CLIENT_ID", "").strip(), os.environ.get("YT_CLIENT_SECRET", "").strip()
+    rt = os.environ.get(f"YT_REFRESH_{region.upper()}", "").strip()
+    if not (cid and sec and rt):
+        return ""
+    r = requests.post(TOKEN_URL, data={"client_id": cid, "client_secret": sec, "refresh_token": rt,
+                                       "grant_type": "refresh_token"}, timeout=30)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def make_title(caption: str) -> str:
+    """캡션 첫 줄(핵심 한 줄) + #Shorts. 링크·꺾쇠는 빼고 100자 이내."""
+    first = next((l.strip() for l in caption.splitlines() if l.strip() and not l.strip().startswith("#")), "Red Denva")
+    first = re.sub(r"https?://\S+|[<>]", "", first).strip()
+    return (first[:88].rstrip() + " #Shorts")[:100]
+
+
+def make_description(caption: str) -> str:
+    d = re.sub(r"https?://\S+|[<>]", "", caption).strip()
+    return (d + "\n\n#Shorts")[:4900]
+
+
+def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list) -> str:
+    body = {"snippet": {"title": title, "description": desc, "tags": tags[:15], "categoryId": "22",
+                        "defaultLanguage": lang, "defaultAudioLanguage": lang},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}}
+    size = os.path.getsize(path)
+    h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
+         "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}
+    r = requests.post(UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+                      headers=h, data=json.dumps(body), timeout=60)
+    r.raise_for_status()
+    loc = r.headers["Location"]
+    with open(path, "rb") as f:
+        r = requests.put(loc, headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"},
+                         data=f, timeout=600)
+    r.raise_for_status()
+    j = r.json()
+    st = j.get("status", {})
+    if st.get("privacyStatus") != "public":
+        print(f"::warning::YouTube가 영상을 '{st.get('privacyStatus')}'로 묶음 (앱 검수 전이면 정상). 검수 통과 후엔 공개로 올라감")
+    return j["id"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--region", required=True, choices=list(weather.REGIONS))
+    ap.add_argument("--slot", required=True)
+    a = ap.parse_args()
+    day = dt.datetime.now(ZoneInfo(weather.REGIONS[a.region]["tz"])).date().isoformat()
+    sf = f"state/{a.region}_yt_{a.slot}.txt"
+    if os.path.exists(sf) and open(sf).read().strip() == day:
+        print("YouTube: 오늘 이 시각 영상은 이미 올림. 건너뜀"); return
+    try:
+        token = access_token(a.region)
+    except Exception as e:
+        print("::warning::YouTube 토큰 받기 실패 → 건너뜀:", e); return
+    if not token:
+        print(f"YouTube 연결 전(YT_REFRESH_{a.region.upper()} 없음) → 건너뜀"); return
+    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot == "baby" else f"out/{a.region}-post.json"
+    meta = json.load(open(mp, encoding="utf-8"))
+    vf = f"reel_out/{a.region}-video.json"
+    if meta.get("date") != day or not os.path.exists(vf):
+        print("오늘 릴스 영상 없음 → 쇼츠 건너뜀"); return
+    v = json.load(open(vf, encoding="utf-8"))
+    if v.get("date") != day or v.get("image_url") != meta.get("image_url") or not v.get("video_url"):
+        print("영상이 오늘 카드와 다름 → 쇼츠 건너뜀"); return
+    os.makedirs("reel_out", exist_ok=True)
+    path = f"reel_out/yt-{a.region}.mp4"
+    with requests.get(v["video_url"], stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(path, "wb") as f:
+            for c in r.iter_content(1 << 20): f.write(c)
+    cap = meta.get("caption", "")
+    tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
+    vid = upload(token, path, make_title(cap), make_description(cap), "ko" if a.region == "kr" else "en", tags)
+    print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+    lp = f"state/links-{a.region}.json"  # 게시물 주소 기록 (links.py와 같은 파일)
+    try:
+        d = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
+        d.setdefault(f"{a.slot}-{day}", {})["youtube"] = f"https://youtube.com/shorts/{vid}"
+        os.makedirs("state", exist_ok=True); json.dump(d, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("링크 기록 실패(무시):", e)
+    os.makedirs("state", exist_ok=True)
+    open(sf, "w").write(day)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except requests.HTTPError as e:
+        print("::warning::YouTube 업로드 실패:", e, getattr(e.response, "text", "")[:500]); sys.exit(0)
