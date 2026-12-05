@@ -1,0 +1,37 @@
+[
+ {
+  "id": "title",
+  "say": "Here's how the market closed this Friday.",
+  "dur": 3.2
+ },
+ {
+  "id": "hero",
+  "say": "The Nasdaq slid 2.4 percent, closing at 24,187.",
+  "dur": 6.98
+ },
+ {
+  "id": "pair",
+  "say": "The Dow dipped 0.8 percent, and chip stocks slid 6.4 percent.",
+  "dur": 5.83
+ },
+ {
+  "id": "sectors",
+  "say": "The bright spot? Health care, up 1.6 percent, with real estate and consumer staples close behind.",
+  "dur": 7.75
+ },
+ {
+  "id": "news",
+  "say": "The big story: The job market stalled in November with a loss of 6,000 jobs.",
+  "dur": 6.24
+ },
+ {
+  "id": "wx",
+  "say": "And tomorrow in L.A., cloudy, with a high of 67 degrees.",
+  "dur": 5.59
+ },
+ {
+  "id": "outro",
+  "say": "That's your close for Friday. See you at the next bell.",
+  "dur": 4.13
+ }
+]
