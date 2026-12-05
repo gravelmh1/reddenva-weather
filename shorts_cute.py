@@ -118,7 +118,7 @@ class Bubble:
         self.groups, g = [], []
         for w in words:
             g.append(w); n = len(" ".join(x[2] for x in g))
-            if (re.search(r"[,.!?:]$", w[2]) and n > 10) or n > 40: self.groups.append(g); g = []
+            if (re.search(r"[,.!?:]$", w[2]) and n > 8) or n > 26: self.groups.append(g); g = []
         if g: self.groups.append(g)
         self.cache = {}
 
@@ -128,7 +128,7 @@ class Bubble:
         lines, cur = [], ""
         for w in text.split():
             tr = (cur + " " + w).strip()
-            if d0.textlength(tr, font=f) > 560 and cur: lines.append(cur); cur = w
+            if d0.textlength(tr, font=f) > 600 and cur: lines.append(cur); cur = w
             else: cur = tr
         lines.append(cur)
         lh = 76; tw = max(d0.textlength(l, font=f) for l in lines); bw, bh = max(360, int(tw) + 90), lh * len(lines) + 56
@@ -197,13 +197,13 @@ class Painter:
         if st: cv.alpha_composite(st, (center_x(st), 1290 + int(6 * math.sin(t * 3.2))))
 
     def hero(self, cv, t, sc):
-        q = sc["data"]; C = self.c("hc", lambda: card(920, 640)); pop_in(cv, C, 40 - 40, 320 - 40, t, 0.05)
+        q = sc["data"]; C = self.c("hc", lambda: card(920, 580)); pop_in(cv, C, 40 - 40, 320 - 40, t, 0.05)
         if t < 0.2: return
         lab = self.c("hl", lambda: tag("NASDAQ", NAVY, 44)); pop_in(cv, lab, 110, 380, t, 0.2)
         k = ease((t - 0.3) / 0.9); val = q["prev"] + (q["last"] - q["prev"]) * k
         num = spr(f"{val:,.2f}", LG(150), NAVY); put(cv, num, 100, 470, t, 0.25, 0.3, 20)
         pp = self.c("hp", lambda: pct_pill(q["pct"], 70)); pop_in(cv, pp, 110, 650, t, 0.7)
-        if t > 0.9: cv.alpha_composite(spark_img(q.get("spark") or [], 820, 210, q["pct"], ease((t - 0.9) / 1.0)), (90, 760))
+        if t > 0.9: cv.alpha_composite(spark_img(q.get("spark") or [], 820, 150, q["pct"], ease((t - 0.9) / 1.0)), (90, 760))
 
     def pair(self, cv, t, sc):
         for i, q in enumerate(sc["data"]):
