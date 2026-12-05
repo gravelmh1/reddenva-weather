@@ -572,8 +572,23 @@ def weather(d, ko):
     return meta, S
 
 
+def animal_doc(d, ko):
+    """30초 동물 다큐 (형 12/5: 10시 아기 동물 자리, 쇼츠용으로 빠르게). d = data/animal_docs.json의 동물 하나 + day."""
+    day = _day(d, "day"); nm = d["ko"] if ko else d["en"]
+    meta = _m(ko, "doc", day, "30초 동물 다큐" if ko else "30-SEC ANIMAL DOC", ("30초 다큐", nm) if ko else ("30-SEC DOC", nm.upper()),
+              ("숫자로 보는 " + nm) if ko else f"{nm.upper()} BY THE NUMBERS", pose="a11", mood="cute")
+    S = [dict(type="title", say=(f"안녕하세요, 레드덴바예요! 오늘은 30초 {nm} 다큐!" if ko else f"Hi, it's Red Denva! Thirty-second {nm.lower()} documentary, go!"),
+              q=d["q"], min=2.2)]
+    for k, f in enumerate(d["facts"]):
+        S.append(dict(type="spot", badge=(f"사실 {k + 1}" if ko else f"FACT {k + 1}"), name=f["big_ko"] if ko else f["big_en"], line=None,
+                      say=f["ko"] if ko else f["en"], pose=("a00", "a12", "a11", "a19")[k % 4], q=f["q"], min=3.0))
+    S.append(dict(type="bare", say=d["react_ko"] if ko else d["react_en"], pose="a11", q=d["q"], min=2.6))
+    S.append(dict(type="outro", say="오늘도 귀엽게 보내세요!" if ko else "Have a cute day!", q=d["q"], min=2.6))
+    return meta, S
+
+
 HOBBY = {"baby": lambda d, ko: animal(d, ko, "baby"), "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
 KINDS |= set(HOBBY)
 
 

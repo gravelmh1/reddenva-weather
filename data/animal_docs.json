@@ -1,0 +1,58 @@
+{
+ "_note": "30초 동물 다큐용 사실 목록. AI가 만들지 않고 사람이 확인한 사실만. q = Pixabay 검색어(태그 전부 일치).",
+ "penguin": {
+  "ko": "펭귄",
+  "en": "Penguin",
+  "q": [
+   "penguin",
+   "penguins"
+  ],
+  "facts": [
+   {
+    "q": [
+     "penguin swimming",
+     "penguin water",
+     "penguin"
+    ],
+    "big_ko": "500m 잠수",
+    "big_en": "1,600 FT DIVE",
+    "ko": "황제펭귄은 바닷속 500m 넘게 잠수해요.",
+    "en": "Emperor penguins can dive more than 1,600 feet deep."
+   },
+   {
+    "q": [
+     "penguin swimming",
+     "penguin"
+    ],
+    "big_ko": "시속 36km",
+    "big_en": "22 MPH",
+    "ko": "젠투펭귄은 물속에서 시속 36km로 헤엄쳐요.",
+    "en": "Gentoo penguins swim up to 22 miles per hour."
+   },
+   {
+    "q": [
+     "emperor penguin",
+     "penguins colony",
+     "penguins"
+    ],
+    "big_ko": "영하 40도",
+    "big_en": "-40°",
+    "ko": "영하 40도 추위엔 다 같이 꼭 붙어서 버텨요.",
+    "en": "At forty below, they huddle together to stay warm."
+   },
+   {
+    "q": [
+     "baby penguin",
+     "penguin chick",
+     "penguin"
+    ],
+    "big_ko": "아빠 발 위 두 달",
+    "big_en": "2 MONTHS ON DAD'S FEET",
+    "ko": "황제펭귄 아빠는 알을 발 위에 올리고 두 달 넘게 품어요.",
+    "en": "Emperor penguin dads keep the egg on their feet for over two months."
+   }
+  ],
+  "react_ko": "레드덴바도 펭귄 아빠 발 위에 올라가 보고 싶어요!",
+  "react_en": "I want a ride on a penguin dad's feet!"
+ }
+}
