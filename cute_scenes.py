@@ -179,35 +179,45 @@ def kr_close(d):
                else ("코스피는 거의 그대로예요. 평화로운 하루!", "a05") if p > -.05 else (f"코스피는 {p1(p)}% 쉬어 갔어요. 숨 한번 크게 쉬고요!", "a02") if p > -1
                else (f"코스피가 {p1(p)}% 내렸어요. 괜찮아요, 따뜻한 차 한잔!", "a15"))
     kq = find(ch, "코스닥")
-    S.append(dict(type="big", data=kospi, label="코스피", extra=f"코스닥 {kq['pct']:+.2f}%" if kq else None, say=s, pose=pose,
-                  q=["seoul night", "seoul city"] if p < 0 else ["seoul skyline", "seoul city"]))
+    if kq:  # 형 12/5: 코스피·코스닥 한 장, 그래프 4:3
+        a1, _, a2 = s.partition(". "); s = f"{a1}. 코스닥은 {p1(kq['pct'])}% {ko_verb(kq['pct'])}." + (f" {a2}" if a2 else "")
+        S.append(dict(type="duo", data=[("코스피", kospi), ("코스닥", kq)], say=s, pose=pose, q=["seoul night", "seoul city"] if p < 0 else ["seoul skyline", "seoul city"]))
+    else:
+        S.append(dict(type="big", data=kospi, label="코스피", say=s, pose=pose, q=["seoul skyline", "seoul city"]))
     if sam and hy:
         a = (sam["pct"] + hy["pct"]) / 2
         tail = " 반도체 형님들 오늘 날았어요!" if a >= 3 else " 든든하네요!" if a > 0 else " 반도체도 가끔 낮잠이 필요해요." if a <= -3 else " 잠깐 쉬어 가요."
         s = f"삼성전자는 {p1(sam['pct'])}% {ko_verb(sam['pct'], '오르고', '내리고', '그대로고')}, 하이닉스는 {p1(hy['pct'])}% {ko_verb(hy['pct'])}.{tail}"
         S.append(dict(type="pair", data=[("삼성전자", sam), ("SK하이닉스", hy)], say=s, pose="a04" if a >= 3 else "a12" if a > 0 else "a22" if a <= -3 else "a05",
                       q=["microchip", "circuit board"]))
-    # 오늘의 수급 (형 12/5): 외국인 선물 · 외국인 현물 · 프로그램 차익 / 비차익
-    fl = d.get("flows") or {}; prg = next((r[1] for r in items(d, "flows") or [] if isinstance(r, list) and r and r[0] == "프로그램 매매"), None)
-    if prg is None: prg = next((r[1] for r in (sec(d, "flows") or {}).get("rows", []) if r and r[0] == "프로그램 매매"), None)
-    fut = (fl.get("fut") or {}).get("frn", f.get("K200 선물 외국인(억원)")); spot = (fl.get("spot") or {}).get("frn")
-    arb, non = (prg or {}).get("arb"), (prg or {}).get("non")
-    rows = [(n, f"{v:+,.0f}억", v) for n, v in (("외국인 선물", fut), ("외국인 현물", spot), ("프로그램 차익", arb), ("프로그램 비차익", non)) if isinstance(v, (int, float))]
-    if not (isinstance(arb, (int, float)) or isinstance(non, (int, float))) and isinstance(f.get("프로그램 순매수(억원)"), (int, float)):
-        rows.append(("프로그램 전체", f"{f['프로그램 순매수(억원)']:+,.0f}억", f["프로그램 순매수(억원)"]))
-    if rows:
+    # 수급·환율·국채 지표 한 장 (형 12/5): 외국인 선물·현물, 프로그램 차익/비차익, 원/달러, 국고채 10년
+    fl = d.get("flows") or {}; prg = d.get("prog") or next((r[1] for r in (sec(d, "flows") or {}).get("rows", []) if r and r[0] == "프로그램 매매"), None) or {}
+    num = lambda v: isinstance(v, (int, float))
+    fut = (fl.get("fut") or {}).get("frn", f.get("K200 선물 외국인(억원)")); spot = (fl.get("spot") or {}).get("frn"); arb, non = prg.get("arb"), prg.get("non")
+    ow = lambda v: (f"{v:+,.0f}억", v)
+    sup = [(n, *ow(v)) for n, v in (("외국인 선물", fut), ("외국인 현물", spot), ("프로그램 차익", arb), ("프로그램 비차익", non)) if num(v)]
+    if not (num(arb) or num(non)) and num(f.get("프로그램 순매수(억원)")): sup.append(("프로그램 전체", *ow(f["프로그램 순매수(억원)"])))
+    ind = d.get("ind") or [x for x in ((sec(d, "charts") or {}).get("stack") or []) if x.get("name") == "국고채 10년"]
+    fx, ktb = find(ind, "원/달러"), find(ind, "국고채 10년")
+    mac = []
+    if fx: mac.append(("원/달러", f"{fx['last']:,.1f}원 ({fx['chg']:+.1f})", fx["chg"]))
+    if ktb: mac.append(("국고채 10년", f"{ktb['last']:.3f}% ({ktb.get('bp', 0):+.1f}bp)", ktb.get("bp", 0)))
+    groups = [g for g in (("수급 (순매수)", sup), ("환율·금리", mac)) if g[1]]
+    if groups:
         sb = lambda v: f"{abs(v):,.0f}억 {'순매수' if v > 0 else '순매도' if v < 0 else '보합'}"
         parts = []
-        if isinstance(fut, (int, float)) or isinstance(spot, (int, float)):
-            parts.append("외국인은 " + ", ".join(x for x in ((f"선물 {sb(fut)}" if isinstance(fut, (int, float)) else ""), (f"현물 {sb(spot)}" if isinstance(spot, (int, float)) else "")) if x) + ".")
-        if isinstance(arb, (int, float)) or isinstance(non, (int, float)):
-            parts.append("프로그램은 " + ", ".join(x for x in ((f"차익 {sb(arb)}" if isinstance(arb, (int, float)) else ""), (f"비차익 {sb(non)}" if isinstance(non, (int, float)) else "")) if x) + ".")
-        S.append(dict(type="rows", label="오늘의 수급 (억원)", data=rows, say=" ".join(parts) or "오늘의 수급이에요.", pose="a03", q=["skyscrapers", "office building"]))
-    ktb = find((sec(d, "charts") or {}).get("stack") or [], "국고채 10년")
-    if ktb and ktb.get("spark"):
-        b = ktb.get("bp", 0) or 0
-        S.append(dict(type="big", data=ktb, label="국고채 10년", say=f"국고채 10년 금리는 {ktb['last']:.3f}%, {abs(b):.0f}bp {ko_verb(b)}.", pose="a14", q=["bank building", "office building"]))
-    S += topic_scenes(d, True)
+        if num(fut) or num(spot): parts.append("외국인은 " + ", ".join(x for x in ((f"선물 {sb(fut)}" if num(fut) else ""), (f"현물 {sb(spot)}" if num(spot) else "")) if x) + ".")
+        if num(arb) or num(non): parts.append("프로그램은 " + ", ".join(x for x in ((f"차익 {sb(arb)}" if num(arb) else ""), (f"비차익 {sb(non)}" if num(non) else "")) if x) + ".")
+        if fx: parts.append(f"환율은 {fx['last']:,.0f}원.")
+        if ktb: parts.append(f"국고채 10년은 {ktb['last']:.2f}%.")
+        S.append(dict(type="board", data=groups, say=" ".join(parts), pose="a03", q=["skyscrapers", "office building"]))
+    # 주요 뉴스 두 장 (형 12/5: 비중 있게)
+    import re
+    ns = [x for x in (d.get("news") or []) if x.get("head") and not re.search(r"사이드카|서킷브레이커", x["head"] + x.get("line", ""))][:4]
+    for k in range(0, len(ns), 2):
+        two = [dict(x, label=f"주요 뉴스 {k + j + 1}") for j, x in enumerate(ns[k:k + 2])]
+        say = " ".join(x["head"].rstrip(".") + "." for x in two)
+        S.append(dict(type="topics", data=two, say=say, min=6.5, pose="a08", q=["newspaper", "city street people"] if k == 0 else ["office building", "seoul city"]))
     S += [wx_scene(d.get("wx"), True, "내일", "Tomorrow"),
           dict(type="outro", say="오늘도 수고 많았어요! 편안한 저녁 보내세요.", min=4.5)]
     return meta, S

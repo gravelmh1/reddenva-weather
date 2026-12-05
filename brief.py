@@ -438,6 +438,7 @@ def kr_close(now):
     kosdaq = safe(naver, "KOSDAQ", now, "코스닥")
     sam = safe(naver, "005930", now, "삼성전자", "원", 0); hyn = safe(naver, "000660", now, "SK하이닉스", "원", 0)
     fl = naver_flows(day); bs = safe(k200_basis, day); prg = safe(naver_program, day); ktb = safe(naver_ktb, now)
+    usdkrw = safe(yahoo, "KRW=X", now, "원/달러", unit="원", session=False)  # 릴스 지표 한 장용 (카드엔 안 씀)
     fut = None
     try:
         fd = [(a[0][:8], float(a[4])) for a in fchart("FUT", n=5)]; fd = [x for x in fd if x[0] <= day.strftime("%Y%m%d")]
@@ -461,7 +462,7 @@ def kr_close(now):
         hl = [f"코스피 {pct_rich(kospi['pct'])}", f"선물 외인 [[{'up' if f[b] > 0 else 'dn'}:{f[b]:+,}억]]"]
     else: hl = [f"코스피 {pct_rich(kospi['pct'])}"]
     return {"region": "kr", "kind": "close", "title": "마감 브리프", "kicker": "CLOSING BRIEF", "sub": f"{lab(day)} 한국 장 마감 15:30 기준",
-            "mood": mood, "pose": POSE[mood], "facts": facts, "sections": secs, "hero": kospi, "flows": fl,
+            "mood": mood, "pose": POSE[mood], "facts": facts, "sections": secs, "hero": kospi, "flows": fl, "prog": prg, "ind": [q for q in (usdkrw, ktb) if q],
             "hook": {"kicker": f"{lab(day)} 마감", "lines": hl}, "foot": "자료: 네이버 증권, Yahoo Finance"}
 
 

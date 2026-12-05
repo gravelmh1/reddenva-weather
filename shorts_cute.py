@@ -433,6 +433,48 @@ class Painter:
             return C
         C = self.c(("tp", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
 
+    def duo(self, cv, t, sc):
+        """두 지수를 한 장에: 왼쪽 4:3 차트, 오른쪽 이름·값·등락 (형 12/5: 코스피·코스닥 한 장, 그래프 4:3)."""
+        for i, (lab_t, q) in enumerate(sc["data"]):
+            y = 270 + i * 450; dl = 0.05 + i * 0.35
+            C = self.c(("dc", i), lambda: card(920, 430)); pop_in(cv, C, 0, y - 40, t, dl)
+            if t < dl + 0.15: continue
+            if t > dl + 0.3 and q.get("spark"): cv.alpha_composite(spark_img(q["spark"], 480, 360, q["pct"], ease((t - dl - 0.3) / 1.0), line=6), (80, y + 15))
+            lab = self.c(("dl", i), lambda: tag(lab_t, NAVY if i == 0 else ORANGE, 40)); pop_in(cv, lab, 590, y + 40, t, dl + 0.15)
+            dp = 0 if q["last"] >= 100000 else 2
+            num = self.c(("dn", i), lambda: fit_spr(f"{q['last']:,.{dp}f}", 84, 360, fill=NAVY, big=True)); put(cv, num, 576, y + 120, t, dl + 0.2, 0.3, 20)
+            pp = self.c(("dp", i), lambda: pct_pill(q["pct"], 56)); pop_in(cv, pp, 590, y + 250, t, dl + 0.45)
+
+    def board(self, cv, t, sc):
+        """지표 한 장: 묶음 제목 + (이름, 값, 부호) 줄. 막대 없이 숫자 크게."""
+        groups = sc["data"]; n = sum(1 + len(g[1]) for g in groups)
+        C = self.c(("bdc", sc["i"]), lambda: card(920, 120 + 84 * n)); pop_in(cv, C, 0, 270, t, 0.05)
+        if t < 0.2: return
+        y, k = 340, 0
+        for gi, (gt, rows) in enumerate(groups):
+            g = self.c(("bg", sc["i"], gi), lambda: tag(gt, NAVY, 34)); pop_in(cv, g, 100, y + 10, t, 0.2 + k * 0.05); y += 84; k += 1
+            for ri, (nm_t, val_t, v) in enumerate(rows):
+                dl = 0.25 + k * 0.06
+                nm = self.c(("bn", sc["i"], gi, ri), lambda: fit_spr(nm_t, 46, 460, fill=NAVY)); put(cv, nm, 100 - 16, y - 6, t, dl, 0.3, 20)
+                pv = self.c(("bv", sc["i"], gi, ri), lambda: spr(val_t, 50, col(v) if v is not None else NAVY, "Black")); put(cv, pv, 940 - pv.width + 16, y - 10, t, dl, 0.3, 20)
+                y += 84; k += 1
+
+    def topics(self, cv, t, sc):
+        """주요 뉴스 두 꼭지를 한 장에 (형: 뉴스 비중 있게 2장)."""
+        y = 270
+        for i, x in enumerate(sc["data"]):
+            def mk(x=x):
+                hd = [spr(ko_clean(l), 56, NAVY, "Black") for l in wrap(ko_clean(x["head"]), 56, 780)[:2]]
+                bd = [spr(ko_clean(l), 42, (70, 74, 90)) for l in wrap(ko_clean(x.get("desc") or x.get("line") or ""), 42, 780)[:3]]
+                h = 140 + sum(a.height - 20 for a in hd) + 10 + sum(a.height - 22 for a in bd) + 60
+                C = card(920, h); C.alpha_composite(tag(x["label"], ORANGE, 32), (100, 66)); yy = 130
+                for a in hd: C.alpha_composite(a, (84, yy)); yy += a.height - 20
+                yy += 10
+                for a in bd: C.alpha_composite(a, (84, yy)); yy += a.height - 22
+                if x.get("src"): C.alpha_composite(spr(ko_clean(x["src"]), 26, SOFT, "Bold"), (84, yy + 2))
+                return C
+            C = self.c(("tps", sc["i"], i), mk); pop_in(cv, C, 0, y - 40, t, 0.05 + i * 0.5); y += C.height - 50
+
     def chips(self, cv, t, sc):
         """D램 현물가 + GPU 임대료 (MarketBrief 최우선 칸)."""
         dram, gpu = sc["data"]; C = self.c("cc", lambda: card(920, 330 + 96 * len(gpu))); pop_in(cv, C, 0, 280, t, 0.05)
