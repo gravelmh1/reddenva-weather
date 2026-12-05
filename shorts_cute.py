@@ -286,13 +286,16 @@ def pop_wav(path):
     run("-f", "lavfi", "-i", "aevalsrc='0.6*sin(2*PI*(420+1600*t)*t)*exp(-38*t)':s=44100:d=0.16", "-af", "afade=t=out:st=0.1:d=0.06", path)
 
 
-def build(d, card_path, out, offline=False, voice="kokoro:af_heart", cache=None):
+def build(d, card_path, out, offline=False, voice="edge:en-US-AnaNeural", cache=None):
     day, S = scenes(d); tmp = tempfile.mkdtemp(prefix="cute-")
     for i, sc in enumerate(S):
         mp3 = os.path.join(tmp, f"v{i}.mp3")
         if offline: words, vlen = fake_words(sc["say"]); sc["mp3"] = None
         elif voice.startswith("kokoro:"): mp3 = mp3.replace(".mp3", ".wav"); words, vlen = kokoro_tts(sc["say"], voice[7:], mp3); sc["mp3"] = mp3
-        else: words, vlen = tts(sc["say"], voice.split(":", 1)[-1], mp3, rate="+4%"); sc["mp3"] = mp3
+        else:
+            try: words, vlen = tts(sc["say"], voice.split(":", 1)[-1], mp3, rate="+0%"); sc["mp3"] = mp3
+            except Exception as e:  # MS 서버가 막히면 우리 러너의 Kokoro(C)로 대신
+                print("::warning::edge 목소리 실패 → Kokoro:", e); mp3 = mp3.replace(".mp3", ".wav"); words, vlen = kokoro_tts(sc["say"], "af_heart", mp3); sc["mp3"] = mp3
         sc["v0"] = 0.3; sc["dur"] = round(max(sc.get("min", 2.4), sc["v0"] + vlen + 0.45), 2)
         sc["bub"] = Bubble(align(sc["say"], words)); print(f"  {sc['id']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
@@ -345,7 +348,7 @@ def build(d, card_path, out, offline=False, voice="kokoro:af_heart", cache=None)
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", required=True); ap.add_argument("--card"); ap.add_argument("--out", required=True)
-    ap.add_argument("--offline", action="store_true"); ap.add_argument("--voice", default="kokoro:af_heart"); ap.add_argument("--cache")
+    ap.add_argument("--offline", action="store_true"); ap.add_argument("--voice", default="edge:en-US-AnaNeural", help="형 12/5: 미국 = Ana(어린이), 한국 = Supertonic F2"); ap.add_argument("--cache")
     a = ap.parse_args(); d = json.load(open(a.json, encoding="utf-8"))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     build(d, a.card, a.out, a.offline, a.voice, a.cache)

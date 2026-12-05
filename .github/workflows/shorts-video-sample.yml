@@ -21,13 +21,13 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9"
           mkdir -p /tmp/fonts && curl -sL -o /tmp/fonts/Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
-      - name: 귀여운 버전 (레드덴바 진행, Kokoro 목소리)
+      - name: 귀여운 버전 (레드덴바 진행, Ana 목소리)
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           J=$(ls -t out/close-us-2026-*.json | head -1); C=${J%.json}.jpg; echo "데이터: $J"
           mkdir -p sv
-          python shorts_cute.py --json $J --card $C --cache /tmp/bgcache --voice kokoro:af_heart --out sv/cute-close-us.mp4
+          python shorts_cute.py --json $J --card $C --cache /tmp/bgcache --voice edge:en-US-AnaNeural --out sv/cute-close-us.mp4
           ls -la sv
       - name: samples 브랜치에 저장
         run: |
