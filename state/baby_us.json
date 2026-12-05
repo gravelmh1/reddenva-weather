@@ -7,38 +7,39 @@
   "pbv:29874",
   "pbv:222838",
   "pbv:53488",
-  "pbv:104"
+  "pbv:104",
+  "pbv:280224"
  ],
  "recent": [
-  "border collie puppy",
   "chick baby chicken",
   "schnauzer puppy",
   "fawn deer",
-  "poodle puppy"
+  "poodle puppy",
+  "piglet"
  ],
  "pick": {
-  "week": "us-2026-12-04",
-  "id": "pbv:104",
-  "artist": "Coverr-Free-Footage",
+  "week": "us-2026-12-05",
+  "id": "pbv:280224",
+  "artist": "Kaffeesüchtig",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.52,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.74,
+  "focus_y": 0.38,
+  "name_ko": "아기 돼지",
+  "name_en": "Piglet",
   "lines_ko": [
-   "창밖 바람을 온몸으로 즐기는 중.",
-   "귀여운 털이 바람에 흩날림."
+   "햇살 받으며 주변을 살피는 중.",
+   "발걸음마다 귀여움이 가득."
   ],
   "lines_en": [
-   "Enjoying the fresh wind outside.",
-   "Soft fur blowing in the breeze."
+   "Soaking up the warm morning sun.",
+   "Every step is full of pure joy."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2015/08/08/104-135735889_large.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2025/05/20/280224_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 15
+  "dur": 18
  }
 }
