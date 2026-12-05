@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-04T21:56:47Z",
+ "updated": "2026-12-05T14:07:05Z",
  "categories": [
   {
    "series": "books",
@@ -82,17 +82,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-04",
-   "date_label": "Fri, Dec 4, 2026",
-   "title": "Nasdaq 100 futures down 1.90%. Wake me later.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-04",
    "date_label": "Fri, Dec 4, 2026",
@@ -100,6 +89,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-04",
+   "date_label": "Fri, Dec 4, 2026",
+   "title": "Nasdaq 100 futures down 1.90%. Wake me later.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
    ]
   },
   {
@@ -171,17 +171,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -189,6 +178,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
    ]
   },
   {
