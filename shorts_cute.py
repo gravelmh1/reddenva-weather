@@ -115,31 +115,34 @@ def scenes(d):
 # ------------------------------------------------------------------ 말풍선 자막
 class Bubble:
     def __init__(self, words):
-        self.groups, g = [], []
-        for w in words:
+        self.groups, g, m = [], [], []
+        for w in words:  # "6.4 percent"처럼 숫자와 단위는 한 덩어리로
+            if m and re.match(r"(?i)percent|degrees", w[2]): m[-1] = (m[-1][0], w[1], m[-1][2] + " " + w[2])
+            else: m.append(w)
+        for w in m:
             g.append(w); n = len(" ".join(x[2] for x in g))
-            if (re.search(r"[,.!?:]$", w[2]) and n > 8) or n > 26: self.groups.append(g); g = []
+            if (re.search(r"[,.!?:]$", w[2]) and n > 8) or n > 22: self.groups.append(g); g = []
         if g: self.groups.append(g)
         self.cache = {}
 
     def sprite(self, gi):
         if gi in self.cache: return self.cache[gi]
-        text = " ".join(x[2] for x in self.groups[gi]); f = F("ExtraBold", 60); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+        text = " ".join(x[2] for x in self.groups[gi]); f = F("ExtraBold", 54); d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
         lines, cur = [], ""
         for w in text.split():
             tr = (cur + " " + w).strip()
-            if d0.textlength(tr, font=f) > 600 and cur: lines.append(cur); cur = w
+            if d0.textlength(tr, font=f) > 470 and cur: lines.append(cur); cur = w
             else: cur = tr
         lines.append(cur)
-        lh = 76; tw = max(d0.textlength(l, font=f) for l in lines); bw, bh = max(360, int(tw) + 90), lh * len(lines) + 56
-        im = Image.new("RGBA", (bw + 60, bh + 90), (0, 0, 0, 0))
+        lh = 68; tw = max(d0.textlength(l, font=f) for l in lines); bw, bh = max(300, int(tw) + 80), lh * len(lines) + 50
+        im = Image.new("RGBA", (bw + 90, bh + 50), (0, 0, 0, 0))
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
         def shape(dr, fill, oy=0):
-            dr.rounded_rectangle([30, 20 + oy, 30 + bw, 20 + bh + oy], 44, fill=fill)
-            dr.polygon([(70, 10 + bh + oy), (150, 10 + bh + oy), (52, 20 + bh + 58 + oy)], fill=fill)   # 꼬리 → 왼쪽 아래 레드덴바
+            dr.rounded_rectangle([60, 20 + oy, 60 + bw, 20 + bh + oy], 40, fill=fill)
+            dr.polygon([(70, 20 + bh - 80 + oy), (70, 20 + bh - 24 + oy), (4, 20 + bh + 6 + oy)], fill=fill)   # 꼬리 → 왼쪽 레드덴바
         shape(ds, (0, 0, 0, 110), 8); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
         d = ImageDraw.Draw(im); shape(d, (255, 255, 255, 255))
-        for i, l in enumerate(lines): d.text((30 + bw / 2, 20 + 28 + lh * i + lh / 2), l, font=f, fill=NAVY, anchor="mm")
+        for i, l in enumerate(lines): d.text((60 + bw / 2, 20 + 25 + lh * i + lh / 2), l, font=f, fill=NAVY, anchor="mm")
         self.cache[gi] = im; return im
 
     def draw(self, cv, t, x, bottom):
@@ -273,7 +276,7 @@ class Painter:
         if sc["id"] != "title":
             if sc["id"] != "outro": self.header(cv)
             self.host(cv, sc, ts)
-            sc["bub"].draw(cv, ts - sc["v0"], 250, 1225)
+            sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
         return cv
 
 
