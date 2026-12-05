@@ -320,7 +320,7 @@ def pixabay(queries, need, used, tmp, idx):
     for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
-        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "snow", "village", "korea", "seoul", "palace", "autumn", "park", "forest"}
+        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "village", "palace", "forest"}
         kw = set(qu.lower().split())
         def ok(h):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}; words = set(" ".join(tags).split())

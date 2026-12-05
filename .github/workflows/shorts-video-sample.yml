@@ -1,37 +1,38 @@
 name: shorts-video-sample
-# 영상형 쇼츠 시안 (게시 안 함): 미국 마감 브리프를 실사 배경 + 음성 + 방송 그래픽으로. 목소리 3가지 비교본 → samples 브랜치 shorts-video/
+# 새 컨셉 릴스(레드덴바 진행 영상) 시험 — 게시 안 함. 저장된 최근 브리프 데이터로 4종 → samples 브랜치 shorts-video/
 on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-j0utzm]
-    paths: [shorts_video.py, shorts_cute.py, .github/workflows/shorts-video-sample.yml]
+    paths: [shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
 permissions:
   contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm espeak-ng >/dev/null
-      - run: |
-          pip install -q pillow requests edge-tts mido soundfile
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro>=0.9"
-          mkdir -p /tmp/fonts && curl -sL -o /tmp/fonts/Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
-      - name: 귀여운 버전 (레드덴바 진행, Ana 목소리)
-        env:
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
-          J=$(ls -t out/close-us-2026-*.json | head -1); C=${J%.json}.jpg; echo "데이터: $J"
           mkdir -p sv
-          python shorts_cute.py --json $J --card $C --cache /tmp/bgcache --voice edge:en-US-AnaNeural --out sv/cute-close-us.mp4
+          for k in close-kr morning-kr close-us morning-us; do
+            J=$(ls -t out/$k-2026-*.json | head -1); kind=${k%-*}
+            /usr/bin/time -f "%e초" python shorts_cute.py --kind $kind --json $J --card ${J%.json}.jpg --out sv/cute-$k.mp4 || echo "실패 $k"
+          done
           ls -la sv
       - name: samples 브랜치에 저장
         run: |
           mkdir /tmp/s && cp -r sv /tmp/s/
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           git fetch -q origin samples; git checkout -q -f -B samples origin/samples
-          rm -rf shorts-video && cp -r /tmp/s/sv shorts-video && git add shorts-video && git commit -qm "shorts video samples" && git push -q origin samples
+          rm -rf shorts-video && cp -r /tmp/s/sv shorts-video && git add shorts-video && git commit -qm "cute reels samples" && git push -q origin samples
