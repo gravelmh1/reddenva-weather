@@ -34,7 +34,7 @@ def _ttf(name, size):
 
 
 def LG(size): return _ttf("LuckiestGuy.ttf", size)
-def JUA(size): return _ttf("Jua.ttf", size)
+def JUA(size): return _ttf("GowunDodum.ttf", size)  # 형 12/5: 한글은 고운돋움 (OFL)
 
 
 def ko_clean(text):
