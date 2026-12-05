@@ -40,7 +40,7 @@ def JUA(size): return _ttf("Jua.ttf", size)
 def ko_clean(text):
     """주아체에 없는 글자(·, ° 등) 바꾸기."""
     if not HANGUL.search(text): return text
-    for a, b in (("美 ", "미국 "), ("美", "미국 "), (" – ", " ~ "), ("–", "~"), ("—", "~"), ("·", ", "), ("°", "도"), ("…", "...")): text = text.replace(a, b)
+    for a, b in (("美 ", "미국 "), ("美", "미국 "), (" – ", " ~ "), ("–", "~"), ("—", "~"), (" · ", "   "), ("·", ", "), ("°", "도"), ("…", "...")): text = text.replace(a, b)
     return text
 
 
