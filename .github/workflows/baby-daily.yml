@@ -94,10 +94,22 @@ jobs:
           python feed.py $REGION || true   # 블로그 목록에도 올림
           git add out
           git diff --cached --quiet || (git commit -q -m "$REGION baby post.json" && git pull --rebase -q && git push -q)
+      - name: (새 컨셉 릴스) 한국 목소리 모델 캐시
+        if: steps.go.outputs.run == 'true' && env.DRY != '1' && env.REGION == 'kr'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 실패하면 기존 릴스
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh $REGION
       - name: 릴스 영상 만들기 (실패하면 카드 이미지로 게시)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
           CHROME_PATH: /usr/bin/google-chrome

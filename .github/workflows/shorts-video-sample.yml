@@ -1,0 +1,45 @@
+name: shorts-video-sample
+# 새 컨셉 릴스(레드덴바 진행 영상) 시험 — 게시 안 함. 저장된 최근 브리프 데이터로 4종 → samples 브랜치 shorts-video/
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-j0utzm]
+    paths: [shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
+concurrency:
+  group: shorts-video-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          mkdir -p sv reel_in
+          git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
+          for k in ${KINDS:-baby-kr facts-kr netflix-kr books-kr trip-kr news-kr dart-kr weather-kr baby-us netflix-us books-us trip-us news-us weather-us}; do
+            kind=${k%-*}; r=${k##*-}
+            /usr/bin/time -f "%e초" python -c "import reel_data, shorts_cute; shorts_cute.make('$kind', '$r', reel_data.load('$kind', '$r'), 'sv/cute-$k.mp4')" || echo "실패 $k"
+          done
+          ls -la sv
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p shorts-video && cp /tmp/s/sv/* shorts-video/ && git add shorts-video && git commit -qm "cute reels samples" && git push -q origin samples && break
+            sleep 8
+          done

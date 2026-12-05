@@ -10,7 +10,7 @@
   python reel.py --region kr --kind news --local out.mp4   → 업로드 없이 로컬 확인용
   python reel.py --region kr --preview   → 테스트 실행(dry-run)에서 만든 카드 전부 영상으로
 """
-import argparse, datetime as dt, json, os, re, sys, time
+import argparse, datetime as dt, json, os, re, subprocess, sys, time
 import requests
 import bgm, reel_data
 
@@ -447,6 +447,24 @@ def upload(paths):
     return urls
 
 
+CUTE_KINDS = {"morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "weather"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
+
+
+def cute(kind, region, stem, limit=660):
+    """레드덴바 진행 영상(shorts_cute.py)을 별도 프로세스로 만든다. 실패·시간 초과(11분)면 False → 기존 릴스."""
+    if kind not in CUTE_KINDS or os.environ.get("CUTE_REELS", "1") != "1": return False
+    if not reel_data.load(kind, region): return False
+    code = (f"import json, reel_data, shorts_cute; d = reel_data.load({kind!r}, {region!r}); "
+            f"shorts_cute.make({kind!r}, {region!r}, d, {stem + '.mp4'!r}, {stem + '.jpg'!r})")
+    try:
+        r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, timeout=limit)
+        ok = r.returncode == 0 and os.path.exists(stem + ".mp4") and os.path.getsize(stem + ".mp4") > 100000
+    except subprocess.TimeoutExpired:
+        ok = False; print("::warning::새 컨셉 릴스 시간 초과 → 기존 릴스")
+    if not ok: print("::warning::새 컨셉 릴스 실패 → 기존 릴스로 만듦")
+    return ok
+
+
 def enabled(region):
     try: return bool(json.load(open(os.path.join(ROOT, "reels.json"))).get(region))
     except Exception: return False
@@ -483,11 +501,13 @@ def main():
         if requests.head(base + ".mp4", allow_redirects=True, timeout=30).ok:
             json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": base + ".mp4", "cover_url": base + ".jpg"},
                       open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8")); print("오늘 만든 영상 다시 사용:", base + ".mp4"); return
-    data = build(kind, a.region)
     stem = f"reel_out/{kind}-{a.region}-{meta['date']}"
-    t = time.time(); dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
-    print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
-    bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}")  # 배경음악 (실패하면 무음 그대로)
+    t = time.time()
+    if not cute(kind, a.region, stem):  # 새 컨셉(레드덴바 진행 영상)이 안 되면 기존 릴스로
+        data = build(kind, a.region)
+        dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
+        print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
+        bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}")  # 배경음악 (실패하면 무음 그대로). 새 컨셉은 목소리+음악이 이미 들어 있음
     vu, cu = upload([stem + ".mp4", stem + ".jpg"])
     # post.json은 건드리지 않고 저장소에 안 올라가는 파일에 적는다(뒤 단계의 git pull --rebase를 막지 않게)
     json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": vu, "cover_url": cu},

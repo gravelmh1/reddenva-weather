@@ -106,12 +106,18 @@ jobs:
           python feed.py us || true
           git add out
           git diff --cached --quiet || (git commit -q -m "us post.json" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모든 시리즈). 실패하면 기존 릴스
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh us
       - name: (릴스) 영상 만들기 (reels.json에서 켠 지역만. 실패하면 그냥 카드 이미지로 게시)
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           if python reel.py --region us --enabled; then
             pip install -q playwright imageio-ffmpeg
