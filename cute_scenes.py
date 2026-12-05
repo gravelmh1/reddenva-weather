@@ -91,21 +91,27 @@ def news_scene(d, ko):
 
 
 def chips_scene(d, ko):
+    """반도체 현물가(D램) 차트 + GPU 임대료 차트 — 형: 원래 카드처럼 꼭 차트로."""
     ch = d.get("chips") or sec(d, "chips")
-    if not ch or not (ch.get("dram") or ch.get("gpu")): return None
+    if not ch or not (ch.get("dram") or ch.get("gpu")): return []
     dram = (ch.get("dram") or [None])[0]; gpu = (ch.get("gpu") or [])[:3]
     h100 = next((g for g in gpu if g["name"] == "H100"), gpu[0] if gpu else None)
     w1 = dram.get("w1") if dram and dram.get("w1") is not None else (dram or {}).get("pct", 0)
+    out = []
     if ko:
-        s1 = f"D램 현물가는 1주일 새 {p1(w1)}% {ko_verb(w1)}." if dram else ""
-        s2 = f" GPU 빌리는 값은 H100 한 시간에 ${h100['last']:.2f}예요." if h100 else ""
-        return dict(type="chips", data=(dram, gpu), pose="a03", q=["microchip", "circuit board"], label="반도체 현물가", dram_label="DDR5 16Gb D램 현물",
-                    week="1주 변동", per_hour="${:.2f}/시간", say=(s1 + s2).strip())
+        if dram: out.append(dict(type="dram", data=dram, pose="a03", q=["microchip", "circuit board"], label="DDR5 16Gb D램 현물가", week="1주 변동",
+                                 span="최근 흐름 · DRAMeXchange", say=f"D램 현물가는 1주일 새 {p1(w1)}% {ko_verb(w1)}. 지금 {dram['last']:.2f}달러예요."))
+        if gpu: out.append(dict(type="gpu", data=gpu, pose="a14", q=["server room", "data center"], label="GPU 임대료 (시작=100)", per_hour="${:.2f}/시간",
+                                span="최근 흐름 · SemiAnalysis GPU Index",
+                                say=f"GPU 빌리는 값은 H100 한 시간에 {h100['last']:.2f}달러, {p1(h100['pct'])}% {ko_verb(h100['pct'])}." if h100 else "GPU 임대료 흐름이에요."))
+        return out
     verb = "ticked up" if w1 > 0.05 else "slipped" if w1 < -0.05 else "held steady"
-    s1 = f"Memory chip prices {verb} {p1(w1)} percent this week." if dram else ""
-    s2 = f" Renting an H100 GPU costs {h100['last']:.2f} dollars an hour." if h100 else ""
-    return dict(type="chips", data=(dram, gpu), pose="a03", q=["microchip", "circuit board"], label="CHIP PRICES", dram_label="DDR5 16Gb spot",
-                week="1-week change", per_hour="${:.2f}/hr", say=(s1 + s2).strip())
+    if dram: out.append(dict(type="dram", data=dram, pose="a03", q=["microchip", "circuit board"], label="DDR5 16Gb SPOT", week="1-week change",
+                             span="Recent trend · DRAMeXchange", say=f"Memory chip prices {verb} {p1(w1)} percent this week, now {dram['last']:.2f} dollars."))
+    if gpu: out.append(dict(type="gpu", data=gpu, pose="a14", q=["server room", "data center"], label="GPU RENT (START = 100)", per_hour="${:.2f}/hr",
+                            span="Recent trend · SemiAnalysis GPU Index",
+                            say=f"Renting an H100 costs {h100['last']:.2f} dollars an hour." if h100 else "Here's GPU rent."))
+    return out
 
 
 # ------------------------------------------------------------------ 미국
@@ -131,8 +137,8 @@ def us_close(d):
              else f"The steadiest spot was {EN_SECTOR.get(b['name'], b['name'])}, only {p1(b['pct'])} percent lower.")
         S.append(dict(type="rows", label="SECTORS TODAY", data=[(SECTOR_SHOW.get(x["name"], x["name"]), f"{x['pct']:+.2f}%", x["pct"]) for x in pick],
                       say=s[0].upper() + s[1:], pose="a16", q=SECTOR_Q.get(b["name"], []) + ["skyscrapers"]))
-    S += [news_scene(d, False), wx_scene(d.get("wx"), False, "내일", "Tomorrow"),
-          dict(type="outro", say="That's a wrap! Follow for more, and see you at the next bell!", min=4.5)]
+    S += [*topic_scenes(d, False), wx_scene(d.get("wx"), False, "내일", "Tomorrow"),
+          dict(type="outro", say="That's a wrap! Have a relaxing evening.", min=4.5)]
     return meta, S
 
 
@@ -143,7 +149,7 @@ def us_morning(d):
                 sub="U.S. FUTURES  ·  " + day.strftime("%a, %b ").upper() + str(day.day), key=("S&P FUT", es["pct"]) if es else None,
                 pose=d.get("pose", "a05"), follow="Follow @reddenva.us")
     S = [dict(type="title", say=f"Good morning, it's Red Denva! Here's your {wd} morning brief.", pose="a05", q=["new york sunrise", "manhattan skyline"], min=3.0),
-         chips_scene(d, False)]
+         *chips_scene(d, False)]
     if es and nq:
         a = (es["pct"] + nq["pct"]) / 2
         s, pose = ((f"Futures are up! S&P {p1(es['pct'])} percent, Nasdaq {p1(nq['pct'])} percent. Coffee tastes better already.", "a16") if a > .05
@@ -157,7 +163,7 @@ def us_morning(d):
              else "Chip stocks took a breather yesterday. Even chips need rest!")
         S.append(dict(type="rows", label="CHIP STOCKS", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]], say=s, pose="a14", q=["circuit board", "technology"]))
     S += [news_scene(d, False), wx_scene(d.get("wx"), False, "오늘", "Today"),
-          dict(type="outro", say="Have a great day! Follow, and I'll see you at the close.", min=4.5)]
+          dict(type="outro", say="Have a great day!", min=4.5)]
     return meta, S
 
 
@@ -181,16 +187,29 @@ def kr_close(d):
         s = f"삼성전자는 {p1(sam['pct'])}% {ko_verb(sam['pct'], '오르고', '내리고', '그대로고')}, 하이닉스는 {p1(hy['pct'])}% {ko_verb(hy['pct'])}.{tail}"
         S.append(dict(type="pair", data=[("삼성전자", sam), ("SK하이닉스", hy)], say=s, pose="a04" if a >= 3 else "a12" if a > 0 else "a22" if a <= -3 else "a05",
                       q=["microchip", "circuit board"]))
-    fut, prog, basis = f.get("K200 선물 외국인(억원)"), f.get("프로그램 순매수(억원)"), f.get("K200 베이시스")
-    rows = [(n, f"{v:+,.0f}억", v) for n, v in (("선물 외국인", fut), ("프로그램 순매수", prog)) if isinstance(v, (int, float))]
+    # 오늘의 수급 (형 12/5): 외국인 선물 · 외국인 현물 · 프로그램 차익 / 비차익
+    fl = d.get("flows") or {}; prg = next((r[1] for r in items(d, "flows") or [] if isinstance(r, list) and r and r[0] == "프로그램 매매"), None)
+    if prg is None: prg = next((r[1] for r in (sec(d, "flows") or {}).get("rows", []) if r and r[0] == "프로그램 매매"), None)
+    fut = (fl.get("fut") or {}).get("frn", f.get("K200 선물 외국인(억원)")); spot = (fl.get("spot") or {}).get("frn")
+    arb, non = (prg or {}).get("arb"), (prg or {}).get("non")
+    rows = [(n, f"{v:+,.0f}억", v) for n, v in (("외국인 선물", fut), ("외국인 현물", spot), ("프로그램 차익", arb), ("프로그램 비차익", non)) if isinstance(v, (int, float))]
+    if not (isinstance(arb, (int, float)) or isinstance(non, (int, float))) and isinstance(f.get("프로그램 순매수(억원)"), (int, float)):
+        rows.append(("프로그램 전체", f"{f['프로그램 순매수(억원)']:+,.0f}억", f["프로그램 순매수(억원)"]))
     if rows:
-        if isinstance(fut, (int, float)):
-            s = f"선물 외국인은 {abs(fut):,.0f}억 {'순매수! 든든해요.' if fut > 0 else '순매도. 잠깐 숨 고르기예요.' if fut < 0 else '거의 그대로예요.'}"
-        else: s = f"프로그램은 {abs(prog):,.0f}억 {'순매수예요!' if prog > 0 else '순매도예요.'}"
-        if isinstance(basis, (int, float)): rows.append(("K200 베이시스", f"{basis:+.2f}", basis))
-        S.append(dict(type="rows", label="오늘의 수급", data=rows, say=s, pose="a03", q=["skyscrapers", "office building"]))
-    S += [news_scene(d, True), wx_scene(d.get("wx"), True, "내일", "Tomorrow"),
-          dict(type="outro", say="오늘도 수고했어요! 팔로우하고 내일 또 만나요!", min=4.5)]
+        sb = lambda v: f"{abs(v):,.0f}억 {'순매수' if v > 0 else '순매도' if v < 0 else '보합'}"
+        parts = []
+        if isinstance(fut, (int, float)) or isinstance(spot, (int, float)):
+            parts.append("외국인은 " + ", ".join(x for x in ((f"선물 {sb(fut)}" if isinstance(fut, (int, float)) else ""), (f"현물 {sb(spot)}" if isinstance(spot, (int, float)) else "")) if x) + ".")
+        if isinstance(arb, (int, float)) or isinstance(non, (int, float)):
+            parts.append("프로그램은 " + ", ".join(x for x in ((f"차익 {sb(arb)}" if isinstance(arb, (int, float)) else ""), (f"비차익 {sb(non)}" if isinstance(non, (int, float)) else "")) if x) + ".")
+        S.append(dict(type="rows", label="오늘의 수급 (억원)", data=rows, say=" ".join(parts) or "오늘의 수급이에요.", pose="a03", q=["skyscrapers", "office building"]))
+    ktb = find((sec(d, "charts") or {}).get("stack") or [], "국고채 10년")
+    if ktb and ktb.get("spark"):
+        b = ktb.get("bp", 0) or 0
+        S.append(dict(type="big", data=ktb, label="국고채 10년", say=f"국고채 10년 금리는 {ktb['last']:.3f}%, {abs(b):.0f}bp {ko_verb(b)}.", pose="a14", q=["bank building", "office building"]))
+    S += topic_scenes(d, True)
+    S += [wx_scene(d.get("wx"), True, "내일", "Tomorrow"),
+          dict(type="outro", say="오늘도 수고 많았어요! 편안한 저녁 보내세요.", min=4.5)]
     return meta, S
 
 
@@ -202,7 +221,7 @@ def kr_morning(d):
     meta = dict(ko=True, day=day, kind="morning", series="모닝 브리프", handle="@reddenva.kr", title=("모닝", "브리프"),
                 sub=f"간밤 미국  {day.month}월 {day.day}일 {KO_WD[day.weekday()]}요일", key=key, pose=d.get("pose", "a05"), follow="팔로우 @reddenva.kr")
     S = [dict(type="title", say="좋은 아침이에요, 레드덴바예요! 간밤 소식 알려드릴게요!", pose="a05", q=["seoul sunrise", "seoul skyline"], min=3.0),
-         chips_scene(d, True)]
+         *chips_scene(d, True)]
     if ngt:
         p = ngt["pct"]
         s = (f"코스피200 야간선물은 {p1(p)}% 올랐어요. 오늘 출발 기대돼요!" if p > .05 else f"야간선물은 {p1(p)}% 내렸어요. 오늘은 천천히 가요!" if p < -.05
@@ -218,59 +237,81 @@ def kr_morning(d):
         s = f"반도체 중엔 {josa(best['name'], '이', '가')} {p1(best['pct'])}% 올라서 제일 신났어요!" if best["pct"] > 0 else "반도체는 다 같이 쉬어 갔어요. 낮잠 타임!"
         S.append(dict(type="rows", label="반도체 종목", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]], say=s, pose="a14", q=["circuit board", "technology"]))
     S += [news_scene(d, True), wx_scene(d.get("wx"), True, "오늘", "Today"),
-          dict(type="outro", say="오늘 하루도 화이팅! 팔로우하고 마감 때 또 만나요!", min=4.5)]
+          dict(type="outro", say="오늘 하루도 즐겁게 보내세요!", min=4.5)]
     return meta, S
 
 
 # ------------------------------------------------------------------ 주말 (토: 이번 주 정리 / 일: 다음 주 일정)
+def _say_q(q, ko):
+    """지표 한 줄: 금리는 bp, 나머지는 %."""
+    nm = q["name"]
+    if q.get("kind") == "bp" and q.get("bp") is not None:
+        b = q["bp"]
+        if ko: return f"{josa(nm, '은', '는')} {abs(b):.0f}bp {ko_verb(b, '올랐고', '내렸고', '그대로였고')}"
+        return f"the {nm} yield {'rose' if b > 0 else 'fell' if b < 0 else 'held'} {abs(b):.0f} basis points"
+    p = q["pct"]
+    if ko: return f"{josa(nm, '은', '는')} {p1(p)}% {ko_verb(p, '올랐고', '내렸고', '그대로였고')}"
+    return f"{nm} {'gained' if p > .05 else 'slipped' if p < -.05 else 'held'} {p1(p)} percent"
+
+
+def pair_scenes(pool, pairs, ko, q_bg):
+    """지표 두 개씩 차트로 (형: 지표는 다 차트 넣어 흐름 알게)."""
+    out = []
+    for k, (a, b) in enumerate(pairs):
+        qa, qb = find(pool, a), find(pool, b); qs = [x for x in (qa, qb) if x and x.get("spark")]
+        if not qs: continue
+        if len(qs) == 1: qs = qs * 1
+        txt = ", ".join(_say_q(x, ko) for x in qs)
+        txt = (txt[:-1] + "어요." if txt.endswith("고") else txt + ".") if ko else txt[0].upper() + txt[1:] + "."
+        if len(qs) == 1:
+            out.append(dict(type="big", data=qs[0], label=qs[0]["name"], say=txt, pose="a03", q=q_bg[k % len(q_bg)]))
+        else:
+            out.append(dict(type="pair", data=[(x["name"], x) for x in qs], say=txt, pose=("a03", "a14", "a12", "a05")[k % 4], q=q_bg[k % len(q_bg)]))
+    return out
+
+
+def topic_scenes(d, ko, n=3):
+    """핵심 뉴스: 꼭지마다 제목 + 내용 (형: 사이드카 같은 건 빼고 핵심 3개 이상)."""
+    import re
+    ns = [x for x in (d.get("news") or []) if x.get("head") and not re.search(r"사이드카|서킷브레이커|sidecar|circuit breaker", x["head"] + x.get("line", ""), re.I)][:n]
+    out = []
+    for k, x in enumerate(ns):
+        body = x.get("desc") or x.get("line") or ""
+        lab = (f"핵심 뉴스 {k + 1}/{len(ns)}" if ko else f"TOP STORY {k + 1}/{len(ns)}")
+        say = (x["head"].rstrip(".") + ". " + body) if ko else (x["head"].rstrip(".") + ". " + body)
+        out.append(dict(type="topic", label=lab, head=x["head"], body=body, src=x.get("src"), say=say.strip(), pose="a08",
+                        q=(["newspaper", "city street people"] if ko else ["new york street", "newspaper"])))
+    return out
+
+
 def wrap(d, ko):
-    day = day_of(d); mini = items(d, "mini"); rows = items(d, "rows")
-    hero = find(mini, "코스피") if ko else find(mini, "S&P 500")
+    """주간 정리 (형 12/5): 성적표 X → '이번 주 주요 지표', 반도체 현물가·GPU는 차트, 지표도 다 차트, 끝은 즐거운 주말."""
+    day = day_of(d); pool = items(d, "mini") + items(d, "rows")
     meta = dict(ko=ko, day=day, kind="wrap", series="주간 정리" if ko else "WEEKLY RECAP", handle="@reddenva.kr" if ko else "@reddenva.us",
-                title=("주간", "정리") if ko else ("WEEKLY", "RECAP"), sub=(d.get("sub") or "").replace("·", " "),
-                key=((hero["name"] if ko else "S&P 500"), hero["pct"]) if hero else None, pose=d.get("pose", "a05"),
-                follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us")
+                title=("주간", "정리") if ko else ("WEEKLY", "RECAP"), sub=(d.get("sub") or "").replace("·", " "), key=None, pose=d.get("pose", "a05"),
+                follow="@reddenva.kr" if ko else "@reddenva.us")
+    hero = find(pool, "코스피") if ko else find(pool, "Nasdaq", "나스닥")
+    if hero: meta["key"] = (hero["name"].upper() if not ko else hero["name"], hero["pct"])
     if ko:
-        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 이번 주 성적표 나왔어요!", pose="a05", q=["seoul skyline", "seoul city"], min=2.6)]
+        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 이번 주 주요 지표 정리해 볼게요.", pose="a05", q=["seoul skyline", "seoul city"], min=2.6)]
+        S += chips_scene(d, True)
         if hero:
-            p = hero["pct"]
-            s = (f"이번 주 코스피는 {p1(p)}% 올랐어요. 한 주 동안 수고 많았어요!" if p > .05 else f"이번 주 코스피는 {p1(p)}% 쉬어 갔어요. 다음 주엔 힘내요!" if p < -.05
-                 else "이번 주 코스피는 제자리였어요. 평화로운 한 주!")
-            S.append(dict(type="big", data=hero, label="코스피 이번 주", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["seoul night", "seoul skyline"]))
-        others = [q for q in mini if q is not hero][:5]
-        if others:
-            best = max(others, key=lambda q: q["pct"])
-            S.append(dict(type="rows", label="이번 주 성적표", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in others],
-                          say=f"이번 주 1등은 {josa(best['name'], '이에요', '예요')}! {p1(best['pct'])}% {ko_verb(best['pct'])}." if best["pct"] > 0 else "이번 주는 다 같이 쉬어 갔어요.",
-                          pose="a16", q=["skyscrapers", "city skyline"]))
-        S.append(chips_scene(d, True))
-        if rows:
-            S.append(dict(type="rows", label="미국·원자재", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]],
-                          say=f"미국은 나스닥이 {p1(find(rows, '나스닥')['pct'])}% {ko_verb(find(rows, '나스닥')['pct'])}." if find(rows, "나스닥") else "미국 성적도 볼까요?",
-                          pose="a14", q=["manhattan skyline", "new york night"]))
-        S += [news_scene(d, True), wx_scene(d.get("wx"), True, "오늘", "Today"),
-              dict(type="outro", say="주말 푹 쉬세요! 내일은 다음 주 일정으로 만나요!", min=4.5)]
+            S.append(dict(type="big", data=hero, label="코스피 이번 주", say=_say_q(hero, True)[:-1] + "어요.", pose="a04" if hero["pct"] >= 2 else "a12" if hero["pct"] > 0 else "a05",
+                          q=["seoul night", "seoul skyline"]))
+        S += pair_scenes(pool, [("코스닥", "나스닥"), ("삼성전자", "SK하이닉스"), ("美 국채 10년", "원/달러"), ("WTI 유가", "금")], True,
+                         [["seoul city"], ["microchip"], ["bank building", "office building"], ["oil refinery", "gold"]])
+        S += topic_scenes(d, True)
+        S += [wx_scene(d.get("wx"), True, "오늘", "Today"), dict(type="outro", say="이번 주도 수고 많았어요. 즐거운 주말 되세요!", min=4.0)]
         return meta, S
-    S = [dict(type="title", say="Hi, it's Red Denva! Your weekly report card is here!", pose="a05", q=["manhattan skyline", "new york skyline"], min=2.6)]
+    S = [dict(type="title", say="Hi, it's Red Denva! Here are this week's key numbers.", pose="a05", q=["manhattan skyline", "new york skyline"], min=2.6)]
+    S += chips_scene(d, False)
     if hero:
-        p = hero["pct"]
-        s = (f"The S&P 500 gained {p1(p)} percent this week. Great job, everyone!" if p > .05 else f"The S&P 500 eased {p1(p)} percent this week. Fresh start next week!" if p < -.05
-             else "The S&P 500 finished the week flat. Nice and calm.")
-        S.append(dict(type="big", data=hero, label="S&P 500 · WEEK", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["manhattan night", "new york night"]))
-    others = [q for q in mini if q is not hero][:5]
-    if others:
-        best = max(others, key=lambda q: q["pct"])
-        S.append(dict(type="rows", label="THIS WEEK", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in others],
-                      say=f"Star of the week: {best['name']}, up {p1(best['pct'])} percent!" if best["pct"] > 0 else "Everything took a breather this week.",
-                      pose="a16", q=["skyscrapers", "city skyline"]))
-    S.append(chips_scene(d, False))
-    if rows:
-        best = max(rows, key=lambda q: q["pct"])
-        S.append(dict(type="rows", label="CHIP STOCKS · WEEK", data=[(q["name"], f"{q['pct']:+.2f}%", q["pct"]) for q in rows[:5]],
-                      say=f"Among chip stocks, {best['name']} led the week, up {p1(best['pct'])} percent." if best["pct"] > 0 else "Chip stocks rested this week.",
-                      pose="a14", q=["circuit board", "technology"]))
-    S += [news_scene(d, False), wx_scene(d.get("wx"), False, "오늘", "Today"),
-          dict(type="outro", say="Enjoy your weekend! Tomorrow, I'll show you the week ahead.", min=4.5)]
+        S.append(dict(type="big", data=hero, label="NASDAQ · WEEK", say=_say_q(hero, False)[0].upper() + _say_q(hero, False)[1:] + " this week.",
+                      pose="a04" if hero["pct"] >= 2 else "a12" if hero["pct"] > 0 else "a05", q=["manhattan night", "new york night"]))
+    S += pair_scenes(pool, [("S&P 500", "Dow"), ("Chips (SOX)", "10-yr Treasury"), ("WTI crude", "Gold")], False,
+                     [["manhattan skyline"], ["microchip"], ["oil refinery", "gold"]])
+    S += topic_scenes(d, False)
+    S += [wx_scene(d.get("wx"), False, "오늘", "Today"), dict(type="outro", say="Have a great weekend!", min=4.0)]
     return meta, S
 
 
@@ -286,19 +327,19 @@ def ahead(d, ko):
     star = max(evs, key=lambda x: x[0]) if evs else None
     meta = dict(ko=ko, day=day, kind="ahead", series="다음 주 일정" if ko else "WEEK AHEAD", handle="@reddenva.kr" if ko else "@reddenva.us",
                 title=("다음 주", "일정") if ko else ("WEEK", "AHEAD"), sub=(d.get("sub") or "").replace("·", " "), key=None, pose=d.get("pose", "a05"),
-                follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us")
+                follow="@reddenva.kr" if ko else "@reddenva.us")
     if ko:
         S = [dict(type="title", say="안녕하세요, 레드덴바예요! 다음 주 달력 미리 볼까요?", pose="a05", q=["coffee desk", "seoul skyline"], min=2.6)]
         if top:
             S.append(dict(type="agenda", label="꼭 볼 일정", data=[(w, n) for _, _, w, n in top],
                           say=f"다음 주 제일 큰 일정은 {KO_WD[star[1].weekday()]}요일 {josa(star[3], '이에요', '예요')}!", pose="a08", q=["laptop desk", "office building"]))
-        S.append(dict(type="outro", say="다음 주도 같이 힘내요! 팔로우하고 월요일에 만나요!", min=4.5))
+        S.append(dict(type="outro", say="즐거운 주말 되세요!", min=4.5))
         return meta, S
     S = [dict(type="title", say="Hi, it's Red Denva! Let's peek at next week's calendar.", pose="a05", q=["coffee desk", "manhattan skyline"], min=2.6)]
     if top:
         S.append(dict(type="agenda", label="DON'T MISS", data=[(w, n) for _, _, w, n in top],
                       say=f"The big one: {star[3]} on {star[1].strftime('%A')}. Mark your calendar!", pose="a08", q=["laptop desk", "office building"]))
-    S.append(dict(type="outro", say="Have a great week! Follow, and see you Monday.", min=4.5))
+    S.append(dict(type="outro", say="Have a great weekend!", min=4.5))
     return meta, S
 
 
@@ -335,7 +376,7 @@ def animal(d, ko, kind):
                   say=(f"오늘의 동물은 {josa(name, '이에요', '예요')}! " if fact else f"오늘의 주인공은 {josa(name, '이에요', '예요')}! ") + _end(l1, True), **bg)]
         if l2: S.append(dict(type="bare", say=_end(l2, True), pose="a19" if fact else "a12", **bg))
         if aside: S.append(dict(type="bare", say=f"레드덴바 한마디: {aside}!" if fact else f"{aside}! 오늘 귀여움 충전 완료!", pose="a11", **bg))
-        S.append(dict(type="outro", say="토요일마다 동물 상식으로 만나요!" if fact else "내일 아침 10시에 또 만나요! 팔로우!", min=3.4, **bg))
+        S.append(dict(type="outro", say="오늘도 하나 알고 가요!" if fact else "오늘 하루도 귀엽게 보내세요!", min=3.4, **bg))
         return meta, S
     meta = _m(False, kind, day, "ANIMAL FACT" if fact else "BABY ANIMAL", ("ANIMAL", "FACT") if fact else ("BABY", "ANIMAL"), name.upper(), pose="a11", mood="cute")
     S = [dict(type="title", say="Hi, it's Red Denva! " + ("Fun animal fact time!" if fact else "Your baby animal is here!"), min=2.4, **bg),
@@ -343,7 +384,7 @@ def animal(d, ko, kind):
               say=(f"Meet the {name.lower()}! " if fact else f"Today's star: a baby {name.lower()}! " if not name.lower().startswith(("baby", "puppy", "kitten", "piglet", "duckling", "cub")) else f"Today's star: a {name.lower()}! ") + _end(l1, False), **bg)]
     if l2: S.append(dict(type="bare", say=_end(l2, False), pose="a19" if fact else "a12", **bg))
     if aside: S.append(dict(type="bare", say=f"Red Denva says: {_end(aside, False).rstrip('.')}!" if fact else f"{aside.rstrip('.!')}! Cuteness fully charged.", pose="a11", **bg))
-    S.append(dict(type="outro", say="More animal facts every Saturday!" if fact else "New baby animal every day at 10. Follow!", min=3.4, **bg))
+    S.append(dict(type="outro", say="Now you know!" if fact else "Have a cute day!", min=3.4, **bg))
     return meta, S
 
 
@@ -360,7 +401,7 @@ def netflix(d, ko):
                   say=f"지난주 한국 넷플릭스 1위는 {josa(t, '이에요', '예요')}! " + _end(line, True), pose="a17", q=["popcorn", "movie night"])]
         if rows: S.append(dict(type="agenda", label=c.get("list_title") or "2~5위", data=rows, pose="a23", q=["living room tv", "couch"],
                                say=(f"영화 1위는 {josa(c['film'], '이에요', '예요')}. " if c.get("film") else "") + "간식 준비됐나요?"))
-        S.append(dict(type="outro", say="정주행 각! 팔로우하고 다음 주 일요일에 또 만나요!", min=3.6))
+        S.append(dict(type="outro", say="즐거운 정주행 되세요!", min=3.6))
         return meta, S
     meta = _m(False, "netflix", day, "NETFLIX", ("WHAT TO", "WATCH"), "LAST WEEK'S NETFLIX US TOP 10", pose="a17")
     line = c.get("line") or ""; line = "" if line.startswith("The most-watched") else line
@@ -369,7 +410,7 @@ def netflix(d, ko):
               say=f"Last week's number one series: {t}! " + _end(line, False), pose="a17", q=["popcorn", "movie night"])]
     if rows: S.append(dict(type="agenda", label=c.get("list_title") or "#2-5", data=rows, pose="a23", q=["living room tv", "couch"],
                            say=(f"Top movie: {c['film']}. " if c.get("film") else "") + "Snacks ready?"))
-    S.append(dict(type="outro", say="Binge mode on! Follow for next Sunday's picks.", min=3.6))
+    S.append(dict(type="outro", say="Happy binge-watching!", min=3.6))
     return meta, S
 
 
@@ -397,7 +438,7 @@ def books(d, ko):
                                say=_end((c.get("keys") or [""])[0], True) or "줄거리는 이래요."))
         if quote: S.append(dict(type="text", label=c.get("head") or "이렇게 말하면 읽은 척 가능", label_bg=(255, 120, 60), body=f"“{quote}”", pose="a16",
                                 q=["coffee shop", "cafe"], say=f"모임에서 이렇게 말하면 읽은 척 성공! {quote}"))
-        S.append(dict(type="outro", say="마음에 들면 진짜로 읽어 봐요! 팔로우!", min=3.4))
+        S.append(dict(type="outro", say="마음에 들면 진짜로 읽어 봐요!", min=3.4))
         return meta, S
     meta = _m(False, "books", day, "BOOK OF THE WEEK", ("BOOK OF", "THE WEEK"), (c.get("badge") or "").upper(), pose="a19")
     S = [dict(type="title", say="Hi, it's Red Denva! One book, three minutes, instant book club.", q=q, min=2.4),
@@ -408,7 +449,7 @@ def books(d, ko):
                            say=_end((c.get("keys") or [""])[0], False) or "Here's the story."))
     if quote: S.append(dict(type="text", label=c.get("head") or "Say this to sound like you read it", label_bg=(255, 120, 60), body=f"“{quote}”", pose="a16",
                             q=["coffee shop", "cafe"], say=f"Say this at book club: {quote}"))
-    S.append(dict(type="outro", say="Like it? Read the real thing! Follow for next week.", min=3.4))
+    S.append(dict(type="outro", say="Like it? Read the real thing!", min=3.4))
     return meta, S
 
 
@@ -433,7 +474,7 @@ def trip(d, ko):
                   say=f"이번 주말엔 {sp['name']} 어때요? " + _end(j.get("why"), True), **P(0))]
         if rows: S.append(dict(type="agenda", label="이렇게 가요", data=rows, pose="a02", say=_end(j.get("tip"), True) or "가는 길 정리했어요!", **P(1)))
         if j.get("aside"): S.append(dict(type="bare", say=f"레드덴바 한마디: {_end(j['aside'], True)}", pose="a11", **P(2)))
-        S.append(dict(type="outro", say="즐거운 주말 보내요! 팔로우!", min=3.4, **P(2)))
+        S.append(dict(type="outro", say="즐거운 주말 되세요!", min=3.4, **P(2)))
         return meta, S
     wl = "   ".join(f"{a} {_wx_word(z['code'], False)[1]} {z['hi']}°" + (f" rain {z['rain']}%" if z.get("rain", 0) >= 40 else "") for a, z in zip(("Sat", "Sun"), w))
     rows = [(a, b) for a, b in (("Getting there", sp.get("how")), ("Weekend", wl), ("Hours", sp.get("hours")), ("Entry", sp.get("fee"))) if b][:3]
@@ -443,7 +484,7 @@ def trip(d, ko):
               say=f"How about {sp['name']} this weekend? " + _end(j.get("why"), False), **P(0))]
     if rows: S.append(dict(type="agenda", label="PLAN THE TRIP", data=rows, pose="a02", say=_end(j.get("tip"), False) or "Here's the plan!", **P(1)))
     if j.get("aside"): S.append(dict(type="bare", say=f"Red Denva says: {_end(j['aside'], False)}", pose="a11", **P(2)))
-    S.append(dict(type="outro", say="Have a fun weekend! Follow for more.", min=3.4, **P(2)))
+    S.append(dict(type="outro", say="Have a fun weekend!", min=3.4, **P(2)))
     return meta, S
 
 
@@ -456,14 +497,14 @@ def news(d, ko):
         for k, it in enumerate(its):
             S.append(dict(type="text", label=f"{k + 1}. {it.get('hero') or ''}".strip(), body=it.get("desc") or it["head"], by=it.get("src"),
                           say=_end(it["head"], True), pose=("a12", "a11", "a04")[k], q=qs[k % 3]))
-        S.append(dict(type="outro", say="이번 주도 세상은 따뜻했어요! 팔로우하고 좋은 소식 또 받아요!", min=3.6))
+        S.append(dict(type="outro", say="이번 주도 세상은 따뜻했어요. 따뜻한 주말 되세요!", min=3.6))
         return meta, S
     meta = _m(False, "news", day, "GOOD NEWS", ("GOOD", "NEWS"), "3 STORIES TO WARM YOUR WEEK", pose="a12")
     S = [dict(type="title", say="Hi, it's Red Denva! Three good news stories, coming up!", q=qs[0], min=2.4)]
     for k, it in enumerate(its):
         S.append(dict(type="text", label=f"{k + 1}. {it.get('hero') or ''}".strip(), body=it.get("desc") or it["head"], by=it.get("src"),
                       say=_end(it["head"], False), pose=("a12", "a11", "a04")[k], q=qs[k % 3]))
-    S.append(dict(type="outro", say="The world was kind this week! Follow for more good news.", min=3.6))
+    S.append(dict(type="outro", say="The world was kind this week. Have a warm weekend!", min=3.6))
     return meta, S
 
 
@@ -478,7 +519,7 @@ def dart(d, ko):
                           say=("지난주 동전, 맞췄어요! 레드덴바 천재?" if last.get("hit") else "지난주 동전은 빗나갔어요. 동전도 쉬는 날이 있죠!"), pose="a12" if last.get("hit") else "a11", q=q))
         S.append(dict(type="spot", badge=f"이번 주 {idx}", name="오른다!" if up else "내린다!", line=f"{nw.get('entry', 0):,.2f}에서 출발" if nw.get("entry") else None,
                       say=f"동전 던졌어요... 이번 주 {idx}는 {'오른다' if up else '내린다'}! 결과는 다음 주 수요일에!", pose="a04" if up else "a15", q=q))
-        S.append(dict(type="outro", say="동전 말은 재미로만 들어요! 팔로우!", min=3.2))
+        S.append(dict(type="outro", say="동전 말은 재미로만 들어요!", min=3.2))
         return meta, S
     meta = _m(False, "dart", day, "COIN FLIP", ("COIN", "FLIP"), f"WEEK {c.get('week') or ''}  ·  {idx.upper()} UP OR DOWN?", pose="a04" if up else "a15")
     S = [dict(type="title", say="Hi, it's Red Denva! Wednesday means coin flip!", q=q, min=2.4)]
@@ -487,7 +528,7 @@ def dart(d, ko):
                       say=("Last week's coin was right. Genius coin!" if last.get("hit") else "Last week's coin missed. Even coins need a day off!"), pose="a12" if last.get("hit") else "a11", q=q))
     S.append(dict(type="spot", badge=f"THIS WEEK  ·  {idx.upper()}", name="UP!" if up else "DOWN!", line=f"Starting at {nw.get('entry', 0):,.2f}" if nw.get("entry") else None,
                   say=f"Flip... the coin says the {idx} goes {'up' if up else 'down'}! Results next Wednesday.", pose="a04" if up else "a15", q=q))
-    S.append(dict(type="outro", say="Just for fun, never advice from a coin! Follow!", min=3.2))
+    S.append(dict(type="outro", say="Just for fun, never advice from a coin!", min=3.2))
     return meta, S
 
 
@@ -507,7 +548,7 @@ def weather(d, ko):
                                 say=f"{alert[0]}! " + _end((alert[1] if len(alert) > 1 else "").replace(" · ", ", "), True)))
         if nxt: S.append(dict(type="agenda", label="이번 주", data=[(x["d"], f"{x['hi']}° / {x['lo']}°   {_wx_word(x['code'], True)[1]}" + (f" {x['rain']}%" if x.get("rain", 0) >= 40 else "")) for x in nxt],
                               pose="a05", q=["city sky", "clouds"], say=f"내일은 {_wx_word(nxt[0]['code'], True)[1]}, 최고 {nxt[0]['hi']}도예요. " + ko_wear(dict(w, hi=nxt[0]["hi"], rain=nxt[0].get("rain", 0), icon=_wx_word(nxt[0]["code"], True)[0]))))
-        S.append(dict(type="outro", say="오늘도 좋은 하루! 팔로우!", min=3.2))
+        S.append(dict(type="outro", say="오늘도 좋은 하루 보내세요!", min=3.2))
         return meta, S
     meta = _m(False, "weather", day, "LA WEATHER", ("TODAY", "LA WEATHER"), f"{d.get('wd', '')}, {d.get('mon_en', '')} {d.get('day', '')}".upper(), pose=w["pose"])
     S = [dict(type="title", say="Hi, it's Red Denva! Here's today in L.A.", q=WX_Q.get(icon, ["clouds"]) + ["los angeles"], min=2.4),
@@ -517,7 +558,7 @@ def weather(d, ko):
     if alert: S.append(dict(type="text", label=alert[0], label_bg=(235, 64, 52), body=alert[1] if len(alert) > 1 else alert[0], pose=w["pose"], q=["clouds"], say=f"{alert[0]}! Stay safe."))
     if nxt: S.append(dict(type="agenda", label="THIS WEEK", data=[(x["d"], f"{x['hi']}° / {x['lo']}°   {_wx_word(x['code'], False)[1]}" + (f" {x['rain']}%" if x.get("rain", 0) >= 40 else "")) for x in nxt],
                           pose="a05", q=["palm trees", "los angeles"], say=(_end(rows[-1][1], False) if rows else en_wear(w))))
-    S.append(dict(type="outro", say="Have a great day! Follow for tomorrow's weather.", min=3.2))
+    S.append(dict(type="outro", say="Have a great day!", min=3.2))
     return meta, S
 
 

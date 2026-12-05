@@ -50,9 +50,9 @@ def kr_wrap(now):
     facts = {q["name"]: f"주간 {q['pct']:+.2f}%" for q in top + us + mac[1:4]}
     return {"region": "kr", "kind": "wrap", "title": "주간 정리", "kicker": "WEEKLY RECAP", "sub": f"{mon.month}/{mon.day} – {end.month}/{end.day} · 금요일 종가 기준",
             "mood": mood, "pose": POSE[mood], "facts": facts,
-            "sections": [{"type": "mini", "title": "이번 주 성적", "small": "지난주 금요일 종가 대비", "items": top[:6], "cols": 3, "spark": True},
+            "sections": [{"type": "mini", "title": "이번 주 주요 지표", "small": "지난주 금요일 종가 대비", "items": top[:6], "cols": 3, "spark": True},
                          {"type": "rows", "title": "미국·원자재", "items": us + mac, "card": False}],
-            "hook": {"kicker": "이번 주 성적", "lines": [f"{q['name']} {pct_rich(q['pct'])}" for q in top[:2]]},
+            "hook": {"kicker": "이번 주 주요 지표", "lines": [f"{q['name']} {pct_rich(q['pct'])}" for q in top[:2]]},
             "foot": "자료: 네이버 증권, Yahoo Finance, DRAMeXchange, SemiAnalysis"}
 
 
@@ -67,9 +67,9 @@ def us_wrap(now):
     facts = {q["name"]: f"week {q['pct']:+.2f}%" for q in idx + mac[:4] + chip[:2]}
     return {"region": "us", "kind": "wrap", "title": "Weekly Recap", "kicker": "WEEKLY RECAP", "sub": f"{mon:%b} {mon.day} – {end:%b} {end.day} · Friday close",
             "mood": mood, "pose": "a05" if mood == "flat" else POSE[mood], "facts": facts,
-            "sections": [{"type": "mini", "title": "This week", "small": "vs. last Friday's close", "items": top[:6], "cols": 3, "spark": True},
+            "sections": [{"type": "mini", "title": "Key numbers this week", "small": "vs. last Friday's close", "items": top[:6], "cols": 3, "spark": True},
                          {"type": "rows", "title": "Chip stocks · week", "items": chip + mac, "card": False}],
-            "hook": {"kicker": "This week", "lines": [f"{q['name']} {pct_rich(q['pct'], us=True)}" for q in idx[:2]]},
+            "hook": {"kicker": "Key numbers this week", "lines": [f"{q['name']} {pct_rich(q['pct'], us=True)}" for q in idx[:2]]},
             "foot": "Source: Yahoo Finance, DRAMeXchange, SemiAnalysis"}
 
 

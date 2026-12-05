@@ -320,17 +320,25 @@ def news3(region, kind, now, facts):
     print("뉴스 후보", len(items))
     if len(items) < 3: return []
     lst = "\n".join(f"[{i}] {it['title']} ({it['src']}, {it['pub'].astimezone(KST if ko else ET_):%m/%d %H:%M})" for i, it in enumerate(items))
-    p = f"""You write the 3-line news section of a {'Korean' if ko else 'US'} {'weekly recap (the 3 biggest market stories of the past week)' if kind == 'wrap' else 'morning' if kind == 'morning' else 'market close'} market brief.
+    p = f"""You write the news section of a {'Korean' if ko else 'US'} {'weekly recap (the biggest market stories of the past week)' if kind == 'wrap' else 'morning' if kind == 'morning' else 'market close'} market brief for investors.
 Market numbers for context (already shown elsewhere, do not repeat them as news): {json.dumps(facts, ensure_ascii=False)}
-From the headlines below pick the 3 most market-moving, distinct stories (central bank, macro data, big company news, policy). Skip opinion, ads, stock tips, crypto hype, celebrity, duplicates.
-Write each as: "head" = short headline (max {'18 Korean characters' if ko else '42 characters'}), "line" = one short plain sentence with the key point (max {'20 Korean characters' if ko else '40 characters'}; it sits next to the headline on one line, so do not repeat the headline).
-Use ONLY facts stated in the headline you picked. Never invent numbers, names or details. Write in {'Korean (뉴스 문체, ~했다/~한다)' if ko else 'plain English'}.
-Return JSON: {{"items":[{{"i":index,"head":"...","line":"..."}}]}}
+From the headlines below pick the 4 most important, distinct TOPICS that explain what moved markets or matters for investors (central bank, macro data, policy, trade, industry/semiconductor news, big company news).
+Several headlines about the same topic count as ONE topic: list all their indexes in "i".
+SKIP market-mechanics notices and index recaps (sidecar, circuit breaker, "index fell X%", "foreigners sold", trading halts), opinion, ads, stock tips, crypto hype, celebrity, duplicates.
+For each topic write:
+"head" = short headline (max {'18 Korean characters' if ko else '42 characters'}),
+"line" = one short plain sentence with the key point (max {'20 Korean characters' if ko else '40 characters'}; it sits next to the headline on one line, so do not repeat the headline),
+"desc" = 1-2 sentences (max {'60 Korean characters' if ko else '130 characters'}) explaining what happened and why it matters, combining facts from that topic's headlines.
+Use ONLY facts stated in the headlines you picked. Never invent numbers, names or details. Write in {'Korean (뉴스 문체, ~했다/~한다)' if ko else 'plain English'}.
+Return JSON: {{"items":[{{"i":[index,...],"head":"...","line":"...","desc":"..."}}]}}
 Headlines:
 {lst}"""
     out = []
-    for x in gem(p, 0.2).get("items", [])[:3]:
-        it = items[int(x["i"])]; out.append({"head": x["head"].strip(), "line": x["line"].strip(), "src": it["src"], "url": it.get("url", "")})
+    bad = re.compile(r"사이드카|서킷브레이커|sidecar|circuit breaker", re.I)
+    for x in gem(p, 0.2).get("items", [])[:4]:
+        ii = x["i"] if isinstance(x["i"], list) else [x["i"]]; it = items[int(ii[0])]
+        if bad.search(x.get("head", "") + x.get("line", "")): continue
+        out.append({"head": x["head"].strip(), "line": x["line"].strip(), "desc": (x.get("desc") or "").strip(), "src": it["src"], "url": it.get("url", "")})
     return out
 
 
@@ -585,7 +593,7 @@ def main():
                 print("뉴스 실패:", type(e).__name__, e)
                 if k < 2: time.sleep(30 * (k + 1))
         NT = {"morning": ("간밤 미국 주요 뉴스", "Top headlines"), "close": ("오늘 장중 핵심 뉴스", "Top headlines"), "wrap": ("이번 주 핵심 뉴스", "This week's big stories")}
-        if d["news"]: d["sections"].append({"type": "news", "title": NT[a.kind][0 if a.region == "kr" else 1], "items": d["news"]})
+        if d["news"]: d["sections"].append({"type": "news", "title": NT[a.kind][0 if a.region == "kr" else 1], "items": d["news"][:3]})  # 카드는 3줄, 릴스는 전부
         d.update(day=day.isoformat(), handle=f"@reddenva.{a.region}", made=now.isoformat())
     out = a.out or f"out/{a.kind}-{a.region}-{day.isoformat()}.jpg"
     render_card(d, os.path.abspath(out)); print("카드:", out)

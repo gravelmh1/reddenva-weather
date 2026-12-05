@@ -29,8 +29,9 @@ jobs:
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
-          for k in ${KINDS:-baby-kr facts-kr netflix-kr books-kr trip-kr news-kr dart-kr weather-kr baby-us netflix-us books-us trip-us news-us weather-us}; do
+          for k in ${KINDS:-wrap-kr wrap-us ahead-kr ahead-us close-kr close-us}; do
             kind=${k%-*}; r=${k##*-}
+            if [ ! -f reel_in/$kind-$r.json ]; then J=$(ls out/$kind-$r-2026-*.json | sort | tail -1); python -c "import json; d=json.load(open('$J')); d['cards']=['$PWD/${J%.json}.jpg']; json.dump(d, open('reel_in/$kind-$r.json','w'), ensure_ascii=False)"; fi
             /usr/bin/time -f "%e초" python -c "import reel_data, shorts_cute; shorts_cute.make('$kind', '$r', reel_data.load('$kind', '$r'), 'sv/cute-$k.mp4')" || echo "실패 $k"
           done
           ls -la sv
