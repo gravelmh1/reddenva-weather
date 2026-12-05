@@ -14,6 +14,8 @@ import weather
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
+# 쇼츠에 올리는 시리즈 (형 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
+YT_KINDS = {"baby", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
 
 
 def access_token(region: str) -> str:
@@ -81,6 +83,10 @@ def main():
     vf = f"reel_out/{a.region}-video.json"
     if meta.get("date") != day or not os.path.exists(vf):
         print("오늘 릴스 영상 없음 → 쇼츠 건너뜀"); return
+    name = os.path.basename(meta.get("image_url", ""))
+    kind = "baby" if a.slot == "baby" else next((k for k in sorted(YT_KINDS | {"weather", "deriv", "news", "dart"}, key=len, reverse=True) if name.startswith(k + "-")), "weather")
+    if kind not in YT_KINDS:
+        print(f"쇼츠 대상 아님({kind}) → 건너뜀"); return
     v = json.load(open(vf, encoding="utf-8"))
     if v.get("date") != day or v.get("image_url") != meta.get("image_url") or not v.get("video_url"):
         print("영상이 오늘 카드와 다름 → 쇼츠 건너뜀"); return
