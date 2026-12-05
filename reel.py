@@ -12,7 +12,7 @@
 """
 import argparse, datetime as dt, json, os, re, sys, time
 import requests
-import reel_data
+import bgm, reel_data
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KINDS = ["baby", "books", "news", "dart", "puppy", "deriv", "trip", "facts", "netflix", "morning", "close", "wrap", "ahead"]
@@ -465,10 +465,12 @@ def main():
             if reel_data.load(k, a.region):
                 data = build(k, a.region); o = f"reel_out/{k}-{a.region}.mp4"
                 print(k, render(data, o, o.replace(".mp4", "-cover.jpg"), min(2.4, data["scenes"][0]["dur"] - .4)), "초 →", o)
+                bgm.add(o, k, f"{dt.date.today()}-{a.region}")
         return
     if a.local:
         data = build(a.kind, a.region); cov = a.local.replace(".mp4", "-cover.jpg")
-        print("길이", render(data, a.local, cov, min(2.4, data["scenes"][0]["dur"] - .4)), "초 →", a.local, cov); return
+        print("길이", render(data, a.local, cov, min(2.4, data["scenes"][0]["dur"] - .4)), "초 →", a.local, cov)
+        bgm.add(a.local, a.kind, f"{dt.date.today()}-{a.region}"); return
     if not enabled(a.region): print("릴스 꺼짐 (reels.json) → 카드 이미지로 게시"); return
     pj = f"out/{a.region}-post.json"; meta = json.load(open(pj, encoding="utf-8"))
     if not meta.get("image_url"): print("오늘 올릴 카드 없음"); return
@@ -485,6 +487,7 @@ def main():
     stem = f"reel_out/{kind}-{a.region}-{meta['date']}"
     t = time.time(); dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
     print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
+    bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}")  # 배경음악 (실패하면 무음 그대로)
     vu, cu = upload([stem + ".mp4", stem + ".jpg"])
     # post.json은 건드리지 않고 저장소에 안 올라가는 파일에 적는다(뒤 단계의 git pull --rebase를 막지 않게)
     json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": vu, "cover_url": cu},

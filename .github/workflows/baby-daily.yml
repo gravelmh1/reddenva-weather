@@ -134,3 +134,17 @@ jobs:
           python threads_post.py --region $REGION --kind baby-
           git add state
           git diff --cached --quiet || (git commit -q -m "$REGION baby threads posted" && git pull --rebase -q && git push -q)
+      - name: YouTube Shorts 게시 (릴스 영상 그대로, 연결 전엔 건너뜀)
+        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          git pull --rebase -q || true
+          python yt_post.py --region $REGION --slot baby
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION youtube posted" && git pull --rebase -q && git push -q)

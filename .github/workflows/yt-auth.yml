@@ -1,0 +1,56 @@
+name: youtube-connect
+# YouTube 채널 연결 (한 번만). 실행하면 로그에 8자리 코드가 나옴 →
+# 폰/PC에서 google.com/device 열고 코드 입력 → "Red Denva KR"(또는 US) 채널 선택 → 허용.
+# 허용하면 이 실행이 YT_REFRESH_KR/US 비밀값을 자동으로 저장한다 (형이 값을 복사할 필요 없음).
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "kr 또는 us"
+        required: true
+        default: kr
+permissions:
+  contents: read
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 기기 코드 받고 허용 기다리기
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          REGION: ${{ inputs.region }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, time, urllib.parse, urllib.request
+          cid, sec = os.environ["YT_CLIENT_ID"], os.environ["YT_CLIENT_SECRET"]
+          if not cid or not sec: sys.exit("YT_CLIENT_ID / YT_CLIENT_SECRET 비밀값이 먼저 필요해요")
+          def post(url, data):
+              req = urllib.request.Request(url, urllib.parse.urlencode(data).encode())
+              try: return json.load(urllib.request.urlopen(req, timeout=30))
+              except urllib.error.HTTPError as e: return json.load(e)
+          d = post("https://oauth2.googleapis.com/device/code", {"client_id": cid, "scope": "https://www.googleapis.com/auth/youtube"})
+          if "user_code" not in d: sys.exit(f"코드 받기 실패: {d}")
+          print("=" * 50); print(f"주소: {d['verification_url']}"); print(f"코드: {d['user_code']}")
+          print(f"→ 'Red Denva {os.environ['REGION'].upper()}' 채널을 고르고 허용해 주세요"); print("=" * 50, flush=True)
+          end = time.time() + min(int(d.get("expires_in", 900)), 1000); iv = int(d.get("interval", 5))
+          while time.time() < end:
+              time.sleep(iv)
+              t = post("https://oauth2.googleapis.com/token", {"client_id": cid, "client_secret": sec, "device_code": d["device_code"],
+                                                               "grant_type": "urn:ietf:params:oauth:grant-type:device_code"})
+              if t.get("refresh_token"):
+                  rt = t["refresh_token"]; print(f"::add-mask::{rt}")
+                  req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                               headers={"Authorization": f"Bearer {t['access_token']}"})
+                  ch = json.load(urllib.request.urlopen(req, timeout=30)).get("items", [{}])[0]
+                  print("연결된 채널:", ch.get("snippet", {}).get("title"), ch.get("snippet", {}).get("customUrl"), ch.get("id"))
+                  name = f"YT_REFRESH_{os.environ['REGION'].upper()}"
+                  subprocess.run(["gh", "secret", "set", name, "--repo", os.environ["REPO"]], input=rt.encode(), check=True)
+                  print(f"{name} 저장 완료"); sys.exit(0)
+              if t.get("error") == "slow_down": iv += 5
+              elif t.get("error") not in ("authorization_pending",): sys.exit(f"실패: {t}")
+          sys.exit("시간 초과: 다시 실행해 주세요")
+          PY
