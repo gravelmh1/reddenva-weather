@@ -589,7 +589,7 @@ def animal_doc(d, ko):
 
 
 # Pixabay에 영상이 넉넉한 아기 동물만 (tools/pixabay_probe.py로 12/5 확인, 15개 이상)
-BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppy dog"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["ducklings", "duckling"]),
+BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppies"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["ducklings", "duckling"]),
              ("아기 염소", "Baby goat", ["goat kid", "kid goat"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
              ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chicks", "chick"]), ("아기 말", "Foal", ["foal"]),
              ("아기 소", "Calf", ["calf", "calves"]), ("아기 사슴", "Fawn", ["fawn"]), ("아기 백조", "Cygnet", ["cygnet"]),
