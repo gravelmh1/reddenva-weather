@@ -236,7 +236,7 @@ def wrap(d, ko):
             p = hero["pct"]
             s = (f"이번 주 코스피는 {p1(p)}% 올랐어요. 한 주 동안 수고 많았어요!" if p > .05 else f"이번 주 코스피는 {p1(p)}% 쉬어 갔어요. 다음 주엔 힘내요!" if p < -.05
                  else "이번 주 코스피는 제자리였어요. 평화로운 한 주!")
-            S.append(dict(type="big", data=hero, label="코스피 · 이번 주", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["seoul night", "seoul skyline"]))
+            S.append(dict(type="big", data=hero, label="코스피 이번 주", say=s, pose="a04" if p >= 2 else "a12" if p > 0 else "a05", q=["seoul night", "seoul skyline"]))
         others = [q for q in mini if q is not hero][:5]
         if others:
             best = max(others, key=lambda q: q["pct"])
@@ -288,16 +288,16 @@ def ahead(d, ko):
                 title=("다음 주", "일정") if ko else ("WEEK", "AHEAD"), sub=(d.get("sub") or "").replace("·", " "), key=None, pose=d.get("pose", "a05"),
                 follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us")
     if ko:
-        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 다음 주 달력 미리 볼까요?", pose="a05", q=["calendar", "seoul skyline"], min=2.6)]
+        S = [dict(type="title", say="안녕하세요, 레드덴바예요! 다음 주 달력 미리 볼까요?", pose="a05", q=["coffee desk", "seoul skyline"], min=2.6)]
         if top:
             S.append(dict(type="agenda", label="꼭 볼 일정", data=[(w, n) for _, _, w, n in top],
-                          say=f"다음 주 제일 큰 일정은 {KO_WD[star[1].weekday()]}요일 {josa(star[3], '이에요', '예요')}!", pose="a08", q=["calendar", "office building"]))
+                          say=f"다음 주 제일 큰 일정은 {KO_WD[star[1].weekday()]}요일 {josa(star[3], '이에요', '예요')}!", pose="a08", q=["laptop desk", "office building"]))
         S.append(dict(type="outro", say="다음 주도 같이 힘내요! 팔로우하고 월요일에 만나요!", min=4.5))
         return meta, S
-    S = [dict(type="title", say="Hi, it's Red Denva! Let's peek at next week's calendar.", pose="a05", q=["calendar", "manhattan skyline"], min=2.6)]
+    S = [dict(type="title", say="Hi, it's Red Denva! Let's peek at next week's calendar.", pose="a05", q=["coffee desk", "manhattan skyline"], min=2.6)]
     if top:
         S.append(dict(type="agenda", label="DON'T MISS", data=[(w, n) for _, _, w, n in top],
-                      say=f"The big one: {star[3]} on {star[1].strftime('%A')}. Mark your calendar!", pose="a08", q=["calendar", "office building"]))
+                      say=f"The big one: {star[3]} on {star[1].strftime('%A')}. Mark your calendar!", pose="a08", q=["laptop desk", "office building"]))
     S.append(dict(type="outro", say="Have a great week! Follow, and see you Monday.", min=4.5))
     return meta, S
 
