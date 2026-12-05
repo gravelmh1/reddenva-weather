@@ -22,9 +22,7 @@ jobs:
       - run: |
           T="Hi, it's Red Denva! The Nasdaq slipped 2.4 percent today. Deep breaths, everyone. Even chips need a nap sometimes. Tomorrow in L.A., cloudy, high of 67. Hoodie weather!"
           mkdir -p cv
-          python -c "
-          from kokoro import KPipeline; import soundfile as sf, numpy as np, sys
-          p=KPipeline(lang_code='a'); a=np.concatenate([r.audio.numpy() for r in p(sys.argv[1], voice='af_heart')]); sf.write('/tmp/k.wav', a, 24000)" "$T"
+          python -c "from kokoro import KPipeline; import soundfile as sf, numpy as np, sys; p=KPipeline(lang_code='a'); a=np.concatenate([r.audio.numpy() for r in p(sys.argv[1], voice='af_heart')]); sf.write('/tmp/k.wav', a, 24000)" "$T"
           for s in 4 5; do P=$(python -c "print(2**($s/12))"); ffmpeg -v error -y -i /tmp/k.wav -af "rubberband=pitch=$P:formant=shifted:pitchq=quality,loudnorm=I=-16" -b:a 160k cv/child-kokoro-plus$s.mp3; done
           edge-tts --voice en-US-AnaNeural --text "$T" --write-media /tmp/ana.mp3 && ffmpeg -v error -y -i /tmp/ana.mp3 -af loudnorm=I=-16 -b:a 160k cv/child-edge-ana.mp3 || true
           ls -la cv
