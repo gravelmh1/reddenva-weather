@@ -225,7 +225,7 @@ def scenes_us_close(d):
     sec = sorted(d.get("sectors", []), key=lambda x: -x["pct"])
     news = d.get("news") or []; wx = d.get("wx")
     S = []
-    S.append(dict(id="title", say=f"Here's how the market closed this {wd}.", q=["wall street", "manhattan skyline", "new york skyline"], min=3.2))
+    S.append(dict(id="title", say=f"Here's how the market closed this {wd}.", q=["new york stock exchange", "manhattan skyline", "new york skyline"], min=3.2))
     S.append(dict(id="hero", say=f"The Nasdaq {verb(ndx['pct'])}{say_pct(ndx['pct'])}, closing at {ndx['last']:,.0f}.", q=["manhattan night", "new york night", "new york aerial"], data=ndx))
     if dow and sox:
         S.append(dict(id="pair", say=f"The Dow {verb(dow['pct'])}{say_pct(dow['pct'])}, and chip stocks {verb(sox['pct'], 3, 1)}{say_pct(sox['pct'])}.",
@@ -320,7 +320,7 @@ def pixabay(queries, need, used, tmp, idx):
     for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
-        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "snow", "village"}
+        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "snow", "village", "korea", "seoul", "palace", "autumn", "park", "forest"}
         kw = set(qu.lower().split())
         def ok(h):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}; words = set(" ".join(tags).split())
