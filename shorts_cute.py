@@ -34,7 +34,21 @@ def _ttf(name, size):
 
 
 def LG(size): return _ttf("LuckiestGuy.ttf", size)
-def JUA(size): return _ttf("GowunDodum.ttf", size)  # 형 12/5: 한글은 고운돋움 (OFL)
+def JUA(size):
+    """한글 = 고운돋움 (형 12/5). 굵기가 하나뿐이라 같은 색 외곽선으로 살짝 두껍게 (형: 잘 안 보임)."""
+    f = _ttf("GowunDodum.ttf", size); f._thick = max(1, round(size * 0.035)); return f
+
+
+_text0 = ImageDraw.ImageDraw.text
+
+
+def _text_thick(self, xy, text, fill=None, font=None, *a, **kw):
+    w = getattr(font, "_thick", 0)
+    if w and "stroke_width" not in kw: kw.update(stroke_width=w, stroke_fill=fill)
+    return _text0(self, xy, text, fill, font, *a, **kw)
+
+
+ImageDraw.ImageDraw.text = _text_thick
 
 
 def ko_clean(text):
