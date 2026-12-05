@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-05T01:01:36Z",
+ "updated": "2026-12-05T04:01:34Z",
  "categories": [
   {
    "series": "books",
@@ -65,6 +65,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-05.jpg"
+   ]
+  },
+  {
+   "series": "facts",
+   "label": "동물 상식",
+   "date": "2026-12-05",
+   "date_label": "2026.12.05 (토)",
+   "title": "박쥐: 진짜로 나는 유일한 포유류다.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-12-05.jpg"
    ]
   },
   {
