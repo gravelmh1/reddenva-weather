@@ -226,25 +226,24 @@ def scenes_us_close(d):
     news = d.get("news") or []; wx = d.get("wx")
     S = []
     S.append(dict(id="title", say=f"Here's how the market closed this {wd}.", q=["new york stock exchange", "wall street", "manhattan skyline"], min=3.2))
-    S.append(dict(id="hero", say=f"The Nasdaq {verb(ndx['pct'])}{say_pct(ndx['pct'])}, closing at {ndx['last']:,.0f}.", q=["times square night", "new york city night", "new york traffic night"], data=ndx))
+    S.append(dict(id="hero", say=f"The Nasdaq {verb(ndx['pct'])}{say_pct(ndx['pct'])}, closing at {ndx['last']:,.0f}.", q=["new york skyline night", "manhattan aerial", "new york city aerial"], data=ndx))
     if dow and sox:
         S.append(dict(id="pair", say=f"The Dow {verb(dow['pct'])}{say_pct(dow['pct'])}, and chip stocks {verb(sox['pct'], 3, 1)}{say_pct(sox['pct'])}.",
-                      q=["semiconductor", "microchip", "circuit board macro"], data=[dow, sox]))
+                      q=["circuit board", "microchip", "semiconductor", "technology server"], data=[dow, sox]))
     if sec:
         b = sec[0]; nm = SECTOR_SAY.get(b["name"], b["name"].lower())
         if b["pct"] > 0:
             ups = [SECTOR_SAY.get(x["name"], x["name"].lower()) for x in sec[1:3] if x["pct"] > 0]
-            tail = f", with {ups[0]} and {ups[1]} close behind" if len(ups) == 2 else (f", with {ups[0]} close behind" if ups else "")
-            say = f"The bright spot? {nm.capitalize()}, up {b['pct']:.1f} percent{tail}."
+            say = f"The bright spot? {nm.capitalize()}, up {b['pct']:.1f} percent."
         else:
             say = f"The steadiest corner was {nm}, only {abs(b['pct']):.1f} percent lower."
-        S.append(dict(id="sectors", say=say, q=["office building city", "city skyline timelapse", "skyscrapers looking up"], data=sec))
+        S.append(dict(id="sectors", say=say, q=["skyscrapers", "office building", "city skyline"], data=sec))
     if news:
         line = news[0].get("line") or news[0]["head"]
-        S.append(dict(id="news", say=f"The big story: {line.rstrip('.')}.", q=["newspaper printing", "news office", "laptop typing night"], data=news[:2]))
+        S.append(dict(id="news", say=f"The big story: {line.rstrip('.')}.", q=["new york street", "city street people", "office people working"], data=news[:2]))
     if wx:
         sky = wx["sky"].lower()
-        S.append(dict(id="wx", say=f"And tomorrow in L.A., {sky}, with a high of {wx['hi']} degrees.", q=["los angeles", "los angeles skyline", "palm trees sunset"], data=wx))
+        S.append(dict(id="wx", say=f"And tomorrow in L.A., {sky}, with a high of {wx['hi']} degrees.", q=["los angeles downtown", "los angeles", "palm trees"], data=wx))
     S.append(dict(id="outro", say=f"That's your close for {wd}. See you at the next bell.", q=None, min=3.0))
     return day, S
 
@@ -295,6 +294,17 @@ def kokoro_tts(text, voice, wav):
     return words, duration(wav)
 
 
+def align(say, words):
+    """자막은 대본 원문(문장부호 포함)으로, 시각은 음성 단어 시각으로. 단어 수가 달라도 비율로 맞춘다."""
+    toks = say.split()
+    if not words: return []
+    if len(words) == len(toks): return [(a, b, tk) for (a, b, _), tk in zip(words, toks)]
+    r = len(words) / len(toks); out = []
+    for i, tk in enumerate(toks):
+        j = min(len(words) - 1, int(i * r)); out.append((words[j][0], words[min(len(words) - 1, int((i + 1) * r) - 1)][1], tk))
+    return out
+
+
 def fake_words(text):
     t, out = 0.15, []
     for w in text.split():
@@ -307,10 +317,17 @@ def pixabay(queries, need, used, tmp, idx):
     import requests
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key: raise RuntimeError("PIXABAY_API_KEY 없음")
-    for qu in queries:
+    for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
-        hits = [h for h in r.json().get("hits", []) if h["id"] not in used and h.get("duration", 0) >= need + 1]
+        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram"}
+        kw = set(qu.lower().split())
+        def ok(h):
+            tags = {t.strip().lower() for t in h.get("tags", "").split(",")}; words = set(" ".join(tags).split())
+            v = h["videos"]; big = v.get("large") or {}
+            sharp = big.get("height", 0) >= 2160 or (big.get("height", 0) > big.get("width", 0) and big.get("height", 0) >= 1920)
+            return (sharp or not strict) and not (words & BAD) and (words & kw) and h.get("type", "film") == "film"
+        hits = [h for h in r.json().get("hits", []) if h["id"] not in used and h.get("duration", 0) >= need + 1 and ok(h)]
         # 세로 영상 우선, 아니면 해상도 높은 것 (가운데를 세로로 잘라 쓰므로)
         def score(h):
             v = h["videos"]; big = v.get("large") or {}; med = v.get("medium") or {}
@@ -593,9 +610,7 @@ def build(d, card, out, offline=False, region="us", voice="edge:en-US-AndrewMult
         else: words, vlen = tts(sc["say"], voice.split(":", 1)[-1], mp3, rate="+0%"); sc["mp3"] = mp3
         sc["v0"] = 0.25 if i == 0 else 0.2
         sc["dur"] = round(max(sc.get("min", 2.4), sc["v0"] + vlen + 0.35), 2)
-        toks = sc["say"].split()  # 자막엔 문장부호까지 원문 그대로
-        if len(toks) == len(words): words = [(a, b, tk) for (a, b, _), tk in zip(words, toks)]
-        sc["caps"] = Caps(words); print(f"  {sc['id']}: {sc['dur']:.2f}s  “{sc['say']}”")
+        sc["caps"] = Caps(align(sc["say"], words)); print(f"  {sc['id']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     # 2) 배경
     used, parts = set(), []
