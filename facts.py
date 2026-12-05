@@ -13,6 +13,7 @@ from animals import commons, pexels, UA
 from books import git_push, models
 
 # (사진 검색어, 영어 이름, 한국어 이름, [한국어 두 줄], [영어 두 줄])  — 첫 줄 = 사실, 둘째 줄 = 덧붙임
+NO = re.compile(r"\bbats?\b|박쥐")  # 형 12/5: 박쥐는 무서워서 뺌 → 이미 고른 사진이라도 다시 고름
 FACTS = [
     ("sea otters holding hands", "Sea otter", "해달", ["잘 때 서로 손을 잡고 잔다.", "자다가 떠내려가지 않으려고."], ["They hold hands while sleeping.", "So nobody drifts away."]),
     ("octopus", "Octopus", "문어", ["심장이 세 개다.", "그래도 고민은 하나씩 한다."], ["It has three hearts.", "Still only one problem at a time."]),
@@ -46,7 +47,6 @@ FACTS = [
     ("goldfish", "Goldfish", "금붕어", ["기억력 3초는 헛소문이다.", "몇 달씩 기억한다."], ["The 3-second memory is a myth.", "It remembers for months."]),
     ("orca", "Orca", "범고래", ["할머니가 무리를 이끈다.", "경험이 곧 지도다."], ["Grandmothers lead the pod.", "Experience is the map."]),
     ("seahorse", "Seahorse", "해마", ["새끼는 수컷이 낳는다.", "육아휴직도 수컷 몫."], ["The male gives birth.", "Dad does the delivery."]),
-    ("fruit bat", "Bat", "박쥐", ["진짜로 나는 유일한 포유류다.", "날다람쥐는 활공일 뿐."], ["The only mammal that truly flies.", "Flying squirrels just glide."]),
     ("pigeon", "Pigeon", "비둘기", ["모네와 피카소 그림을 구별한다.", "실험으로 확인됐다."], ["It can tell Monet from Picasso.", "Science checked."]),
     ("shark", "Shark", "상어", ["몸에 뼈가 하나도 없다.", "전부 연골이다."], ["Sharks have no bones.", "All cartilage."]),
     ("cheetah", "Cheetah", "치타", ["으르렁대지 못한다.", "대신 새처럼 짹짹거린다."], ["Cheetahs can't roar.", "They chirp like birds."]),
@@ -139,7 +139,7 @@ def main():
     iso = today.isocalendar(); week = f"{iso[0]}-W{iso[1]:02d}"; pf = "state/facts_pick.json"; photo = f"out/facts-photo-{week}.jpg"
     hist = json.load(open(pf, encoding="utf-8")) if os.path.exists(pf) else {"used": [], "done": [], "pick": {}}
     pick = hist.get("pick", {})
-    if pick.get("week") == week and os.path.exists(photo):
+    if pick.get("week") == week and os.path.exists(photo) and not NO.search(pick.get("id", "").lower()):
         print("이번 주 사진 재사용:", pick["id"])
     else:
         n, c, j = choose(iso[0], iso[1], set(hist.get("used", [])))

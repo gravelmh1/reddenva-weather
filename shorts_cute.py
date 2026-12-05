@@ -221,6 +221,7 @@ def supertonic(text, wav, voice="F2"):
 
 
 def speak(sc, ko, i, tmp, offline, voice):
+    if not sc.get("say"): return None, [], 0.0   # 말 없는 장면 (아기 동물 쭉 보여주기)
     if offline: return (None, *fake_words(sc["say"]))
     if ko:
         wav = os.path.join(tmp, f"v{i}.wav"); words, L = supertonic(sc["say"], wav); return wav, words, L
@@ -299,8 +300,9 @@ class Painter:
         cv.alpha_composite(t2, (190 - 16 + 6, 108 + t1.height + 2))
 
     def host(self, cv, sc, ts):
-        st = self.c(("st", sc["pose"]), lambda: sticker(sc["pose"], 360))
-        if st: pop_in(cv, st, 30, 1170 + int(7 * math.sin(ts * 3.4)), ts, 0.0, 0.45)
+        lt = self.m.get("see") and not sc.get("end")  # 끝인사는 크게. 형 12/5: 영상이 주인공인 시리즈는 레드덴바·글을 작게, 아래로 (영상 가리지 않게)
+        st = self.c(("st", sc["pose"]), lambda: sticker(sc["pose"], 230 if lt else 360))
+        if st: pop_in(cv, st, 24, (1420 if lt else 1170) + int(7 * math.sin(ts * 3.4)), ts, 0.0, 0.45)
 
     # --- 공통 섬네일 틀 (모든 시리즈 같은 자리)
     def title(self, cv, t, sc):
@@ -366,6 +368,10 @@ class Painter:
             n = self.c(("an", sc["i"], i), lambda: fit_spr(what, 46, 880 - 130 - w.width, fill=NAVY)); put(cv, n, 100 + w.width + 14, y - 8, t, dl + 0.05, 0.3, 16)
 
     # --- 취미 시리즈 (아기 동물·넷플릭스·책·여행·좋은 뉴스 등)
+    def nametag(self, cv, t, sc):
+        """말 없이 영상만: 아래쪽에 작은 이름표 하나."""
+        tg = self.c(("nt", sc["i"]), lambda: tag(ko_clean(sc["name"]), ORANGE, 46)); pop_in(cv, tg, 60, 1560, t, 0.15)
+
     def bare(self, cv, t, sc):
         """영상이 주인공: 위 헤더·레드덴바·말풍선만."""
 
@@ -379,7 +385,10 @@ class Painter:
             y = 140; C.alpha_composite(nm, (84, y)); y += nm.height - 12
             for l in ln: C.alpha_composite(l, (84, y)); y += l.height - 22
             return C
-        C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
+        if self.m.get("see"):
+            C = self.c(("sps", sc["i"]), lambda: (lambda c: c.resize((int(c.width * .7), int(c.height * .7)), Image.LANCZOS))(mk())); pop_in(cv, C, 40, 230, t, 0.05)
+        else:
+            C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
 
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
@@ -527,14 +536,16 @@ class Painter:
                 m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
                 o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
             c = self.c("oc", mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
-        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44))  # 형: 팔로우·영업 멘트 X; pop_in(cv, fl, center_x(fl), 130, t, 0.6)
+        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)  # 형: 팔로우·영업 멘트 X, 계정 이름만
 
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["type"])(cv, ts, sc)
         if sc["type"] not in ("title", "outro"):
-            self.header(cv); self.host(cv, sc, ts)
-            sc["bub"].draw(cv, ts - sc["v0"], 360, 1400)
+            if not self.m.get("clean"): self.header(cv)
+            if sc.get("say"):
+                self.host(cv, sc, ts); see = self.m.get("see") and not sc.get("end")
+                sc["bub"].draw(cv, ts - sc["v0"], 250 if see else 360, 1620 if see else 1400)
         return cv
 
 
@@ -570,9 +581,10 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
-        sc["bub"] = Bubble(align(sc["say"], words), ko); print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
+        sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
-    used, parts, first_src, acc0 = set(), [], None, 0.0
+    used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
+    _sv.ALLOW = set(meta.get("allow") or ())
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
         if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
@@ -585,8 +597,11 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
             try: src, sl = pixabay(sc["q"], sc["dur"] + 3, used, tmp, i)
             except Exception as e: print("  배경 실패:", e)
         if not src and sc["type"] == "outro" and first_src: src = first_src; sl = duration(src)
+        if not src and seen: src, sl = seen[i % len(seen)]  # 같은 동물 영상이 모자라면 앞 영상 다시 (그라데이션 X)
+        if src and (src, sl) not in seen: seen.append((src, sl))
         first_src = first_src or src
         bg_clip(src, sl, sc["dur"], part, i); parts.append(part)
+    if meta.get("need_footage") and not seen and not offline: raise RuntimeError("이 동물 영상이 없음 → 기존 릴스로")
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     bg = os.path.join(tmp, "bg.mp4"); run("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", bg)
     P = Painter(meta, S, card_path); silent = os.path.join(tmp, "silent.mp4")
@@ -606,7 +621,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
             flt.append(f"[{k + 1}:a]aresample=44100,adelay={ms}|{ms},apad[a{k}]"); k += 1
-        if i > 0:
+        if i > 0 and not meta.get("nopop"):
             ins += ["-i", pop]; ms = int(starts[i] * 1000) + 40
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1
     music = None

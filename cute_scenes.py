@@ -363,9 +363,12 @@ def _day(d, *keys):
     return dt.date.today()
 
 
+SEE = {"baby", "puppy", "facts", "doc", "trip", "babymix", "mood"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5)
+
+
 def _m(ko, kind, day, series, title, sub, pose="a05", key=None, mood="light"):
     return dict(ko=ko, day=day, kind=kind, series=series, handle="@reddenva.kr" if ko else "@reddenva.us", title=title, sub=sub, key=key,
-                pose=pose, follow="팔로우 @reddenva.kr" if ko else "Follow @reddenva.us", mood=mood)
+                pose=pose, follow="@reddenva.kr" if ko else "@reddenva.us", mood=mood, see=kind in SEE, clean=kind in ("babymix", "mood"))
 
 
 def _end(s, ko):
@@ -572,8 +575,90 @@ def weather(d, ko):
     return meta, S
 
 
+def animal_doc(d, ko):
+    """30초 동물 다큐 (형 12/5: 10시 아기 동물 자리, 쇼츠용으로 빠르게). d = data/animal_docs.json의 동물 하나 + day."""
+    day = _day(d, "day"); nm = d["ko"] if ko else d["en"]
+    meta = _m(ko, "doc", day, "30초 동물 다큐" if ko else "30-SEC ANIMAL DOC", ("30초 다큐", nm) if ko else ("30-SEC DOC", nm.upper()),
+              ("숫자로 보는 " + nm) if ko else f"{nm.upper()} BY THE NUMBERS", pose="a11", mood="cute")
+    S = [dict(type="title", say=(f"안녕하세요, 레드덴바예요! 오늘은 30초 {nm} 다큐!" if ko else f"Hi, it's Red Denva! Thirty-second {nm.lower()} documentary, go!"),
+              q=d["q"], min=2.2)]
+    for k, f in enumerate(d["facts"]):
+        S.append(dict(type="spot", badge=(f"사실 {k + 1}" if ko else f"FACT {k + 1}"), name=f["big_ko"] if ko else f["big_en"], line=None,
+                      say=f["ko"] if ko else f["en"], pose=("a00", "a12", "a11", "a19")[k % 4], q=f["q"], min=3.0))
+    S.append(dict(type="bare", say=d["react_ko"] if ko else d["react_en"], pose="a11", q=d["q"], min=2.6))
+    S.append(dict(type="outro", say="오늘도 귀엽게 보내세요!" if ko else "Have a cute day!", q=d["q"], min=2.6))
+    return meta, S
+
+
+# Pixabay에 영상이 넉넉한 아기 동물만 (tools/pixabay_probe.py로 12/5 확인, 15개 이상)
+BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppy dog"]), ("아기 고양이", "Kitten", ["kitten", "kittens"]), ("아기 오리", "Duckling", ["ducklings", "duckling"]),
+             ("아기 염소", "Baby goat", ["goat kid", "kid goat"]), ("아기 돼지", "Piglet", ["piglet", "piglets"]),
+             ("아기 토끼", "Bunny", ["bunny", "baby rabbit"]), ("아기 병아리", "Chick", ["chicks", "chick"]), ("아기 말", "Foal", ["foal"]),
+             ("아기 소", "Calf", ["calf", "calves"]), ("아기 사슴", "Fawn", ["fawn"]), ("아기 백조", "Cygnet", ["cygnet"]),
+             ("아기 코끼리", "Baby elephant", ["baby elephant"]), ("아기 곰", "Bear cub", ["bear cub"]), ("아기 리트리버", "Golden retriever puppy", ["golden retriever puppy", "puppy"])]
+
+
+# 끝에 레드덴바 한마디 (형 12/5: 그냥 끝나면 썰렁) — 긍정·귀엽게, 경제 말장난 살짝
+BABY_END = {
+    "Puppy": ("오늘 귀여움 지수, 상한가예요.", "Cuteness index: limit up."),
+    "Kitten": ("이 정도면 귀여움 배당 받은 거예요.", "That was a cuteness dividend."),
+    "Duckling": ("줄 서는 실력은 우리보다 낫네요.", "Better at lining up than us."),
+    "Baby goat": ("점프력은 성장주예요.", "Pure growth stock energy."),
+    "Piglet": ("저금통 말고 진짜 돼지 등장.", "Not a piggy bank. A real piggy."),
+    "Bunny": ("오늘 하루도 깡총, 상승 마감 가요.", "Hop on, close higher."),
+    "Chick": ("작아도 존재감은 대형주예요.", "Small cap, big presence."),
+    "Foal": ("다리 길이는 이미 장기 투자감.", "Those legs are a long-term hold."),
+    "Calf": ("음매 한 번에 마음이 녹았어요.", "One moo and I melted."),
+    "Fawn": ("오늘 마음의 변동성, 0이에요.", "Volatility today: zero."),
+    "Cygnet": ("지금은 회색, 나중엔 백조. 장기 보유각.", "Gray now, swan later. Long hold."),
+    "Baby elephant": ("귀여움도 덩치만큼 커요.", "Cuteness, at full scale."),
+    "Bear cub": ("이런 곰이면 매일 와도 좋아요.", "The only bear I'm happy to see."),
+    "Golden retriever puppy": ("미소가 복리로 불어나요.", "Smiles, compounding daily."),
+}
+MOOD_END = {"winter": ("따뜻한 차 한 잔 하고 가요.", "Grab something warm."), "spring": ("창문 열고 봄바람 한 모금.", "Open a window. Spring's here."),
+            "summer": ("시원한 거 하나 드세요.", "Stay cool out there."), "fall": ("산책하기 딱 좋은 날이에요.", "Perfect day for a walk.")}
+
+
+def baby_reel(d, ko):
+    """오늘의 아기 동물 (형 12/5): 그날 동물 하나(예: 아기 수달)를 여러 컷으로 설명·목소리 없이 쭉, 음악만."""
+    import random
+    day = _day(d, "day")
+    pick = next((p for p in BABY_POOL if d.get("animal") in (p[0], p[1])), None) or random.Random(day.toordinal() * (2 if ko else 3)).choice(BABY_POOL)
+    kn, en, q = pick
+    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", kn) if ko else ("TODAY'S", en.upper()),
+              "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
+    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)]
+    line = BABY_END.get(en, ("오늘도 귀여움 충전 완료!", "Cuteness recharged!"))[0 if ko else 1]
+    S += [dict(type="bare", say=line, q=q, pose="a16", end=True, min=3.0), dict(type="outro", say="", q=q, min=1.6)]
+    return meta, S
+
+
+MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["snowing night", "snow night"], ["snow cabin", "cabin snow"], ["snowy mountains", "snow mountains"],
+                      ["snowflakes", "snowing"], ["snowy village", "snow village"], ["winter lake", "frozen lake"], ["campfire snow", "campfire"],
+                      ["christmas lights snow", "christmas snow"], ["snowy trees", "snow trees"]],  # 형: 비 말고 눈 많이
+          "spring": [["cherry blossom", "blossom"], ["flower field", "flowers"], ["spring rain", "rain"], ["green meadow", "meadow"], ["butterfly", "flowers"], ["picnic", "park"]],
+          "summer": [["ocean waves", "beach"], ["summer night", "fireflies"], ["camping lake", "lake"], ["rain forest", "rain"], ["sunset beach", "sunset"], ["stars night sky", "night sky"]],
+          "fall": [["autumn leaves", "autumn"], ["autumn forest", "fall"], ["campfire", "bonfire"], ["rain window", "rain"], ["foggy morning", "fog"], ["coffee", "cozy"]]}
+
+
+def mood_reel(d, ko):
+    """주말 감성 영상 (형 12/5, 주말 마감 자리): 계절 장면 4~5초씩, 말·글자 없이 잔잔한 음악."""
+    import random
+    day = _day(d, "day"); m = day.month
+    season = "winter" if m in (12, 1, 2) else "spring" if m in (3, 4, 5) else "summer" if m in (6, 7, 8) else "fall"
+    rnd = random.Random(day.toordinal() * (5 if ko else 7)); qs = MOOD_Q[season][:]; rnd.shuffle(qs); qs = qs[:5]
+    sub = {"winter": ("눈 내리는 주말", "SNOWY WEEKEND"), "spring": ("꽃 피는 주말", "SPRING THINGS"), "summer": ("여름밤", "SUMMER NIGHTS"),
+           "fall": ("가을 산책", "AUTUMN WALK")}[season]
+    meta = _m(ko, "mood", day, "주말 감성" if ko else "WEEKEND MOOD", ("주말", "감성") if ko else ("WEEKEND", "MOOD"), sub[0 if ko else 1],
+              pose="a18", mood="calm"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
+    S = [dict(type="title", say="", q=qs[0], min=2.4)] + [dict(type="bare", say="", q=q, min=8.0) for q in qs]  # 형: 4초는 짧음 → 8초
+    S += [dict(type="bare", say=MOOD_END[season][0 if ko else 1] + (" 즐거운 주말 되세요." if ko else " Have a lovely weekend."), q=qs[-1], pose="a18", end=True, min=3.5),
+          dict(type="outro", say="", q=qs[0], min=1.6)]
+    return meta, S
+
+
 HOBBY = {"baby": lambda d, ko: animal(d, ko, "baby"), "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
 KINDS |= set(HOBBY)
 
 
