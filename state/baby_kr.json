@@ -7,38 +7,39 @@
   "pbv:156930",
   "pbv:83228",
   "wm:File:My \"Lucky\" pug (9599634482).jpg",
-  "pbv:154301"
+  "pbv:154301",
+  "pbv:211114"
  ],
  "recent": [
-  "calf highland cattle",
   "lamb",
   "duckling",
   "pug puppy",
-  "calf"
+  "calf",
+  "gosling"
  ],
  "pick": {
-  "week": "kr-2026-12-05",
-  "id": "pbv:154301",
-  "artist": "Matthias_Groeneveld",
+  "week": "kr-2026-12-06",
+  "id": "pbv:211114",
+  "artist": "YanaHD",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.48,
-  "focus_y": 0.38,
-  "name_ko": "아기 소",
-  "name_en": "Calf",
+  "focus_x": 0.77,
+  "focus_y": 0.73,
+  "name_ko": "아기 거위",
+  "name_en": "Gosling",
   "lines_ko": [
-   "초원의 바람을 느끼는 중.",
-   "부드러운 털이 매력."
+   "초록 풀밭 속의 작은 발걸음.",
+   "보드라운 털 날리며 종종걸음."
   ],
   "lines_en": [
-   "Enjoying the gentle breeze.",
-   "Soft fur standing out."
+   "Taking tiny steps in the grass.",
+   "Waddling along with fluffy down."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/03/11/154301-807362284_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 29
+  "video": "https://cdn.pixabay.com/video/2024/05/08/211114_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 40
  }
 }
