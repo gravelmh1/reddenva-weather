@@ -14,8 +14,8 @@ import weather
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
-# 쇼츠에 올리는 시리즈 (형 12/5: 어울리는 것만. 날씨·파생은 제외)
-YT_KINDS = {"baby", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts"}
+# 쇼츠에 올리는 시리즈 (형 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
+YT_KINDS = {"baby", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
 
 
 def access_token(region: str) -> str:
