@@ -577,7 +577,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
-    used, parts, first_src, acc0 = set(), [], None, 0.0
+    used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
         if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
@@ -590,6 +590,8 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
             try: src, sl = pixabay(sc["q"], sc["dur"] + 3, used, tmp, i)
             except Exception as e: print("  배경 실패:", e)
         if not src and sc["type"] == "outro" and first_src: src = first_src; sl = duration(src)
+        if not src and seen: src, sl = seen[i % len(seen)]  # 같은 동물 영상이 모자라면 앞 영상 다시 (그라데이션 X)
+        if src and (src, sl) not in seen: seen.append((src, sl))
         first_src = first_src or src
         bg_clip(src, sl, sc["dur"], part, i); parts.append(part)
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))

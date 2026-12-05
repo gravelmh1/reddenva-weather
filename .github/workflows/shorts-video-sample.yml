@@ -31,7 +31,7 @@ jobs:
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
           for k in ${KINDS:-babymix-kr babymix-us}; do
             kind=${k%-*}; r=${k##*-}
-            if [ "$kind" = babymix ]; then echo '{"day": "2026-12-05"}' > reel_in/babymix-$r.json; fi
+            if [ "$kind" = babymix ]; then if [ $r = kr ]; then echo '{"day": "2026-12-05", "animal": "아기 수달"}' > reel_in/babymix-$r.json; else echo '{"day": "2026-12-05", "animal": "Kitten"}' > reel_in/babymix-$r.json; fi; fi
             if [ "$kind" = doc ]; then python -c "import json; d=json.load(open('data/animal_docs.json'))['penguin']; d['day']='2026-12-05'; json.dump(d, open('reel_in/doc-$r.json','w'), ensure_ascii=False)"; fi
             if [ ! -f reel_in/$kind-$r.json ]; then J=$(ls out/$kind-$r-2026-*.json | sort | tail -1); python -c "import json; d=json.load(open('$J')); d['cards']=['$PWD/${J%.json}.jpg']; json.dump(d, open('reel_in/$kind-$r.json','w'), ensure_ascii=False)"; fi
             /usr/bin/time -f "%e초" python -c "import reel_data, shorts_cute; shorts_cute.make('$kind', '$r', reel_data.load('$kind', '$r'), 'sv/cute-$k.mp4')" || echo "실패 $k"

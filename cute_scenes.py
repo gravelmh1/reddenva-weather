@@ -596,15 +596,14 @@ BABY_POOL = [("아기 강아지", "Puppy", ["puppy", "puppies"]), ("아기 고�
 
 
 def baby_reel(d, ko):
-    """오늘의 아기 동물 (형 12/5): 설명·목소리 없이 여러 아기 동물을 3초씩 쭉, 이름표만, 음악만."""
+    """오늘의 아기 동물 (형 12/5): 그날 동물 하나(예: 아기 수달)를 여러 컷으로 설명·목소리 없이 쭉, 음악만."""
     import random
-    day = _day(d, "day"); rnd = random.Random(day.toordinal() * (2 if ko else 3)); picks = rnd.sample(BABY_POOL, 8)
-    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMALS", ("오늘의", "아기 동물") if ko else ("BABY", "ANIMALS"),
-              " · ".join(p[0] if ko else p[1] for p in picks[:3]) + (" 그리고..." if ko else " & MORE"), pose="a11", mood="cute"); meta["nopop"] = True
-    S = [dict(type="title", say="", q=picks[0][2], min=2.0)]
-    for k, (kn, en, q) in enumerate(picks):
-        S.append(dict(type="nametag", say="", name=kn if ko else en, q=q, min=3.0))
-    S.append(dict(type="outro", say="", q=picks[0][2], min=2.0))
+    day = _day(d, "day")
+    pick = next((p for p in BABY_POOL if d.get("animal") in (p[0], p[1])), None) or random.Random(day.toordinal() * (2 if ko else 3)).choice(BABY_POOL)
+    kn, en, q = pick
+    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", kn) if ko else ("TODAY'S", en.upper()),
+              "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta["nopop"] = True
+    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)] + [dict(type="outro", say="", q=q, min=2.0)]
     return meta, S
 
 
