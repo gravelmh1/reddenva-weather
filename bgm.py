@@ -7,8 +7,7 @@
   python bgm.py --seed 2026-12-05 --secs 30 --out bgm.wav
   python bgm.py --seed 2026-12-05 --video in.mp4 --out out.mp4    → 영상 길이에 맞춰 음악을 입힘
 """
-import argparse, hashlib, os, random, subprocess, tempfile
-import mido
+import argparse, hashlib, os, random, re, shutil, subprocess, sys, tempfile
 
 SF = next((p for p in ("/usr/share/sounds/sf2/FluidR3_GM.sf2", "/usr/share/sounds/sf2/default-GM.sf2") if os.path.exists(p)), None)
 TPB = 480
@@ -17,9 +16,16 @@ TPB = 480
 PROGS = [[1, 5, 6, 4], [1, 4, 5, 4], [1, 6, 4, 5], [4, 5, 3, 6], [1, 3, 4, 5]]
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
 PENTA = [0, 2, 4, 7, 9]
-LEADS = [9, 13, 12, 8, 10]       # 글로켄슈필, 실로폰, 마림바, 첼레스타, 뮤직박스
-COMPS = [24, 45, 25]             # 나일론 기타, 피치카토 현, 어쿠스틱 기타
 KEYS = [60, 62, 65, 67]          # C, D, F, G
+# 분위기별 설정: 리드 악기, 반주 악기, 빠르기, 타악기 세기(0~1), 최종 음량(LUFS, 낮을수록 작게)
+MOODS = {
+    "cute":  dict(leads=[9, 13, 12, 8, 10], comps=[24, 45, 25], bpms=[104, 108, 112, 116], perc=1.0, clap=True, lufs=-21),
+    "light": dict(leads=[12, 11, 8, 9], comps=[24, 45], bpms=[96, 100, 104], perc=.7, clap=False, lufs=-23),
+    "calm":  dict(leads=[4, 11, 12], comps=[89, 24], bpms=[84, 88, 92], perc=.45, clap=False, lufs=-25),
+}
+KIND_MOOD = {"baby": "cute", "puppy": "cute", "facts": "cute",
+             "weather": "light", "trip": "light", "netflix": "light", "books": "light", "news": "light", "dart": "light",
+             "morning": "calm", "close": "calm", "wrap": "calm", "ahead": "calm", "deriv": "calm"}
 
 
 def chord(key, deg):
@@ -27,11 +33,13 @@ def chord(key, deg):
     return [key + r + (MAJOR[(deg - 1 + i) % 7] - r) % 12 for i in (0, 2, 4)]
 
 
-def compose(seed: str, secs: float):
+def compose(seed: str, secs: float, mood: str = "cute"):
+    M = MOODS[mood]
     rnd = random.Random(int(hashlib.md5(seed.encode()).hexdigest(), 16))
-    bpm = rnd.choice([104, 108, 112, 116]); key = rnd.choice(KEYS); prog = rnd.choice(PROGS)
-    lead, comp = rnd.choice(LEADS), rnd.choice(COMPS)
+    bpm = rnd.choice(M["bpms"]); key = rnd.choice(KEYS); prog = rnd.choice(PROGS)
+    lead, comp = rnd.choice(M["leads"]), rnd.choice(M["comps"])
     bar = TPB * 4; bars = int(secs * bpm / 240) + 2
+    import mido
     mid = mido.MidiFile(ticks_per_beat=TPB)
     ev = {c: [] for c in (0, 1, 2, 9)}  # 채널별 (tick, msg)
 
@@ -55,10 +63,13 @@ def compose(seed: str, secs: float):
         for beat, n in ((0, root), (2, root), (3, root + 7)):
             note(1, t0 + beat * TPB, n, TPB - 60, 62)
         # 반주: 기타/피치카토 8분 리듬 (아랫음-화음)
-        for i in range(8):
-            if i % 2 == 0: note(2, t0 + i * TPB // 2, ch[0] - 12, TPB // 2 - 20, 50)
-            else:
-                for n in ch: note(2, t0 + i * TPB // 2, n, TPB // 2 - 40, 40)
+        if comp >= 88:  # 패드: 마디 전체를 길게 깔기
+            for n in ch: note(2, t0, n, bar - 30, 38)
+        else:
+            for i in range(8):
+                if i % 2 == 0: note(2, t0 + i * TPB // 2, ch[0] - 12, TPB // 2 - 20, 50)
+                else:
+                    for n in ch: note(2, t0 + i * TPB // 2, n, TPB // 2 - 40, 40)
         # 멜로디: 첫 마디는 쉬고, 4마디마다 모티프 반복(짝수 반복은 살짝 변형)
         if not intro:
             half = (b - 1) % 2
@@ -69,10 +80,12 @@ def compose(seed: str, secs: float):
                 note(0, t0 + int((beat % 4) * TPB), n, TPB // 2, 72 if beat % 1 == 0 else 60)
         # 퍼커션(10번 채널=9): 쉐이커 8분, 박수 2·4박(작게), 킥 1박
         if not outro:
-            for i in range(8): note(9, t0 + i * TPB // 2, 70, 60, 20 if i % 2 else 28)
+            pv = M["perc"]
+            for i in range(8): note(9, t0 + i * TPB // 2, 70, 60, int((20 if i % 2 else 28) * pv))
             if not intro:
-                for beat in (1, 3): note(9, t0 + beat * TPB, 39, 60, 38)
-                note(9, t0, 36, 80, 55)
+                if M["clap"]:
+                    for beat in (1, 3): note(9, t0 + beat * TPB, 39, 60, 38)
+                note(9, t0, 36, 80, int(55 * pv))
     end = bars * bar
     for c, prog_ in ((0, lead), (1, 32), (2, comp)):
         ev[c].insert(0, (0, mido.Message("program_change", channel=c, program=prog_)))
@@ -88,36 +101,66 @@ def compose(seed: str, secs: float):
     return mid, dict(bpm=bpm, key=key, prog=prog, lead=lead, comp=comp)
 
 
-def render(seed: str, secs: float, out_wav: str):
-    mid, info = compose(seed, secs)
+def ensure():
+    """러너에 fluidsynth·사운드폰트·mido가 없으면 설치 (GitHub 러너는 sudo 가능)."""
+    global SF
+    try: import mido  # noqa
+    except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "mido"], check=True)
+    if not shutil.which("fluidsynth") or not SF:
+        subprocess.run("sudo apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1 || "
+                       "(sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null)",
+                       shell=True, check=True, timeout=300)
+        SF = next((p for p in ("/usr/share/sounds/sf2/FluidR3_GM.sf2", "/usr/share/sounds/sf2/default-GM.sf2") if os.path.exists(p)), None)
+
+
+def ffmpeg():
+    return shutil.which("ffmpeg") or __import__("imageio_ffmpeg").get_ffmpeg_exe()
+
+
+def render(seed: str, secs: float, out_wav: str, mood: str = "cute"):
+    mid, info = compose(seed, secs, mood); lufs = MOODS[mood]["lufs"]
     with tempfile.TemporaryDirectory() as d:
         mp, raw = os.path.join(d, "m.mid"), os.path.join(d, "raw.wav")
         mid.save(mp)
         subprocess.run(["fluidsynth", "-ni", "-g", "0.6", "-r", "44100", "-F", raw, SF, mp], check=True, capture_output=True)
         fade = max(0.0, secs - 2.0)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-t", f"{secs:.2f}",
-                        "-af", f"afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=2,loudnorm=I=-20:TP=-2:LRA=7",
+        subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", raw, "-t", f"{secs:.2f}",
+                        "-af", f"afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=2,loudnorm=I={lufs}:TP=-3:LRA=7",
                         "-ar", "44100", out_wav], check=True)
     return info
 
 
 def mux(video: str, wav: str, out: str):
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
+    subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", video, "-i", wav, "-map", "0:v:0", "-map", "1:a:0",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
 
 
 def duration(path: str) -> float:
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                                capture_output=True, text=True, check=True).stdout.strip())
+    err = subprocess.run([ffmpeg(), "-i", path], capture_output=True, text=True).stderr
+    h, m, sec = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err).groups()
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def add(video: str, kind: str, seed: str) -> bool:
+    """영상에 배경음악을 입힌다(제자리 교체). 실패하면 원래 무음 영상 그대로 두고 False."""
+    try:
+        ensure()
+        mood = KIND_MOOD.get(kind, "light")
+        wav, tmp = video + ".bgm.wav", video + ".bgm.mp4"
+        info = render(f"{seed}-{kind}", duration(video), wav, mood)
+        mux(video, wav, tmp); os.replace(tmp, video); os.remove(wav)
+        print(f"배경음악 입힘 ({mood}):", info); return True
+    except Exception as e:
+        print("::warning::배경음악 실패 → 무음 영상 그대로:", e); return False
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", required=True); ap.add_argument("--secs", type=float, default=30)
-    ap.add_argument("--video"); ap.add_argument("--out", required=True)
+    ap.add_argument("--video"); ap.add_argument("--out", required=True); ap.add_argument("--mood", default="cute")
     a = ap.parse_args()
     if a.video:
-        wav = a.out + ".bgm.wav"; info = render(a.seed, duration(a.video), wav); mux(a.video, wav, a.out); os.remove(wav)
+        wav = a.out + ".bgm.wav"; info = render(a.seed, duration(a.video), wav, a.mood); mux(a.video, wav, a.out); os.remove(wav)
     else:
-        info = render(a.seed, a.secs, a.out)
+        info = render(a.seed, a.secs, a.out, a.mood)
     print("배경음악:", info, "→", a.out)
