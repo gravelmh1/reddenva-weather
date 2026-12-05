@@ -1,0 +1,78 @@
+name: mood-weekend
+# 주말 마감 자리(서울 토·일 16:00 / LA 토·일 13:15) "주말 감성" 릴스 (형 12/5). post-kr/us가 주말 마감 시각에 깨운다(Make 시계).
+# 계절 장면 8초씩 + 끝에 레드덴바 한마디, 잔잔한 음악. 영상이 안 만들어지면 올리지 않는다. 같은 날 두 번 올리지 않음(state/{region}_ig_mood.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "kr / us"
+        type: choice
+        options: [kr, us]
+        default: kr
+      dry_run:
+        description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  mood:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      REGION: ${{ inputs.region }}
+      DRY: ${{ inputs.dry_run && '1' || '' }}
+    concurrency:
+      group: mood-weekend-${{ inputs.region }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: 오늘 이미 올렸는지
+        id: go
+        run: |
+          D=$(TZ=${{ inputs.region == 'kr' && 'Asia/Seoul' || 'America/Los_Angeles' }} date +%F)
+          if [ -z "$DRY" ] && [ "$(cat state/${REGION}_ig_mood.txt 2>/dev/null)" = "$D" ]; then echo "이미 올림"; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.go.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: 준비
+        if: steps.go.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          pip install -r requirements.txt playwright imageio-ffmpeg
+      - name: 한국 목소리 모델 캐시
+        if: steps.go.outputs.run == 'true' && inputs.region == 'kr'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh $REGION
+      - name: 주말 감성 영상 만들기 (Pixabay 영상)
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python mood.py --region $REGION ${DRY:+--dry-run}
+      - uses: actions/upload-artifact@v4
+        if: steps.go.outputs.run == 'true' && env.DRY == '1'
+        with:
+          name: mood-${{ inputs.region }}
+          path: reel_out/*
+      - name: Instagram 게시 (릴스)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: |
+          git pull --rebase -q || true
+          python ig_post.py --region $REGION --slot mood
+          git add state out/mood-$REGION-latest.json
+          git diff --cached --quiet || (git commit -q -m "$REGION weekend mood posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

@@ -323,7 +323,8 @@ def pixabay(queries, need, used, tmp, idx):
     for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
-        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "village", "palace", "forest"}
+        BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "village", "palace", "forest",
+               "boar", "teeth", "fangs", "aggressive", "angry", "growl", "growling", "barking", "attack", "hunting", "prey", "dead", "blood"}  # 무섭거나 어른 동물(형 12/5 박쥐 무섭다)
         BAD = BAD - ALLOW
         kw = set(qu.lower().split())
         def ok(h):
