@@ -1,0 +1,34 @@
+name: child-voice-sample
+# 영어 어린이 목소리 비교 (게시 안 함): Kokoro af_heart 음높이 올림 + edge-tts Ana(실제 어린이 음성) → samples 브랜치 child-voice/
+on:
+  push:
+    branches: [claude/project-thread-j0utzm]
+    paths: [.github/workflows/child-voice-sample.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+          pip install -q edge-tts soundfile
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+      - run: |
+          T="Hi, it's Red Denva! The Nasdaq slipped 2.4 percent today. Deep breaths, everyone. Even chips need a nap sometimes. Tomorrow in L.A., cloudy, high of 67. Hoodie weather!"
+          mkdir -p cv
+          python -c "
+          from kokoro import KPipeline; import soundfile as sf, numpy as np, sys
+          p=KPipeline(lang_code='a'); a=np.concatenate([r.audio.numpy() for r in p(sys.argv[1], voice='af_heart')]); sf.write('/tmp/k.wav', a, 24000)" "$T"
+          for s in 4 5; do P=$(python -c "print(2**($s/12))"); ffmpeg -v error -y -i /tmp/k.wav -af "rubberband=pitch=$P:formant=shifted:pitchq=quality,loudnorm=I=-16" -b:a 160k cv/child-kokoro-plus$s.mp3; done
+          edge-tts --voice en-US-AnaNeural --text "$T" --write-media /tmp/ana.mp3 && ffmpeg -v error -y -i /tmp/ana.mp3 -af loudnorm=I=-16 -b:a 160k cv/child-edge-ana.mp3 || true
+          ls -la cv
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          mkdir /tmp/s && cp -r cv /tmp/s/
+          git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+          rm -rf child-voice && cp -r /tmp/s/cv child-voice && git add child-voice && git commit -qm "child voice samples" && git push -q origin samples
