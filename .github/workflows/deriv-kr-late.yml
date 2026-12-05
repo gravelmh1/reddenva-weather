@@ -57,15 +57,6 @@ jobs:
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
         run: python threads_post.py --region kr --kind deriv-
-      - name: YouTube Shorts 게시 (릴스 영상 그대로, 연결 전엔 건너뜀)
-        if: ${{ always() }}
-        continue-on-error: true
-        timeout-minutes: 15
-        env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
-        run: python yt_post.py --region kr --slot deriv
       - name: 오늘 주간 카드로 다시 뽑히지 않게 날짜를 어제로 + 저장
         if: ${{ always() }}
         run: |
