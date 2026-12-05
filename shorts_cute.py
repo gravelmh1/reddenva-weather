@@ -156,11 +156,11 @@ def supertonic(text, wav, voice="F2"):
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     parts, words, t = [], [], 0.0
     for s in sents:
-        w, dur = tt(ko_speak(s), "ko", style, 10, 1.05)
+        w, dur = tt(ko_speak(s), "ko", style, 10, 1.22)
         a = w[0, : int(sr * float(dur[0]))]; L = len(a) / sr
         toks = s.split(); tot = sum(len(x) for x in toks) or 1; c = 0
         for x in toks: words.append((t + L * c / tot, t + L * (c + len(x)) / tot, x)); c += len(x)
-        parts += [a, np.zeros(int(sr * .18), dtype=a.dtype)]; t += L + .18
+        parts += [a, np.zeros(int(sr * .12), dtype=a.dtype)]; t += L + .12
     sf.write(wav, np.concatenate(parts), sr)
     return words, duration(wav)
 
@@ -171,7 +171,7 @@ def speak(sc, ko, i, tmp, offline, voice):
         wav = os.path.join(tmp, f"v{i}.wav"); words, L = supertonic(sc["say"], wav); return wav, words, L
     mp3 = os.path.join(tmp, f"v{i}.mp3")
     try:
-        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate="+14%"); return mp3, words, L
+        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate="+28%"); return mp3, words, L
     except Exception as e:
         print("::warning::Ana 목소리 실패 → Kokoro:", e); wav = mp3.replace(".mp3", ".wav")
         words, L = kokoro_tts(sc.get("speak") or sc["say"], "af_heart", wav); return wav, words, L
@@ -370,11 +370,13 @@ def pop_wav(path):
 
 def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaNeural"):
     ko = meta["ko"]; tmp = tempfile.mkdtemp(prefix="cute-")
+    import shorts_video as _sv
+    _sv.UP, _sv.DN = ((235, 64, 52), (52, 120, 235)) if ko else ((46, 204, 113), (255, 82, 82))  # 한국: 오르면 빨강·내리면 파랑
     S[:] = [s for s in S if s]
     for i, sc in enumerate(S):
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
-        sc["v0"] = 0.3; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.4), 2)
+        sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko); print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src = set(), [], None

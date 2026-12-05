@@ -114,7 +114,7 @@ def us_close(d):
     sectors = sorted(d.get("sectors", []), key=lambda x: -x["pct"])
     meta = dict(ko=False, day=day, kind="close", series="CLOSING BRIEF", handle="@reddenva.us", title=("CLOSING", "BRIEF"),
                 sub="U.S. MARKET  ·  " + day.strftime("%a, %b ").upper() + str(day.day), key=("NASDAQ", ndx["pct"]), pose=d.get("pose", "a05"), follow="Follow @reddenva.us")
-    S = [dict(type="title", say=f"Hi, it's Red Denva! Here's your {wd} close.", pose="a05", q=["manhattan skyline", "new york skyline"], min=3.0)]
+    S = [dict(type="title", say=f"Hi, it's Red Denva! Here's your {wd} close.", pose="a05", q=["manhattan skyline", "new york skyline"], min=2.6)]
     p = ndx["pct"]
     s, pose = ((f"The Nasdaq climbed {p1(p)} percent today. Love to see it!", "a04") if p >= 1 else (f"The Nasdaq rose {p1(p)} percent today. Slow and steady!", "a12") if p > .05
                else ("The Nasdaq barely moved today. A very chill day.", "a05") if p > -.05 else (f"The Nasdaq eased {p1(p)} percent today. Just a little stretch.", "a02") if p > -1
