@@ -578,6 +578,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
+    _sv.ALLOW = set(meta.get("allow") or ())
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
         if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
@@ -594,6 +595,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         if src and (src, sl) not in seen: seen.append((src, sl))
         first_src = first_src or src
         bg_clip(src, sl, sc["dur"], part, i); parts.append(part)
+    if meta.get("need_footage") and not seen and not offline: raise RuntimeError("이 동물 영상이 없음 → 기존 릴스로")
     lst = os.path.join(tmp, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     bg = os.path.join(tmp, "bg.mp4"); run("-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", bg)
     P = Painter(meta, S, card_path); silent = os.path.join(tmp, "silent.mp4")

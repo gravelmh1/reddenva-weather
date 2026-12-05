@@ -602,7 +602,7 @@ def baby_reel(d, ko):
     pick = next((p for p in BABY_POOL if d.get("animal") in (p[0], p[1])), None) or random.Random(day.toordinal() * (2 if ko else 3)).choice(BABY_POOL)
     kn, en, q = pick
     meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", kn) if ko else ("TODAY'S", en.upper()),
-              "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta["nopop"] = True
+              "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
     S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)] + [dict(type="outro", say="", q=q, min=2.0)]
     return meta, S
 

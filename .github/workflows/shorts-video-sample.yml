@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-j0utzm]
-    paths: [data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
+    paths: [tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
 concurrency:
   group: shorts-video-sample
   cancel-in-progress: true
@@ -28,6 +28,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           mkdir -p sv reel_in
+          python tools/pixabay_probe.py || true
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
           for k in ${KINDS:-babymix-kr babymix-us}; do
             kind=${k%-*}; r=${k##*-}

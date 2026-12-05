@@ -313,6 +313,9 @@ def fake_words(text):
 
 
 # ------------------------------------------------------------------ 배경 영상 (Pixabay)
+ALLOW = set()  # 금지어 중 이번 영상에선 허용할 것 (동물 영상은 forest·village 괜찮음)
+
+
 def pixabay(queries, need, used, tmp, idx):
     import requests
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
@@ -321,6 +324,7 @@ def pixabay(queries, need, used, tmp, idx):
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
         BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "village", "palace", "forest"}
+        BAD = BAD - ALLOW
         kw = set(qu.lower().split())
         def ok(h):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}; words = set(" ".join(tags).split())
