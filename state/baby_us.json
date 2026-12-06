@@ -8,38 +8,39 @@
   "pbv:222838",
   "pbv:53488",
   "pbv:104",
-  "pbv:280224"
+  "pbv:280224",
+  "pbv:209818"
  ],
  "recent": [
-  "chick baby chicken",
   "schnauzer puppy",
   "fawn deer",
   "poodle puppy",
-  "piglet"
+  "piglet",
+  "fox kit cub"
  ],
  "pick": {
-  "week": "us-2026-12-05",
-  "id": "pbv:280224",
-  "artist": "Kaffeesüchtig",
+  "week": "us-2026-12-06",
+  "id": "pbv:209818",
+  "artist": "VideoAnimals",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.74,
-  "focus_y": 0.38,
-  "name_ko": "아기 돼지",
-  "name_en": "Piglet",
+  "focus_x": 0.65,
+  "focus_y": 0.32,
+  "name_ko": "아기 여우",
+  "name_en": "Fox kit",
   "lines_ko": [
-   "햇살 받으며 주변을 살피는 중.",
-   "발걸음마다 귀여움이 가득."
+   "눈 내린 하얀 숲속에서.",
+   "바람을 느끼는 중."
   ],
   "lines_en": [
-   "Soaking up the warm morning sun.",
-   "Every step is full of pure joy."
+   "Enjoying the gentle winter breeze.",
+   "A moment of pure calmness."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/05/20/280224_small.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 18
+  "video": "https://cdn.pixabay.com/video/2024/04/28/209818_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 12
  }
 }

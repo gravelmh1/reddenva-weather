@@ -36,7 +36,12 @@ def sgv_wx(day):
 
 
 def board(now):
-    y = lambda s, n, **k: safe(yahoo, s, now, n, **k)
+    def y(s, n, **k):
+        q = safe(yahoo, s, now, n, **k)
+        # 주말·휴장엔 '지금 vs 전일' 24시간 차트가 비고 0.00%만 남음 → 마지막 장 하루 흐름으로
+        if k.get("session") is False and (not q or len(q.get("spark") or []) < 5):
+            q = safe(yahoo, s, now, n, **{**k, "session": True}) or q
+        return q
     kospi = safe(naver, "KOSPI", now, "코스피"); kosdaq = safe(naver, "KOSDAQ", now, "코스닥")
     rows = [(kospi, 2), (kosdaq, 2), (y("^IXIC", "나스닥"), 0), (y("^GSPC", "S&P 500"), 0), (y("^DJI", "다우", dp=0), 0), (y("^SOX", "필라 반도체"), 0),
             (y("KRW=X", "원/달러", unit="원", session=False), 1), (y("^TNX", "미 10년물", unit="%", dp=3, kind="bp"), 2), (y("CL=F", "WTI", unit="$", session=False), 2),
@@ -121,7 +126,7 @@ def write(now, nums, chipd, wx, items):
 - 강조 표시를 꼭 씁니다: 오른 숫자 [[up:+3.9%]], 내린 숫자 [[dn:-5.0%]], 중립 숫자 [[b:42.8조]], 핵심 구절 노란 형광펜 [[hl:핵심 구절]].
 - 형광펜 [[hl:..]] 은 각 이야기의 key 에만 1개. bullets 에는 hl 쓰지 말고 숫자 강조만.
 - bullets 는 한 줄 안팎(35자 이내)으로 짧게, 0~2개.
-- 뉴스는 "무슨 일이 있었나"만: 정책·발표·실적·계약·규제·지표 발표 같은 사건. "코스피 5% 하락", "나스닥 하락" 같은 지수 등락 요약·수급 요약·사이드카는 숫자판에 이미 있으니 절대 쓰지 마세요. 숫자판 숫자를 되풀이하지 마세요.
+- 뉴스는 "무슨 일이 있었나"만: 정책·발표·실적·계약·규제·지표 발표 같은 사건. "코스피 5% 하락", "나스닥 하락" 같은 지수 등락 요약·수급 요약·사이드카는 숫자판에 이미 있으니 절대 쓰지 마세요. 숫자판 숫자를 되풀이하지 마세요. "뉴욕 증시 안정세", "증시 반등 시도"처럼 제목이 시장 전체 분위기인 것도 지수 요약이니 빼고 다른 사건으로 채우세요.
 - 별 내용 없는 뉴스(전망 칼럼, 광고, 단순 시황, 연예·사건사고)는 빼고, 같은 사건은 하나로 합치세요.
 - icon 은 이 중 하나: 💾 반도체 · 🤖 AI · 🏦 금리·중앙은행 · 💵 환율·달러 · 🛢️ 유가·원자재 · 📊 지표·고용·물가 · 🏛️ 정부·정책 · ⚖️ 규제·소송 · 🧾 실적 · 🚗 자동차 · 🔋 2차전지 · 💊 바이오 · 🪙 코인 · 🌏 무역·관세 · 🏢 기업 일반
 - 숫자 뒤 [날짜]가 그 숫자의 장 날짜입니다. 한국 장이 미국 장보다 먼저 끝났으면 미국 장 때문에 한국이 빠졌다고 쓰지 마세요 (시간 순서 지키기).
@@ -134,8 +139,8 @@ JSON 으로 답하세요:
  "hero_title": "코스피 장중 흐름을 한 줄로 (25자 이내)",
  "chips_title": "D램 현물과 GPU 임대료 흐름 한 줄 (25자 이내)",
  "chips_note": "반도체 현물 흐름을 해석하는 한두 문장 (70자 이내, [[hl:]] 1개)",
- "us_news": [{{"icon": "아이콘 이모지 1개", "title": "무슨 일인지 (22자 이내, 회사·기관 이름이 주어)", "key": "왜 중요한지 한 줄 (40자 이내, [[hl:]] 1개)", "bullets": ["보충 한 줄", "보충 한 줄"], "i": [관련 제목 번호]}}],   (새벽 미국 장 주요 뉴스 정확히 4개: us/us_ko 묶음에서)
- "kr_news": [{{"icon": "...", "title": "...", "key": "...", "bullets": ["...", "..."], "i": [...]}}],   (한국 증시 주요 뉴스 정확히 4개: kr/kr2 묶음에서)
+ "us_news": [{{"icon": "아이콘 이모지 1개", "title": "무슨 일인지 (22자 이내, 회사·기관 이름이 주어)", "key": "왜 중요한지 한 줄 (40자 이내, [[hl:]] 1개)", "bullets": ["보충 한 줄", "보충 한 줄"], "i": [관련 제목 번호]}}],   (새벽 미국 장 주요 뉴스 5개, 중요한 순: us/us_ko 묶음에서)
+ "kr_news": [{{"icon": "...", "title": "...", "key": "...", "bullets": ["...", "..."], "i": [...]}}],   (한국 증시 주요 뉴스 5개, 중요한 순: kr/kr2 묶음에서)
  "local_news": [{{"text": "LA·동네 소식 한 줄 (40자 이내)", "i": 번호}}],   (local/la 묶음에서 생활에 영향 있는 것 0~2개, 사건사고·범죄 자극적인 것 제외)
  "events_title": "행사 카드 제목 (20자 이내)",
  "events": [{{"text": "[[b:요일 시간]] 장소·행사 (40자 이내)", "i": 번호}}],   (events/local 묶음에서 오늘~다음 주말 사이 가족 행사 0~5개, 날짜를 모르면 빼기)
@@ -165,7 +170,10 @@ def main():
         try: w = write(now, nums, chipd, wx, items); break
         except Exception as e: print("Gemini 실패", e); time.sleep(20 * (k + 1))
     url = lambda i: (items[int(i[0] if isinstance(i, list) else i)]["url"] if items and str(i[0] if isinstance(i, list) and i else i).isdigit() and int(i[0] if isinstance(i, list) else i) < len(items) else "") if i not in (None, []) else ""
-    nw = lambda arr: [{"icon": t.get("icon", "📰")[:4], "title": t.get("title", ""), "key": t.get("key", ""), "bullets": (t.get("bullets") or [])[:2], "url": url(t.get("i"))} for t in (arr or [])[:4] if t.get("title")]
+    # 시장 전체 분위기·지수 등락 기사는 숫자판과 중복 → 코드로 한 번 더 거름 (5개 받아 4개 사용)
+    recap = re.compile(r"(증시|지수|코스피|코스닥|나스닥|다우|S&P|뉴욕증시|월가).{0,8}(안정|반등|하락|상승|급락|급등|마감|혼조|회복|약세|강세)")
+    nw = lambda arr: [{"icon": t.get("icon", "📰")[:4], "title": t.get("title", ""), "key": t.get("key", ""), "bullets": (t.get("bullets") or [])[:2], "url": url(t.get("i"))}
+                      for t in (arr or []) if t.get("title") and not recap.search(t.get("title", ""))][:4]
     us_news, kr_news = nw(w.get("us_news")), nw(w.get("kr_news"))
     topics = us_news + kr_news
     lx = lambda arr: [{"text": x.get("text", ""), "url": url(x.get("i"))} for x in (arr or []) if x.get("text")]
