@@ -6,7 +6,7 @@ on:
       dessert: { description: "data/desserts.json 키", default: gingerbread }
   push:
     branches: [claude/project-thread-k418s5]
-    paths: [data/desserts.json, dessert_card.py, cute_scenes.py, shorts_cute.py, .github/workflows/dessert-sample.yml]
+    paths: [tools/dessert_probe.py, data/desserts.json, dessert_card.py, cute_scenes.py, shorts_cute.py, .github/workflows/dessert-sample.yml]
 concurrency:
   group: dessert-sample
   cancel-in-progress: true
@@ -26,19 +26,9 @@ jobs:
           path: ~/.supertonic
           key: supertonic3-aafc6e3
       - run: bash tools/cute_setup.sh kr
-      - name: Pixabay 베이킹 영상 수 확인
+      - name: Pixabay 디저트 영상 수 확인
         env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
-        run: |
-          python - <<'PY'
-          import os, requests
-          key = os.environ["PIXABAY_API_KEY"]
-          for q in ["gingerbread", "gingerbread cookies", "christmas cookies", "cookies", "cookie cutter", "rolling pin", "rolling dough", "dough", "kneading dough",
-                    "mixing bowl", "whisk", "mixer", "baking", "baking ingredients", "flour", "cookies oven", "brownies", "brownie", "melted chocolate", "chocolate",
-                    "batter", "banana bread", "banana", "bread", "cake", "cupcakes", "cheesecake", "macarons", "croissant", "pancakes", "apple pie", "tiramisu", "muffins", "scones", "madeleine"]:
-              hits = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 200, "safesearch": "true"}, timeout=30).json().get("hits", [])
-              kw = set(q.split()); good = [h for h in hits if kw <= set(" ".join(t.strip().lower() for t in h["tags"].split(",")).split()) and h["duration"] >= 6]
-              print(f"{q:22s} {len(good):4d}")
-          PY
+        run: python tools/dessert_probe.py
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           DESSERT: ${{ inputs.dessert || 'gingerbread' }}
