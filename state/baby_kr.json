@@ -8,38 +8,39 @@
   "pbv:83228",
   "wm:File:My \"Lucky\" pug (9599634482).jpg",
   "pbv:154301",
-  "pbv:211114"
+  "pbv:211114",
+  "pbv:132493"
  ],
  "recent": [
-  "lamb",
   "duckling",
   "pug puppy",
   "calf",
-  "gosling"
+  "gosling",
+  "kitten"
  ],
  "pick": {
-  "week": "kr-2026-12-06",
-  "id": "pbv:211114",
-  "artist": "YanaHD",
+  "week": "kr-2026-12-07",
+  "id": "pbv:132493",
+  "artist": "Marsel_beijing",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.77,
-  "focus_y": 0.73,
-  "name_ko": "아기 거위",
-  "name_en": "Gosling",
+  "focus_x": 0.47,
+  "focus_y": 0.45,
+  "name_ko": "아기 고양이",
+  "name_en": "Kitten",
   "lines_ko": [
-   "초록 풀밭 속의 작은 발걸음.",
-   "보드라운 털 날리며 종종걸음."
+   "햇살 아래 조용히 앉아있는 중.",
+   "바람을 느끼는 의젓한 자세."
   ],
   "lines_en": [
-   "Taking tiny steps in the grass.",
-   "Waddling along with fluffy down."
+   "Sitting quietly under the warm sun.",
+   "Enjoying the breeze with grace."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/05/08/211114_small.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 40
+  "video": "https://cdn.pixabay.com/video/2022/09/25/132493-753631623_small.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 24
  }
 }
