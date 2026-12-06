@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="아침 경제">
+<meta name="theme-color" content="#ffffff">
+<title>아침 경제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#111318,#eceef2);--sub:light-dark(#5a606b,#a2a8b3);--rule:light-dark(#e3e5e9,#262a31);--soft:light-dark(#f4f5f7,#171a1f);--up:light-dark(#d4202c,#ff5a63);--dn:light-dark(#1d5bd8,#5b8dff);--dnf:light-dark(rgba(29,91,216,.12),rgba(91,141,255,.16));--upf:light-dark(rgba(212,32,44,.10),rgba(255,90,99,.14));--mk:light-dark(#ffe27a,rgba(255,214,90,.38))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{border-bottom:3px solid var(--ink);padding-block:calc(env(safe-area-inset-top,0px) + 22px) 14px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mast b{font-size:15px}
+.mast span{font-size:13px;color:var(--sub);white-space:nowrap}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.2;letter-spacing:-.02em;margin:18px 0 10px}
+.lede{font-size:17px;margin:0 0 6px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+section{padding-block:22px;border-bottom:1px solid var(--rule)}
+h2{font-size:20px;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
+.cap{font-size:13px;color:var(--sub);margin:0 0 12px}
+.fig{position:relative;height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.sm{height:150px}
+svg text{font:13px "IBM Plex Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule)}
+.q{padding:10px 4px;border-bottom:1px solid var(--rule)}
+.q i{font-style:normal;font-size:13px;color:var(--sub);display:block}
+.q b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q em{font-style:normal;font-size:14px;font-weight:600;margin-left:6px;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.chip{background:var(--soft);border-radius:10px;padding:14px 14px 10px}
+.chip .t{font-size:14px;color:var(--sub)}
+.chip .v{font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.chip .v small{font-size:15px;font-weight:500;color:var(--sub)}
+.chip .d{font-size:14px;font-weight:600;margin:2px 0 6px}
+.chip .d span{white-space:nowrap;margin-right:10px}
+.note{font-size:16px;margin:14px 0 0}
+.topic{padding-block:16px;border-top:1px solid var(--rule)}
+.topic:first-of-type{border-top:0;padding-top:4px}
+.th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.th h3{font-size:18px;margin:0;line-height:1.35}
+.key{font-size:17px;font-weight:600;margin:6px 0}
+mark{background:linear-gradient(transparent 52%,var(--mk) 52%);color:inherit;padding:0 1px}
+ul{margin:0;padding-left:18px;line-height:1.75}
+li::marker{color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;color:#fff;vertical-align:2px;white-space:nowrap}
+.t-kr{background:#d4202c}.t-ai{background:#6b3fd1}.t-us{background:#1d5bd8}.t-rate{background:#0f7a5c}.t-cm{background:#b8780a}.t-etc{background:#5a606b}
+.src{font-size:13px;color:var(--sub);white-space:nowrap}
+.src a{color:var(--sub)}
+.local{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lc{border:1px solid var(--rule);border-radius:10px;padding:14px}
+.lc .k{font-size:13px;color:var(--sub)}
+.lc h3{font-size:18px;margin:2px 0 6px;line-height:1.35}
+.lc .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.lc .big small{font-size:16px;font-weight:500;color:var(--sub)}
+.cal{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+.cal dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal dd{margin:0}
+.cal dd small{color:var(--sub);font-size:14px}
+footer{padding-block:18px 40px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+footer p{margin:4px 0}
+.empty{color:var(--sub);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>const D={"date_label": "12월 5일 (토)", "head": "뉴욕증시 악재에 코스피 [[dn:-5.01%]] 급락", "lede": "뉴욕증시 하락과 [[hl:오픈아이·엔비디아 악재]]가 겹치며 국내 증시가 큰 폭으로 조정을 받았습니다. 주말 사이 VIX 지수와 환율 흐름을 차분히 살피는 아침입니다.", "hero": {"last": 5241.55, "prev": 5518.27, "pct": -5.01, "spark": [5584.8901, 5619.77, 5606.98, 5608.2998, 5630.8501, 5649.6401, 5631.0898, 5659.3198, 5659.1802, 5661.0898, 5663.7402, 5664.6201, 5661.8198, 5666.6401, 5665.4199, 5632.1802, 5651.9399, 5647.3701, 5669.73, 5664.8701, 5651.4902, 5615.0, 5594.7402, 5591.52, 5555.2002, 5534.9902, 5499.9199, 5500.9102, 5432.7798, 5448.7598, 5430.27, 5432.3501, 5402.0698, 5404.0698, 5419.8599, 5397.7598, 5378.79, 5377.0, 5363.7002, 5365.1802, 5348.3999, 5333.6699, 5360.75, 5381.3398, 5375.0898, 5376.3999, 5366.5898, 5355.1699, 5336.5498, 5326.29, 5300.4399, 5301.2798, 5289.71, 5255.04, 5260.02, 5263.2798, 5244.3501, 5233.9102, 5241.5498, 5241.55], "title": "엔비디아·오픈아이 악재에 동반 하락", "cap": "12/4 (금) 한국 장 · 전일 종가 5,518 기준", "l": "09:00", "r": "15:30"}, "board_cap": "한국 = 12/4 마감 · 미국 = 12/04 마감 · 환율·유가·금·코인 = 지금", "board": [{"name": "코스피", "text": "5,241.55", "pct": -5.01}, {"name": "코스닥", "text": "711.39", "pct": -5.92}, {"name": "나스닥", "text": "24,187", "pct": -2.37}, {"name": "S&P 500", "text": "7,297", "pct": -1.47}, {"name": "다우", "text": "50,761", "pct": -0.77}, {"name": "필라 반도체", "text": "9,362", "pct": -6.4}, {"name": "원/달러", "text": "1,322.7", "pct": 0.0}, {"name": "미 10년물", "text": "5.02%", "pct": -1.06, "em": "-5bp", "sign": -5.4}, {"name": "WTI", "text": "$83.15", "pct": 0.0}, {"name": "금", "text": "$3,783", "pct": 0.0}, {"name": "비트코인", "text": "$43,631", "pct": -3.81}, {"name": "VIX", "text": "21.67", "pct": 17.39}], "chips": {"title": "D램 현물 소폭 하락, GPU 임대료 혼조", "note": "AI 메모리 수요는 견조하지만 [[hl:단기 IT주 충격]]으로 현물 가격이 일시 조정받는 모습입니다.", "dram": {"last": 57.833, "pct": -0.8, "w1": -4.83, "m1": -5.96, "spark": [54.0, 54.067, 54.133, 54.5, 54.5, 54.333, 54.333, 54.333, 54.5, 55.433, 56.0, 56.417, 57.5, 57.667, 57.667, 57.667, 57.833, 57.9, 58.0, 58.0, 58.033, 58.167, 58.567, 58.9, 58.9, 59.833, 60.1, 60.6, 60.6, 60.633, 60.7, 61.1, 61.2, 61.267, 61.3, 61.333, 61.333, 61.5, 61.5, 61.5, 60.667, 60.167, 60.167, 60.167, 60.233, 60.233, 60.267, 60.267, 60.333, 60.667, 60.667, 60.667, 60.667, 60.833, 60.767, 60.333, 60.333, 59.833, 59.333, 57.833]}, "gpu": [{"name": "H100", "last": 3.54, "pct": -0.56, "w1": 2.02, "m1": 5.04, "spark": [3.24, 3.25, 3.25, 3.26, 3.26, 3.26, 3.26, 3.27, 3.27, 3.29, 3.29, 3.29, 3.27, 3.28, 3.27, 3.27, 3.28, 3.29, 3.3, 3.3, 3.3, 3.3, 3.31, 3.31, 3.32, 3.34, 3.34, 3.34, 3.34, 3.35, 3.35, 3.35, 3.36, 3.37, 3.39, 3.42, 3.44, 3.41, 3.39, 3.42, 3.35, 3.39, 3.38, 3.39, 3.39, 3.44, 3.42, 3.43, 3.46, 3.47, 3.5, 3.52, 3.5, 3.47, 3.46, 3.48, 3.49, 3.53, 3.54, 3.54]}, {"name": "B200", "last": 6.84, "pct": -0.29, "w1": 7.72, "m1": 3.95, "spark": [5.51, 5.52, 5.55, 5.63, 5.65, 5.66, 5.67, 5.65, 5.65, 5.63, 5.63, 5.76, 5.79, 5.79, 5.81, 5.81, 5.81, 5.86, 6.06, 6.08, 6.24, 6.39, 6.57, 6.63, 6.59, 6.65, 6.74, 6.87, 6.88, 6.91, 6.88, 6.96, 6.94, 6.75, 6.74, 6.59, 6.47, 6.49, 6.57, 6.63, 6.55, 6.5, 6.27, 6.26, 6.33, 6.31, 6.27, 6.26, 6.22, 6.22, 6.21, 6.25, 6.27, 6.32, 6.29, 6.42, 6.52, 6.66, 6.79, 6.84]}]}, "topics": [{"tag": "미국", "title": "뉴욕증시 동반 하락", "key": "나스닥 [[dn:-2.37%]], 필라델피아 반도체 [[dn:-6.40%]] 급락", "bullets": ["엔비디아·오픈아이 악재 겹쳐", "VIX 지수 [[up:+17.39%]]로 급등", "미 10년물 국채금리 5%대 안팎"], "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYQ24wZl9qZkFCNjVWSkZhMzFxbE9UQkpaQll0MDV6cmtGWS1JcTNNNDgxVWUwVjRuRUNjWGFJRnpaaThJVlFXSFg4T19veUxzUS11TVNVQkdYWVnSAWBBVV95cUxPRVRWeDAzdE5JVml2WExTVU8yNkNNWi10eGFraGE1aWtVYjlSZzd0MTJtRjZ1cUlZbHpsSWx2ckdRYjhYcXVzQUxVME1QeWhUbldZWWZqMDRWazVQTURaY0M?oc=5"}, {"tag": "한국", "title": "코스피·코스닥 동반 하락", "key": "코스피 [[dn:-5.01%]], 코스닥 [[dn:-5.92%]] 폭락", "bullets": ["V자 반등 기대 속 투자심리 위축", "공매도 잔고 증가로 경계감 확산", "SK하이닉스 자사주 방어 주목"], "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JdXdOQm5mSVRwTDR6b3pjZFZiQjVENTl0cXF1bjNBeVBrdXNXcmVzMjVaUFZORU9BQU1Yamh0RW54Mmk4M0NHaHYxRXBleVBPQVpRSW01NXh2WUE5ZXRzMFZGcERyVzRNMlI0a1lVU08?oc=5"}, {"tag": "코인·원자재", "title": "비트코인 큰 폭 하락", "key": "비트코인 [[dn:-3.81%]] 하락세 지속", "bullets": ["양자컴퓨터 암호체계 우려 제기", "한 달 사이 낙폭 커진 상황", "금 가격은 [[up:+0.00%]] 보합세"], "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EU1ZwV0taWTlHTFhqa2VOSnppaEljbzZuZ1Y3MDdZVHRMUGxVMW5aVk5QS3RtUHVGU1pRTWdFWWRtdVRCWXJaemtIejZ5UHVYcTQ2QkliRnoxWkNZbkNN?oc=5"}, {"tag": "AI", "title": "반도체 공급망 다변화", "key": "베트남 등 아세안 거점 부상", "bullets": ["반도체 수출 베트남 비중 확대", "내년 수출 1조 달러대 전망", "SK하이닉스 글로벌 협력 강화"], "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBKUnRvMjR2WmlDVmdoQWZZR1BoemM4a3hnNnZQWUpnWmR0R0lvc3pZR29RTGdHZk5fX3JiODRYZ0MyZVVZLU1qR2JXdndPSDBZZDBWQlpFV2pwME3SAWBBVV95cUxNUXlMcXZPSUZLX2dRWlpkVjEyYlZUcWtfWXUyRmxfWlY2ZTBtMjRRX3lXWS1wY3NPNXFhQVJTc3pMaW4za0RtRjJycUI1NEg2ak1tZWdHM0pPaVAyRUtOdlA?oc=5"}, {"tag": "환율", "title": "원·달러 환율 안정세", "key": "원·달러 환율 [[up:+0.00%]] 1,322원대", "bullets": ["달러 대비 원화 흐름 보합", "미 고용 지표 둔화 영향 확인", "FOMC 앞두고 관망세 유지"], "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10aTExc3gxQ2l6VFZWSm9GNGprUVV0Z1RRQV9fRE5VRU10TWZldG41YVByaEZjUkNMOU5VbGJTVUc4ZGFaM3dxdncyeXJhbTY3Z3pzSXJQTzRlS1NfOHdaNHBMYmVvR3dXMGJtM1lSeV9odi1mYUVBdlJXYnc?oc=5"}], "wx": null, "local": {"news": [], "events_title": "샌개브리얼 주말 행사", "events": [{"text": "[[b:일요일 오후 5시]] 감글하우스 홀리데이 개더링", "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOSEtGVzB6UEkzc3BFZUZwRWM2cFk5QllDdWdHRUhnWGJsVEdKMUxsZG1PTzhtVWd5QkJDVUNvc2V5alRYZzVaWGotWkxBQzJxb3hlS0xfZU5FTzNEazRxcW1zT2paMkFGZ3V2UHdxay1KdUZ6U3Zrb3FFMDdDejJPbVB4SGFxRURwX0NmNnQtb2xaSGJWT3RFdjJaMGdtVDFXQjJzVW5zZTRTSkk5S1FKRTNHSEg1ME5iczM5ZmN6QVhQbTVDTFRYeV93dENqQkI5MVU0dXlVZGRUQjA?oc=5"}, {"text": "[[b:일요일 저녁]] 올세인츠 교회 대림절 캐럴 음악회", "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQY1piMjhZcDN4X284T1VIUkZJSUtEZWRRdEtSVlNVWVdnMmxaa3BtR2x3dzZ1RXhnN1VpWlpiN0twYy1Nbzl5MjViaDgzaFJHLUkxdXpucmM5bXdLdVdjTE90T1dqUExVTDY1MGR3WDN4Y0JINFEyajVRYnFLQ0VPN3cxU2xFMGdwbjd5MTRjTldMZmhDOVVsX0JBN1pNOEZ3clFWRkVGdmlWaHoxeXRPVGg0bDFVUVhTVlllRmYtRzBrbzgyTWlsSWtLai1oTjNGMU16dkxPc2pzdHc?oc=5"}], "biz_title": "캘리포니아 소상공인 뉴스", "biz": [{"text": "내년 1월 1일 캘리포니아 최저임금 [[b:$17.40]]로 인상", "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYVJ1djNmYWpCUzlSdDctdk1yb0tVMXJiNWVZTDFxZnlHZHRhcnNPQnA1TFBMZGIzbUpKOUdqaVRQZ0dqVE9Qci1ad2hpcTBVTUd5R1NydENQc0FtVXpZbUVhbnNGQlNPcTlhRkJrZXR5cEpTdGU5V29SaERtOHUweWU0LUo?oc=5"}, {"text": "농업 부문 등 최저임금 인상 관련 소송 이어져", "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOLXo5Y0xrQTZaZ1lIS0hOdHdLSUM1emY1cHMxT3RQcDBiU0VaeF9OVWs0TmpUam1JcGpLZnZQSC0xSV9VT3lrZE1OZGQzX0ZaNWNLYUNZNVZNRVplcFRTYzlrdllaVGJqU0RWYUZ1Q3BRckM3NVZVaHhWRFkyc2NhSlBGbDFSOHRHVldSd19CX2VxM1VwT19GYmRuU19qdlNGTUtkaEV5aHBGd0NEOTEza0VkUW14d2JEUlIzMGJUYkxSMjV1bk9PSERsUTI1M1Z3WWgwOXlpYTJiQk0zcDNEZUFMbVJ6R0xzbHc?oc=5"}]}, "cal": [], "made": "12/5 18:24 LA"};</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// [[up:..]] [[dn:..]] [[hl:..]] [[b:..]] → 강조
+const rich=s=>esc(s).replace(/\[\[(up|dn|hl|b):([^\]]+)\]\]/g,(_,k,t)=>k==='hl'?`<mark>${t}</mark>`:k==='b'?`<b>${t}</b>`:`<b class="${k}">${t}</b>`);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cls=p=>p>0?'up':p<0?'dn':'';
+const pct=p=>p==null?'':`${p>0?'+':''}${(+p).toFixed(2)}%`;
+const num=(v,dp)=>v==null?'':(+v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const href=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const src=u=>href(u)?` <span class="src"><a href="${href(u)}">원문</a></span>`:'';
+const TAGC={'한국':'t-kr','AI':'t-ai','반도체':'t-ai','미국':'t-us','금리':'t-rate','환율':'t-rate','코인·원자재':'t-cm','원자재':'t-cm','코인':'t-cm'};
+const h=[];
+h.push(`<header><div class="mast"><b>아침 경제</b><span>${esc(D.date_label)} · 오전 6:00 LA</span></div><h1>${rich(D.head)}</h1><p class="lede">${rich(D.lede)}</p></header>`);
+if(D.hero&&D.hero.spark&&D.hero.spark.length>5) h.push(`<section><h2>${rich(D.hero.title)}</h2><p class="cap">${esc(D.hero.cap)}</p><div class="fig" id="hero"></div></section>`);
+h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map(q=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em></div>`).join('')}</div></section>`);
+if(D.chips){const c=D.chips;
+ h.push(`<section><h2>${rich(c.title)}</h2><p class="cap">DRAMeXchange 현물 · SemiAnalysis GPU 지수 · 최근 3개월</p><div class="chips">`+
+ (c.dram?`<div class="chip"><div class="t">DDR5 16Gb 현물</div><div class="v">$${num(c.dram.last,2)}</div><div class="d"><span class="${cls(c.dram.pct)}">하루 ${pct(c.dram.pct)}</span>${c.dram.w1!=null?`<span class="${cls(c.dram.w1)}">1주 ${pct(c.dram.w1)}</span>`:''}${c.dram.m1!=null?`<span class="${cls(c.dram.m1)}">1달 ${pct(c.dram.m1)}</span>`:''}</div><div class="fig sm" id="dram"></div></div>`:'')+
+ (c.gpu.length?`<div class="chip"><div class="t">GPU 시간당 임대료</div><div class="v">${c.gpu.map(g=>`$${num(g.last,2)} <small>${esc(g.name)}</small>`).join(' · ')}</div><div class="d">${c.gpu.map(g=>g.w1!=null?`<span class="${cls(g.w1)}">${esc(g.name)} 1주 ${pct(g.w1)}</span>`:'').join('')}</div><div class="fig sm" id="gpu"></div></div>`:'')+
+ `</div>${c.note?`<p class="note">${rich(c.note)}</p>`:''}</section>`);}
+h.push(`<section><h2>오늘의 이야기</h2><p class="cap">노란 줄 = 핵심 · <b class="up">빨강</b> 상승 · <b class="dn">파랑</b> 하락</p>`+
+ (D.topics.length?D.topics.map(t=>`<div class="topic"><div class="th"><span class="tag ${TAGC[t.tag]||'t-etc'}">${esc(t.tag)}</span><h3>${rich(t.title)}${src(t.url)}</h3></div><p class="key">${rich(t.key)}</p><ul>${(t.bullets||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul></div>`).join(''):'<p class="empty">오늘은 뉴스 요약을 못 만들었어요. 숫자판과 차트만 확인해 주세요.</p>')+`</section>`);
+const L=D.local||{};
+h.push(`<section><h2>우리 동네 (LA · 샌개브리얼 밸리)</h2><div class="local">`+
+ (D.wx?`<div class="lc"><div class="k">오늘 날씨 · 샌개브리얼</div><div class="big">${D.wx.hi}° <small>/ ${D.wx.lo}°F · ${esc(D.wx.sky)}${D.wx.rain>=30?` · 비 ${D.wx.rain}%`:''}</small></div>${(L.news||[]).length?`<ul>${L.news.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul>`:''}</div>`:'')+
+ ((L.events||[]).length?`<div class="lc"><div class="k">이번 주·주말 가볼 만한 곳</div><h3>${rich(L.events_title||'가족과 가기 좋은 동네 행사')}</h3><ul>${L.events.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul></div>`:'')+
+ ((L.biz||[]).length?`<div class="lc"><div class="k">사장님이 알아둘 것</div><h3>${rich(L.biz_title||'')}</h3><ul>${L.biz.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul></div>`:'')+
+ `</div></section>`);
+if((D.cal||[]).length) h.push(`<section><h2>오늘·다음 일정 (LA 시간)</h2><dl class="cal">${D.cal.map(e=>`<dt>${esc(e.when)}</dt><dd>${esc(e.what)}${e.note?` <small>${esc(e.note)}</small>`:''}</dd>`).join('')}</dl></section>`);
+h.push(`<footer><p>${esc(D.made)} 자동 작성 · 시세 Yahoo Finance·네이버 증권·DRAMeXchange·SemiAnalysis, 날씨 Open-Meteo, 뉴스 Google 뉴스 · 매수·매도 의견은 담지 않아요</p></footer>`);
+$('#app').innerHTML=h.join('');
+
+function line(el,series,opt={}){
+  const W=el.clientWidth,H=el.clientHeight,mL=4,mR=opt.mR??4,mT=opt.mT??14,mB=22;
+  const all=series.flatMap(s=>s.d).concat(opt.ref!=null?[opt.ref]:[]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||1;
+  const n=Math.max(...series.map(s=>s.d.length)),x=i=>mL+i*(W-mL-mR)/(n-1),y=v=>mT+(hi+pad-v)*(H-mT-mB)/((hi-lo)+2*pad);
+  const sub=css('--sub');let g='';
+  if(opt.ref!=null){const s=series[0].d;
+    g+=`<path d="M${x(0)},${y(opt.ref)} ${s.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.min(v,opt.ref)).toFixed(1)}`).join(' ')} L${x(s.length-1)},${y(opt.ref)} Z" fill="${css('--dnf')}"/>`;
+    g+=`<path d="M${x(0)},${y(opt.ref)} ${s.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.max(v,opt.ref)).toFixed(1)}`).join(' ')} L${x(s.length-1)},${y(opt.ref)} Z" fill="${css('--upf')}"/>`;
+    g+=`<line x1="${mL}" x2="${W-mR}" y1="${y(opt.ref)}" y2="${y(opt.ref)}" stroke="${sub}" stroke-dasharray="4 4"/><text x="${W-mR+8}" y="${y(opt.ref)+4}" fill="${sub}">전일 ${num(opt.ref,0)}</text>`;}
+  for(const s of series){const c=css(s.c);g+=`<polyline points="${s.d.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${s.w||2.2}" stroke-linejoin="round"/>`;
+    if(s.lab){const L=s.d.length-1;g+=`<circle cx="${x(L)}" cy="${y(s.d[L])}" r="4" fill="${c}"/><text x="${x(L)-8}" y="${y(s.d[L])+(s.below?20:-10)}" fill="${c}" text-anchor="end" font-weight="700">${esc(s.lab)}</text>`;}}
+  g+=`<text x="${mL}" y="${H-3}" fill="${sub}">${esc(opt.l||'')}</text><text x="${W-mR}" y="${H-3}" fill="${sub}" text-anchor="end">${esc(opt.r||'')}</text>`;
+  el.innerHTML=`<svg>${g}</svg>`;
+}
+const reb=a=>a.map(v=>v/a[0]*100);
+const draw=()=>{
+  const he=$('#hero');if(he){const q=D.hero;line(he,[{d:q.spark,c:'--ink',w:2.4,lab:`${num(q.last,2)}  ${pct(q.pct)}`,below:q.pct<0}],{ref:q.prev,mR:70,mT:22,l:q.l||'',r:q.r||''});}
+  const dr=$('#dram');if(dr){const q=D.chips.dram;line(dr,[{d:q.spark,c:q.m1<0?'--dn':'--up'}],{l:'3개월 전',r:'최근'});}
+  const gp=$('#gpu');if(gp){const C=['--up','--sub','--dn'];line(gp,D.chips.gpu.map((g,i)=>({d:reb(g.spark),c:C[i%3],w:i?1.8:2.4,lab:i?'':`${g.name} ${pct((g.spark.at(-1)/g.spark[0]-1)*100)}`})),{l:'3개월 전',r:'최근'});}
+};
+const ro=new ResizeObserver(draw);['#hero','#dram','#gpu'].forEach(s=>{const e=$(s);if(e)ro.observe(e)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+}
+</script>
+</body>
+</html>
