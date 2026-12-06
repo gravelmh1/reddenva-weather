@@ -794,7 +794,7 @@ def city(d, ko):
               nm if ko else nm.upper(), pose="a16", mood="calm")
     meta.update(nopop=True, pexels=True, allow={"palace", "village", "forest", "world"},
                 ban={"ai", "generated", "horror", "military", "army", "helicopter", "police", "protest", "accident", "fire", "smoke", "crash", "burnout",
-                     "graveyard", "cemetery", "covid", "mask", "homeless", "war", "flag", "money", "banknote", "dice", "casino", "real", "estate"})
+                     "graveyard", "cemetery", "covid", "mask", "homeless", "war", "flag", "money", "banknote", "dice", "casino", "real", "estate"} | set(d.get("ban") or ()))
     S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
          dict(type="spot", badge=d["where_" + L], name=nm, line=d["line_" + L], pose="a16", q=d["q_hero"], min=4.2,
               say=(f"오늘의 도시는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's city: {nm}! ") + d["say_" + L])]

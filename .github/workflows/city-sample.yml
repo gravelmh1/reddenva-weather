@@ -38,6 +38,7 @@ jobs:
       - if: ${{ hashFiles('city.py') != '' }}
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PICKS: ${{ inputs.city || 'auto-kr auto-us' }}
         run: |
           mkdir -p sv

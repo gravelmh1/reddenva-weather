@@ -2,44 +2,171 @@
  "_note": "오늘의 도시 (형 12/6): kr = 세계 도시(한국판), us = 미국 도시(미국판). 문장은 직접 작성. 숫자는 확인된 사실만. q = 장면별 영상 검색어(앞에서부터, Pixabay 태그 전부 일치 → Pexels).",
  "kr": {
   "paris": {
-   "name_ko": "파리", "where_ko": "프랑스", "season": [12, 4, 5, 6, 9, 10],
+   "name_ko": "파리",
+   "where_ko": "프랑스",
+   "season": [
+    12,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
    "line_ko": "12월엔 도시 전체가 반짝여요",
    "say_ko": "12월엔 도시 전체가 반짝여요.",
-   "q_hero": ["eiffel tower", "paris"],
-   "spots": [
-    {"name_ko": "에펠탑", "ko": "해가 지면 매 정시에 5분 동안 반짝반짝. 사진은 센강 건너 트로카데로에서.",
-     "say_ko": "에펠탑은 해가 지면 매 정시에 5분 동안 반짝여요.", "q": ["eiffel tower night", "eiffel tower", "paris night"]},
-    {"name_ko": "센강 유람선", "ko": "1시간이면 노트르담, 루브르, 오르세를 배 위에서 한 번에.",
-     "say_ko": "유람선 한 시간이면 명소를 거의 다 지나가요.", "q": ["seine", "paris river", "paris boat"]},
-    {"name_ko": "몽마르트르", "ko": "파리에서 제일 높은 언덕. 계단 끝에 하얀 사크레쾨르 성당.",
-     "say_ko": "몽마르트르는 파리에서 제일 높은 언덕이에요.", "q": ["montmartre", "sacre coeur", "paris street"]}
+   "q_hero": [
+    "eiffel tower",
+    "paris"
    ],
-   "q_know": ["paris cafe", "paris street", "paris"],
-   "know_ko": [["비행", "인천에서 직항 약 14시간"], ["시차", "서울보다 8시간 늦어요 (겨울)"], ["꼭 먹기", "갓 구운 크루아상, 겨울엔 뱅쇼"]],
+   "spots": [
+    {
+     "name_ko": "에펠탑",
+     "ko": "해가 지면 매 정시에 5분 동안 반짝반짝. 사진은 센강 건너 트로카데로에서.",
+     "say_ko": "에펠탑은 해가 지면 매 정시에 5분 동안 반짝여요.",
+     "q": [
+      "eiffel tower night",
+      "eiffel tower",
+      "paris night"
+     ]
+    },
+    {
+     "name_ko": "센강 유람선",
+     "ko": "1시간이면 노트르담, 루브르, 오르세를 배 위에서 한 번에.",
+     "say_ko": "유람선 한 시간이면 명소를 거의 다 지나가요.",
+     "q": [
+      "seine",
+      "paris river",
+      "paris boat"
+     ]
+    },
+    {
+     "name_ko": "몽마르트르",
+     "ko": "파리에서 제일 높은 언덕. 계단 끝에 하얀 사크레쾨르 성당.",
+     "say_ko": "몽마르트르는 파리에서 제일 높은 언덕이에요.",
+     "q": [
+      "montmartre",
+      "sacre coeur",
+      "paris street"
+     ]
+    }
+   ],
+   "q_know": [
+    "paris cafe",
+    "paris street",
+    "paris"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (겨울)"
+    ],
+    [
+     "꼭 먹기",
+     "갓 구운 크루아상, 겨울엔 뱅쇼"
+    ]
+   ],
    "know_say_ko": "아침은 빵집에서 갓 구운 크루아상으로 시작해요.",
-   "q_end": ["paris night", "paris"],
-   "end_ko": "에펠탑 반짝이는 5분, 놓치지 마세요!"
+   "q_end": [
+    "seine",
+    "eiffel tower"
+   ],
+   "end_ko": "에펠탑 반짝이는 5분, 놓치지 마세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ]
   }
  },
  "us": {
   "newyork": {
-   "name_en": "New York", "where_en": "EAST COAST", "season": [12, 4, 5, 9, 10],
+   "name_en": "New York",
+   "where_en": "EAST COAST",
+   "season": [
+    12,
+    4,
+    5,
+    9,
+    10
+   ],
    "line_en": "December is when NYC sparkles.",
    "say_en": "December is when the city really sparkles.",
-   "q_hero": ["new york skyline", "manhattan", "new york"],
-   "spots": [
-    {"name_en": "Central Park", "en": "843 acres of green in Manhattan. Bigger than the whole country of Monaco.",
-     "say_en": "Central Park is bigger than the country of Monaco.", "q": ["central park", "new york park"]},
-    {"name_en": "Brooklyn Bridge", "en": "Opened in 1883. Walk it at sunset. Free, about 30 minutes.",
-     "say_en": "Walk the Brooklyn Bridge at sunset. It's free.", "q": ["brooklyn bridge", "manhattan bridge", "new york bridge"]},
-    {"name_en": "Rockefeller Center", "en": "The giant tree glows all December, with ice skating right below it.",
-     "say_en": "In December, the big tree glows over the ice rink.", "q": ["rockefeller", "new york christmas", "new york night"]}
+   "q_hero": [
+    "new york skyline",
+    "manhattan",
+    "new york"
    ],
-   "q_know": ["new york street", "new york taxi", "new york"],
-   "know_en": [["Flight", "LAX to JFK, about 5.5 hours"], ["Time", "3 hours ahead of LA"], ["Must eat", "A fresh bagel and a pizza slice"]],
+   "spots": [
+    {
+     "name_en": "Central Park",
+     "en": "843 acres of green in Manhattan. Bigger than the whole country of Monaco.",
+     "say_en": "Central Park is bigger than the country of Monaco.",
+     "q": [
+      "central park manhattan",
+      "central park nyc",
+      "central park new york"
+     ]
+    },
+    {
+     "name_en": "Brooklyn Bridge",
+     "en": "Opened in 1883. Walk it at sunset. Free, about 30 minutes.",
+     "say_en": "Walk the Brooklyn Bridge at sunset. It's free.",
+     "q": [
+      "brooklyn bridge manhattan",
+      "brooklyn bridge"
+     ]
+    },
+    {
+     "name_en": "Rockefeller Center",
+     "en": "The giant tree glows all December, with ice skating right below it.",
+     "say_en": "In December, the big tree glows over the ice rink.",
+     "q": [
+      "rockefeller center",
+      "rockefeller christmas tree",
+      "new york christmas"
+     ]
+    }
+   ],
+   "q_know": [
+    "new york street",
+    "new york taxi",
+    "new york"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to JFK, about 5.5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A fresh bagel and a pizza slice"
+    ]
+   ],
    "know_say_en": "Grab a bagel for breakfast and a pizza slice for lunch.",
-   "q_end": ["times square", "new york night", "manhattan night"],
-   "end_en": "Bring a warm coat. The views are worth it!"
+   "q_end": [
+    "manhattan night",
+    "new york skyline"
+   ],
+   "end_en": "Bring a warm coat. The views are worth it!",
+   "ban": [
+    "beach",
+    "sand",
+    "desert",
+    "ocean",
+    "sea",
+    "masked",
+    "singer",
+    "fox"
+   ]
   }
  }
 }
