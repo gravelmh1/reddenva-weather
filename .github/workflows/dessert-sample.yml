@@ -31,7 +31,7 @@ jobs:
         run: python tools/dessert_probe.py cookies cupcake cheesecake pancakes
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PICKS: ${{ inputs.dessert || 'gingerbread-kr strawberrycake-us' }}
+          PICKS: ${{ inputs.dessert || 'strawberrycake-us basquecheese-kr' }}
         run: |
           mkdir -p sv
           for p in $PICKS; do

@@ -361,7 +361,8 @@ def bg_clip(src, src_len, secs, out, seed, still=None):
     if src:
         start = max(0.0, min(2.0, src_len - secs - 0.5)) if src_len else 0.0
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{zoom},fps={FPS},{grade},format=yuv420p"
-        run("-ss", f"{start:.2f}", "-i", src, "-t", f"{secs:.3f}", "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out)
+        run("-stream_loop", "-1", "-ss", f"{start:.2f}", "-i", src, "-t", f"{secs:.3f}", "-an", "-vf", vf,  # 영상이 장면보다 짧으면(앞 영상 다시 쓸 때) 처음부터 반복 → 길이 정확히
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", out)
     elif still:
         vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25,{zoom},fps={FPS},format=yuv420p"
         run("-loop", "1", "-i", still, "-t", f"{secs:.3f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", out)
