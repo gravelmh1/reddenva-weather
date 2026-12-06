@@ -19,7 +19,7 @@ for r in ("kr", "us"):
     try:
         d = reel_data.load("netflix", r)
         if d:
-            q = {"푸른길": "The Blue Road"}.get(d["c"]["title"], d["c"]["title"])
+            q = d["c"]["title"]
             reel_data.save("netflix", r, d, photos=netflix.tmdb_photos(q, r))
     except Exception as e: print("netflix", r, type(e).__name__, e)
 
