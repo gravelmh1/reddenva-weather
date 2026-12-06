@@ -31,3 +31,12 @@ for r in ("kr", "us"):
             ph, cr = news.real_photos(d["c"]["items"], r); d["credits"] = cr
             reel_data.save("news", r, d, photos=ph)
     except Exception as e: print("news", r, type(e).__name__, e)
+
+import trips, trips_data
+for r in ("kr", "us"):
+    try:
+        d = reel_data.load("trip", r)
+        if d:
+            sp = next((x for x in (trips_data.KR if r == "kr" else trips_data.US) if x["name"] == d["spot"]["name"]), d["spot"])
+            d.update(trips.real_video(sp, r)); reel_data.save("trip", r, d)
+    except Exception as e: print("trip", r, type(e).__name__, e)
