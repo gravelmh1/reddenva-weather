@@ -65,7 +65,7 @@ def _al_img(box):
     for i in box.select("img"):
         for k in ("src", "data-original", "data-src"):
             u = i.get(k) or ""
-            if "aladin.co.kr/product" in u: return ("https:" + u) if u.startswith("//") else u.replace("http://", "https://")
+            if "aladin.co.kr/product" in u and "/cover" in u: return ("https:" + u) if u.startswith("//") else u.replace("http://", "https://")
     return None
 
 
@@ -75,7 +75,7 @@ def find_cover(book, region):
         if region == "kr":
             r = requests.get("https://www.aladin.co.kr/search/wsearchresult.aspx", params={"SearchTarget": "Book", "SearchWord": f"{book['title']} {book.get('author', '')}".strip()}, headers=UA, timeout=20)
             box = BeautifulSoup(r.text, "html.parser").select_one("div.ss_book_box")
-            img = (_al_img(box) if box else None) or next(iter(re.findall(r"(?:https?:)?//image\.aladin\.co\.kr/product/[^\"' >]+?\.(?:jpg|png)", r.text)), None)
+            img = (_al_img(box) if box else None) or next(iter(re.findall(r"(?:https?:)?//image\.aladin\.co\.kr/product/[^\"' >]*?/cover\w*/[^\"' >]+?\.(?:jpg|png)", r.text)), None)
             if img and img.startswith("//"): img = "https:" + img
             return [re.sub(r"/cover(sum|\d+)?/", "/cover500/", img), img] if img else []
         j = requests.get("https://openlibrary.org/search.json", params={"title": book["title"], "author": book.get("author", ""), "limit": 3, "fields": "cover_i"}, headers=UA, timeout=20).json()
