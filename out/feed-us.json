@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-06T14:07:02Z",
+ "updated": "2026-12-06T14:33:25Z",
  "categories": [
   {
    "series": "books",
@@ -60,6 +60,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Week Ahead",
+   "date": "2026-12-06",
+   "date_label": "Sun, Dec 6, 2026",
+   "title": "Thu 11 am CPI inflation print. Wake me then.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-12-06.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
