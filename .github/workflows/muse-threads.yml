@@ -1,46 +1,56 @@
 name: muse-threads
-# Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads로 옮김: Threads 복사 → 확인 후 인스타 글 삭제 (10분마다, 새 글만, 중복 없음)
+# Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads로 옮김: Threads 복사 → 확인 후 인스타 글 삭제 (새 글만, 중복 없음)
+# GitHub 예약 실행이 몇 시간씩 밀려서(12/6 7시간 공백), 한 번 켜지면 약 5시간 40분 동안 5분마다 확인하고 끝날 때 스스로 다시 켠다.
+# 예약(cron)은 혹시 고리가 끊겼을 때 다시 살리는 보조 장치. concurrency 로 동시에 하나만 돈다. 공개 저장소라 비용 $0.
 on:
   schedule:
-    - cron: "*/10 * * * *"  # 인스타에 떠 있는 시간을 짧게 (10분마다)
+    - cron: "7 */2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "확인만 하기 (체크하면 Threads에 올리지 않음)"
+        description: "확인만 하기 (체크하면 Threads에 올리지 않음, 한 번만 실행)"
         type: boolean
         default: true
-  push:
-    branches: [claude/project-thread-mrai8l]
-    paths: ["muse_threads.py", ".github/workflows/muse-threads.yml"]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: muse-threads
   cancel-in-progress: false
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Threads로 복사
+      - name: Threads로 복사 (5분마다 반복)
         env:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
-          DRY: ${{ github.event_name == 'push' || inputs.dry_run == true }}
-        run: |
-          F=""; if [ "$DRY" = "true" ]; then F="--dry-run"; fi
-          python muse_threads.py --region kr $F || echo "kr 실패"
-          python muse_threads.py --region us $F || echo "us 실패"
-      - name: 복사 기록 저장
-        if: github.event_name != 'push'
+          DRY: ${{ inputs.dry_run == true }}
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
-          git add state/muse_*_threads.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -qm "muse threads mirror" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done)
+          F=""; if [ "$DRY" = "true" ]; then F="--dry-run"; fi
+          END=$(( $(date +%s) + 340*60 ))
+          while :; do
+            git pull -q --rebase origin main || true
+            python muse_threads.py --region kr $F || echo "kr 실패"
+            python muse_threads.py --region us $F || echo "us 실패"
+            if [ "$DRY" != "true" ]; then
+              git add state/muse_*_threads.json 2>/dev/null || true
+              git diff --cached --quiet || (git commit -qm "muse threads mirror" && for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done)
+            fi
+            if [ "$DRY" = "true" ] || [ $(( $(date +%s) + 300 )) -ge $END ]; then break; fi
+            sleep 300
+          done
+      - name: 다음 고리 켜기
+        if: always() && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run muse-threads.yml -R "${{ github.repository }}" -f dry_run=false

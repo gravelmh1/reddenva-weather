@@ -11,7 +11,8 @@ import requests
 import publish
 from ig_post import IG_IDS
 
-MUSE = re.compile(r"^\s*(한국증시마감|새벽 미국시황마감|미국시황마감|US [A-Z]+ BRIEF)\s*·")  # Muse 카툰 캡션 첫 줄
+# Muse 카툰 캡션 첫 줄: 한국증시마감 · / 한국증시주말브리프 · / 새벽 미국시황마감 · / US CLOSING BRIEF · / US WEEKEND BRIEF · 등
+MUSE = re.compile(r"^\s*(한국증시|새벽 미국시황|미국시황|US [A-Z ]*BRIEF)[^\n·]{0,20}·")
 SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_SINCE", "2026-11-27T07:00:00+00:00"))
 # 형 12/6: 인스타 격자가 지저분해서 Muse 카툰은 Threads에만. Threads 복사가 확인된 뒤 인스타 글을 지운다 (이 시각 이후 글만)
 DELETE_SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_DELETE_SINCE", "2026-12-06T01:00:00+00:00"))
