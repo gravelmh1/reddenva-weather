@@ -1,6 +1,6 @@
 name: mood-weekend
 # 주말 마감 자리(서울 토·일 16:00 / LA 토·일 13:15) "주말 감성" 릴스 (형 12/5). post-kr/us가 주말 마감 시각에 깨운다(Make 시계).
-# 계절 장면 8초씩 + 끝에 레드덴바 한마디, 잔잔한 음악. 영상이 안 만들어지면 올리지 않는다. 같은 날 두 번 올리지 않음(state/{region}_ig_mood.txt).
+# Instagram 릴스 + Threads 같은 영상(형 12/6) + YouTube Shorts. 계절 장면 8초씩 + 끝에 레드덴바 한마디, 잔잔한 음악. 영상이 안 만들어지면 올리지 않는다. 같은 날 두 번 올리지 않음(state/{region}_ig_mood.txt).
 on:
   workflow_dispatch:
     inputs:
@@ -13,6 +13,10 @@ on:
         description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
         type: boolean
         default: true
+      threads_only:
+        description: "Threads만 (이미 만든 오늘 영상을 Threads에만 올림, 누락 시)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -31,13 +35,14 @@ jobs:
         id: go
         run: |
           D=$(TZ=${{ inputs.region == 'kr' && 'Asia/Seoul' || 'America/Los_Angeles' }} date +%F)
+          if [ "${{ inputs.threads_only }}" = "true" ]; then echo "Threads만"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -z "$DRY" ] && [ "$(cat state/${REGION}_ig_mood.txt 2>/dev/null)" = "$D" ]; then echo "이미 올림"; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
-        if: steps.go.outputs.run == 'true'
+        if: steps.go.outputs.run == 'true' || inputs.threads_only
         with:
           python-version: "3.12"
       - name: 준비
-        if: steps.go.outputs.run == 'true'
+        if: steps.go.outputs.run == 'true' || inputs.threads_only
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
@@ -76,6 +81,16 @@ jobs:
           python ig_post.py --region $REGION --slot mood
           git add state out/mood-$REGION-latest.json
           git diff --cached --quiet || (git commit -q -m "$REGION weekend mood posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: Threads 게시 (같은 영상, 형 12/6)
+        if: always() && (steps.go.outputs.run == 'true' || inputs.threads_only) && env.DRY != '1'
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+        run: |
+          git pull --rebase -q || true
+          python threads_post.py --region $REGION --kind mood-
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION mood threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: YouTube Shorts (같은 영상, 형 12/6)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         continue-on-error: true

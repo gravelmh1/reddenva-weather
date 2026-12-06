@@ -31,7 +31,15 @@ def main():
     r.raise_for_status()
     me = r.json()
     os.environ[f"THREADS_USER_ID_{a.region.upper()}"] = me["id"]
-    if meta.get("image_url2"):
+    pid = None
+    if meta.get("threads_video") and meta.get("video_url"):
+        try:
+            pid = publish.threads_video(a.region, meta["video_url"], meta["caption"])
+        except Exception as e:
+            print("Threads 영상 실패 → 표지 그림으로 대신:", e)
+    if pid:
+        pass
+    elif meta.get("image_url2"):
         pid = publish.threads_carousel(a.region, [u for u in (meta["image_url"], meta["image_url2"], meta.get("image_url3")) if u], meta["caption"])
     else:
         pid = publish.threads(a.region, meta["image_url"], meta["caption"])
