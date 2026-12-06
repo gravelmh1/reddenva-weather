@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-06T04:02:07Z",
+ "updated": "2026-12-06T21:09:54Z",
  "categories": [
   {
    "series": "books",
@@ -21,6 +21,14 @@
   {
    "series": "animal",
    "label": "오늘의 아기 동물"
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트"
+  },
+  {
+   "series": "city",
+   "label": "오늘의 도시"
   },
   {
    "series": "deriv",
