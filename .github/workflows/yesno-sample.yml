@@ -1,0 +1,54 @@
+name: yesno-sample
+# YES OR NO? 시안 (게시 안 함): 실제 데이터로 지난주(11/30 월 질문 → 12/4 금 정답) 카드·릴스 → samples 브랜치 yesno/
+on:
+  workflow_dispatch:
+    inputs:
+      topics: { description: "지역:주제 (us:gold kr:kospi …)", default: "kr:kospi kr:rain kr:usdkrw us:dow" }
+  push:
+    branches: [claude/project-thread-d0gnta]
+    paths: [cute_scenes.py, yesno.py, yesno_render.py, cute_scenes.py, shorts_cute.py, .github/workflows/yesno-sample.yml]
+concurrency:
+  group: yesno-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -y -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TOPICS: ${{ inputs.topics || 'kr:kospi kr:rain kr:usdkrw us:dow' }}
+        run: |
+          mkdir -p yn
+          for rt in $TOPICS; do
+            r=${rt%%:*}; t=${rt##*:}
+            rm -f /tmp/st-$rt.json
+            for m in ask answer; do
+              day=2026-11-30; [ $m = answer ] && day=2026-12-04
+              python yesno.py --region $r --day $day --mode $m --topic $t --state /tmp/st-$rt.json --dry-run --force || { echo "실패 $rt $m"; continue; }
+              cp out/yesno-$r-$day.jpg yn/$r-$t-$m.jpg
+              /usr/bin/time -f "%e초" python -c "import reel_data, shorts_cute; shorts_cute.make('yesno', '$r', reel_data.load('yesno', '$r'), 'yn/$r-$t-$m.mp4')" || echo "릴스 실패 $rt $m"
+            done
+          done
+          ls -la yn
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r yn /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p yesno && cp /tmp/s/yn/* yesno/ && git add yesno && git commit -qm "yesno samples" && git push -q origin samples && break
+            sleep 8
+          done

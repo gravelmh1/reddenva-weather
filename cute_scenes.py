@@ -674,8 +674,55 @@ def daily_baby(d, ko):
     return meta, S
 
 
+def yesno(d, ko=False):
+    """YES OR NO? 한·미. 월 = 질문, 금 = 정답. 데이터가 답한다 (레드덴바는 예측 안 함)."""
+    c = d["c"]; day = _day(d, "day"); ask = c["mode"] == "ask"; q = c.get("q") or ["question"]; R = "kr" if ko else "us"
+    import yesno as Y
+    t = Y.TOPIC[R][c["topic"]]; yes = c.get("yes"); nwet = len(c.get("wet") or []); mm = t["unit"] == "mm"
+    sub = (("이번 주 질문  ·  " if ask else "금요일 정답  ·  ") + t["name"]) if ko else (("THIS WEEK  ·  " if ask else "FRIDAY ANSWER  ·  ") + t["name"].upper())
+    meta = _m(ko, "yesno", day, "YES OR NO?", ("YES", "OR NO?"), sub, pose="a04" if ask else ("a12" if yes else "a11"))
+    yn = ("예스" if yes else "노") if ko else ("YES" if yes else "NO")
+    if c.get("rain"):
+        big = f"{c['v0']}%" if ask else ((f"{c['v1']:.1f}mm" if mm else f'{c["v1"]:.2f}"') if yes else ("0mm" if mm else '0.00"'))
+        if ko:
+            say_now = f"예보로는 확률이 최고 {c['v0']}%예요. 흠!"
+            say_ans = f"{nwet}일 동안 왔어요. 정답은 예스!" if yes else "한 방울도 안 왔어요. 정답은 노!"
+            lab_now, lab_ans = "비·눈 확률  ·  월~일", "강수량  ·  월~금"
+        else:
+            say_now = f"The forecast says up to {c['v0']} percent. Hmm!"
+            say_ans = (f"Rain on {nwet} day{'s' if nwet > 1 else ''}. That's a YES!" if yes else "Not a single drop. That's a NO!")
+            lab_now, lab_ans = "RAIN CHANCE  ·  MON-SUN", "RAIN  ·  MON-FRI"
+    else:
+        big = c["v0_txt"] if ask else c["v1_txt"]; v0, T = Y.say_num(t, c["v0"], ko), Y.say_num(t, c["T"], ko)
+        v1 = Y.say_num(t, c["v1"], ko) if "v1" in c else ""
+        if ko:
+            say_now = f"최고치는 {T}. 지금은 {v0}예요." if c.get("record") else f"지금은 {v0}. 주황 선이 {T}예요."
+            say_ans = f"금요일 {v1}. 정답은 {yn}!"
+            lab_now, lab_ans = f"{t['name']}  ·  3개월", f"{t['name']}  ·  이번 주"
+        else:
+            say_now = f"The record is {T}. Right now, {v0}." if c.get("record") else f"Right now it's {v0}. The orange line is {T}."
+            say_ans = f"On Friday: {v1}. That's a {yn}!"
+            lab_now = f"{t['name'].upper()}  ·  3 MONTHS"; lab_ans = f"{t['name'].upper()}  ·  THIS WEEK"
+    end = Y.lines(R, t, c)[0 if yes else 1]
+    S = [dict(type="title", q=q, min=1.0)]
+    if ask:
+        S.append(dict(type="ask", label="이번 주 질문" if ko else "THIS WEEK'S QUESTION", body=c["text"], say=("이번 주 질문! " if ko else "This week's question: ") + c["speak"], pose="a05", q=q))
+        S.append(dict(type="graph", label=lab_now, big=big, data=c, say=say_now, pose="a08", q=q, min=3.2))
+        S.append(dict(type="vote", label="정답은 금요일에" if ko else "ANSWER ON FRIDAY", say="예스일까요, 노일까요? 금요일에 데이터가 답해요!" if ko else "Yes or no? The data answers on Friday!",
+                      pose="a04", q=q, min=3.0))
+        S.append(dict(type="outro", say="즐거운 월요일 보내세요!" if ko else "Happy Monday!", min=3.0))
+    else:
+        S.append(dict(type="ask", label="월요일 질문" if ko else "MONDAY'S QUESTION", label_bg=NAVY_T, body=c["text"], say=("월요일 질문! " if ko else "Monday's question: ") + c["speak"], pose="a05", q=q))
+        S.append(dict(type="reveal", label=lab_ans, big=big, data=c, say=say_ans, pose="a12" if yes else "a11", q=q, min=3.6, stamp_at=2.2))
+        S.append(dict(type="outro", say=end + (" 즐거운 주말 되세요!" if ko else " Have a great weekend!"), end=True, min=3.4))
+    return meta, S
+
+
+NAVY_T = (28, 38, 66)
+
+
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno}
 KINDS |= set(HOBBY)
 
 

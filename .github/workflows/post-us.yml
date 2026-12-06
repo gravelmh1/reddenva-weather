@@ -209,3 +209,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/mood-weekend.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false'
+      - name: YES OR NO? 깨우기 (월 날씨 자리 = 이번 주 질문, 금 마감 자리 = 정답, 형 12/6)
+        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weather' || steps.slot.outputs.slot == 'close') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wd=$(TZ=America/Los_Angeles date +%u); s="${{ steps.slot.outputs.slot }}"
+          if { [ "$s" = weather ] && [ "$wd" = 1 ]; } || { [ "$s" = close ] && [ "$wd" = 5 ]; }; then
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/yesno.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' || true
+          else echo "YES OR NO 차례 아님"; fi
