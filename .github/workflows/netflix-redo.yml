@@ -1,5 +1,6 @@
 name: netflix-redo
 # 넷플릭스 릴스를 실제 포스터 버전으로 다시 올림 (수동). 인스타는 형이 예전 게시물을 지운 걸 확인한 뒤 게시.
+# 12/6: TMDB 제목 확인, Release 자산 100개 넘을 때 교체 수정
 on:
   workflow_dispatch:
     inputs:
