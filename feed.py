@@ -19,7 +19,8 @@ SERIES = {
     "news": ("news", "좋은 뉴스", "Good news"),
     "dart": ("coin", "동전 던지기", "Coin flip"),
     "puppy": ("animal", "아기 동물", "Baby animal"),
-    "baby": ("animal", "오늘의 아기 동물", "Today's baby animal"),  # 매일 10시 영상 (baby-daily.yml)
+    "baby": ("animal", "오늘의 아기 동물", "Today's baby animal"),
+    "dessert": ("dessert", "오늘의 디저트", "Today's dessert"),  # 매일 14시 영상 (dessert-daily.yml, 형 12/6)
     "deriv": ("deriv", "파생 브리핑", "Derivatives brief"),
     "trip": ("trip", "주말 여행", "Weekend trip"),
     "facts": ("facts", "동물 상식", "Animal facts"),
