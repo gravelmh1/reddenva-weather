@@ -1,0 +1,58 @@
+name: netflix-redo
+# 넷플릭스 릴스를 실제 포스터 버전으로 다시 올림 (수동). 인스타는 형이 예전 게시물을 지운 걸 확인한 뒤 게시.
+# 12/6: TMDB 제목 확인, Release 자산 100개 넘을 때 교체 수정
+on:
+  workflow_dispatch:
+    inputs:
+      region: { description: "kr / us", type: string, default: kr }
+  push:
+    branches: [claude/project-thread-qid443]
+    paths: [.github/workflows/netflix-redo.yml]
+permissions:
+  contents: write
+concurrency:
+  group: post-${{ inputs.region || 'kr' }}
+  cancel-in-progress: false
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      R: ${{ inputs.region || 'kr' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -y -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh $R
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          cp out/netflix-$R-latest.json /tmp/latest.json
+          python netflix.py --region $R --dry-run --force
+          git checkout -- out 2>/dev/null || true; cp /tmp/latest.json out/netflix-$R-latest.json
+          python tools/netflix_redo.py --region $R
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          cp state/links-$R.json /tmp/links.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -f -B redo-state origin/main && cp /tmp/links.json state/links-$R.json
+            git add state; git diff --cached --quiet && break
+            git commit -qm "$R netflix redo (real poster)" && git push -q origin HEAD:main && break; sleep 7
+          done

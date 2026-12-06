@@ -133,17 +133,25 @@ def build(region, week, tv, film, day):
     return c, cap
 
 
-def tmdb_photos(name, region):
+def tmdb_photos(names, region):
     """형 12/6 '유튜브는 진짜를 보여줘야': TMDB(무료 API, 출처 표기)에서 실제 포스터·스틸컷. 키(TMDB_API_KEY) 없거나 실패하면 빈 dict → 분위기 영상."""
     key = os.environ.get("TMDB_API_KEY", "").strip()
-    if not key or not name: return {}
+    names = [n for n in ([names] if isinstance(names, str) else names) if n]
+    if not key or not names: return {}
     from io import BytesIO
     from PIL import Image
     try:
         auth = dict(headers={"Authorization": f"Bearer {key}"}, params={}) if key.startswith("eyJ") else dict(headers={}, params={"api_key": key})
         def get(path, **q): return requests.get(f"https://api.themoviedb.org/3{path}", headers=auth["headers"], params={**auth["params"], **q}, timeout=20).json()
-        hit = next(iter(get("/search/tv", query=name, language="ko-KR" if region == "kr" else "en-US").get("results") or []), None)
-        if not hit: print("TMDB: 못 찾음", name); return {}
+        want = {norm(n) for n in names}
+        ok = lambda h: any(w and (w == norm(h.get("name")) or w == norm(h.get("original_name")) or (len(w) >= 4 and (w in norm(h.get("name")) or w in norm(h.get("original_name"))))) for w in want)
+        hit = None
+        for n in names:  # 제목이 정확히 맞는 작품만 (12/6: 다른 작품 '닥터 후'가 잡힘)
+            for lang in (("ko-KR", "en-US") if region == "kr" else ("en-US",)):
+                hit = next((h for h in get("/search/tv", query=n, language=lang).get("results") or [] if ok(h)), None)
+                if hit: break
+            if hit: break
+        if not hit: print("TMDB: 제목이 맞는 작품 없음", names); return {}
         im = get(f"/tv/{hit['id']}/images", include_image_language=("ko,en,null" if region == "kr" else "en,null"))
         lang = "ko" if region == "kr" else "en"
         posters = sorted(im.get("posters") or [], key=lambda x: (x.get("iso_639_1") == lang, x.get("vote_average", 0)), reverse=True)
@@ -173,7 +181,7 @@ def main():
     card, cap = build(region, week, tv, film, day)
     print(json.dumps(card, ensure_ascii=False)); print(cap)
     img_rel = f"out/netflix-{region}-{day}.jpg"; netflix_render.card(card, img_rel)
-    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]}, photos=tmdb_photos(tv[0]["show_title"], region))
+    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]}, photos=tmdb_photos([card["title"], tv[0]["show_title"]], region))
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); return
     git_push(["out"], f"netflix {region} {day} card")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()

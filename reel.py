@@ -433,7 +433,11 @@ def upload(paths):
     r = gh("GET", f"{api}/releases/tags/reels")
     if r.status_code == 404:
         r = gh("POST", f"{api}/releases", json={"tag_name": "reels", "name": "Reels (자동 생성 영상 보관)", "body": "Instagram 릴스 게시용 영상. 3주 지나면 자동 삭제.", "prerelease": True})
-    rel = r.json(); assets = gh("GET", f"{api}/releases/{rel['id']}/assets", params={"per_page": 100}).json()
+    rel = r.json(); assets = []
+    for pg in range(1, 11):  # 100개 넘으면 같은 이름이 안 지워져 422 → 전부 훑기
+        got = gh("GET", f"{api}/releases/{rel['id']}/assets", params={"per_page": 100, "page": pg}).json()
+        assets += got
+        if len(got) < 100: break
     cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=21)
     for a in assets:  # 오래된 것·같은 이름 정리
         if dt.datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cut or a["name"] in [os.path.basename(p) for p in paths]:
