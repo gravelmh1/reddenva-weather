@@ -1,0 +1,43 @@
+"""위키미디어 공용(Wikimedia Commons) 자유 이용 영상 — 실제 장소 영상 (형 12/6 '유튜브는 진짜를'). CC·퍼블릭 도메인만, NC/ND 제외, 출처 표기."""
+import re
+import requests
+
+H = {"User-Agent": "reddenva-reels/1.0 (https://github.com/gravelmh1/reddenva-weather)"}
+BAD = re.compile(r"map|animation|diagram|timelapse of a map|logo|slideshow|interview|speech|lecture|press conference|trailer|news|broadcast|tv|\bmusic\b|concert", re.I)
+
+
+def _clean(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
+
+
+def video(terms, out, min_sec=6, max_sec=600):
+    """terms(검색어 여러 개) 중 처음 맞는 영상을 out(.webm)에 저장 → '작가 · 라이선스' (없으면 None)."""
+    for term in [t for t in (terms if isinstance(terms, (list, tuple)) else [terms]) if t]:
+        try:
+            j = requests.get("https://commons.wikimedia.org/w/api.php", headers=H, timeout=20, params={
+                "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15, "gsrsearch": f"{term} filetype:video",
+                "prop": "videoinfo", "viprop": "url|size|mime|extmetadata|derivatives"}).json()
+        except Exception as e: print("  공용 영상 검색 실패:", term, type(e).__name__); continue
+        pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for p in pages:
+            vi = (p.get("videoinfo") or [{}])[0]; md = vi.get("extmetadata") or {}
+            lic = _clean((md.get("LicenseShortName") or {}).get("value"))
+            dur = float(vi.get("duration") or 0)
+            if BAD.search(p.get("title", "")) or not (min_sec <= dur <= max_sec) or vi.get("height", 0) < 480: continue
+            if not re.search(r"CC|Public domain|PD", lic, re.I) or re.search(r"NC|ND", lic): continue
+            ders = sorted([d for d in vi.get("derivatives") or [] if "webm" in d.get("type", "") and 480 <= int(d.get("height") or 0) <= 1080],
+                          key=lambda d: int(d.get("height") or 0), reverse=True)
+            src = ders[0]["src"] if ders else (vi.get("url") if vi.get("height", 0) <= 1440 else None)
+            if not src: continue
+            try:
+                with requests.get(src, headers=H, stream=True, timeout=120) as r:
+                    r.raise_for_status(); n = 0
+                    with open(out, "wb") as fh:
+                        for ch in r.iter_content(1 << 20):
+                            fh.write(ch); n += len(ch)
+                            if n > 150 << 20: raise RuntimeError("너무 큼")
+                art = _clean((md.get("Artist") or {}).get("value"))[:40]
+                print(f"  공용 영상: '{term}' {p.get('title')} {vi.get('width')}x{vi.get('height')} {dur:.0f}s {lic}")
+                return f"{art} · {lic}".strip(" ·")
+            except Exception as e: print("  공용 영상 받기 실패:", type(e).__name__, e)
+    return None

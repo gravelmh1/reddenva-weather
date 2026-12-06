@@ -142,6 +142,16 @@ Return ONLY JSON: {{"score": 1..10, "photos": [{{"i": index, "cap": "...", "fx":
     raise RuntimeError(f"Gemini 실패: {last}")
 
 
+def real_video(spot, region):
+    """형 12/6: 실제 장소 영상(위키미디어 공용, 자유 이용) → 릴스. 없으면 빈 dict (사진만)."""
+    try:
+        import commons
+        os.makedirs("reel_in", exist_ok=True); out = os.path.abspath(f"reel_in/trip-{region}-v0.webm")
+        cr = commons.video(list(spot.get("q") or []) + [spot["name"]], out)
+        return {"v0": out, "v0_credit": f"{spot['name']} · {cr}"} if cr else {}
+    except Exception as e: print("공용 영상 건너뜀:", type(e).__name__, e); return {}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--region", required=True, choices=["kr", "us"])
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--force", action="store_true"); a = ap.parse_args()
@@ -172,7 +182,7 @@ def main():
     import reel_data
     reel_data.save("trip", region, {"spot": {k: spot.get(k) for k in ("name", "area", "how", "hours", "fee")}, "w": w, "sat": sat.isoformat(),
                    "j": {k: j.get(k) for k in ("why", "tip", "aside")}, "caps": [p["cap"] for p in ph], "fx": [[p["fx"], p["fy"]] for p in ph],
-                   "cards": [os.path.abspath(r) for r in rel]}, photos={f"p{i}": p["im"] for i, p in enumerate(ph)})
+                   "cards": [os.path.abspath(r) for r in rel], **real_video(spot, region)}, photos={f"p{i}": p["im"] for i, p in enumerate(ph)})
     name = spot["name"]
     tag = re.sub(r"[^0-9A-Za-z가-힣]", "", name)
     cap = (f"📍 이번 주말 서울 나들이: {name} ({spot['area']})\n\n#{tag} #서울나들이 #주말나들이 #서울가볼만한곳 #주말여행 #레드덴바" if ko else
