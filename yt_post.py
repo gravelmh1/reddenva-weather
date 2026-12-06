@@ -14,8 +14,8 @@ import weather
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
-# 쇼츠에 올리는 시리즈 (형 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
-YT_KINDS = {"dessert", "yesno", "baby", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
+# 쇼츠에 올리는 시리즈 (형 12/6: 주말 감성 mood 포함. 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
+YT_KINDS = {"dessert", "yesno", "baby", "mood", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
 
 
 def access_token(region: str) -> str:
@@ -63,6 +63,23 @@ def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list) 
     return j["id"]
 
 
+def set_thumb(token: str, vid: str, cover_url: str) -> bool:
+    """Instagram 릴스 표지(첫 제목 장면 jpg)를 유튜브 섬네일로 (형 12/6: 섬네일이 인스타와 다름).
+    쇼츠 피드는 유튜브가 고른 장면을 쓸 수 있지만, 채널·검색·추천 목록에는 이 섬네일이 나온다."""
+    if not cover_url:
+        return False
+    try:
+        img = requests.get(cover_url, timeout=60); img.raise_for_status()
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                          params={"videoId": vid, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"},
+                          data=img.content, timeout=120)
+        r.raise_for_status()
+        print("YouTube 섬네일 = 인스타 표지:", vid); return True
+    except Exception as e:
+        print("::warning::YouTube 섬네일 설정 실패(영상은 올라감):", e, getattr(getattr(e, "response", None), "text", "")[:300]); return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", required=True, choices=list(weather.REGIONS))
@@ -78,13 +95,13 @@ def main():
         print("::warning::YouTube 토큰 받기 실패 → 건너뜀:", e); return
     if not token:
         print(f"YouTube 연결 전(YT_REFRESH_{a.region.upper()} 없음) → 건너뜀"); return
-    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "dessert") else f"out/{a.region}-post.json"
+    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "mood", "dessert") else f"out/{a.region}-post.json"
     meta = json.load(open(mp, encoding="utf-8"))
     vf = f"reel_out/{a.region}-video.json"
     if meta.get("date") != day or not os.path.exists(vf):
         print("오늘 릴스 영상 없음 → 쇼츠 건너뜀"); return
     name = os.path.basename(meta.get("image_url", ""))
-    kind = a.slot if a.slot in ("baby", "yesno", "dessert") else next((k for k in sorted(YT_KINDS | {"weather", "deriv", "news", "dart"}, key=len, reverse=True) if name.startswith(k + "-")), "weather")
+    kind = a.slot if a.slot in ("baby", "yesno", "mood", "dessert") else next((k for k in sorted(YT_KINDS | {"weather", "deriv", "news", "dart"}, key=len, reverse=True) if name.startswith(k + "-")), "weather")
     if kind not in YT_KINDS:
         print(f"쇼츠 대상 아님({kind}) → 건너뜀"); return
     v = json.load(open(vf, encoding="utf-8"))
@@ -100,6 +117,7 @@ def main():
     tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
     vid = upload(token, path, make_title(cap), make_description(cap), "ko" if a.region == "kr" else "en", tags)
     print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+    set_thumb(token, vid, v.get("cover_url") or "")
     lp = f"state/links-{a.region}.json"  # 게시물 주소 기록 (links.py와 같은 파일)
     try:
         d = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}

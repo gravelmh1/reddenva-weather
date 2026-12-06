@@ -76,3 +76,17 @@ jobs:
           python ig_post.py --region $REGION --slot mood
           git add state out/mood-$REGION-latest.json
           git diff --cached --quiet || (git commit -q -m "$REGION weekend mood posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: YouTube Shorts (같은 영상, 형 12/6)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          git pull --rebase -q || true
+          python yt_post.py --region $REGION --slot mood
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION mood youtube posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
