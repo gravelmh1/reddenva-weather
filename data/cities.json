@@ -1,5 +1,5 @@
 {
- "_note": "오늘의 도시 (형 12/6): kr = 세계 도시(한국판), us = 미국 도시(미국판). 문장은 직접 작성. 숫자는 확인된 사실만. q = 장면별 영상 검색어(앞에서부터, Pixabay 태그 전부 일치 → Pexels). q 앞에 px: = Pexels에서만 찾기.",
+ "_note": "오늘의 도시 (형 12/6): kr = 세계 도시(한국판), us = 미국 도시(미국판). 문장은 직접 작성. 숫자는 확인된 사실만. q = 장면별 영상 검색어(앞에서부터, Pixabay 태그 전부 일치 → Pexels). q 앞에 px: = Pexels에서만 찾기. pb:번호 = 눈으로 확인한 Pixabay 영상 고정 (tools/city_probe.py --list로 찾기).",
  "kr": {
   "paris": {
    "name_ko": "파리",
@@ -1455,7 +1455,8 @@
      "ko": "1883년 개통. 노을 질 때 걸어서 건너요.",
      "say_ko": "브루클린 브리지는 노을 질 때 걸어요.",
      "q": [
-      "px:brooklyn bridge",
+      "pb:332910",
+      "pb:117953",
       "manhattan",
       "new york skyline"
      ]
@@ -1541,7 +1542,8 @@
      "en": "Opened in 1883. Walk it at sunset. Free, about 30 minutes.",
      "say_en": "Walk the Brooklyn Bridge at sunset. It's free.",
      "q": [
-      "px:brooklyn bridge",
+      "pb:332910",
+      "pb:117953",
       "manhattan",
       "new york skyline"
      ]
