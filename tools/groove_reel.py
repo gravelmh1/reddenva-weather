@@ -57,6 +57,15 @@ def beat(p, ss, dur):
     return bpm, float(ph[int(np.argmax(sc))])
 
 
+def loudest(p, dur, secs):
+    """가장 신나는(소리가 큰) 구간의 시작 — 영상이 길면 하이라이트만."""
+    if dur - secs < 3: return max(0.0, min(1.0, dur - secs - 0.1))
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", "8000", "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32); r = np.array([np.sqrt(np.mean(x[i * 8000:(i + 1) * 8000] ** 2) + 1e-9) for i in range(int(len(x) / 8000))])
+    n = int(secs); best = max(range(1, max(2, len(r) - n - 1)), key=lambda i: r[i:i + n].mean())
+    return float(best)
+
+
 def title_png(day, ko, out):
     """공통 섬네일 틀: 크림 카드 + 날짜 아이콘 + 큰 제목 2줄 + 한 줄 + 헤드폰 스티커. 배경은 영상 첫 장면(살짝 어둡게)."""
     t = TXT["kr" if ko else "us"]
@@ -97,7 +106,8 @@ def make(clip, region, out_mp4, day=None, ss=None, secs=20.0):
     ko = region == "kr"; day = day or dt.date.today()
     w, h, dur, has_a = probe(clip)
     if not has_a: raise SystemExit("소리 없는 영상 → 쓰지 않음")
-    secs = min(secs, dur - 0.2); ss = ss if ss is not None else max(0.0, min(1.0, dur - secs - 0.1))
+    secs = min(secs, dur - 0.2)
+    if ss is None: ss = loudest(clip, dur, secs)
     bpm, ph = beat(clip, ss, secs); per = 60 / bpm
     print(f"  {clip}: {w}x{h} {dur:.1f}s → {ss:.1f}+{secs:.1f}s, 박자 {bpm:.0f}BPM")
     tmp = tempfile.mkdtemp()
@@ -106,9 +116,14 @@ def make(clip, region, out_mp4, day=None, ss=None, secs=20.0):
     TT, E0 = 1.0, secs - 2.4   # 제목 1초, 끝인사 2.4초
     # 가로 영상은 가운데를 세로로 잘라 꽉 채움(살짝 확대). 색은 아주 조금만 또렷하게.
     fill = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
+    if w > h:  # 가로 영상: 세로로 자르면 화질이 깨짐 → 흐린 배경 위에 원본을 크게(좌우만 살짝 잘라) 가운데
+        bh = 800; bw = int(w * bh / h) // 2 * 2
+        main = (f"split[a][b];[a]{fill},gblur=sigma=40,eq=brightness=-0.12[bg];[b]scale={bw}:{bh},crop={min(bw, W)}:{bh}[fg];"
+                f"[bg][fg]overlay=(W-w)/2:(H-h)/2-60")
+    else: main = fill
     sy = H - nod.height - 150
     bob = f"{sy}+14*pow(abs(sin(PI*(t-{ph:.3f})/{per:.4f})),1.6)"  # 박마다 고개 까딱(아래로 쿵)
-    fc = (f"[0:v]trim=start={ss}:duration={secs},setpts=PTS-STARTPTS,fps={FPS},{fill},eq=contrast=1.04:saturation=1.08,"
+    fc = (f"[0:v]trim=start={ss}:duration={secs},setpts=PTS-STARTPTS,fps={FPS},{main},eq=contrast=1.04:saturation=1.08,"
           f"vignette=PI/6[v0];"
           f"[0:v]trim=start={ss}:duration={TT},setpts=PTS-STARTPTS,fps={FPS},{fill},gblur=sigma=18[bl];"
           f"[1:v]format=rgba,fade=t=out:st={TT - 0.18}:d=0.18:alpha=1[ti];"
