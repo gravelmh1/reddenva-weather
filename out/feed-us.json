@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-05T21:03:24Z",
+ "updated": "2026-12-06T14:07:02Z",
  "categories": [
   {
    "series": "books",
@@ -21,6 +21,10 @@
   {
    "series": "animal",
    "label": "Today's baby animal"
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert"
   },
   {
    "series": "deriv",
