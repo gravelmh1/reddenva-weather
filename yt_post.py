@@ -15,7 +15,7 @@ import weather
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 # 쇼츠에 올리는 시리즈 (형 12/6: 주말 감성 mood 포함. 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
-YT_KINDS = {"dessert", "yesno", "baby", "mood", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
+YT_KINDS = {"dessert", "city", "yesno", "baby", "mood", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
 
 
 def access_token(region: str) -> str:
@@ -95,13 +95,13 @@ def main():
         print("::warning::YouTube 토큰 받기 실패 → 건너뜀:", e); return
     if not token:
         print(f"YouTube 연결 전(YT_REFRESH_{a.region.upper()} 없음) → 건너뜀"); return
-    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "mood", "dessert") else f"out/{a.region}-post.json"
+    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "mood", "dessert", "city") else f"out/{a.region}-post.json"
     meta = json.load(open(mp, encoding="utf-8"))
     vf = f"reel_out/{a.region}-video.json"
     if meta.get("date") != day or not os.path.exists(vf):
         print("오늘 릴스 영상 없음 → 쇼츠 건너뜀"); return
     name = os.path.basename(meta.get("image_url", ""))
-    kind = a.slot if a.slot in ("baby", "yesno", "mood", "dessert") else next((k for k in sorted(YT_KINDS | {"weather", "deriv", "news", "dart"}, key=len, reverse=True) if name.startswith(k + "-")), "weather")
+    kind = a.slot if a.slot in ("baby", "yesno", "mood", "dessert", "city") else next((k for k in sorted(YT_KINDS | {"weather", "deriv", "news", "dart"}, key=len, reverse=True) if name.startswith(k + "-")), "weather")
     if kind not in YT_KINDS:
         print(f"쇼츠 대상 아님({kind}) → 건너뜀"); return
     v = json.load(open(vf, encoding="utf-8"))

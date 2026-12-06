@@ -1,0 +1,149 @@
+name: city-daily
+# 평일(월~금) 19시(서울 KST / LA) "오늘의 도시" 여행 릴스 (형 12/6). 한국판 = 세계 도시, 미국판 = 미국 도시.
+# 예약 실행이 17~18시에 깨어나 영상을 미리 만들고 19시까지 기다렸다 게시 (GitHub 예약은 늦거나 빠질 수 있어 두 번).
+# Instagram = 릴스, Threads = 도시 카드, YouTube Shorts = 같은 영상. 영상이 안 만들어지면 올리지 않음. 같은 날 두 번 올리지 않음(state/{region}_ig_city.txt).
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"      # 한국 17:30 KST
+    - cron: "15 9 * * 1-5"      # 한국 18:15 KST (예비)
+    - cron: "30 0,1 * * 2-6"    # 미국 17:30 PDT / PST (UTC로는 다음 날)
+    - cron: "15 1,2 * * 2-6"    # 미국 18:15 PDT / PST (예비)
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "kr / us"
+        type: choice
+        options: [kr, us]
+        default: kr
+      dry_run:
+        description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
+        type: boolean
+        default: true
+      wait:
+        description: "현지 19시까지 기다렸다 올리기"
+        type: boolean
+        default: false
+      pick:
+        description: "도시 지정 (비우면 자동, 예: paris / newyork)"
+        type: string
+        default: ""
+permissions:
+  contents: write
+jobs:
+  city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      REGION_IN: ${{ github.event_name == 'schedule' && 'auto' || inputs.region }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+      PICK: ${{ inputs.pick }}
+    concurrency:
+      group: city-daily   # 예비 예약 실행과 겹치면 줄 서서, 뒤 실행은 '이미 올림'으로 건너뜀 (중복 금지)
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
+        id: go
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, os, sys
+          from zoneinfo import ZoneInfo
+          r = os.environ["REGION_IN"]
+          if r == "auto":  # 한국 15~20시 = UTC 06~11시, 미국 15~20시 = UTC 22~04시 → 겹치지 않음
+              r = "kr" if 15 <= dt.datetime.now(ZoneInfo("Asia/Seoul")).hour <= 20 else "us"
+          open(os.environ["GITHUB_ENV"], "a").write(f"REGION={r}\n")
+          now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
+          sf = f"state/{r}_ig_city.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
+          sched = "${{ github.event_name }}" == "schedule"
+          ok = bool(os.environ.get("DRY")) or (not done and (not sched or (now.weekday() < 5 and 15 <= now.hour <= 19)))
+          print("run=" + ("true" if ok else "false"))
+          print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.go.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: 준비
+        if: steps.go.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          pip install -r requirements.txt
+      - name: 한국 목소리 모델 캐시
+        if: steps.go.outputs.run == 'true' && env.REGION == 'kr'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh $REGION
+      - name: 오늘의 도시 고르고 영상 만들기 (Pixabay·Pexels 실제 도시 영상)
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python city.py --region $REGION ${DRY:+--dry-run} ${PICK:+--pick $PICK}
+      - uses: actions/upload-artifact@v4
+        if: steps.go.outputs.run == 'true' && env.DRY == '1'
+        with:
+          name: city-${{ env.REGION }}
+          path: |
+            reel_out/*.mp4
+            out/city-*.jpg
+      - name: 기록 저장 (도시 카드·고른 도시·블로그 목록)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        run: |
+          python feed.py $REGION || true
+          git add out state
+          git diff --cached --quiet || (git commit -q -m "$REGION city ready" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: 19시까지 기다리기
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          WAIT: ${{ github.event_name == 'schedule' && 'true' || inputs.wait }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, time
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("Asia/Seoul" if os.environ["REGION"] == "kr" else "America/Los_Angeles"); now = dt.datetime.now(tz)
+          wait = (now.replace(hour=19, minute=0, second=0, microsecond=0) - now).total_seconds()
+          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 12600 if os.environ.get("WAIT") == "true" else 0)))
+          PY
+      - name: Instagram 게시 (릴스)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: |
+          git pull --rebase -q || true
+          python ig_post.py --region $REGION --slot city
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION city instagram posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: Threads 게시 (도시 카드)
+        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+        run: |
+          git pull --rebase -q || true
+          python threads_post.py --region $REGION --kind city-
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION city threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+      - name: YouTube Shorts 게시 (같은 영상, 연결 전엔 건너뜀)
+        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          git pull --rebase -q || true
+          python yt_post.py --region $REGION --slot city
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION city youtube posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

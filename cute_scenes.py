@@ -364,7 +364,7 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"dessert", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+SEE = {"dessert", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
 
 # 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
 Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
@@ -786,6 +786,41 @@ def dessert(d, ko):
 ORANGE_T = (238, 106, 40)
 
 
+CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "barcelona", "prague", "lisbon", "dubai", "singapore", "bangkok", "sydney",
+              "istanbul", "amsterdam", "budapest", "taipei", "seoul", "busan", "shanghai", "beijing", "toronto", "vancouver", "chicago", "seattle", "miami",
+              "boston", "denver", "portland", "austin", "nashville", "vegas", "honolulu", "hawaii", "york", "francisco", "diego", "angeles", "washington", "hong", "kong"}
+
+
+def _other_cities(d):
+    """다른 도시 이름이 태그에 있는 영상은 빼기 (교토 편에 도쿄 아사쿠사 영상이 나오던 문제). 이 도시 검색어에 든 단어는 허용."""
+    mine = {w for q in d["q_hero"] + [x for s in d["spots"] for x in s["q"]] + d["q_know"] + d["q_end"] for w in q.replace("px:", "").split()}
+    return CITY_WORDS - mine
+
+
+def city(d, ko):
+    """오늘의 도시 (형 12/6): 한국판 = 세계 도시, 미국판 = 미국 도시. 실제 도시 영상(Pixabay·Pexels) 위에
+    명소 3곳 + 알고 가요. 레드덴바·글은 작게(영상이 주인공). 끝 = 도시 카드 화면 가득. d = data/cities.json 도시 하나 + day."""
+    day = _day(d, "day"); L = "ko" if ko else "en"; nm = d["name_" + L]
+    meta = _m(ko, "city", day, "오늘의 도시" if ko else "CITY OF THE DAY", ("오늘의", "도시") if ko else ("CITY OF", "THE DAY"),
+              nm if ko else nm.upper(), pose="a16", mood="calm")
+    meta.update(nopop=True, pexels=True, allow={"palace", "village", "forest", "world"},
+                ban={"ai", "generated", "horror", "military", "army", "helicopter", "police", "protest", "accident", "fire", "smoke", "crash", "burnout",
+                     "graveyard", "cemetery", "covid", "mask", "homeless", "war", "flag", "money", "banknote", "dice", "casino", "real", "estate",
+                     "container", "containers", "cargo", "freight", "shipping"} | set(d.get("ban") or ()) | _other_cities(d))
+    S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
+         dict(type="spot", badge=d["where_" + L], name=nm, line=d["line_" + L], pose="a16", q=d["q_hero"], min=4.2,
+              say=(f"오늘의 도시는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's city: {nm}! ") + d["say_" + L])]
+    poses = ["a12", "a00", "a11"]
+    city_q = lambda q: q + [x for x in d["q_hero"] if x not in q]  # 명소 영상이 없으면 그 도시 영상으로 (다른 도시·엉뚱한 영상 X)
+    for k, sp in enumerate(d["spots"]):
+        S.append(dict(type="text", label=f"{k + 1}  {sp['name_' + L]}", body=sp[L], pose=poses[k % 3], q=city_q(sp["q"]), say=sp["say_" + L], min=4.6, label_bg=ORANGE_T))
+    S.append(dict(type="agenda", label="알고 가요" if ko else "GOOD TO KNOW", data=[tuple(r) for r in d["know_" + L]], pose="a02", q=city_q(d["q_know"]),
+                  say=d["know_say_" + L], min=4.6))
+    S += [dict(type="bare", say=d["end_" + L], q=city_q(d["q_end"]), pose="a16", end=True, min=3.4),
+          dict(type="outro", say="", q=d["q_hero"], min=4.0)]
+    return meta, S
+
+
 def yesno(d, ko=False):
     """YES OR NO? 한·미. 월 = 질문, 금 = 정답. 데이터가 답한다 (레드덴바는 예측 안 함)."""
     c = d["c"]; day = _day(d, "day"); ask = c["mode"] == "ask"; q = c.get("q") or ["question"]; R = "kr" if ko else "us"
@@ -834,7 +869,7 @@ NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "city": city}
 KINDS |= set(HOBBY)
 
 
