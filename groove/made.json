@@ -1,0 +1,50 @@
+[
+ {
+  "file": "groove/groove1-kr.mp4",
+  "src": "pixabay",
+  "id": "30538",
+  "bpm": 108
+ },
+ {
+  "file": "groove/groove1-us.mp4",
+  "src": "pixabay",
+  "id": "30538",
+  "bpm": 108
+ },
+ {
+  "file": "groove/groove2-kr.mp4",
+  "src": "pixabay",
+  "id": "29641",
+  "bpm": 123
+ },
+ {
+  "file": "groove/groove2-us.mp4",
+  "src": "pixabay",
+  "id": "29641",
+  "bpm": 123
+ },
+ {
+  "file": "groove/groove3-kr.mp4",
+  "src": "pixabay",
+  "id": "36866",
+  "bpm": 112
+ },
+ {
+  "file": "groove/groove3-us.mp4",
+  "src": "pixabay",
+  "id": "36866",
+  "bpm": 112
+ },
+ {
+  "file": "groove/groove4-kr.mp4",
+  "src": "pixabay",
+  "id": "30537",
+  "bpm": 81
+ },
+ {
+  "file": "groove/groove4-us.mp4",
+  "src": "pixabay",
+  "id": "30537",
+  "bpm": 81
+ }
+]
