@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="아침 경제">
+<meta name="theme-color" content="#ffffff">
+<title>아침 경제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#111318,#eceef2);--sub:light-dark(#5a606b,#a2a8b3);--rule:light-dark(#e3e5e9,#262a31);--soft:light-dark(#f4f5f7,#171a1f);--up:light-dark(#d4202c,#ff5a63);--dn:light-dark(#1d5bd8,#5b8dff);--dnf:light-dark(rgba(29,91,216,.12),rgba(91,141,255,.16));--upf:light-dark(rgba(212,32,44,.10),rgba(255,90,99,.14));--mk:light-dark(#ffe27a,rgba(255,214,90,.38))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{border-bottom:3px solid var(--ink);padding-block:calc(env(safe-area-inset-top,0px) + 22px) 14px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mast b{font-size:15px}
+.mast span{font-size:13px;color:var(--sub);white-space:nowrap}
+h1{font-size:clamp(28px,6.4vw,42px);line-height:1.2;letter-spacing:-.02em;margin:18px 0 10px}
+.lede{font-size:17px;margin:0 0 6px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+section{padding-block:22px;border-bottom:1px solid var(--rule)}
+h2{font-size:20px;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
+.cap{font-size:13px;color:var(--sub);margin:0 0 12px}
+.fig{position:relative;height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.sm{height:150px}
+svg text{font:13px "IBM Plex Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule)}
+.q{padding:10px 4px;border-bottom:1px solid var(--rule)}
+.q i{font-style:normal;font-size:13px;color:var(--sub);display:block}
+.q b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q em{font-style:normal;font-size:14px;font-weight:600;margin-left:6px;white-space:nowrap}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.chip{background:var(--soft);border-radius:10px;padding:14px 14px 10px}
+.chip .t{font-size:14px;color:var(--sub)}
+.chip .v{font-size:clamp(30px,8vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.chip .v small{font-size:15px;font-weight:500;color:var(--sub)}
+.chip .d{font-size:14px;font-weight:600;margin:2px 0 6px}
+.chip .d span{white-space:nowrap;margin-right:10px}
+.note{font-size:16px;margin:14px 0 0}
+.topic{padding-block:16px;border-top:1px solid var(--rule)}
+.topic:first-of-type{border-top:0;padding-top:4px}
+.th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.th h3{font-size:18px;margin:0;line-height:1.35}
+.key{font-size:17px;font-weight:600;margin:6px 0}
+mark{background:linear-gradient(transparent 52%,var(--mk) 52%);color:inherit;padding:0 1px}
+ul{margin:0;padding-left:18px;line-height:1.75}
+li::marker{color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;color:#fff;vertical-align:2px;white-space:nowrap}
+.t-kr{background:#d4202c}.t-ai{background:#6b3fd1}.t-us{background:#1d5bd8}.t-rate{background:#0f7a5c}.t-cm{background:#b8780a}.t-etc{background:#5a606b}
+.src{font-size:13px;color:var(--sub);white-space:nowrap}
+.src a{color:var(--sub)}
+.local{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lc{border:1px solid var(--rule);border-radius:10px;padding:14px}
+.lc .k{font-size:13px;color:var(--sub)}
+.lc h3{font-size:18px;margin:2px 0 6px;line-height:1.35}
+.lc .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.lc .big small{font-size:16px;font-weight:500;color:var(--sub)}
+.cal{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+.cal dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal dd{margin:0}
+.cal dd small{color:var(--sub);font-size:14px}
+footer{padding-block:18px 40px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+footer p{margin:4px 0}
+.empty{color:var(--sub);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>const D=/*DATA*/null;</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+// [[up:..]] [[dn:..]] [[hl:..]] [[b:..]] → 강조
+const rich=s=>esc(s).replace(/\[\[(up|dn|hl|b):([^\]]+)\]\]/g,(_,k,t)=>k==='hl'?`<mark>${t}</mark>`:k==='b'?`<b>${t}</b>`:`<b class="${k}">${t}</b>`);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const cls=p=>p>0?'up':p<0?'dn':'';
+const pct=p=>p==null?'':`${p>0?'+':''}${(+p).toFixed(2)}%`;
+const num=(v,dp)=>v==null?'':(+v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const href=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const src=u=>href(u)?` <span class="src"><a href="${href(u)}">원문</a></span>`:'';
+const TAGC={'한국':'t-kr','AI':'t-ai','반도체':'t-ai','미국':'t-us','금리':'t-rate','환율':'t-rate','코인·원자재':'t-cm','원자재':'t-cm','코인':'t-cm'};
+const h=[];
+h.push(`<header><div class="mast"><b>아침 경제</b><span>${esc(D.date_label)} · 오전 6:00 LA</span></div><h1>${rich(D.head)}</h1><p class="lede">${rich(D.lede)}</p></header>`);
+if(D.hero&&D.hero.spark&&D.hero.spark.length>5) h.push(`<section><h2>${rich(D.hero.title)}</h2><p class="cap">${esc(D.hero.cap)}</p><div class="fig" id="hero"></div></section>`);
+h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map(q=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em></div>`).join('')}</div></section>`);
+if(D.chips){const c=D.chips;
+ h.push(`<section><h2>${rich(c.title)}</h2><p class="cap">DRAMeXchange 현물 · SemiAnalysis GPU 지수 · 최근 3개월</p><div class="chips">`+
+ (c.dram?`<div class="chip"><div class="t">DDR5 16Gb 현물</div><div class="v">$${num(c.dram.last,2)}</div><div class="d"><span class="${cls(c.dram.pct)}">하루 ${pct(c.dram.pct)}</span>${c.dram.w1!=null?`<span class="${cls(c.dram.w1)}">1주 ${pct(c.dram.w1)}</span>`:''}${c.dram.m1!=null?`<span class="${cls(c.dram.m1)}">1달 ${pct(c.dram.m1)}</span>`:''}</div><div class="fig sm" id="dram"></div></div>`:'')+
+ (c.gpu.length?`<div class="chip"><div class="t">GPU 시간당 임대료</div><div class="v">${c.gpu.map(g=>`$${num(g.last,2)} <small>${esc(g.name)}</small>`).join(' · ')}</div><div class="d">${c.gpu.map(g=>g.w1!=null?`<span class="${cls(g.w1)}">${esc(g.name)} 1주 ${pct(g.w1)}</span>`:'').join('')}</div><div class="fig sm" id="gpu"></div></div>`:'')+
+ `</div>${c.note?`<p class="note">${rich(c.note)}</p>`:''}</section>`);}
+h.push(`<section><h2>오늘의 이야기</h2><p class="cap">노란 줄 = 핵심 · <b class="up">빨강</b> 상승 · <b class="dn">파랑</b> 하락</p>`+
+ (D.topics.length?D.topics.map(t=>`<div class="topic"><div class="th"><span class="tag ${TAGC[t.tag]||'t-etc'}">${esc(t.tag)}</span><h3>${rich(t.title)}${src(t.url)}</h3></div><p class="key">${rich(t.key)}</p><ul>${(t.bullets||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul></div>`).join(''):'<p class="empty">오늘은 뉴스 요약을 못 만들었어요. 숫자판과 차트만 확인해 주세요.</p>')+`</section>`);
+const L=D.local||{};
+h.push(`<section><h2>우리 동네 (LA · 샌개브리얼 밸리)</h2><div class="local">`+
+ (D.wx?`<div class="lc"><div class="k">오늘 날씨 · 샌개브리얼</div><div class="big">${D.wx.hi}° <small>/ ${D.wx.lo}°F · ${esc(D.wx.sky)}${D.wx.rain>=30?` · 비 ${D.wx.rain}%`:''}</small></div>${(L.news||[]).length?`<ul>${L.news.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul>`:''}</div>`:'')+
+ ((L.events||[]).length?`<div class="lc"><div class="k">이번 주·주말 가볼 만한 곳</div><h3>${rich(L.events_title||'가족과 가기 좋은 동네 행사')}</h3><ul>${L.events.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul></div>`:'')+
+ ((L.biz||[]).length?`<div class="lc"><div class="k">사장님이 알아둘 것</div><h3>${rich(L.biz_title||'')}</h3><ul>${L.biz.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul></div>`:'')+
+ `</div></section>`);
+if((D.cal||[]).length) h.push(`<section><h2>오늘·다음 일정 (LA 시간)</h2><dl class="cal">${D.cal.map(e=>`<dt>${esc(e.when)}</dt><dd>${esc(e.what)}${e.note?` <small>${esc(e.note)}</small>`:''}</dd>`).join('')}</dl></section>`);
+h.push(`<footer><p>${esc(D.made)} 자동 작성 · 시세 Yahoo Finance·네이버 증권·DRAMeXchange·SemiAnalysis, 날씨 Open-Meteo, 뉴스 Google 뉴스 · 매수·매도 의견은 담지 않아요</p></footer>`);
+$('#app').innerHTML=h.join('');
+
+function line(el,series,opt={}){
+  const W=el.clientWidth,H=el.clientHeight,mL=4,mR=opt.mR??4,mT=opt.mT??14,mB=22;
+  const all=series.flatMap(s=>s.d).concat(opt.ref!=null?[opt.ref]:[]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||1;
+  const n=Math.max(...series.map(s=>s.d.length)),x=i=>mL+i*(W-mL-mR)/(n-1),y=v=>mT+(hi+pad-v)*(H-mT-mB)/((hi-lo)+2*pad);
+  const sub=css('--sub');let g='';
+  if(opt.ref!=null){const s=series[0].d;
+    g+=`<path d="M${x(0)},${y(opt.ref)} ${s.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.min(v,opt.ref)).toFixed(1)}`).join(' ')} L${x(s.length-1)},${y(opt.ref)} Z" fill="${css('--dnf')}"/>`;
+    g+=`<path d="M${x(0)},${y(opt.ref)} ${s.map((v,i)=>`L${x(i).toFixed(1)},${y(Math.max(v,opt.ref)).toFixed(1)}`).join(' ')} L${x(s.length-1)},${y(opt.ref)} Z" fill="${css('--upf')}"/>`;
+    g+=`<line x1="${mL}" x2="${W-mR}" y1="${y(opt.ref)}" y2="${y(opt.ref)}" stroke="${sub}" stroke-dasharray="4 4"/><text x="${W-mR+8}" y="${y(opt.ref)+4}" fill="${sub}">전일 ${num(opt.ref,0)}</text>`;}
+  for(const s of series){const c=css(s.c);g+=`<polyline points="${s.d.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${s.w||2.2}" stroke-linejoin="round"/>`;
+    if(s.lab){const L=s.d.length-1;g+=`<circle cx="${x(L)}" cy="${y(s.d[L])}" r="4" fill="${c}"/><text x="${x(L)-8}" y="${y(s.d[L])+(s.below?20:-10)}" fill="${c}" text-anchor="end" font-weight="700">${esc(s.lab)}</text>`;}}
+  g+=`<text x="${mL}" y="${H-3}" fill="${sub}">${esc(opt.l||'')}</text><text x="${W-mR}" y="${H-3}" fill="${sub}" text-anchor="end">${esc(opt.r||'')}</text>`;
+  el.innerHTML=`<svg>${g}</svg>`;
+}
+const reb=a=>a.map(v=>v/a[0]*100);
+const draw=()=>{
+  const he=$('#hero');if(he){const q=D.hero;line(he,[{d:q.spark,c:'--ink',w:2.4,lab:`${num(q.last,2)}  ${pct(q.pct)}`,below:q.pct<0}],{ref:q.prev,mR:70,mT:22,l:q.l||'',r:q.r||''});}
+  const dr=$('#dram');if(dr){const q=D.chips.dram;line(dr,[{d:q.spark,c:q.m1<0?'--dn':'--up'}],{l:'3개월 전',r:'최근'});}
+  const gp=$('#gpu');if(gp){const C=['--up','--sub','--dn'];line(gp,D.chips.gpu.map((g,i)=>({d:reb(g.spark),c:C[i%3],w:i?1.8:2.4,lab:i?'':`${g.name} ${pct((g.spark.at(-1)/g.spark[0]-1)*100)}`})),{l:'3개월 전',r:'최근'});}
+};
+const ro=new ResizeObserver(draw);['#hero','#dram','#gpu'].forEach(s=>{const e=$(s);if(e)ro.observe(e)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+}
+</script>
+</body>
+</html>
