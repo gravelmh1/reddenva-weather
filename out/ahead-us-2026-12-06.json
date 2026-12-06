@@ -1,0 +1,166 @@
+{
+ "region": "us",
+ "kind": "ahead",
+ "title": "Week Ahead",
+ "kicker": "WEEK AHEAD",
+ "sub": "Dec 7 – Dec 13 · New York time",
+ "mood": "flat",
+ "pose": "a05",
+ "facts": {
+  "Wed 2 pm": "FOMC rate decision",
+  "Wed after close": "Broadcom earnings",
+  "Thu 11 am": "CPI inflation",
+  "Tue 8:15 am": "ADP jobs"
+ },
+ "sections": [
+  {
+   "type": "week",
+   "title": "Day by day · LA weather",
+   "days": [
+    {
+     "date": "2026-12-07",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 70,
+      "lo": 49,
+      "rain": 1
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-08",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 71,
+      "lo": 52,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "8:15 am",
+       "n": "ADP jobs",
+       "k": "macro",
+       "r": 6
+      },
+      {
+       "t": "after close",
+       "n": "lululemon athletica inc. earnings",
+       "k": "earn",
+       "r": 4
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 74,
+      "lo": 59,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "2 pm",
+       "n": "FOMC rate decision",
+       "k": "macro",
+       "r": 10
+      },
+      {
+       "t": "after close",
+       "n": "Broadcom earnings",
+       "k": "earn",
+       "r": 9
+      },
+      {
+       "t": "after close",
+       "n": "Adobe earnings",
+       "k": "earn",
+       "r": 4
+      }
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 76,
+      "lo": 60,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "8:30 am",
+       "n": "Jobless claims",
+       "k": "macro",
+       "r": 3
+      },
+      {
+       "t": "11 am",
+       "n": "CPI inflation",
+       "k": "macro",
+       "r": 9
+      },
+      {
+       "t": "after close",
+       "n": "Costco Wholesale earnings",
+       "k": "earn",
+       "r": 6
+      }
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 70,
+      "lo": 61,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-12",
+     "wx": {
+      "sky": "Some clouds",
+      "icon": "part",
+      "hi": 68,
+      "lo": 58,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-13",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 71,
+      "lo": 57,
+      "rain": 0
+     },
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "hook": {
+  "kicker": "Week ahead",
+  "lines": [
+   "Wed [[acc:FOMC rate decision]]",
+   "Wed [[acc:Broadcom earnings]]"
+  ]
+ },
+ "foot": "Source: Nasdaq economic & earnings calendars, Open-Meteo · times ET",
+ "wx": null,
+ "comment": "Thu 11 am CPI inflation print. Wake me then.",
+ "news": [],
+ "day": "2026-12-06",
+ "handle": "@reddenva.us",
+ "made": "2026-12-06T06:32:56.387461-08:00",
+ "hot": []
+}
