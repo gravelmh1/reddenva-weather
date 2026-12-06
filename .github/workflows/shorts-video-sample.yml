@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
-          if [ "$GITHUB_REF_NAME" = claude/project-thread-qid443 ]; then python tools/real_assets_sample.py || true; python books.py --region kr --dry-run --force || true; ls reel_in; fi
+          if [ "$GITHUB_REF_NAME" = claude/project-thread-qid443 ]; then python tools/real_assets_sample.py || true; (sudo apt-get install -y -qq fonts-noto-cjk >/dev/null 2>&1; python books.py --region kr --dry-run --force) || true; ls reel_in; fi
           for k in ${KINDS:-weather-kr weather-us baby-kr baby-us mood-us}; do
             kind=${k%-*}; r=${k##*-}
             if [ "$kind" = mood ]; then echo '{"day": "2026-12-05"}' > reel_in/mood-$r.json; fi

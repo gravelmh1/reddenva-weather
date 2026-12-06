@@ -266,6 +266,8 @@ def main():
     print("목록:", *[f"{b['rank']}. {b['title']} / {b['author']}" for b in lst], sep="\n  ")
     done = {l.split("|")[1] for l in posted if "|" in l}
     pick = None
+    seq = lambda b: bool(re.search(r"(\s|-)(\d{1,2})(권)?$|\b(vol\.?|book)\s*\d+$|\d+권", b["title"], re.I)) and not re.search(r"(\s|-)1(권)?$", b["title"])
+    lst = [b for b in lst if not seq(b)] + [b for b in lst if seq(b)]  # 시리즈 9·10권 같은 건 뒤로 (처음 보는 사람도 이해되는 책 먼저)
     for cand in lst:
         if cand["title"] in done: continue
         print("후보:", cand["rank"], cand["title"])
