@@ -20,7 +20,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: |
           sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
-          pip install -q -r requirements.txt
+          pip install -q -r requirements.txt numpy
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
