@@ -654,22 +654,20 @@ def build(d, card, out, offline=False, region="us", voice="edge:en-US-AndrewMult
     if pr.returncode: raise RuntimeError("ffmpeg overlay 실패")
     # 섬네일(첫 프레임) 따로 저장
     run("-i", silent, "-frames:v", "1", "-q:v", "2", out.replace(".mp4", "-cover.jpg"))
-    # 4) 소리: 목소리(장면 시작+v0) + 배경음악(작게)
+    # 4) 소리: 목소리(장면 시작+v0) + 배경음악(작게, 말할 땐 더 작게)
+    sys.path.insert(0, ROOT); import bgm as _bgm
     ins, flt, k = [], [], 0
     for i, sc in enumerate(S):
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
-            flt.append(f"[{k + 1}:a]aresample=44100,adelay={ms}|{ms},apad[a{k}]"); k += 1
+            flt.append(f"[{k + 1}:a]aresample=44100,volume={_bgm.voice_gain(sc['mp3']):.1f}dB,adelay={ms}|{ms},apad[a{k}]"); k += 1
     music = None
     try:
-        sys.path.insert(0, ROOT); import bgm
-        bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); bgm.render(f"{day}-shorts-close", total, music, "calm")
+        _bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); _bgm.render(f"{day}-shorts-close", total, music, "calm")
     except Exception as e: print("배경음악 건너뜀:", e)
     if k or music:
-        if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume=1.6,apad[m]")
-        mix = "".join(f"[a{j}]" for j in range(k)) + ("[m]" if music else "")
-        n = k + (1 if music else 0)
-        flt.append(f"{mix}amix=inputs={n}:normalize=0:duration=longest,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+        if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume={_bgm.music_gain('calm'):.1f}dB,apad[m]")
+        flt += _bgm.duck_mix([f"[a{j}]" for j in range(k)], "[m]" if music else None, total)
         run("-i", silent, *ins, "-filter_complex", ";".join(flt), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out)
     else:
         shutil.copy(silent, out)

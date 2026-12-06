@@ -141,6 +141,48 @@ def duration(path: str) -> float:
     return int(h) * 3600 + int(m) * 60 + float(sec)
 
 
+# ---- 목소리 + 음악 섞기 (형 12/6: 음악이 커서 말이 잘 안 들림 → 목소리가 확실히 위)
+VOICE_LUFS = -16      # 목소리 하나하나를 이 크기로 맞춤 (TTS마다 크기가 달라서)
+MUSIC_BED = -29       # 말 없는 구간의 음악 크기 = 목소리보다 13dB 작게
+# 말하는 동안에는 음악을 추가로 ~8dB 더 눌러서(사이드체인 덕킹) 목소리보다 약 20dB 아래로
+
+
+def loudness(path: str) -> float:
+    err = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", err)
+    return float(m[-1]) if m else VOICE_LUFS
+
+
+def voice_gain(path: str) -> float:
+    """목소리 파일을 VOICE_LUFS로 맞추는 데 필요한 dB (너무 짧거나 조용하면 0)."""
+    try:
+        L = loudness(path)
+        return 0.0 if L < -60 else max(-12.0, min(12.0, VOICE_LUFS - L))
+    except Exception:
+        return 0.0
+
+
+def music_gain(mood: str) -> float:
+    return MUSIC_BED - MOODS[mood]["lufs"]
+
+
+def duck_mix(voice_labels, music_label, total: float, out_label="aout"):
+    """목소리 묶음과 음악을 섞는 필터 문자열들. 음악은 말할 때 자동으로 더 작아짐."""
+    f, n = [], len(voice_labels)
+    if not n:
+        return [f"{music_label}atrim=0:{total:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[{out_label}]"]
+    vbus = "".join(voice_labels) + (f"amix=inputs={n}:normalize=0:duration=longest," if n > 1 else "") + f"atrim=0:{total:.3f}"
+    if music_label is None:
+        f.append(f"{vbus},loudnorm=I=-14:TP=-1.5:LRA=11[{out_label}]")
+        return f
+    f.append(f"{vbus},asplit=2[vox][vkey]")
+    f.append(f"{music_label}atrim=0:{total:.3f}[mbed]")
+    f.append(f"[mbed][vkey]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=450:knee=4[mduck]")
+    f.append(f"[vox][mduck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[{out_label}]")
+    return f
+
+
 def add(video: str, kind: str, seed: str) -> bool:
     """영상에 배경음악을 입힌다(제자리 교체). 실패하면 원래 무음 영상 그대로 두고 False."""
     try:
