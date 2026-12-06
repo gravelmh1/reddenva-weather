@@ -267,6 +267,9 @@ _ST = {}
 ST_DIR = os.environ.get("SUPERTONIC_DIR", os.path.expanduser("~/.supertonic"))
 
 
+SLOW = {"on": False}  # 형 12/6 "너무 빨라 천천히": 취미(영상) 시리즈는 말도 천천히
+
+
 def supertonic(text, wav, voice="F2"):
     """Supertonic 3 (ONNX, CPU). 문장마다 따로 만들어 문장 시각을 알고, 문장 안은 글자 수 비율로 단어 시각."""
     import numpy as np, soundfile as sf
@@ -278,7 +281,7 @@ def supertonic(text, wav, voice="F2"):
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     parts, words, t = [], [], 0.0
     for s in sents:
-        w, dur = tt(ko_speak(s), "ko", style, 10, 1.22)
+        w, dur = tt(ko_speak(s), "ko", style, 10, 1.02 if SLOW["on"] else 1.22)
         a = w[0, : int(sr * float(dur[0]))]; L = len(a) / sr
         toks = s.split(); tot = sum(len(x) for x in toks) or 1; c = 0
         for x in toks: words.append((t + L * c / tot, t + L * (c + len(x)) / tot, x)); c += len(x)
@@ -294,7 +297,7 @@ def speak(sc, ko, i, tmp, offline, voice):
         wav = os.path.join(tmp, f"v{i}.wav"); words, L = supertonic(sc["say"], wav); return wav, words, L
     mp3 = os.path.join(tmp, f"v{i}.mp3")
     try:
-        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate="+28%"); return mp3, words, L
+        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate="+6%" if SLOW["on"] else "+28%"); return mp3, words, L
     except Exception as e:
         print("::warning::Ana 목소리 실패 → Kokoro:", e); wav = mp3.replace(".mp3", ".wav")
         words, L = kokoro_tts(sc.get("speak") or sc["say"], "af_heart", wav); return wav, words, L
@@ -716,15 +719,23 @@ def own_photo(src, secs, fx, fy, out):
     run("-loop", "1", "-i", src, "-t", f"{secs:.3f}", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", out)
 
 
+def read_time(sc, ko):
+    """화면 글을 다 읽을 시간 (형 12/6: 글 읽기 전에 넘어감). 한국어 초당 7자, 영어 초당 14자 + 1.5초."""
+    txt = " ".join(str(sc.get(k) or "") for k in ("name", "line", "body", "head", "label", "badge"))
+    txt += " ".join(" ".join(map(str, r)) for r in (sc.get("data") or []) if isinstance(r, (list, tuple)))
+    n = len(re.sub(r"\s+", "", txt))
+    return 0 if not n else min(9.0, 1.5 + n / (7 if ko else 14))
+
+
 def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaNeural"):
     ko = meta["ko"]; tmp = tempfile.mkdtemp(prefix="cute-")
     import shorts_video as _sv
     _sv.UP, _sv.DN = ((235, 64, 52), (52, 120, 235)) if ko else ((46, 204, 113), (255, 82, 82))  # 한국: 오르면 빨강·내리면 파랑
-    S[:] = [s for s in S if s]
+    S[:] = [s for s in S if s]; SLOW["on"] = bool(meta.get("see"))
     for i, sc in enumerate(S):
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
-        sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + 0.3), 2)
+        sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + (1.0 if SLOW["on"] else 0.3), read_time(sc, ko) if SLOW["on"] else 0), 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0, seen = set(), [], None, 0.0, []

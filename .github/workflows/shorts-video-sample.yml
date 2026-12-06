@@ -29,7 +29,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NYT_API_KEY: ${{ secrets.NYT_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          KINDS: ${{ github.ref_name == 'claude/project-thread-qid443' && 'netflix-kr' || '' }}
+          KINDS: ${{ github.ref_name == 'claude/project-thread-qid443' && 'books-kr books-us news-kr news-us netflix-kr' || '' }}
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
