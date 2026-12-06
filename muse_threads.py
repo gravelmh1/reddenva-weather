@@ -1,4 +1,4 @@
-"""Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads에 그대로 복사한다. (형: Muse는 Threads 권한이 없어 매번 허용을 눌러야 해서)
+"""Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads에 그대로 복사하고, 복사 확인 후 인스타 글은 지운다(형 12/6: Threads만). (형: Muse는 Threads 권한이 없어 매번 허용을 눌러야 해서)
 
 - 인스타 최근 게시물을 읽고, 아래 조건을 모두 만족하는 것만 복사:
   사진(IMAGE·CAROUSEL) · SINCE 이후 게시 · 캡션 첫 줄이 Muse 카툰 제목(한국증시마감 · / US CLOSING BRIEF · 등) ·
@@ -13,6 +13,22 @@ from ig_post import IG_IDS
 
 MUSE = re.compile(r"^\s*(한국증시마감|새벽 미국시황마감|미국시황마감|US [A-Z]+ BRIEF)\s*·")  # Muse 카툰 캡션 첫 줄
 SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_SINCE", "2026-11-27T07:00:00+00:00"))
+# 형 12/6: 인스타 격자가 지저분해서 Muse 카툰은 Threads에만. Threads 복사가 확인된 뒤 인스타 글을 지운다 (이 시각 이후 글만)
+DELETE_SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_DELETE_SINCE", "2026-12-06T01:00:00+00:00"))
+
+
+def ig_delete(base, tok, it, rec, dry):
+    """Threads에 올라간 게 확인된 Muse 카툰만 인스타에서 삭제 (IG Media Deleting API, Facebook 로그인 토큰)."""
+    t = dt.datetime.fromisoformat(it["timestamp"].replace("+0000", "+00:00"))
+    if t < DELETE_SINCE or rec.get("ig_deleted") or not rec.get("threads"):
+        return
+    if dry:
+        print("(dry-run) 인스타에서 지울 것:", it.get("permalink")); return
+    r = requests.delete(f"{base}/{it['id']}", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    ok = r.ok and (r.json().get("success", True) if r.content else True)
+    print("인스타 삭제", "완료" if ok else f"실패 {r.status_code} {r.text[:200]}", it.get("permalink"))
+    if ok:
+        rec["ig_deleted"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
 def main():
@@ -36,6 +52,8 @@ def main():
                else "이미 복사함" if it["id"] in done else None)
         print(f"{it['timestamp']} {it['media_type']:<14} {it.get('permalink')} → {why or '복사 대상'} | {(it.get('caption') or '')[:40]!r}")
         if not why: todo.append(it)
+        elif why == "이미 복사함": ig_delete(base, ig_tok, it, done[it["id"]], a.dry_run)  # 지난번 삭제 실패분 재시도
+    os.makedirs("state", exist_ok=True); json.dump(done, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not todo: print("복사할 Muse 글 없음"); return
     me = requests.get(f"{publish.TH}/me", params={"fields": "id,username"}, headers={"Authorization": f"Bearer {th_tok}"}, timeout=30); me.raise_for_status()
     os.environ[f"THREADS_USER_ID_{R}"] = me.json()["id"]
@@ -50,11 +68,13 @@ def main():
             urls = [it["media_url"]]
         if cap.splitlines() and cap.splitlines()[0].strip() in heads:
             print("Threads에 이미 있음(Muse가 올림) → 건너뜀:", it["permalink"]); done[it["id"]] = {"ig": it["permalink"], "threads": "already"}
+            ig_delete(base, ig_tok, it, done[it["id"]], a.dry_run)
             os.makedirs("state", exist_ok=True); json.dump(done, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1); continue
         if a.dry_run: print("(dry-run) Threads에 올릴 것:", it["permalink"], len(urls), "장"); continue
         pid = publish.threads(a.region, urls[0], cap) if len(urls) == 1 else publish.threads_carousel(a.region, urls, cap)
         print("Threads 게시 완료:", it["permalink"], "→", pid)
         done[it["id"]] = {"ig": it["permalink"], "threads": pid, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+        if pid: ig_delete(base, ig_tok, it, done[it["id"]], a.dry_run)
         os.makedirs("state", exist_ok=True); json.dump(dict(list(done.items())[-100:]), open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         time.sleep(5)
 
