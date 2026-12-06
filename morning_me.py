@@ -35,6 +35,23 @@ def sgv_wx(day):
     return {"hi": w["hi"], "lo": w["lo"], "rain": w["rain"], "sky": sky({"sun": 0, "part": 1, "cloud": 3, "fog": 45, "rain": 61, "snow": 71, "storm": 95}.get(w["icon"], 3), True)[0]} if w else None
 
 
+def ohlc3m(sym, now):
+    """숫자판 미니 차트용 최근 3개월 일봉 [[날짜, 시, 고, 저, 종], ...]. 한국 지수는 네이버, 나머지는 Yahoo."""
+    if sym in ("KOSPI", "KOSDAQ"):
+        rows = [[f"{a[0][:4]}-{a[0][4:6]}-{a[0][6:8]}", *map(float, a[1:5])] for a in B.fchart(sym, n=70)]
+    else:
+        j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{B.urllib.parse.quote(sym)}", params={"range": "3mo", "interval": "1d"}).json()["chart"]["result"][0]
+        tz = B.ZoneInfo(j["meta"]["exchangeTimezoneName"]); qd = j["indicators"]["quote"][0]
+        rows = [[dt.datetime.fromtimestamp(t, tz).date().isoformat(), o, h, l, c] for t, o, h, l, c in zip(j.get("timestamp", []), qd["open"], qd["high"], qd["low"], qd["close"])]
+    cut = (now.date() - dt.timedelta(days=92)).isoformat()
+    out = []
+    for d, o, h, l, c in rows:
+        if None in (o, h, l, c) or d < cut or not (o > 0 and h > 0 and l > 0 and c > 0): continue
+        if out and out[-1][0] == d: out.pop()
+        out.append([d, *(round(v, 4) for v in (o, max(h, o, c), min(l, o, c), c))])
+    return out
+
+
 def board(now):
     def y(s, n, **k):
         q = safe(yahoo, s, now, n, **k)
@@ -43,17 +60,18 @@ def board(now):
             q = safe(yahoo, s, now, n, **{**k, "session": True}) or q
         return q
     kospi = safe(naver, "KOSPI", now, "코스피"); kosdaq = safe(naver, "KOSDAQ", now, "코스닥")
-    rows = [(kospi, 2), (kosdaq, 2), (y("^IXIC", "나스닥"), 0), (y("^GSPC", "S&P 500"), 0), (y("^DJI", "다우", dp=0), 0), (y("^SOX", "필라 반도체"), 0),
-            (y("KRW=X", "원/달러", unit="원", session=False), 1), (y("^TNX", "미 10년물", unit="%", dp=3, kind="bp"), 2), (y("CL=F", "WTI", unit="$", session=False), 2),
-            (y("GC=F", "금", unit="$", dp=1, session=False), 0), (y("BTC-USD", "비트코인", unit="$", dp=0, session=False), 0), (y("^VIX", "VIX", kind="pt"), 2)]
+    rows = [(kospi, 2, "KOSPI"), (kosdaq, 2, "KOSDAQ"), (y("^IXIC", "나스닥"), 0, "^IXIC"), (y("^GSPC", "S&P 500"), 0, "^GSPC"), (y("^DJI", "다우", dp=0), 0, "^DJI"), (y("^SOX", "필라 반도체"), 0, "^SOX"),
+            (y("KRW=X", "원/달러", unit="원", session=False), 1, "KRW=X"), (y("^TNX", "미 10년물", unit="%", dp=3, kind="bp"), 2, "^TNX"), (y("CL=F", "WTI", unit="$", session=False), 2, "CL=F"),
+            (y("GC=F", "금", unit="$", dp=1, session=False), 0, "GC=F"), (y("BTC-USD", "비트코인", unit="$", dp=0, session=False), 0, "BTC-USD"), (y("^VIX", "VIX", kind="pt"), 2, "^VIX")]
     out, raw = [], {}
-    for q, dp in rows:
+    for q, dp, sym in rows:
         if not q: continue
         raw[q["name"]] = q
         v = f"{q['last']:,.{dp}f}"
         if q["unit"] == "$": v = "$" + v
         elif q["unit"] == "%": v = v + "%"
-        it = {"name": q["name"], "text": v, "pct": q["pct"], "spark": q.get("spark") or [], "prev": q.get("prev")}
+        it = {"name": q["name"], "text": v, "pct": q["pct"], "spark": q.get("spark") or [], "prev": q.get("prev"),
+              "ohlc": safe(ohlc3m, sym, now) or []}
         if q["kind"] == "bp": it.update(em=f"{q.get('bp', 0):+.0f}bp", sign=q.get("bp", 0))
         out.append(it)
     return out, raw, kospi
@@ -185,7 +203,7 @@ def main():
     us_d = raw.get("나스닥", {}).get("date")
     D = {"date_label": lab(day), "head": w.get("head") or f"코스피 {kospi['pct']:+.2f}% · 나스닥 {raw.get('나스닥', {}).get('pct', 0):+.2f}%" if kospi else "오늘의 시장",
          "lede": w.get("lede", ""), "hero": hk,
-         "board_cap": f"한국 = {kd.month}/{kd.day} 마감 · 미국 = {us_d[5:].replace('-', '/') if us_d else ''} 마감 · 환율·유가·금·코인 = 지금" if kd else "",
+         "board_cap": f"한국 = {kd.month}/{kd.day} 마감 · 미국 = {us_d[5:].replace('-', '/') if us_d else ''} 마감 · 환율·유가·금·코인 = 지금 · 차트 = 최근 3개월 일봉 (빨강 오른 날·파랑 내린 날)" if kd else "",
          "board": bd,
          "chips": ({"title": w.get("chips_title") or "반도체 현물가", "note": w.get("chips_note", ""), "dram": dram, "gpu": gpus} if dram or gpus else None),
          "us_news": us_news, "kr_news": kr_news, "wx": wx,

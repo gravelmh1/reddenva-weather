@@ -140,7 +140,16 @@ const draw=()=>{
   const dr=$('#dram');if(dr){const q=D.chips.dram;line(dr,[{d:q.spark,c:q.m1<0?'--dn':'--up'}],{l:'3개월 전',r:'최근'});}
   const gp=$('#gpu');if(gp){const C=['--up','--sub','--dn'];line(gp,D.chips.gpu.map((g,i)=>({d:reb(g.spark),c:C[i%3],w:i?1.8:2.4,lab:i?'':`${g.name} ${pct((g.spark.at(-1)/g.spark[0]-1)*100)}`})),{l:'3개월 전',r:'최근'});}
 };
-const mini=()=>D.board.forEach((q,i)=>{const e=$('#mc'+i);if(!e||!(q.spark||[]).length)return;const d=q.spark,W=e.clientWidth,H=e.clientHeight,ref=q.prev??d[0];
+const candles=(e,q)=>{const k=q.ohlc,W=e.clientWidth,H=e.clientHeight,mB=16,n=k.length;
+  const lo=Math.min(...k.map(r=>r[3])),hi=Math.max(...k.map(r=>r[2])),pd=(hi-lo)*.06||1,y=v=>3+(hi+pd-v)*(H-mB-6)/((hi-lo)+2*pd);
+  const st=W/n,bw=Math.max(1,st*.68),up=css('--up'),dn=css('--dn'),sub=css('--sub');let g='';
+  k.forEach((r,j)=>{const [,o,h,l,c]=r,cx=(j+.5)*st,col=c>=o?up:dn,t=y(Math.max(o,c)),b=y(Math.min(o,c));
+    g+=`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${y(h).toFixed(1)}" y2="${y(l).toFixed(1)}" stroke="${col}" stroke-width="1"/><rect x="${(cx-bw/2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,b-t).toFixed(1)}" fill="${col}"/>`;});
+  const last=k[n-1][4];g+=`<line x1="0" x2="${W}" y1="${y(last).toFixed(1)}" y2="${y(last).toFixed(1)}" stroke="${sub}" stroke-dasharray="3 3" stroke-width="1" opacity=".7"/>`;
+  const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
+  g+=`<text x="0" y="${H-2}" fill="${sub}" style="font-size:11px">${md(k[0][0])}</text><text x="${W}" y="${H-2}" fill="${sub}" text-anchor="end" style="font-size:11px">${md(k[n-1][0])}</text>`;
+  e.innerHTML=`<svg>${g}</svg>`;};
+const mini=()=>D.board.forEach((q,i)=>{const e=$('#mc'+i);if(!e)return;if((q.ohlc||[]).length>=10)return candles(e,q);if(!(q.spark||[]).length)return;const d=q.spark,W=e.clientWidth,H=e.clientHeight,ref=q.prev??d[0];
   const all=d.concat([ref]),lo=Math.min(...all),hi=Math.max(...all),pd=(hi-lo)*.1||1,x=j=>j*W/(d.length-1||1),y=v=>4+(hi+pd-v)*(H-8)/((hi-lo)+2*pd);
   const c=css(q.pct>0?'--up':q.pct<0?'--dn':'--sub'),f=css(q.pct>0?'--upf':'--dnf');
   e.innerHTML=`<svg><path d="M0,${H} ${d.map((v,j)=>`L${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} L${x(d.length-1)},${H} Z" fill="${f}"/><line x1="0" x2="${W}" y1="${y(ref)}" y2="${y(ref)}" stroke="${css('--sub')}" stroke-dasharray="3 3" stroke-width="1"/><polyline points="${d.map((v,j)=>`${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;});
