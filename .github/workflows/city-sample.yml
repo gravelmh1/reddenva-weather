@@ -39,7 +39,7 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          PICKS: ${{ inputs.city || 'newyork-us kyoto-kr sanfrancisco-us hongkong-kr' }}
+          PICKS: ${{ inputs.city || 'newyork-us tokyo-kr' }}
         run: |
           mkdir -p sv
           for p in $PICKS; do

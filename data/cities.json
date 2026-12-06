@@ -1456,7 +1456,8 @@
      "say_ko": "브루클린 브리지는 노을 질 때 걸어요.",
      "q": [
       "px:brooklyn bridge",
-      "brooklyn bridge"
+      "manhattan",
+      "new york skyline"
      ]
     },
     {
@@ -1541,7 +1542,8 @@
      "say_en": "Walk the Brooklyn Bridge at sunset. It's free.",
      "q": [
       "px:brooklyn bridge",
-      "brooklyn bridge"
+      "manhattan",
+      "new york skyline"
      ]
     },
     {
@@ -1621,8 +1623,8 @@
      "say_en": "Cable cars have been climbing these hills since 1873.",
      "q": [
       "px:san francisco cable car",
-      "px:cable car",
-      "san francisco street"
+      "san francisco street",
+      "san francisco"
      ]
     },
     {
@@ -2392,79 +2394,6 @@
     "apartments"
    ]
   },
-  "neworleans": {
-   "name_en": "New Orleans",
-   "where_en": "LOUISIANA",
-   "season": [
-    2,
-    3,
-    4,
-    10,
-    11
-   ],
-   "line_en": "Jazz, beignets and balconies.",
-   "say_en": "Jazz, beignets, and lacy balconies.",
-   "q_hero": [
-    "new orleans",
-    "french quarter"
-   ],
-   "spots": [
-    {
-     "name_en": "French Quarter",
-     "en": "Iron balconies and street jazz on every block.",
-     "say_en": "The French Quarter has jazz on every block.",
-     "q": [
-      "french quarter",
-      "new orleans street",
-      "jazz street"
-     ]
-    },
-    {
-     "name_en": "Streetcars",
-     "en": "The St. Charles line has run since 1835.",
-     "say_en": "The St. Charles streetcar has run since 1835.",
-     "q": [
-      "streetcar",
-      "new orleans",
-      "tram"
-     ]
-    },
-    {
-     "name_en": "Mississippi River",
-     "en": "Ride a paddle-wheel steamboat on the big river.",
-     "say_en": "Ride a steamboat on the Mississippi.",
-     "q": [
-      "mississippi river",
-      "steamboat",
-      "paddle wheel"
-     ]
-    }
-   ],
-   "q_know": [
-    "new orleans",
-    "jazz"
-   ],
-   "know_en": [
-    [
-     "Flight",
-     "LAX to MSY, about 3.75 hours"
-    ],
-    [
-     "Time",
-     "2 hours ahead of LA"
-    ],
-    [
-     "Must eat",
-     "Beignets and gumbo"
-    ]
-   ],
-   "know_say_en": "Beignets with powdered sugar. Wear dark clothes at your own risk.",
-   "q_end": [
-    "new orleans",
-    "jazz"
-   ],
-   "end_en": "Let the good times roll!"
-  },
   "denver": {
    "name_en": "Denver",
    "where_en": "COLORADO",
@@ -2610,88 +2539,6 @@
     "columbia gorge"
    ],
    "end_en": "Bring a rain jacket. Just in case!"
-  },
-  "savannah": {
-   "name_en": "Savannah",
-   "where_en": "GEORGIA",
-   "season": [
-    3,
-    4,
-    5,
-    10,
-    11
-   ],
-   "line_en": "Mossy oaks and garden squares.",
-   "say_en": "Mossy oak trees and garden squares.",
-   "q_hero": [
-    "savannah georgia",
-    "spanish moss"
-   ],
-   "spots": [
-    {
-     "name_en": "Historic squares",
-     "en": "22 leafy squares, planned back in 1733.",
-     "say_en": "Savannah has twenty-two leafy squares.",
-     "q": [
-      "savannah georgia",
-      "spanish moss",
-      "oak trees"
-     ]
-    },
-    {
-     "name_en": "Forsyth Park",
-     "en": "A big white fountain under oak trees.",
-     "say_en": "Forsyth Park has a big white fountain.",
-     "q": [
-      "forsyth park",
-      "fountain park",
-      "savannah georgia"
-     ]
-    },
-    {
-     "name_en": "River Street",
-     "en": "Old cotton warehouses turned into shops by the river.",
-     "say_en": "River Street is full of old brick warehouses.",
-     "q": [
-      "river street",
-      "savannah river",
-      "savannah georgia"
-     ]
-    }
-   ],
-   "q_know": [
-    "spanish moss",
-    "savannah georgia"
-   ],
-   "know_en": [
-    [
-     "Flight",
-     "About 6 hours with a connection"
-    ],
-    [
-     "Time",
-     "3 hours ahead of LA"
-    ],
-    [
-     "Must eat",
-     "Shrimp and grits"
-    ]
-   ],
-   "know_say_en": "Shrimp and grits for a true Southern lunch.",
-   "q_end": [
-    "spanish moss",
-    "savannah georgia"
-   ],
-   "end_en": "Slow down. It's the Southern way!",
-   "ban": [
-    "giraffe",
-    "africa",
-    "animals",
-    "herd",
-    "fauna",
-    "mammal",
-    "wilderness"
-   ]
   }
  }
 }

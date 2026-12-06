@@ -799,11 +799,12 @@ def city(d, ko):
          dict(type="spot", badge=d["where_" + L], name=nm, line=d["line_" + L], pose="a16", q=d["q_hero"], min=4.2,
               say=(f"오늘의 도시는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's city: {nm}! ") + d["say_" + L])]
     poses = ["a12", "a00", "a11"]
+    city_q = lambda q: q + [x for x in d["q_hero"] if x not in q]  # 명소 영상이 없으면 그 도시 영상으로 (다른 도시·엉뚱한 영상 X)
     for k, sp in enumerate(d["spots"]):
-        S.append(dict(type="text", label=f"{k + 1}  {sp['name_' + L]}", body=sp[L], pose=poses[k % 3], q=sp["q"], say=sp["say_" + L], min=4.6, label_bg=ORANGE_T))
-    S.append(dict(type="agenda", label="알고 가요" if ko else "GOOD TO KNOW", data=[tuple(r) for r in d["know_" + L]], pose="a02", q=d["q_know"],
+        S.append(dict(type="text", label=f"{k + 1}  {sp['name_' + L]}", body=sp[L], pose=poses[k % 3], q=city_q(sp["q"]), say=sp["say_" + L], min=4.6, label_bg=ORANGE_T))
+    S.append(dict(type="agenda", label="알고 가요" if ko else "GOOD TO KNOW", data=[tuple(r) for r in d["know_" + L]], pose="a02", q=city_q(d["q_know"]),
                   say=d["know_say_" + L], min=4.6))
-    S += [dict(type="bare", say=d["end_" + L], q=d["q_end"], pose="a16", end=True, min=3.4),
+    S += [dict(type="bare", say=d["end_" + L], q=city_q(d["q_end"]), pose="a16", end=True, min=3.4),
           dict(type="outro", say="", q=d["q_hero"], min=4.0)]
     return meta, S
 
