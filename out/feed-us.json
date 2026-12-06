@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-06T21:05:17Z",
+ "updated": "2026-12-06T21:09:45Z",
  "categories": [
   {
    "series": "books",
@@ -73,6 +73,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-06.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-06",
+   "date_label": "Sun, Dec 6, 2026",
+   "title": "Today's dessert: Basque Cheesecake 🍰",
+   "text": "The cheesecake that's supposed to look burnt. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-06.jpg"
    ]
   },
   {
