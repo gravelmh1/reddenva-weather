@@ -324,6 +324,11 @@ def pixabay(queries, need, used, tmp, idx):
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key: raise RuntimeError("PIXABAY_API_KEY 없음")
     for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
+        if qu.startswith("pb:"):  # Pixabay 영상 번호로 고정 (사람이 눈으로 확인한 명소 영상)
+            if strict and int(qu[3:]) not in used:
+                got = pixabay_id(int(qu[3:]), need, used, tmp, idx)
+                if got[0]: return got
+            continue
         if qu.startswith("px:"):  # Pexels에서만 (Pixabay 태그가 엉뚱한 명소: 브루클린 브리지 → 맨해튼 브리지 등)
             if strict and PEXELS["on"]:
                 got = pexels(qu[3:], need, used, tmp, idx)
@@ -361,6 +366,25 @@ def pixabay(queries, need, used, tmp, idx):
             got = pexels(qu, need, used, tmp, idx)
             if got[0]: return got
     return None, 0
+
+
+def pixabay_id(vid, need, used, tmp, idx):
+    import requests
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "id": vid}, timeout=30); r.raise_for_status()
+        h = (r.json().get("hits") or [None])[0]
+        v = h["videos"]; pick = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k].get("height", 0) >= 1080), None)
+        if not pick: return None, 0
+        out = os.path.join(tmp, f"src{idx}.mp4")
+        with requests.get(pick["url"], stream=True, timeout=120) as resp:
+            resp.raise_for_status()
+            with open(out, "wb") as fh:
+                for chunk in resp.iter_content(1 << 20): fh.write(chunk)
+        used.add(vid); print(f"  배경 {idx}: 고정 #{vid} {pick['width']}x{pick['height']} {h['duration']}s")
+        return out, h.get("duration", need + 2)
+    except Exception as e:
+        print("  고정 영상 실패:", vid, e); return None, 0
 
 
 def pexels(qu, need, used, tmp, idx):

@@ -793,7 +793,7 @@ CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "b
 
 def _other_cities(d):
     """다른 도시 이름이 태그에 있는 영상은 빼기 (교토 편에 도쿄 아사쿠사 영상이 나오던 문제). 이 도시 검색어에 든 단어는 허용."""
-    mine = {w for q in d["q_hero"] + [x for s in d["spots"] for x in s["q"]] + d["q_know"] + d["q_end"] for w in q.replace("px:", "").split()}
+    mine = {w for q in d["q_hero"] + [x for s in d["spots"] for x in s["q"]] + d["q_know"] + d["q_end"] for w in q.replace("px:", "").split() if not q.startswith("pb:")}
     return CITY_WORDS - mine
 
 

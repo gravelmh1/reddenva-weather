@@ -1,1 +1,1 @@
-"seattle" "chicago"
+--list "brooklyn bridge"
