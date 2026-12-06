@@ -581,14 +581,26 @@ def news(d, ko):
             S.append(dict(type="text", label=f"{k + 1}. {it.get('hero') or ''}".strip(), body=it.get("desc") or it["head"], by=it.get("src"),
                           say=_end(it["head"], True), pose=("a12", "a11", "a04")[k], q=qs[k % 3]))
         S.append(dict(type="outro", say="이번 주도 세상은 따뜻했어요. 따뜻한 주말 되세요!", min=3.6))
-        return meta, S
+        return meta, _news_real(d, S)
     meta = _m(False, "news", day, "GOOD NEWS", ("GOOD", "NEWS"), "3 STORIES TO WARM YOUR WEEK", pose="a12")
     S = [dict(type="title", say="Hi, it's Red Denva! Three good news stories, coming up!", q=qs[0], min=2.4)]
     for k, it in enumerate(its):
         S.append(dict(type="text", label=f"{k + 1}. {it.get('hero') or ''}".strip(), body=it.get("desc") or it["head"], by=it.get("src"),
                       say=_end(it["head"], False), pose=("a12", "a11", "a04")[k], q=qs[k % 3]))
     S.append(dict(type="outro", say="The world was kind this week. Have a warm weekend!", min=3.6))
-    return meta, S
+    return meta, _news_real(d, S)
+
+
+def _news_real(d, S):
+    """형 12/6: 좋은 뉴스도 진짜 — 소식이 일어난 실제 장소 사진(위키미디어 공용)을 배경으로, 작게 출처. 없으면 분위기 영상."""
+    import os
+    k = 0
+    for sc in S:
+        if sc["type"] != "text": continue
+        p = d.get(f"n{k}")
+        if p and os.path.exists(p): sc.update(photo=p, fx=.5, fy=.5, credit=((d.get("credits") or {}).get(f"n{k}") or "Wikimedia Commons")); sc.pop("q", None)
+        k += 1
+    return S
 
 
 def dart(d, ko):

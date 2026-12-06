@@ -8,8 +8,8 @@ for r in ("kr", "us"):
         d = reel_data.load("books", r)
         if d:
             lst = books.aladin_list() if r == "kr" else books.nyt_list()
-            b = next((x for x in lst if x["title"] == d["c"]["title"]), lst[0])
-            ph = books.cover_photo(b); d["weeks"] = b.get("weeks")
+            b = next((x for x in lst if x["title"] == d["c"]["title"]), {"title": d["c"]["title"], "author": d["c"].get("author", "")})
+            ph = books.cover_photo(b, r); d["weeks"] = b.get("weeks")
             reel_data.save("books", r, d, photos=ph)
     except Exception as e: print("books", r, type(e).__name__, e)
     try:
@@ -18,3 +18,12 @@ for r in ("kr", "us"):
             q = {"푸른길": "The Blue Road"}.get(d["c"]["title"], d["c"]["title"])
             reel_data.save("netflix", r, d, photos=netflix.tmdb_photos(q, r))
     except Exception as e: print("netflix", r, type(e).__name__, e)
+
+import news
+for r in ("kr", "us"):
+    try:
+        d = reel_data.load("news", r)
+        if d:
+            ph, cr = news.real_photos(d["c"]["items"], r); d["credits"] = cr
+            reel_data.save("news", r, d, photos=ph)
+    except Exception as e: print("news", r, type(e).__name__, e)

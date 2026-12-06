@@ -682,6 +682,9 @@ class Painter:
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["type"])(cv, ts, sc)
+        if sc.get("credit") and sc["type"] != "bookcover":  # 실제 사진 출처 (위키미디어 공용 등) — 맨 아래 작게
+            cr = self.c(("cr", sc["i"]), lambda: fit_spr("사진: " + sc["credit"] if self.ko else "Photo: " + sc["credit"], 24, 1000, fill=(255, 255, 255), weight="Bold"))
+            cv.alpha_composite(cr, ((W - cr.width) // 2, H - 70))
         if sc["type"] not in ("title", "outro"):
             if not self.m.get("clean"): self.header(cv)
             if sc.get("say"):
