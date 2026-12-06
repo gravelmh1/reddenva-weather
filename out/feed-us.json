@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-06T14:40:24Z",
+ "updated": "2026-12-06T21:05:17Z",
  "categories": [
   {
    "series": "books",
@@ -25,6 +25,10 @@
   {
    "series": "dessert",
    "label": "Today's dessert"
+  },
+  {
+   "series": "city",
+   "label": "City of the day"
   },
   {
    "series": "deriv",
@@ -69,6 +73,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-06.jpg"
+   ]
+  },
+  {
+   "series": "netflix",
+   "label": "Netflix",
+   "date": "2026-12-06",
+   "date_label": "Sun, Dec 6, 2026",
+   "title": "Last week's #1 series on Netflix US: The Trials of Karen Read",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-06.jpg"
    ]
   },
   {
