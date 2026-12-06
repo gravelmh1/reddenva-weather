@@ -316,6 +316,7 @@ def fake_words(text):
 ALLOW = set()  # 금지어 중 이번 영상에선 허용할 것 (동물 영상은 forest·village 괜찮음)
 BAN = set()   # 시리즈별 추가 금지 태그 (디저트: 피자·DJ 믹서 등)
 NEED = set()  # 시리즈별 필수 태그(하나 이상) — 디저트는 음식·주방 영상만
+PEXELS = {"on": False}  # 오늘의 도시(12/6): Pixabay에 없는 도시·명소는 Pexels(무료)에서 찾음
 
 
 def pixabay(queries, need, used, tmp, idx):
@@ -351,6 +352,40 @@ def pixabay(queries, need, used, tmp, idx):
                     for chunk in resp.iter_content(1 << 20): fh.write(chunk)
             used.add(h["id"]); print(f"  배경 {idx}: '{qu}' #{h['id']} {pick['width']}x{pick['height']} {h['duration']}s by {h.get('user')}")
             return out, h.get("duration", need + 2)
+        if PEXELS["on"] and strict:
+            got = pexels(qu, need, used, tmp, idx)
+            if got[0]: return got
+    return None, 0
+
+
+def pexels(qu, need, used, tmp, idx):
+    """Pexels 무료 영상 (태그가 없어서 영상 주소 설명에 검색어 단어가 다 들어간 것만)."""
+    import requests
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not key: return None, 0
+    try:
+        r = requests.get("https://api.pexels.com/videos/search", params={"query": qu, "per_page": 30, "size": "large"}, headers={"Authorization": key}, timeout=30)
+        r.raise_for_status(); vids = r.json().get("videos", [])
+    except Exception as e: print("  Pexels 실패:", e); return None, 0
+    kw = set(qu.lower().split()); bad = (BAN | {"ai", "generated", "animation", "3d", "render", "map", "drawing"}) - ALLOW
+    def words(v): return set(re.sub(r"[^a-z]+", " ", v.get("url", "").lower().rstrip("/").rsplit("/", 1)[-1]).split())
+    ok = [v for v in vids if f"px{v['id']}" not in used and v.get("duration", 0) >= need + 1 and kw <= words(v) and not (words(v) & bad)]
+    def best(v):
+        fs = [f for f in v.get("video_files", []) if f.get("link") and (f.get("height") or 0) >= 1080 and (f.get("width") or 0) <= 4096]
+        return min(fs, key=lambda f: abs((f.get("height") or 0) - (1920 if f["height"] > f["width"] else 1080)), default=None)
+    ok.sort(key=lambda v: (v["height"] > v["width"], v["height"] >= 1920), reverse=True)
+    for v in ok[:4]:
+        f = best(v)
+        if not f: continue
+        out = os.path.join(tmp, f"src{idx}.mp4")
+        try:
+            with requests.get(f["link"], stream=True, timeout=120) as resp:
+                resp.raise_for_status()
+                with open(out, "wb") as fh:
+                    for chunk in resp.iter_content(1 << 20): fh.write(chunk)
+        except Exception as e: print("  Pexels 받기 실패:", e); continue
+        used.add(f"px{v['id']}"); print(f"  배경 {idx}: Pexels '{qu}' #{v['id']} {f['width']}x{f['height']} {v['duration']}s")
+        return out, v.get("duration", need + 2)
     return None, 0
 
 
