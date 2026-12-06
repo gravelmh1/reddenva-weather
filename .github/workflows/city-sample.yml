@@ -1,0 +1,61 @@
+name: city-sample
+# 오늘의 도시 릴스 시안 (형 12/6) — 게시 안 함. Pixabay 실제 도시 영상 → samples 브랜치 city/
+on:
+  workflow_dispatch:
+    inputs:
+      city: { description: "예: kyoto-kr sanfrancisco-us", default: "" }
+  push:
+    branches: [claude/project-thread-gi3dbr]
+    paths: [city.py, city_card.py, tools/city_probe.py, data/cities.json, cute_scenes.py, shorts_cute.py, .github/workflows/city-sample.yml]
+concurrency:
+  group: city-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pixabay 도시 영상 수
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          pip install -q requests
+          xargs -a tools/city_probe.txt python tools/city_probe.py || true
+      - if: ${{ hashFiles('city.py') != '' }}
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: ${{ hashFiles('city.py') != '' }}
+        run: pip install -q -r requirements.txt
+      - if: ${{ hashFiles('city.py') != '' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - if: ${{ hashFiles('city.py') != '' }}
+        run: bash tools/cute_setup.sh kr
+      - if: ${{ hashFiles('city.py') != '' }}
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PICKS: ${{ inputs.city || 'auto-kr auto-us' }}
+        run: |
+          mkdir -p sv
+          for p in $PICKS; do
+            k=${p%-*}; r=${p##*-}; rm -rf reel_in reel_out
+            if [ "$k" = auto ]; then python city.py --region $r --dry-run || echo "실패 $p"; else python city.py --region $r --dry-run --pick $k || echo "실패 $p"; fi
+            for f in reel_out/city-$r-*.mp4; do [ -f "$f" ] && cp "$f" sv/$p.mp4; done
+            for f in reel_out/city-$r-*.jpg; do [ -f "$f" ] && cp "$f" sv/$p-cover.jpg; done
+            cp out/city-$r-*.jpg sv/$p-card.jpg 2>/dev/null || true; rm -f out/city-*.jpg
+          done
+          ls -la sv
+      - if: ${{ hashFiles('city.py') != '' }}
+        name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p city && cp /tmp/s/sv/* city/ && git add city && git commit -qm "city samples" && git push -q origin samples && break
+            sleep 8
+          done
