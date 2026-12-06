@@ -3,7 +3,7 @@ name: shorts-video-sample
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-j0utzm, claude/project-thread-5cq6x5]
+    branches: [claude/project-thread-j0utzm, claude/project-thread-5cq6x5, claude/project-thread-qid443]
     paths: [bgm.py, tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
 concurrency:
   group: shorts-video-sample
@@ -26,6 +26,8 @@ jobs:
       - run: bash tools/cute_setup.sh kr
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KINDS: ${{ github.ref_name == 'claude/project-thread-qid443' && 'netflix-kr news-kr news-us books-kr books-us trip-kr trip-us' || '' }}
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data

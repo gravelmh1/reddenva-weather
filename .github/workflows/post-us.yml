@@ -118,6 +118,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 취미 시리즈 장면별 영상 검색어 (형 12/6)
         run: |
           if python reel.py --region us --enabled; then
             pip install -q playwright imageio-ffmpeg
