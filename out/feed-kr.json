@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-06T21:09:54Z",
+ "updated": "2026-12-06T22:04:01Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-07",
+   "date_label": "2026.12.07 (월)",
+   "title": "엔비디아 7.81% 밀렸네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-07.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
@@ -171,7 +182,7 @@
    "label": "모닝 브리프",
    "date": "2026-12-04",
    "date_label": "2026.12.04 (금)",
-   "title": "마이크론이 5.78% 올랐네요.",
+   "title": "많이 빠졌어요. 오늘은 앱을 안 여는 것도 방법이에요.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-04.jpg"
