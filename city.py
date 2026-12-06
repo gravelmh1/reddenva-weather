@@ -54,7 +54,14 @@ def main():
     if not reel.cute("city", a.region, stem) or not os.path.exists(stem + ".mp4"):
         sys.exit("도시 영상을 못 만듦 → 오늘은 올리지 않음")
     if a.dry_run: print("(테스트) 영상만 만듦:", stem + ".mp4"); return
-    sys.exit("자동 게시는 형 확인 후 연결 (아직 시안)")
+    import shutil; kc = stem + "-card.jpg"; shutil.copy(card, kc)   # 표지(stem.jpg)와 이름이 겹치지 않게
+    vu, cu, ku = reel.upload([stem + ".mp4", stem + ".jpg", kc])
+    meta = {"date": day.isoformat(), "image_url": ku, "caption": caption(d, ko), "title": d["name_ko" if ko else "name_en"], "key": key}
+    json.dump(meta, open(f"out/city-{a.region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"date": meta["date"], "image_url": ku, "video_url": vu, "cover_url": cu}, open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8"))
+    st = [x for x in state(a.region) if x.get("date") != meta["date"]] + [{"date": meta["date"], "key": key}]
+    os.makedirs("state", exist_ok=True); json.dump(st[-60:], open(f"state/city_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("오늘의 도시 준비 완료:", vu)
 
 
 if __name__ == "__main__":

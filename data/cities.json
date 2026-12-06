@@ -1,19 +1,19 @@
 {
- "_note": "오늘의 도시 (형 12/6): kr = 세계 도시(한국판), us = 미국 도시(미국판). 문장은 직접 작성. 숫자는 확인된 사실만. q = 장면별 영상 검색어(앞에서부터, Pixabay 태그 전부 일치 → Pexels).",
+ "_note": "오늘의 도시 (형 12/6): kr = 세계 도시(한국판), us = 미국 도시(미국판). 문장은 직접 작성. 숫자는 확인된 사실만. q = 장면별 영상 검색어(앞에서부터, Pixabay 태그 전부 일치 → Pexels). q 앞에 px: = Pexels에서만 찾기.",
  "kr": {
   "paris": {
    "name_ko": "파리",
    "where_ko": "프랑스",
    "season": [
-    12,
     4,
     5,
     6,
     9,
-    10
+    10,
+    12
    ],
-   "line_ko": "12월엔 도시 전체가 반짝여요",
-   "say_ko": "12월엔 도시 전체가 반짝여요.",
+   "line_ko": "걷기만 해도 영화가 되는 도시",
+   "say_ko": "걷기만 해도 영화 같은 도시예요.",
    "q_hero": [
     "eiffel tower",
     "paris"
@@ -51,9 +51,8 @@
     }
    ],
    "q_know": [
-    "paris cafe",
-    "paris street",
-    "paris"
+    "seine",
+    "eiffel tower"
    ],
    "know_ko": [
     [
@@ -62,11 +61,11 @@
     ],
     [
      "시차",
-     "서울보다 8시간 늦어요 (겨울)"
+     "서울보다 8시간 늦어요 (여름 7시간)"
     ],
     [
      "꼭 먹기",
-     "갓 구운 크루아상, 겨울엔 뱅쇼"
+     "갓 구운 크루아상"
     ]
    ],
    "know_say_ko": "아침은 빵집에서 갓 구운 크루아상으로 시작해요.",
@@ -81,6 +80,1429 @@
     "traffic",
     "cars"
    ]
+  },
+  "kyoto": {
+   "name_ko": "교토",
+   "where_ko": "일본 · 간사이",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "line_ko": "천 년 수도, 골목마다 절과 정원",
+   "say_ko": "천 년 동안 일본의 수도였던 곳이에요.",
+   "q_hero": [
+    "kyoto",
+    "kyoto temple"
+   ],
+   "spots": [
+    {
+     "name_ko": "후시미 이나리",
+     "ko": "주황색 도리이 수천 개가 산길을 따라 터널처럼 이어져요.",
+     "say_ko": "후시미 이나리는 주황 문 수천 개가 터널처럼 이어져요.",
+     "q": [
+      "fushimi inari",
+      "torii",
+      "kyoto shrine"
+     ]
+    },
+    {
+     "name_ko": "금각사",
+     "ko": "연못 위에 비친 금빛 누각. 맑은 날 오전이 제일 반짝여요.",
+     "say_ko": "금각사는 연못에 비친 모습까지 금빛이에요.",
+     "q": [
+      "kinkakuji",
+      "golden pavilion",
+      "kyoto temple"
+     ]
+    },
+    {
+     "name_ko": "아라시야마",
+     "ko": "하늘까지 솟은 대나무 숲길. 이른 아침에 가면 한적해요.",
+     "say_ko": "아라시야마 대나무 숲은 이른 아침이 제일 조용해요.",
+     "q": [
+      "bamboo forest",
+      "arashiyama",
+      "bamboo"
+     ]
+    }
+   ],
+   "q_know": [
+    "kyoto street",
+    "gion",
+    "kyoto"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "간사이공항까지 약 1시간 50분"
+    ],
+    [
+     "시차",
+     "시차 없어요"
+    ],
+    [
+     "꼭 먹기",
+     "말차 디저트, 유도후"
+    ]
+   ],
+   "know_say_ko": "간사이공항에서 기차로 한 시간 조금 넘게 걸려요.",
+   "q_end": [
+    "kyoto street",
+    "gion",
+    "kyoto"
+   ],
+   "end_ko": "교토는 천천히 걸을수록 예뻐요!"
+  },
+  "tokyo": {
+   "name_ko": "도쿄",
+   "where_ko": "일본",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "line_ko": "옛 골목과 미래 도시가 한 동네에",
+   "say_ko": "옛 골목과 미래 도시가 한 동네에 있어요.",
+   "q_hero": [
+    "tokyo",
+    "tokyo night"
+   ],
+   "spots": [
+    {
+     "name_ko": "시부야 스크램블",
+     "ko": "신호 한 번에 수천 명이 사방으로 건너는 교차로.",
+     "say_ko": "시부야 교차로는 신호 한 번에 수천 명이 건너요.",
+     "q": [
+      "shibuya",
+      "shibuya crossing",
+      "tokyo crossing"
+     ]
+    },
+    {
+     "name_ko": "아사쿠사 센소지",
+     "ko": "도쿄에서 가장 오래된 절. 큰 빨간 등불 아래로 들어가요.",
+     "say_ko": "센소지는 도쿄에서 가장 오래된 절이에요.",
+     "q": [
+      "asakusa",
+      "sensoji",
+      "tokyo temple"
+     ]
+    },
+    {
+     "name_ko": "도쿄 스카이트리",
+     "ko": "634m, 일본에서 제일 높은 탑. 맑은 날엔 후지산까지.",
+     "say_ko": "스카이트리는 일본에서 제일 높은 탑이에요.",
+     "q": [
+      "tokyo skytree",
+      "skytree",
+      "tokyo tower"
+     ]
+    }
+   ],
+   "q_know": [
+    "tokyo night",
+    "tokyo street"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 2시간 20분"
+    ],
+    [
+     "시차",
+     "시차 없어요"
+    ],
+    [
+     "꼭 먹기",
+     "편의점 디저트, 라멘"
+    ]
+   ],
+   "know_say_ko": "편의점 디저트 투어도 진짜 재밌어요.",
+   "q_end": [
+    "tokyo night",
+    "tokyo street"
+   ],
+   "end_ko": "도쿄는 밤에 한 번 더 가보세요!"
+  },
+  "osaka": {
+   "name_ko": "오사카",
+   "where_ko": "일본 · 간사이",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "line_ko": "먹다 보면 하루가 끝나는 도시",
+   "say_ko": "오사카는 먹다 보면 하루가 끝나요.",
+   "q_hero": [
+    "osaka",
+    "dotonbori"
+   ],
+   "spots": [
+    {
+     "name_ko": "도톤보리",
+     "ko": "운하 따라 네온사인이 가득. 밤에 걸어야 제맛이에요.",
+     "say_ko": "도톤보리는 밤에 걸어야 제맛이에요.",
+     "q": [
+      "dotonbori",
+      "osaka night",
+      "osaka canal"
+     ]
+    },
+    {
+     "name_ko": "오사카성",
+     "ko": "벚꽃 철엔 성 주변 공원이 분홍빛으로 덮여요.",
+     "say_ko": "오사카성 공원은 봄에 분홍빛으로 덮여요.",
+     "q": [
+      "osaka castle",
+      "japanese castle",
+      "osaka"
+     ]
+    },
+    {
+     "name_ko": "구로몬 시장",
+     "ko": "200년 가까이 된 '오사카의 부엌'. 즉석 해산물 맛집.",
+     "say_ko": "구로몬 시장은 오사카의 부엌이라고 불려요.",
+     "q": [
+      "osaka market",
+      "japan market",
+      "japanese food"
+     ]
+    }
+   ],
+   "q_know": [
+    "osaka night",
+    "dotonbori"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 1시간 50분"
+    ],
+    [
+     "시차",
+     "시차 없어요"
+    ],
+    [
+     "꼭 먹기",
+     "타코야키, 오코노미야키"
+    ]
+   ],
+   "know_say_ko": "타코야키는 꼭 갓 구운 걸로 드세요.",
+   "q_end": [
+    "osaka night",
+    "dotonbori"
+   ],
+   "end_ko": "배는 비우고 가세요!"
+  },
+  "taipei": {
+   "name_ko": "타이베이",
+   "where_ko": "대만",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "line_ko": "야시장과 온천을 한 번에",
+   "say_ko": "야시장도 온천도 지하철로 가요.",
+   "q_hero": [
+    "taipei",
+    "taipei 101"
+   ],
+   "spots": [
+    {
+     "name_ko": "타이베이 101",
+     "ko": "508m, 한때 세계에서 제일 높았던 빌딩. 새해 불꽃놀이 명소.",
+     "say_ko": "타이베이 101은 한때 세계에서 제일 높은 빌딩이었어요.",
+     "q": [
+      "taipei 101",
+      "taipei skyline",
+      "taipei"
+     ]
+    },
+    {
+     "name_ko": "스린 야시장",
+     "ko": "타이베이에서 가장 큰 야시장. 지파이와 버블티 필수.",
+     "say_ko": "스린 야시장은 타이베이에서 가장 큰 야시장이에요.",
+     "q": [
+      "night market",
+      "taiwan night market",
+      "taipei night"
+     ]
+    },
+    {
+     "name_ko": "지우펀",
+     "ko": "산비탈 홍등 골목. 비 오는 날 더 분위기 있어요.",
+     "say_ko": "지우펀 홍등 골목은 해 질 녘이 제일 예뻐요.",
+     "q": [
+      "jiufen",
+      "taiwan",
+      "lanterns"
+     ]
+    }
+   ],
+   "q_know": [
+    "taipei night",
+    "taipei"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 2시간 30분"
+    ],
+    [
+     "시차",
+     "서울보다 1시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "버블티, 우육면"
+    ]
+   ],
+   "know_say_ko": "버블티의 고향이라 한 잔은 필수예요.",
+   "q_end": [
+    "taipei night",
+    "taipei"
+   ],
+   "end_ko": "오늘 밤은 야시장 어때요?"
+  },
+  "hongkong": {
+   "name_ko": "홍콩",
+   "where_ko": "중국 · 홍콩",
+   "season": [
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "line_ko": "100만 불짜리 야경의 도시",
+   "say_ko": "홍콩은 밤이 진짜예요.",
+   "q_hero": [
+    "hong kong",
+    "hong kong skyline"
+   ],
+   "spots": [
+    {
+     "name_ko": "빅토리아 피크",
+     "ko": "트램 타고 올라가 내려다보는 그 야경.",
+     "say_ko": "빅토리아 피크에서 그 유명한 야경을 봐요.",
+     "q": [
+      "victoria peak",
+      "hong kong night",
+      "hong kong skyline"
+     ]
+    },
+    {
+     "name_ko": "스타페리",
+     "ko": "100년 넘게 바다를 건너는 초록 배. 몇천 원이면 타요.",
+     "say_ko": "스타페리는 백 년 넘게 바다를 건너요.",
+     "q": [
+      "star ferry",
+      "hong kong ferry",
+      "victoria harbour"
+     ]
+    },
+    {
+     "name_ko": "심포니 오브 라이트",
+     "ko": "매일 밤 8시, 빌딩들이 음악에 맞춰 빛을 쏴요.",
+     "say_ko": "매일 밤 여덟 시, 빌딩들이 빛 쇼를 해요.",
+     "q": [
+      "hong kong night",
+      "victoria harbour",
+      "hong kong skyline"
+     ]
+    }
+   ],
+   "q_know": [
+    "hong kong night",
+    "hong kong street"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 3시간 50분"
+    ],
+    [
+     "시차",
+     "서울보다 1시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "딤섬, 에그타르트"
+    ]
+   ],
+   "know_say_ko": "아침엔 딤섬, 간식은 에그타르트예요.",
+   "q_end": [
+    "hong kong night",
+    "hong kong street"
+   ],
+   "end_ko": "밤 8시엔 항구로 가세요!"
+  },
+  "singapore": {
+   "name_ko": "싱가포르",
+   "where_ko": "동남아시아",
+   "season": [],
+   "line_ko": "정원 속에 들어간 미래 도시",
+   "say_ko": "도시 전체가 정원 같아요.",
+   "q_hero": [
+    "singapore",
+    "marina bay"
+   ],
+   "spots": [
+    {
+     "name_ko": "가든스 바이 더 베이",
+     "ko": "거대한 나무 모양 탑 '슈퍼트리'. 밤엔 무료 빛 쇼.",
+     "say_ko": "슈퍼트리는 밤마다 무료 빛 쇼를 해요.",
+     "q": [
+      "gardens by the bay",
+      "supertree",
+      "singapore garden"
+     ]
+    },
+    {
+     "name_ko": "마리나 베이 샌즈",
+     "ko": "배 모양 지붕을 얹은 호텔. 앞 광장에서 야경이 최고.",
+     "say_ko": "마리나 베이 샌즈는 지붕이 배 모양이에요.",
+     "q": [
+      "marina bay sands",
+      "marina bay",
+      "singapore skyline"
+     ]
+    },
+    {
+     "name_ko": "호커 센터",
+     "ko": "노점 음식을 모은 푸드코트. 미쉐린 맛집도 있어요.",
+     "say_ko": "호커 센터엔 미쉐린 맛집도 있어요.",
+     "q": [
+      "singapore street",
+      "singapore food",
+      "singapore night"
+     ]
+    }
+   ],
+   "q_know": [
+    "singapore night",
+    "marina bay"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 6시간 30분"
+    ],
+    [
+     "시차",
+     "서울보다 1시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "칠리크랩, 카야토스트"
+    ]
+   ],
+   "know_say_ko": "아침은 카야토스트, 저녁은 칠리크랩!",
+   "q_end": [
+    "singapore night",
+    "marina bay"
+   ],
+   "end_ko": "반바지 챙기세요. 일 년 내내 여름이에요!"
+  },
+  "bangkok": {
+   "name_ko": "방콕",
+   "where_ko": "태국",
+   "season": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "line_ko": "황금 사원과 야시장의 도시",
+   "say_ko": "황금 사원과 야시장의 도시예요.",
+   "q_hero": [
+    "bangkok",
+    "bangkok temple"
+   ],
+   "spots": [
+    {
+     "name_ko": "왓 아룬",
+     "ko": "강가에 선 '새벽 사원'. 해 질 녘 강 건너에서 보면 최고.",
+     "say_ko": "왓 아룬은 강 건너에서 보는 노을이 최고예요.",
+     "q": [
+      "wat arun",
+      "bangkok temple",
+      "thailand temple"
+     ]
+    },
+    {
+     "name_ko": "짜오프라야 강",
+     "ko": "수상 버스 타고 강을 따라가면 명소가 줄줄이.",
+     "say_ko": "짜오프라야 강 수상 버스로 명소를 돌아요.",
+     "q": [
+      "chao phraya",
+      "bangkok river",
+      "bangkok boat"
+     ]
+    },
+    {
+     "name_ko": "야시장",
+     "ko": "루프탑 바 다음은 야시장. 망고 찹쌀밥은 필수.",
+     "say_ko": "야시장에선 망고 찹쌀밥이 필수예요.",
+     "q": [
+      "bangkok night market",
+      "thailand night market",
+      "bangkok night"
+     ]
+    }
+   ],
+   "q_know": [
+    "bangkok night",
+    "bangkok skyline"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 약 6시간"
+    ],
+    [
+     "시차",
+     "서울보다 2시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "팟타이, 망고 찹쌀밥"
+    ]
+   ],
+   "know_say_ko": "길거리 팟타이가 의외로 제일 맛있어요.",
+   "q_end": [
+    "bangkok night",
+    "bangkok skyline"
+   ],
+   "end_ko": "선크림이랑 가벼운 옷, 꼭 챙기세요!"
+  },
+  "dubai": {
+   "name_ko": "두바이",
+   "where_ko": "아랍에미리트",
+   "season": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "line_ko": "사막 위에 세운 신기록 도시",
+   "say_ko": "사막 위에 세운 신기록 도시예요.",
+   "q_hero": [
+    "dubai",
+    "burj khalifa"
+   ],
+   "spots": [
+    {
+     "name_ko": "부르즈 할리파",
+     "ko": "828m, 세계에서 가장 높은 빌딩. 전망대는 148층.",
+     "say_ko": "부르즈 할리파는 세계에서 가장 높은 빌딩이에요.",
+     "q": [
+      "burj khalifa",
+      "dubai skyline",
+      "dubai"
+     ]
+    },
+    {
+     "name_ko": "두바이 분수",
+     "ko": "빌딩 앞 호수에서 저녁마다 음악 분수 쇼. 무료예요.",
+     "say_ko": "두바이 분수 쇼는 저녁마다 무료예요.",
+     "q": [
+      "dubai fountain",
+      "dubai night",
+      "dubai"
+     ]
+    },
+    {
+     "name_ko": "사막 사파리",
+     "ko": "도심에서 차로 1시간이면 붉은 모래 언덕.",
+     "say_ko": "시내에서 한 시간이면 사막이에요.",
+     "q": [
+      "dubai desert",
+      "desert dunes",
+      "desert safari"
+     ]
+    }
+   ],
+   "q_know": [
+    "dubai night",
+    "dubai skyline"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 10시간"
+    ],
+    [
+     "시차",
+     "서울보다 5시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "대추야자, 샤와르마"
+    ]
+   ],
+   "know_say_ko": "달콤한 대추야자는 기념품으로도 좋아요.",
+   "q_end": [
+    "dubai night",
+    "dubai skyline"
+   ],
+   "end_ko": "겨울에 가면 날씨가 딱 좋아요!"
+  },
+  "istanbul": {
+   "name_ko": "이스탄불",
+   "where_ko": "튀르키예",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "유럽과 아시아에 걸친 도시",
+   "say_ko": "유럽과 아시아에 걸친 도시예요.",
+   "q_hero": [
+    "istanbul",
+    "istanbul mosque"
+   ],
+   "spots": [
+    {
+     "name_ko": "아야 소피아",
+     "ko": "1,500년 가까이 된 거대한 돔. 성당이었다가 지금은 모스크.",
+     "say_ko": "아야 소피아는 천오백 년 가까이 된 건물이에요.",
+     "q": [
+      "hagia sophia",
+      "istanbul mosque",
+      "istanbul"
+     ]
+    },
+    {
+     "name_ko": "보스포루스 해협",
+     "ko": "배 타고 건너면 유럽에서 아시아까지 20분.",
+     "say_ko": "배로 이십 분이면 유럽에서 아시아로 가요.",
+     "q": [
+      "bosphorus",
+      "istanbul sea",
+      "istanbul bridge"
+     ]
+    },
+    {
+     "name_ko": "그랜드 바자르",
+     "ko": "골목 수십 개, 가게 수천 개의 지붕 덮인 시장.",
+     "say_ko": "그랜드 바자르는 가게가 수천 개예요.",
+     "q": [
+      "grand bazaar",
+      "istanbul market",
+      "turkish lamps"
+     ]
+    }
+   ],
+   "q_know": [
+    "istanbul",
+    "bosphorus"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 12시간"
+    ],
+    [
+     "시차",
+     "서울보다 6시간 늦어요"
+    ],
+    [
+     "꼭 먹기",
+     "케밥, 터키쉬 딜라이트"
+    ]
+   ],
+   "know_say_ko": "고등어 케밥도 꼭 드셔보세요.",
+   "q_end": [
+    "istanbul",
+    "bosphorus"
+   ],
+   "end_ko": "하루에 두 대륙, 해볼 만하죠?"
+  },
+  "london": {
+   "name_ko": "런던",
+   "where_ko": "영국",
+   "season": [
+    5,
+    6,
+    7,
+    9,
+    12
+   ],
+   "line_ko": "공원과 박물관이 공짜인 도시",
+   "say_ko": "큰 박물관이 대부분 무료예요.",
+   "q_hero": [
+    "london",
+    "london city"
+   ],
+   "spots": [
+    {
+     "name_ko": "빅벤과 국회의사당",
+     "ko": "템스강 옆 시계탑. 웨스트민스터 다리에서 찍으면 딱.",
+     "say_ko": "빅벤은 웨스트민스터 다리에서 찍으면 딱이에요.",
+     "q": [
+      "big ben",
+      "westminster",
+      "london bridge"
+     ]
+    },
+    {
+     "name_ko": "대영박물관",
+     "ko": "800만 점 넘는 소장품. 입장은 무료예요.",
+     "say_ko": "대영박물관은 입장이 무료예요.",
+     "q": [
+      "london museum",
+      "london street",
+      "london"
+     ]
+    },
+    {
+     "name_ko": "타워 브리지",
+     "ko": "도개교라 큰 배가 지나가면 다리가 열려요.",
+     "say_ko": "타워 브리지는 큰 배가 오면 열려요.",
+     "q": [
+      "tower bridge",
+      "london bridge",
+      "thames"
+     ]
+    }
+   ],
+   "q_know": [
+    "london night",
+    "thames"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간 30분"
+    ],
+    [
+     "시차",
+     "서울보다 9시간 늦어요 (여름 8시간)"
+    ],
+    [
+     "꼭 먹기",
+     "피시 앤 칩스, 애프터눈 티"
+    ]
+   ],
+   "know_say_ko": "오후엔 애프터눈 티 한 번 해보세요.",
+   "q_end": [
+    "london night",
+    "thames"
+   ],
+   "end_ko": "우산은 가방에 늘 하나!",
+   "ban": [
+    "horror",
+    "phone"
+   ]
+  },
+  "rome": {
+   "name_ko": "로마",
+   "where_ko": "이탈리아",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "도시 전체가 박물관",
+   "say_ko": "도시 전체가 박물관이에요.",
+   "q_hero": [
+    "rome",
+    "colosseum"
+   ],
+   "spots": [
+    {
+     "name_ko": "콜로세움",
+     "ko": "약 2,000년 전 5만 명이 들어가던 원형 경기장.",
+     "say_ko": "콜로세움은 약 이천 년 전 경기장이에요.",
+     "q": [
+      "colosseum",
+      "rome ancient",
+      "rome"
+     ]
+    },
+    {
+     "name_ko": "트레비 분수",
+     "ko": "동전을 뒤로 던지면 로마에 다시 온다는 전설.",
+     "say_ko": "트레비 분수에 동전을 던지면 다시 온대요.",
+     "q": [
+      "trevi fountain",
+      "rome fountain",
+      "rome"
+     ]
+    },
+    {
+     "name_ko": "바티칸",
+     "ko": "세계에서 가장 작은 나라. 시스티나 성당 천장화.",
+     "say_ko": "바티칸은 세계에서 가장 작은 나라예요.",
+     "q": [
+      "vatican",
+      "st peters",
+      "rome dome"
+     ]
+    }
+   ],
+   "q_know": [
+    "rome street",
+    "rome"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "젤라토, 카르보나라"
+    ]
+   ],
+   "know_say_ko": "하루 젤라토 두 번은 기본이에요.",
+   "q_end": [
+    "rome street",
+    "rome"
+   ],
+   "end_ko": "편한 신발 필수예요. 많이 걸어요!",
+   "ban": [
+    "bicycles",
+    "race",
+    "cycling"
+   ]
+  },
+  "venice": {
+   "name_ko": "베네치아",
+   "where_ko": "이탈리아",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "길 대신 운하가 있는 물의 도시",
+   "say_ko": "길 대신 운하가 있어요.",
+   "q_hero": [
+    "venice",
+    "venice canal"
+   ],
+   "spots": [
+    {
+     "name_ko": "곤돌라",
+     "ko": "노 젓는 배를 타고 좁은 운하 사이로.",
+     "say_ko": "곤돌라 타고 좁은 운하를 지나가요.",
+     "q": [
+      "gondola",
+      "venice canal",
+      "venice"
+     ]
+    },
+    {
+     "name_ko": "산 마르코 광장",
+     "ko": "나폴레옹이 '유럽에서 가장 아름다운 응접실'이라 부른 곳.",
+     "say_ko": "산 마르코 광장은 베네치아의 응접실이에요.",
+     "q": [
+      "san marco",
+      "venice square",
+      "venice"
+     ]
+    },
+    {
+     "name_ko": "리알토 다리",
+     "ko": "대운하를 건너는 가장 오래된 다리. 다리 위에 상점이 있어요.",
+     "say_ko": "리알토 다리 위엔 상점들이 있어요.",
+     "q": [
+      "rialto",
+      "venice bridge",
+      "grand canal"
+     ]
+    }
+   ],
+   "q_know": [
+    "venice",
+    "venice canal"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "경유 약 16시간부터"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "오징어 먹물 파스타, 티라미수"
+    ]
+   ],
+   "know_say_ko": "오징어 먹물 파스타가 이 동네 별미예요.",
+   "q_end": [
+    "venice",
+    "venice canal"
+   ],
+   "end_ko": "길 잃어도 괜찮아요. 그게 베네치아 맛이에요!",
+   "ban": [
+    "fishing",
+    "chioggia"
+   ]
+  },
+  "barcelona": {
+   "name_ko": "바르셀로나",
+   "where_ko": "스페인",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "가우디가 만든 동화 같은 도시",
+   "say_ko": "가우디가 만든 동화 같은 도시예요.",
+   "q_hero": [
+    "barcelona",
+    "sagrada familia"
+   ],
+   "spots": [
+    {
+     "name_ko": "사그라다 파밀리아",
+     "ko": "1882년에 짓기 시작해 아직도 공사 중인 성당.",
+     "say_ko": "사그라다 파밀리아는 아직도 공사 중이에요.",
+     "q": [
+      "sagrada familia",
+      "barcelona church",
+      "barcelona"
+     ]
+    },
+    {
+     "name_ko": "구엘 공원",
+     "ko": "타일 조각 도마뱀과 알록달록 벤치. 시내 전망까지.",
+     "say_ko": "구엘 공원엔 타일 도마뱀이 있어요.",
+     "q": [
+      "park guell",
+      "barcelona park",
+      "gaudi"
+     ]
+    },
+    {
+     "name_ko": "바르셀로네타 해변",
+     "ko": "도심에서 걸어가는 지중해 해변.",
+     "say_ko": "도심에서 걸어서 지중해 해변이에요.",
+     "q": [
+      "barceloneta",
+      "barcelona beach",
+      "barcelona sea"
+     ]
+    }
+   ],
+   "q_know": [
+    "barcelona",
+    "barcelona night"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "타파스, 빠에야"
+    ]
+   ],
+   "know_say_ko": "저녁은 타파스로 조금씩 여러 개!",
+   "q_end": [
+    "barcelona",
+    "barcelona night"
+   ],
+   "end_ko": "저녁은 늦게 먹는 도시예요. 9시가 기본!"
+  },
+  "prague": {
+   "name_ko": "프라하",
+   "where_ko": "체코",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    12
+   ],
+   "line_ko": "동화책에서 튀어나온 붉은 지붕",
+   "say_ko": "붉은 지붕이 동화책 같아요.",
+   "q_hero": [
+    "prague",
+    "prague castle"
+   ],
+   "spots": [
+    {
+     "name_ko": "카를교",
+     "ko": "600년 넘은 돌다리. 동상 30개가 줄지어 서 있어요.",
+     "say_ko": "카를교는 육백 년 넘은 돌다리예요.",
+     "q": [
+      "charles bridge",
+      "prague bridge",
+      "prague"
+     ]
+    },
+    {
+     "name_ko": "천문시계",
+     "ko": "1410년에 만든 시계. 매 정시 인형들이 나와요.",
+     "say_ko": "천문시계는 매 정시에 인형이 나와요.",
+     "q": [
+      "prague old town",
+      "prague clock",
+      "prague square"
+     ]
+    },
+    {
+     "name_ko": "프라하성",
+     "ko": "기네스북에 오른 세계에서 가장 큰 옛 성 단지.",
+     "say_ko": "프라하성은 세계에서 가장 큰 옛 성 단지예요.",
+     "q": [
+      "prague castle",
+      "prague",
+      "prague night"
+     ]
+    }
+   ],
+   "q_know": [
+    "prague night",
+    "prague"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "약 13시간부터 (직항 시즌·경유)"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "굴뚝빵, 꼴레뇨"
+    ]
+   ],
+   "know_say_ko": "달콤한 굴뚝빵은 걸으면서 먹기 딱이에요.",
+   "q_end": [
+    "prague night",
+    "prague"
+   ],
+   "end_ko": "야경은 카를교에서 보세요!",
+   "ban": [
+    "helicopter",
+    "military",
+    "army"
+   ]
+  },
+  "lisbon": {
+   "name_ko": "리스본",
+   "where_ko": "포르투갈",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "노란 트램이 언덕을 오르는 도시",
+   "say_ko": "노란 트램이 언덕을 올라요.",
+   "q_hero": [
+    "lisbon",
+    "lisbon tram"
+   ],
+   "spots": [
+    {
+     "name_ko": "28번 트램",
+     "ko": "100년 된 노란 트램이 골목을 비집고 언덕을 올라요.",
+     "say_ko": "28번 트램이 골목을 비집고 올라가요.",
+     "q": [
+      "lisbon tram",
+      "yellow tram",
+      "lisbon street"
+     ]
+    },
+    {
+     "name_ko": "벨렝 탑",
+     "ko": "대항해 시대 배들이 떠나던 강가의 탑.",
+     "say_ko": "벨렝 탑은 대항해 시대의 출발점이에요.",
+     "q": [
+      "belem",
+      "lisbon tower",
+      "lisbon"
+     ]
+    },
+    {
+     "name_ko": "전망대 미라도루",
+     "ko": "언덕마다 전망대. 붉은 지붕과 강이 한눈에.",
+     "say_ko": "언덕마다 전망대가 있어요.",
+     "q": [
+      "lisbon view",
+      "lisbon rooftops",
+      "lisbon"
+     ]
+    }
+   ],
+   "q_know": [
+    "lisbon",
+    "lisbon bridge"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "경유 약 17시간부터"
+    ],
+    [
+     "시차",
+     "서울보다 9시간 늦어요 (여름 8시간)"
+    ],
+    [
+     "꼭 먹기",
+     "에그타르트 '나타'"
+    ]
+   ],
+   "know_say_ko": "원조 에그타르트, 나타는 꼭 드셔보세요.",
+   "q_end": [
+    "lisbon",
+    "lisbon bridge"
+   ],
+   "end_ko": "언덕이 많아요. 운동화 필수!",
+   "ban": [
+    "jesus",
+    "statue"
+   ]
+  },
+  "amsterdam": {
+   "name_ko": "암스테르담",
+   "where_ko": "네덜란드",
+   "season": [
+    4,
+    5,
+    6,
+    9
+   ],
+   "line_ko": "운하와 자전거의 도시",
+   "say_ko": "사람보다 자전거가 많은 도시예요.",
+   "q_hero": [
+    "amsterdam",
+    "amsterdam canal"
+   ],
+   "spots": [
+    {
+     "name_ko": "운하 크루즈",
+     "ko": "17세기에 만든 운하 따라 좁고 긴 집들이 줄줄이.",
+     "say_ko": "운하를 따라 좁고 긴 집들이 이어져요.",
+     "q": [
+      "amsterdam canal",
+      "amsterdam boat",
+      "amsterdam"
+     ]
+    },
+    {
+     "name_ko": "국립 미술관",
+     "ko": "렘브란트 '야경'을 실제로 볼 수 있어요.",
+     "say_ko": "국립 미술관에서 렘브란트를 봐요.",
+     "q": [
+      "amsterdam museum",
+      "rijksmuseum",
+      "amsterdam"
+     ]
+    },
+    {
+     "name_ko": "자전거",
+     "ko": "도시 전체가 자전거 도로. 빌려 타면 여행이 두 배.",
+     "say_ko": "자전거 빌려 타면 여행이 두 배예요.",
+     "q": [
+      "amsterdam bike",
+      "amsterdam bicycle",
+      "bicycles canal"
+     ]
+    }
+   ],
+   "q_know": [
+    "amsterdam",
+    "amsterdam canal"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "스트룹와플, 감자튀김"
+    ]
+   ],
+   "know_say_ko": "따뜻한 스트룹와플은 커피랑 딱이에요.",
+   "q_end": [
+    "amsterdam",
+    "amsterdam canal"
+   ],
+   "end_ko": "자전거 도로에선 꼭 비켜주세요!",
+   "ban": [
+    "tulips"
+   ]
+  },
+  "budapest": {
+   "name_ko": "부다페스트",
+   "where_ko": "헝가리",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    12
+   ],
+   "line_ko": "다뉴브의 진주, 야경 맛집",
+   "say_ko": "다뉴브의 진주라고 불려요.",
+   "q_hero": [
+    "budapest",
+    "budapest parliament"
+   ],
+   "spots": [
+    {
+     "name_ko": "국회의사당",
+     "ko": "강가에 선 헝가리에서 제일 큰 건물. 밤에 금빛.",
+     "say_ko": "국회의사당은 밤에 금빛으로 빛나요.",
+     "q": [
+      "budapest parliament",
+      "parliament",
+      "budapest night"
+     ]
+    },
+    {
+     "name_ko": "세체니 다리",
+     "ko": "부다와 페스트를 처음 이은 사자 다리.",
+     "say_ko": "세체니 다리가 부다와 페스트를 이어요.",
+     "q": [
+      "chain bridge",
+      "budapest bridge",
+      "danube"
+     ]
+    },
+    {
+     "name_ko": "온천",
+     "ko": "도시 아래 온천수가 흘러요. 야외 온천 수영장.",
+     "say_ko": "부다페스트는 도시 전체가 온천이에요.",
+     "q": [
+      "budapest bath",
+      "thermal bath",
+      "budapest"
+     ]
+    }
+   ],
+   "q_know": [
+    "budapest night",
+    "danube"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "약 12시간부터 (직항·경유)"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "굴라시, 랑고시"
+    ]
+   ],
+   "know_say_ko": "추운 날엔 따끈한 굴라시예요.",
+   "q_end": [
+    "budapest night",
+    "danube"
+   ],
+   "end_ko": "다뉴브 야경 유람선, 강추예요!"
+  },
+  "sydney": {
+   "name_ko": "시드니",
+   "where_ko": "호주",
+   "season": [
+    12,
+    1,
+    2,
+    3,
+    10,
+    11
+   ],
+   "line_ko": "오페라하우스와 바다가 한 컷에",
+   "say_ko": "오페라하우스와 바다가 한 컷에 들어와요.",
+   "q_hero": [
+    "sydney",
+    "sydney opera house"
+   ],
+   "spots": [
+    {
+     "name_ko": "오페라하우스",
+     "ko": "조개껍데기 지붕. 유네스코 세계유산이에요.",
+     "say_ko": "오페라하우스는 유네스코 세계유산이에요.",
+     "q": [
+      "sydney opera house",
+      "opera house",
+      "sydney harbour"
+     ]
+    },
+    {
+     "name_ko": "하버 브리지",
+     "ko": "다리 아치 꼭대기까지 걸어 오르는 투어가 있어요.",
+     "say_ko": "하버 브리지는 꼭대기까지 걸어 올라가요.",
+     "q": [
+      "harbour bridge",
+      "sydney harbour bridge",
+      "sydney"
+     ]
+    },
+    {
+     "name_ko": "본다이 비치",
+     "ko": "시내에서 버스로 가는 서핑 해변. 해안 산책로 강추.",
+     "say_ko": "본다이 비치 해안 산책로 강추예요.",
+     "q": [
+      "bondi beach",
+      "sydney beach",
+      "bondi"
+     ]
+    }
+   ],
+   "q_know": [
+    "sydney harbour",
+    "sydney"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 10시간 30분"
+    ],
+    [
+     "시차",
+     "서울보다 2시간 빨라요 (4~10월엔 1시간)"
+    ],
+    [
+     "꼭 먹기",
+     "미트파이, 플랫화이트"
+    ]
+   ],
+   "know_say_ko": "커피는 플랫화이트로 주문해 보세요.",
+   "q_end": [
+    "sydney harbour",
+    "sydney"
+   ],
+   "end_ko": "한국이 겨울일 때 거기는 여름이에요!"
+  },
+  "newyork": {
+   "name_ko": "뉴욕",
+   "where_ko": "미국",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    12
+   ],
+   "line_ko": "잠들지 않는 도시",
+   "say_ko": "잠들지 않는 도시예요.",
+   "q_hero": [
+    "new york skyline",
+    "manhattan",
+    "new york"
+   ],
+   "spots": [
+    {
+     "name_ko": "센트럴파크",
+     "ko": "맨해튼 한가운데 341헥타르. 모나코보다 커요.",
+     "say_ko": "센트럴파크는 모나코보다 커요.",
+     "q": [
+      "central park manhattan",
+      "central park nyc",
+      "central park new york"
+     ]
+    },
+    {
+     "name_ko": "브루클린 브리지",
+     "ko": "1883년 개통. 노을 질 때 걸어서 건너요.",
+     "say_ko": "브루클린 브리지는 노을 질 때 걸어요.",
+     "q": [
+      "px:brooklyn bridge",
+      "brooklyn bridge"
+     ]
+    },
+    {
+     "name_ko": "타임스스퀘어",
+     "ko": "밤에도 대낮처럼 밝은 전광판 광장.",
+     "say_ko": "타임스스퀘어는 밤에도 대낮 같아요.",
+     "q": [
+      "times square",
+      "new york night",
+      "manhattan night"
+     ]
+    }
+   ],
+   "q_know": [
+    "manhattan night",
+    "new york skyline"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 14시간 늦어요 (여름 13시간)"
+    ],
+    [
+     "꼭 먹기",
+     "베이글, 뉴욕 피자"
+    ]
+   ],
+   "know_say_ko": "아침은 베이글, 점심은 피자 한 조각!",
+   "q_end": [
+    "manhattan night",
+    "new york skyline"
+   ],
+   "end_ko": "뉴욕은 걸을수록 재밌어요!",
+   "ban": [
+    "beach",
+    "sand",
+    "desert",
+    "ocean",
+    "masked",
+    "singer",
+    "fox"
+   ]
   }
  },
  "us": {
@@ -88,14 +1510,15 @@
    "name_en": "New York",
    "where_en": "EAST COAST",
    "season": [
-    12,
     4,
     5,
+    6,
     9,
-    10
+    10,
+    12
    ],
-   "line_en": "December is when NYC sparkles.",
-   "say_en": "December is when the city really sparkles.",
+   "line_en": "The city that never sleeps.",
+   "say_en": "The city that never sleeps.",
    "q_hero": [
     "new york skyline",
     "manhattan",
@@ -117,25 +1540,24 @@
      "en": "Opened in 1883. Walk it at sunset. Free, about 30 minutes.",
      "say_en": "Walk the Brooklyn Bridge at sunset. It's free.",
      "q": [
-      "brooklyn bridge manhattan",
+      "px:brooklyn bridge",
       "brooklyn bridge"
      ]
     },
     {
-     "name_en": "Rockefeller Center",
-     "en": "The giant tree glows all December, with ice skating right below it.",
-     "say_en": "In December, the big tree glows over the ice rink.",
+     "name_en": "Top of the city",
+     "en": "Sky-high decks like Top of the Rock show the whole skyline at once.",
+     "say_en": "Go up high and see the whole skyline at once.",
      "q": [
-      "rockefeller center",
-      "rockefeller christmas tree",
-      "new york christmas"
+      "new york skyline",
+      "manhattan aerial",
+      "manhattan"
      ]
     }
    ],
    "q_know": [
-    "new york street",
-    "new york taxi",
-    "new york"
+    "manhattan night",
+    "new york skyline"
    ],
    "know_en": [
     [
@@ -156,16 +1578,1119 @@
     "manhattan night",
     "new york skyline"
    ],
-   "end_en": "Bring a warm coat. The views are worth it!",
+   "end_en": "Comfy shoes. You'll walk a lot!",
    "ban": [
     "beach",
     "sand",
     "desert",
     "ocean",
-    "sea",
     "masked",
     "singer",
     "fox"
+   ]
+  },
+  "sanfrancisco": {
+   "name_en": "San Francisco",
+   "where_en": "CALIFORNIA",
+   "season": [
+    9,
+    10,
+    4,
+    5
+   ],
+   "line_en": "Hills, fog and cable cars.",
+   "say_en": "Hills, fog, and cable cars.",
+   "q_hero": [
+    "golden gate bridge",
+    "san francisco"
+   ],
+   "spots": [
+    {
+     "name_en": "Golden Gate Bridge",
+     "en": "1.7 miles of 'International Orange.' You can walk or bike across.",
+     "say_en": "You can walk or bike across the Golden Gate.",
+     "q": [
+      "golden gate bridge",
+      "golden gate",
+      "san francisco bridge"
+     ]
+    },
+    {
+     "name_en": "Cable cars",
+     "en": "The world's last manually run cable car system. Still climbing hills since 1873.",
+     "say_en": "Cable cars have been climbing these hills since 1873.",
+     "q": [
+      "px:san francisco cable car",
+      "px:cable car",
+      "san francisco street"
+     ]
+    },
+    {
+     "name_en": "Alcatraz",
+     "en": "The famous island prison. Ferries leave from Pier 33.",
+     "say_en": "Ferries to Alcatraz leave from Pier 33.",
+     "q": [
+      "alcatraz",
+      "san francisco bay",
+      "san francisco"
+     ]
+    }
+   ],
+   "q_know": [
+    "san francisco",
+    "golden gate bridge"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to SFO, about 1.5 hours"
+    ],
+    [
+     "Time",
+     "Same as LA"
+    ],
+    [
+     "Must eat",
+     "Sourdough bread bowl clam chowder"
+    ]
+   ],
+   "know_say_en": "Clam chowder in a sourdough bowl. Trust me.",
+   "q_end": [
+    "san francisco",
+    "golden gate bridge"
+   ],
+   "end_en": "Bring a jacket. Even in summer!"
+  },
+  "chicago": {
+   "name_en": "Chicago",
+   "where_en": "ILLINOIS",
+   "season": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    12
+   ],
+   "line_en": "Big skyline, bigger lake.",
+   "say_en": "Big skyline, even bigger lake.",
+   "q_hero": [
+    "chicago",
+    "chicago skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Riverwalk",
+     "en": "An architecture boat tour shows off the skyscrapers from the river.",
+     "say_en": "See the skyscrapers from a river boat.",
+     "q": [
+      "chicago river",
+      "chicago skyline",
+      "chicago"
+     ]
+    },
+    {
+     "name_en": "Millennium Park",
+     "en": "Selfie time at Cloud Gate, aka 'The Bean.'",
+     "say_en": "Selfie time at the Bean.",
+     "q": [
+      "chicago park",
+      "millennium park",
+      "chicago"
+     ]
+    },
+    {
+     "name_en": "Lake Michigan",
+     "en": "So big it feels like an ocean. Beaches right downtown.",
+     "say_en": "Lake Michigan feels like an ocean.",
+     "q": [
+      "lake michigan",
+      "chicago lake",
+      "chicago beach"
+     ]
+    }
+   ],
+   "q_know": [
+    "chicago night",
+    "chicago skyline"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to O'Hare, about 4 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Deep-dish pizza"
+    ]
+   ],
+   "know_say_en": "Deep-dish pizza. Bring your appetite.",
+   "q_end": [
+    "chicago night",
+    "chicago skyline"
+   ],
+   "end_en": "Summer here is the best!"
+  },
+  "lasvegas": {
+   "name_en": "Las Vegas",
+   "where_en": "NEVADA",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "line_en": "Bright lights in the desert.",
+   "say_en": "Bright lights in the middle of the desert.",
+   "q_hero": [
+    "las vegas",
+    "las vegas strip"
+   ],
+   "spots": [
+    {
+     "name_en": "The Strip",
+     "en": "About 4 miles of famous hotels. Best seen at night.",
+     "say_en": "The Strip is best at night.",
+     "q": [
+      "las vegas strip",
+      "las vegas night",
+      "las vegas"
+     ]
+    },
+    {
+     "name_en": "Fountain shows",
+     "en": "Free water shows dance to music every evening.",
+     "say_en": "Free fountain shows every evening.",
+     "q": [
+      "las vegas fountain",
+      "fountain show",
+      "las vegas"
+     ]
+    },
+    {
+     "name_en": "Red Rock Canyon",
+     "en": "Just 30 minutes away: red cliffs and quiet hiking trails.",
+     "say_en": "Red Rock Canyon is just thirty minutes away.",
+     "q": [
+      "red rock canyon",
+      "nevada desert",
+      "red rock"
+     ]
+    }
+   ],
+   "q_know": [
+    "las vegas night",
+    "las vegas"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "About 1 hour, or a 4-hour drive"
+    ],
+    [
+     "Time",
+     "Same as LA"
+    ],
+    [
+     "Must eat",
+     "A big buffet brunch"
+    ]
+   ],
+   "know_say_en": "Go hungry. The buffets are huge.",
+   "q_end": [
+    "las vegas night",
+    "las vegas"
+   ],
+   "end_en": "Drink lots of water. It's the desert!",
+   "ban": [
+    "dice",
+    "casino",
+    "banknote",
+    "money",
+    "welcome",
+    "sign"
+   ]
+  },
+  "seattle": {
+   "name_en": "Seattle",
+   "where_en": "WASHINGTON",
+   "season": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "line_en": "Coffee, mountains and the sea.",
+   "say_en": "Coffee, mountains, and the sea.",
+   "q_hero": [
+    "seattle",
+    "seattle skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Space Needle",
+     "en": "Built for the 1962 World's Fair. Glass floor at the top.",
+     "say_en": "The Space Needle has a glass floor at the top.",
+     "q": [
+      "space needle",
+      "seattle skyline",
+      "seattle"
+     ]
+    },
+    {
+     "name_en": "Pike Place Market",
+     "en": "Open since 1907. Watch the fish fly!",
+     "say_en": "At Pike Place, the fish fly.",
+     "q": [
+      "pike place",
+      "seattle market",
+      "seattle"
+     ]
+    },
+    {
+     "name_en": "Ferries",
+     "en": "Hop on a ferry for skyline and mountain views on the water.",
+     "say_en": "Take a ferry for the best skyline view.",
+     "q": [
+      "seattle ferry",
+      "puget sound",
+      "seattle boat"
+     ]
+    }
+   ],
+   "q_know": [
+    "seattle",
+    "seattle skyline"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to SEA, about 2.75 hours"
+    ],
+    [
+     "Time",
+     "Same as LA"
+    ],
+    [
+     "Must eat",
+     "Fresh seafood chowder"
+    ]
+   ],
+   "know_say_en": "Warm chowder on a cool day is perfect.",
+   "q_end": [
+    "seattle",
+    "seattle skyline"
+   ],
+   "end_en": "On a clear day, look for Mount Rainier!"
+  },
+  "miami": {
+   "name_en": "Miami",
+   "where_en": "FLORIDA",
+   "season": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "line_en": "Beaches, pastel buildings and sunshine.",
+   "say_en": "Beaches, pastel buildings, and sunshine.",
+   "q_hero": [
+    "miami",
+    "miami beach"
+   ],
+   "spots": [
+    {
+     "name_en": "South Beach",
+     "en": "White sand and turquoise water right next to the city.",
+     "say_en": "South Beach is right next to the city.",
+     "q": [
+      "south beach",
+      "miami beach",
+      "miami"
+     ]
+    },
+    {
+     "name_en": "Art Deco District",
+     "en": "Pastel buildings from the 1930s, glowing neon at night.",
+     "say_en": "The Art Deco buildings glow at night.",
+     "q": [
+      "art deco",
+      "miami night",
+      "ocean drive"
+     ]
+    },
+    {
+     "name_en": "Little Havana",
+     "en": "Cuban coffee, music and dominoes on Calle Ocho.",
+     "say_en": "Little Havana has the best Cuban coffee.",
+     "q": [
+      "miami street",
+      "cuban",
+      "miami"
+     ]
+    }
+   ],
+   "q_know": [
+    "miami",
+    "miami beach"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to MIA, about 5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A Cuban sandwich"
+    ]
+   ],
+   "know_say_en": "Try a Cuban sandwich and a tiny cafecito.",
+   "q_end": [
+    "miami",
+    "miami beach"
+   ],
+   "end_en": "Winter is the perfect time to go!"
+  },
+  "sandiego": {
+   "name_en": "San Diego",
+   "where_en": "CALIFORNIA",
+   "season": [],
+   "line_en": "Sunny beaches, a short drive from LA.",
+   "say_en": "Sunny beaches, a short drive away.",
+   "q_hero": [
+    "san diego",
+    "san diego beach"
+   ],
+   "spots": [
+    {
+     "name_en": "Balboa Park",
+     "en": "1,200 acres of gardens and museums in the middle of the city.",
+     "say_en": "Balboa Park is full of gardens and museums.",
+     "q": [
+      "balboa park",
+      "san diego park",
+      "san diego"
+     ]
+    },
+    {
+     "name_en": "La Jolla Cove",
+     "en": "Sea lions and seals lounge on the rocks.",
+     "say_en": "At La Jolla, sea lions nap on the rocks.",
+     "q": [
+      "la jolla",
+      "sea lions",
+      "san diego beach"
+     ]
+    },
+    {
+     "name_en": "Coronado",
+     "en": "A wide, sparkling beach with a classic old hotel.",
+     "say_en": "Coronado Beach is wide and sparkly.",
+     "q": [
+      "coronado",
+      "san diego beach",
+      "california beach"
+     ]
+    }
+   ],
+   "q_know": [
+    "san diego",
+    "san diego beach"
+   ],
+   "know_en": [
+    [
+     "Drive",
+     "About 2 hours from LA"
+    ],
+    [
+     "Time",
+     "Same as LA"
+    ],
+    [
+     "Must eat",
+     "Fish tacos"
+    ]
+   ],
+   "know_say_en": "Fish tacos by the beach. Perfect.",
+   "q_end": [
+    "san diego",
+    "san diego beach"
+   ],
+   "end_en": "An easy weekend trip from LA!"
+  },
+  "honolulu": {
+   "name_en": "Honolulu",
+   "where_en": "HAWAII",
+   "season": [],
+   "line_en": "Waikiki waves and island time.",
+   "say_en": "Waikiki waves and island time.",
+   "q_hero": [
+    "honolulu",
+    "waikiki"
+   ],
+   "spots": [
+    {
+     "name_en": "Waikiki Beach",
+     "en": "Calm, gentle waves. Great for a first surf lesson.",
+     "say_en": "Waikiki is great for a first surf lesson.",
+     "q": [
+      "waikiki",
+      "honolulu beach",
+      "hawaii beach"
+     ]
+    },
+    {
+     "name_en": "Diamond Head",
+     "en": "A volcanic crater hike with a big view at the top.",
+     "say_en": "Hike Diamond Head for a big view.",
+     "q": [
+      "diamond head",
+      "hawaii crater",
+      "oahu"
+     ]
+    },
+    {
+     "name_en": "North Shore",
+     "en": "Giant winter waves and famous shrimp trucks.",
+     "say_en": "The North Shore has giant winter waves.",
+     "q": [
+      "north shore",
+      "hawaii waves",
+      "oahu surf"
+     ]
+    }
+   ],
+   "q_know": [
+    "hawaii sunset",
+    "waikiki"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to HNL, about 5.5 hours"
+    ],
+    [
+     "Time",
+     "2 hours behind LA (3 in summer)"
+    ],
+    [
+     "Must eat",
+     "Poke bowl and shave ice"
+    ]
+   ],
+   "know_say_en": "Poke for lunch, shave ice for dessert.",
+   "q_end": [
+    "hawaii sunset",
+    "waikiki"
+   ],
+   "end_en": "Pack sunscreen. Lots of it!"
+  },
+  "washingtondc": {
+   "name_en": "Washington, D.C.",
+   "where_en": "DISTRICT OF COLUMBIA",
+   "season": [
+    3,
+    4,
+    5,
+    9,
+    10
+   ],
+   "line_en": "Monuments and free museums.",
+   "say_en": "Monuments and free museums everywhere.",
+   "q_hero": [
+    "washington dc",
+    "washington monument"
+   ],
+   "spots": [
+    {
+     "name_en": "National Mall",
+     "en": "Two miles of monuments, from the Capitol to Lincoln.",
+     "say_en": "The National Mall is two miles of monuments.",
+     "q": [
+      "washington monument",
+      "national mall",
+      "lincoln memorial"
+     ]
+    },
+    {
+     "name_en": "Smithsonian",
+     "en": "Most of its museums are free. See a real space shuttle.",
+     "say_en": "Most Smithsonian museums are free.",
+     "q": [
+      "smithsonian",
+      "washington museum",
+      "washington dc"
+     ]
+    },
+    {
+     "name_en": "Cherry blossoms",
+     "en": "Every spring, thousands of trees bloom around the Tidal Basin.",
+     "say_en": "Every spring, the cherry blossoms bloom.",
+     "q": [
+      "cherry blossom washington",
+      "cherry blossoms",
+      "washington dc"
+     ]
+    }
+   ],
+   "q_know": [
+    "washington dc",
+    "capitol"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to DCA, about 5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A half-smoke hot dog"
+    ]
+   ],
+   "know_say_en": "Try a half-smoke. It's a local classic.",
+   "q_end": [
+    "washington dc",
+    "capitol"
+   ],
+   "end_en": "Free museums all day. What a deal!"
+  },
+  "boston": {
+   "name_en": "Boston",
+   "where_en": "MASSACHUSETTS",
+   "season": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_en": "History on every corner.",
+   "say_en": "History on every corner.",
+   "q_hero": [
+    "boston",
+    "boston skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Freedom Trail",
+     "en": "A red-brick line connects 16 historic sites. 2.5 miles.",
+     "say_en": "Follow the red line to sixteen historic sites.",
+     "q": [
+      "boston street",
+      "freedom trail",
+      "boston"
+     ]
+    },
+    {
+     "name_en": "Harbor",
+     "en": "Boats, sea air and the spot of the famous Tea Party.",
+     "say_en": "Boston Harbor is where the Tea Party happened.",
+     "q": [
+      "boston harbor",
+      "boston",
+      "boston boat"
+     ]
+    },
+    {
+     "name_en": "Fall colors",
+     "en": "New England leaves turn red and gold every October.",
+     "say_en": "In October, the leaves turn red and gold.",
+     "q": [
+      "autumn new england",
+      "fall foliage",
+      "autumn leaves"
+     ]
+    }
+   ],
+   "q_know": [
+    "boston skyline",
+    "boston"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to BOS, about 5.5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A lobster roll"
+    ]
+   ],
+   "know_say_en": "Lobster roll. That's the move.",
+   "q_end": [
+    "boston skyline",
+    "boston"
+   ],
+   "end_en": "Go in fall for the colors!"
+  },
+  "nashville": {
+   "name_en": "Nashville",
+   "where_en": "TENNESSEE",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_en": "Music City, USA.",
+   "say_en": "Welcome to Music City.",
+   "q_hero": [
+    "nashville",
+    "music city"
+   ],
+   "spots": [
+    {
+     "name_en": "Broadway",
+     "en": "Live music in almost every bar, from morning to late night.",
+     "say_en": "On Broadway, there's live music all day.",
+     "q": [
+      "nashville",
+      "nashville night",
+      "country music"
+     ]
+    },
+    {
+     "name_en": "Grand Ole Opry",
+     "en": "America's longest-running radio show, since 1925.",
+     "say_en": "The Grand Ole Opry has been on air since 1925.",
+     "q": [
+      "country music",
+      "guitar",
+      "nashville"
+     ]
+    },
+    {
+     "name_en": "Skyline",
+     "en": "Watch the city light up from the pedestrian bridge.",
+     "say_en": "See the skyline from the pedestrian bridge.",
+     "q": [
+      "nashville skyline",
+      "tennessee",
+      "nashville"
+     ]
+    }
+   ],
+   "q_know": [
+    "nashville night",
+    "nashville"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to BNA, about 4 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Hot chicken"
+    ]
+   ],
+   "know_say_en": "Hot chicken. Pick your spice level wisely.",
+   "q_end": [
+    "nashville night",
+    "nashville"
+   ],
+   "end_en": "Bring your boots and your dancing shoes!"
+  },
+  "austin": {
+   "name_en": "Austin",
+   "where_en": "TEXAS",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "line_en": "Live music and great barbecue.",
+   "say_en": "Live music and great barbecue.",
+   "q_hero": [
+    "austin texas",
+    "austin"
+   ],
+   "spots": [
+    {
+     "name_en": "Congress Bridge bats",
+     "en": "Over a million bats fly out at sunset, spring to fall.",
+     "say_en": "At sunset, over a million bats fly out.",
+     "q": [
+      "austin bridge",
+      "texas sunset",
+      "austin texas"
+     ]
+    },
+    {
+     "name_en": "Lady Bird Lake",
+     "en": "Paddleboard right next to downtown.",
+     "say_en": "Paddleboard right by downtown.",
+     "q": [
+      "lady bird lake",
+      "paddleboard",
+      "austin texas"
+     ]
+    },
+    {
+     "name_en": "Texas Capitol",
+     "en": "Built taller than the U.S. Capitol. Tours are free.",
+     "say_en": "The Texas Capitol is taller than the U.S. Capitol.",
+     "q": [
+      "texas capitol",
+      "austin",
+      "capitol building"
+     ]
+    }
+   ],
+   "q_know": [
+    "austin texas",
+    "texas"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to AUS, about 3 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Brisket barbecue"
+    ]
+   ],
+   "know_say_en": "Brisket barbecue. Get there early!",
+   "q_end": [
+    "austin texas",
+    "texas"
+   ],
+   "end_en": "Keep Austin weird!",
+   "ban": [
+    "real",
+    "estate",
+    "homes",
+    "apartments"
+   ]
+  },
+  "neworleans": {
+   "name_en": "New Orleans",
+   "where_en": "LOUISIANA",
+   "season": [
+    2,
+    3,
+    4,
+    10,
+    11
+   ],
+   "line_en": "Jazz, beignets and balconies.",
+   "say_en": "Jazz, beignets, and lacy balconies.",
+   "q_hero": [
+    "new orleans",
+    "french quarter"
+   ],
+   "spots": [
+    {
+     "name_en": "French Quarter",
+     "en": "Iron balconies and street jazz on every block.",
+     "say_en": "The French Quarter has jazz on every block.",
+     "q": [
+      "french quarter",
+      "new orleans street",
+      "jazz street"
+     ]
+    },
+    {
+     "name_en": "Streetcars",
+     "en": "The St. Charles line has run since 1835.",
+     "say_en": "The St. Charles streetcar has run since 1835.",
+     "q": [
+      "streetcar",
+      "new orleans",
+      "tram"
+     ]
+    },
+    {
+     "name_en": "Mississippi River",
+     "en": "Ride a paddle-wheel steamboat on the big river.",
+     "say_en": "Ride a steamboat on the Mississippi.",
+     "q": [
+      "mississippi river",
+      "steamboat",
+      "paddle wheel"
+     ]
+    }
+   ],
+   "q_know": [
+    "new orleans",
+    "jazz"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to MSY, about 3.75 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Beignets and gumbo"
+    ]
+   ],
+   "know_say_en": "Beignets with powdered sugar. Wear dark clothes at your own risk.",
+   "q_end": [
+    "new orleans",
+    "jazz"
+   ],
+   "end_en": "Let the good times roll!"
+  },
+  "denver": {
+   "name_en": "Denver",
+   "where_en": "COLORADO",
+   "season": [
+    6,
+    7,
+    8,
+    9,
+    12,
+    1
+   ],
+   "line_en": "The Mile High City.",
+   "say_en": "The Mile High City.",
+   "q_hero": [
+    "denver",
+    "colorado mountains"
+   ],
+   "spots": [
+    {
+     "name_en": "Mile High step",
+     "en": "One step on the Capitol is exactly 5,280 feet up.",
+     "say_en": "One Capitol step is exactly a mile high.",
+     "q": [
+      "denver",
+      "capitol building",
+      "colorado"
+     ]
+    },
+    {
+     "name_en": "Red Rocks",
+     "en": "A concert stage carved between giant red rocks.",
+     "say_en": "Red Rocks is a concert stage between giant rocks.",
+     "q": [
+      "red rocks",
+      "colorado rocks",
+      "red rock"
+     ]
+    },
+    {
+     "name_en": "Rocky Mountains",
+     "en": "Snowy peaks just an hour's drive away.",
+     "say_en": "The Rockies are an hour away.",
+     "q": [
+      "rocky mountains",
+      "colorado mountains",
+      "snow mountains"
+     ]
+    }
+   ],
+   "q_know": [
+    "colorado mountains",
+    "denver"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to DEN, about 2.5 hours"
+    ],
+    [
+     "Time",
+     "1 hour ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Green chile"
+    ]
+   ],
+   "know_say_en": "Try anything with green chile.",
+   "q_end": [
+    "colorado mountains",
+    "denver"
+   ],
+   "end_en": "Drink water. The air is thin up here!"
+  },
+  "portland": {
+   "name_en": "Portland",
+   "where_en": "OREGON",
+   "season": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "line_en": "Rain, roses and waterfalls.",
+   "say_en": "Rain, roses, and waterfalls.",
+   "q_hero": [
+    "portland oregon",
+    "oregon"
+   ],
+   "spots": [
+    {
+     "name_en": "Rose garden",
+     "en": "Over 10,000 rose bushes, free to visit.",
+     "say_en": "The rose garden has over ten thousand bushes.",
+     "q": [
+      "rose garden",
+      "roses",
+      "portland"
+     ]
+    },
+    {
+     "name_en": "Multnomah Falls",
+     "en": "A 620-foot waterfall, 30 minutes from downtown.",
+     "say_en": "Multnomah Falls is a short drive away.",
+     "q": [
+      "multnomah falls",
+      "oregon waterfall",
+      "waterfall"
+     ]
+    },
+    {
+     "name_en": "Food carts",
+     "en": "Hundreds of food carts all over the city.",
+     "say_en": "Portland has hundreds of food carts.",
+     "q": [
+      "food truck",
+      "street food",
+      "portland"
+     ]
+    }
+   ],
+   "q_know": [
+    "oregon",
+    "columbia gorge"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to PDX, about 2.25 hours"
+    ],
+    [
+     "Time",
+     "Same as LA"
+    ],
+    [
+     "Must eat",
+     "A fancy doughnut"
+    ]
+   ],
+   "know_say_en": "Fancy doughnuts are a Portland thing.",
+   "q_end": [
+    "oregon",
+    "columbia gorge"
+   ],
+   "end_en": "Bring a rain jacket. Just in case!"
+  },
+  "savannah": {
+   "name_en": "Savannah",
+   "where_en": "GEORGIA",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "line_en": "Mossy oaks and garden squares.",
+   "say_en": "Mossy oak trees and garden squares.",
+   "q_hero": [
+    "savannah georgia",
+    "spanish moss"
+   ],
+   "spots": [
+    {
+     "name_en": "Historic squares",
+     "en": "22 leafy squares, planned back in 1733.",
+     "say_en": "Savannah has twenty-two leafy squares.",
+     "q": [
+      "savannah georgia",
+      "spanish moss",
+      "oak trees"
+     ]
+    },
+    {
+     "name_en": "Forsyth Park",
+     "en": "A big white fountain under oak trees.",
+     "say_en": "Forsyth Park has a big white fountain.",
+     "q": [
+      "forsyth park",
+      "fountain park",
+      "savannah georgia"
+     ]
+    },
+    {
+     "name_en": "River Street",
+     "en": "Old cotton warehouses turned into shops by the river.",
+     "say_en": "River Street is full of old brick warehouses.",
+     "q": [
+      "river street",
+      "savannah river",
+      "savannah georgia"
+     ]
+    }
+   ],
+   "q_know": [
+    "spanish moss",
+    "savannah georgia"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "About 6 hours with a connection"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Shrimp and grits"
+    ]
+   ],
+   "know_say_en": "Shrimp and grits for a true Southern lunch.",
+   "q_end": [
+    "spanish moss",
+    "savannah georgia"
+   ],
+   "end_en": "Slow down. It's the Southern way!",
+   "ban": [
+    "giraffe",
+    "africa",
+    "animals",
+    "herd",
+    "fauna",
+    "mammal",
+    "wilderness"
    ]
   }
  }

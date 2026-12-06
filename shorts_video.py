@@ -324,6 +324,11 @@ def pixabay(queries, need, used, tmp, idx):
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key: raise RuntimeError("PIXABAY_API_KEY 없음")
     for qu, strict in [(q, True) for q in queries] + [(q, False) for q in queries]:
+        if qu.startswith("px:"):  # Pexels에서만 (Pixabay 태그가 엉뚱한 명소: 브루클린 브리지 → 맨해튼 브리지 등)
+            if strict and PEXELS["on"]:
+                got = pexels(qu[3:], need, used, tmp, idx)
+                if got[0]: return got
+            continue
         r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": qu, "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
         r.raise_for_status()
         BAD = {"text", "news", "fake", "map", "world", "globe", "clock", "typography", "words", "letters", "animation", "3d", "render", "abstract", "logo", "graphic", "cartoon", "hologram", "bitcoin", "crypto", "coin", "cryptocurrency", "village", "palace", "forest",
