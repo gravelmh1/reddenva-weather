@@ -103,6 +103,20 @@ def threads(region: str, image_url: str, text: str) -> str:
     return pid
 
 
+def threads_video(region: str, video_url: str, text: str) -> str:
+    """영상 한 개를 Threads 동영상 글로 (주말 감성 등). 영상 처리가 끝날 때까지(FINISHED) 기다렸다 게시."""
+    uid, token = os.environ[f"THREADS_USER_ID_{region.upper()}"], os.environ[f"THREADS_TOKEN_{region.upper()}"]
+    c = _post(f"{TH}/{uid}/threads", {"media_type": "VIDEO", "video_url": video_url, "text": fit_threads(text)}, token)["id"]
+    for _ in range(60):  # 최대 ~5분
+        time.sleep(5)
+        s = requests.get(f"{TH}/{c}", params={"fields": "status,error_message"}, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+        if s.get("status") == "FINISHED": break
+        if s.get("status") in ("ERROR", "EXPIRED"): raise RuntimeError(f"Threads 영상 컨테이너 오류: {s}")
+    else:
+        raise RuntimeError("Threads 영상 처리 시간 초과")
+    return _post(f"{TH}/{uid}/threads_publish", {"creation_id": c}, token)["id"]
+
+
 def threads_carousel(region: str, image_urls: list, text: str) -> str:
     """여러 장(목요일 파생 브리핑 2장 등)을 Threads 캐러셀로."""
     uid, token = os.environ[f"THREADS_USER_ID_{region.upper()}"], os.environ[f"THREADS_TOKEN_{region.upper()}"]
