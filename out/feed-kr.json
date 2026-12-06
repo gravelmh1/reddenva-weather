@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-06T01:04:20Z",
+ "updated": "2026-12-06T04:02:07Z",
  "categories": [
   {
    "series": "books",
@@ -65,6 +65,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-06.jpg"
+   ]
+  },
+  {
+   "series": "netflix",
+   "label": "넷플릭스",
+   "date": "2026-12-06",
+   "date_label": "2026.12.06 (일)",
+   "title": "지난주 한국 넷플릭스 시리즈 1위: 《푸른길》",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2026-12-06.jpg"
    ]
   },
   {
