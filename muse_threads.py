@@ -28,8 +28,10 @@ def ig_delete(base, tok, it, rec, dry):
     r = requests.delete(f"{base}/{it['id']}", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
     ok = r.ok and (r.json().get("success", True) if r.content else True)
     print("인스타 삭제", "완료" if ok else f"실패 {r.status_code} {r.text[:200]}", it.get("permalink"))
+    if not ok:
+        rec["ig_delete_error"] = f"{r.status_code} {r.text[:300]}"
     if ok:
-        rec["ig_deleted"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        rec.pop("ig_delete_error", None); rec["ig_deleted"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
 def main():
