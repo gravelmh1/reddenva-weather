@@ -3,8 +3,8 @@ name: shorts-video-sample
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-j0utzm]
-    paths: [tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
+    branches: [claude/project-thread-j0utzm, claude/project-thread-5cq6x5]
+    paths: [bgm.py, tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
 concurrency:
   group: shorts-video-sample
   cancel-in-progress: true
