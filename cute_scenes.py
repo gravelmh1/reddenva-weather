@@ -455,7 +455,7 @@ def netflix(d, ko):
         if rows: S.append(dict(type="agenda", label=c.get("list_title") or "2~5위", data=rows, pose="a23", q=["living room tv", "couch"],
                                say=(f"영화 1위는 {josa(c['film'], '이에요', '예요')}. " if c.get("film") else "") + "간식 준비됐나요?"))
         S.append(dict(type="outro", say="즐거운 정주행 되세요!", min=3.6))
-        return meta, S
+        return meta, _with_poster(d, True, S)
     meta = _m(False, "netflix", day, "NETFLIX", ("WHAT TO", "WATCH"), "LAST WEEK'S NETFLIX US TOP 10", pose="a17")
     line = c.get("line") or ""; line = "" if line.startswith("The most-watched") else line
     S = [dict(type="title", say="Hi, it's Red Denva! Let's pick tonight's show.", q=q, min=2.4),
@@ -464,7 +464,23 @@ def netflix(d, ko):
     if rows: S.append(dict(type="agenda", label=c.get("list_title") or "#2-5", data=rows, pose="a23", q=["living room tv", "couch"],
                            say=(f"Top movie: {c['film']}. " if c.get("film") else "") + "Snacks ready?"))
     S.append(dict(type="outro", say="Happy binge-watching!", min=3.6))
-    return meta, S
+    return meta, _with_poster(d, False, S)
+
+
+def _with_poster(d, ko, S):
+    """형 12/6: 넷플릭스도 진짜 — TMDB 실제 포스터를 크게, 스틸컷을 배경으로 (천천히 확대). 없으면 분위기 영상 그대로."""
+    import os
+    ok = lambda k: d.get(k) and os.path.exists(d[k])
+    st = [d[k] for k in ("b0", "b1", "b2") if ok(k)]
+    for i, sc in enumerate(S):
+        if sc["type"] == "spot" and ok("poster"):
+            S[i] = dict(sc, type="bookcover", cover=d["poster"], credit="이미지: TMDB" if ko else "Images: TMDB", min=3.6)
+        if st and sc["type"] in ("title", "spot", "agenda", "outro"):
+            S[i] = dict(S[i], photo=st[i % len(st)], fx=.5, fy=.5); S[i].pop("q", None)
+    if st and ok("poster"):  # 스틸컷 한 장 더: 포스터 다음에 장면 크게 보기
+        k = next(i for i, x in enumerate(S) if x["type"] == "bookcover")
+        S.insert(k + 1, dict(type="bare", say=("이런 장면이 나와요." if ko else "Here's a look."), pose="a17", photo=st[1 % len(st)], fx=.5, fy=.5, min=3.0))
+    return S
 
 
 def _sent(text, n, ko):
@@ -492,7 +508,7 @@ def books(d, ko):
         if quote: S.append(dict(type="text", label=c.get("head") or "이렇게 말하면 읽은 척 가능", label_bg=(255, 120, 60), body=f"“{quote}”", pose="a16",
                                 q=["coffee shop", "cafe"], say=f"모임에서 이렇게 말하면 읽은 척 성공! {quote}"))
         S.append(dict(type="outro", say="마음에 들면 진짜로 읽어 봐요!", min=3.4))
-        return meta, S
+        return meta, _with_cover(d, True, S)
     meta = _m(False, "books", day, "BOOK OF THE WEEK", ("BOOK OF", "THE WEEK"), (c.get("badge") or "").upper(), pose="a19")
     S = [dict(type="title", say="Hi, it's Red Denva! One book, three minutes, instant book club.", q=q, min=2.4),
          dict(type="spot", badge=c.get("badge") or "Book of the week", name=t, line=f"by {au}" + (f"  ·  {tg}" if tg else ""), pose="a19",
@@ -503,7 +519,21 @@ def books(d, ko):
     if quote: S.append(dict(type="text", label=c.get("head") or "Say this to sound like you read it", label_bg=(255, 120, 60), body=f"“{quote}”", pose="a16",
                             q=["coffee shop", "cafe"], say=f"Say this at book club: {quote}"))
     S.append(dict(type="outro", say="Like it? Read the real thing!", min=3.4))
-    return meta, S
+    return meta, _with_cover(d, False, S)
+
+
+def _with_cover(d, ko, S):
+    """형 12/6 '진짜 자료': 실제 표지(알라딘·NYT 제공 출판사 표지)를 크게 + 순위·몇 주째. 표지 없으면 그대로."""
+    cv = d.get("cover")
+    import os
+    if not cv or not os.path.exists(cv): return S
+    c = d["c"]; k = next((i for i, x in enumerate(S) if x["type"] == "spot"), None)
+    if k is None: return S
+    wk = d.get("weeks")
+    if ko: badge = c.get("badge") or "이번 주 책"
+    else: badge = (c.get("badge") or "Book of the week") + (f" · {wk} weeks on list" if wk and wk > 1 else "")
+    S[k] = dict(S[k], type="bookcover", cover=cv, badge=badge, credit="표지: 알라딘" if ko else "Cover: NYT Books API", min=3.6)
+    return S
 
 
 def _wx_word(code, ko):
@@ -777,11 +807,11 @@ def _scene_texts(kind, d, ko, S):
         ty = sc["type"]; t = None
         if kind == "netflix":
             mood = f"{c.get('genre') or ''} TV series: {c.get('line') or c.get('title') or ''}"
-            t = {"title": "cozy movie night at home", "spot": f"The setting and atmosphere of this {mood}",
+            t = {"title": "cozy movie night at home", "spot": f"The setting and atmosphere of this {mood}", "bookcover": f"The setting and atmosphere of this {mood}",
                  "agenda": "relaxing on the couch watching TV at night, snacks", "outro": f"A different shot of the world of this {mood}"}.get(ty)
         elif kind == "books":
             st = f"{c.get('tag') or ''}. {(c.get('plot') or '')[:260]}"
-            t = {"title": "books, library, cozy reading", "spot": f"The setting of this novel: {st}",
+            t = {"title": "books, library, cozy reading", "spot": f"The setting of this novel: {st}", "bookcover": f"The setting of this novel: {st}",
                  "outro": "reading a book by a window, cozy"}.get(ty)
             if ty == "text": t = f"Another place or object from this story: {st}" if k <= 2 else "friends chatting happily at a cafe"
         elif kind == "news":
@@ -799,7 +829,7 @@ def _scene_texts(kind, d, ko, S):
 def footage(kind, d, ko, S):
     """형 12/6: 넷플릭스·책·좋은 뉴스·여행 — 장면마다 내용에 맞는 실제 영상 (Gemini 검색어 → Pixabay). 포스터·예고편 X(저작권)."""
     if kind not in ("netflix", "books", "news", "trip"): return
-    T = _scene_texts(kind, d, ko, S); idx = [i for i, t in enumerate(T) if t]
+    T = _scene_texts(kind, d, ko, S); idx = [i for i, t in enumerate(T) if t and (kind == "trip" or not (S[i].get("photo") or S[i].get("clip")))]
     if not idx: return
     if kind == "trip":  # 가는 길 장면은 사진 대신 영상 (실제 장소 사진은 그대로)
         fb = {i: (["subway", "seoul street", "train"] if ko else ["road trip", "highway", "driving"]) for i in idx}

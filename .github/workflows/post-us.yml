@@ -87,6 +87,7 @@ jobs:
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}   # 실제 포스터·스틸컷 (없으면 분위기 영상)
         run: python netflix.py --region us ${{ inputs.dry_run && '--dry-run --force' || '' }}
       - name: (브리프) 모닝·마감 브리프 카드 만들기 (장 쉬는 날은 건너뜀)
         if: ${{ steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead' }}

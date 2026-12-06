@@ -133,6 +133,30 @@ def build(region, week, tv, film, day):
     return c, cap
 
 
+def tmdb_photos(name, region):
+    """형 12/6 '유튜브는 진짜를 보여줘야': TMDB(무료 API, 출처 표기)에서 실제 포스터·스틸컷. 키(TMDB_API_KEY) 없거나 실패하면 빈 dict → 분위기 영상."""
+    key = os.environ.get("TMDB_API_KEY", "").strip()
+    if not key or not name: return {}
+    from io import BytesIO
+    from PIL import Image
+    try:
+        auth = dict(headers={"Authorization": f"Bearer {key}"}, params={}) if key.startswith("eyJ") else dict(headers={}, params={"api_key": key})
+        def get(path, **q): return requests.get(f"https://api.themoviedb.org/3{path}", headers=auth["headers"], params={**auth["params"], **q}, timeout=20).json()
+        hit = next(iter(get("/search/tv", query=name, language="ko-KR" if region == "kr" else "en-US").get("results") or []), None)
+        if not hit: print("TMDB: 못 찾음", name); return {}
+        im = get(f"/tv/{hit['id']}/images", include_image_language=("ko,en,null" if region == "kr" else "en,null"))
+        lang = "ko" if region == "kr" else "en"
+        posters = sorted(im.get("posters") or [], key=lambda x: (x.get("iso_639_1") == lang, x.get("vote_average", 0)), reverse=True)
+        backs = sorted(im.get("backdrops") or [], key=lambda x: (x.get("iso_639_1") is None, x.get("vote_average", 0)), reverse=True)
+        out = {}
+        def dl(path, size):
+            r = requests.get(f"https://image.tmdb.org/t/p/{size}{path}", timeout=30); r.raise_for_status(); return Image.open(BytesIO(r.content)).convert("RGB")
+        if posters: out["poster"] = dl(posters[0]["file_path"], "w780")
+        for i, b in enumerate(backs[:3]): out[f"b{i}"] = dl(b["file_path"], "w1280")
+        print("TMDB:", hit.get("name"), "포스터", "poster" in out, "스틸", len(out) - ("poster" in out)); return out
+    except Exception as e: print("TMDB 실패:", type(e).__name__, e); return {}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--region", required=True, choices=["kr", "us"])
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--force", action="store_true")
@@ -149,7 +173,7 @@ def main():
     card, cap = build(region, week, tv, film, day)
     print(json.dumps(card, ensure_ascii=False)); print(cap)
     img_rel = f"out/netflix-{region}-{day}.jpg"; netflix_render.card(card, img_rel)
-    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]})
+    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]}, photos=tmdb_photos(tv[0]["show_title"], region))
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); return
     git_push(["out"], f"netflix {region} {day} card")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()

@@ -43,7 +43,9 @@ def aladin_list():
             t = li.get_text(" ", strip=True)
             if "(지은이)" in t:
                 author = t.split("(지은이)")[0].strip(); break
-        out.append(dict(title=title, author=author, desc="", period=period))
+        img = next((i.get("src") for i in box.select("img") if "image.aladin.co.kr/product" in (i.get("src") or "")), None)
+        cover = re.sub(r"/cover(sum|\d+)?/", "/cover500/", img) if img else None  # 형 12/6: 진짜 자료 — 실제 표지 (출처: 알라딘)
+        out.append(dict(title=title, author=author, desc="", period=period, cover=cover, cover_alt=img))
         if len(out) >= 8: break
     if not out: raise RuntimeError("알라딘 페이지에서 책 목록을 못 읽음 (구조 변경 가능성)")
     return out
@@ -55,8 +57,23 @@ def nyt_list():
     r.raise_for_status(); res = r.json()["results"]; out = []
     for b in res["books"][:8]:
         out.append(dict(title=b["title"].title().replace("'S", "'s"), author=re.sub(r"^by\s+", "", b["author"], flags=re.I),
-                        desc=b.get("description", ""), period=res.get("published_date", "")))
+                        desc=b.get("description", ""), period=res.get("published_date", ""), cover=b.get("book_image"),
+                        weeks=b.get("weeks_on_list"), last=b.get("rank_last_week")))
     return out
+
+
+def cover_photo(book):
+    """실제 표지(알라딘·NYT가 주는 출판사 표지) → 릴스용. 없거나 실패하면 빈 dict (릴스는 표지 없이)."""
+    from io import BytesIO
+    from PIL import Image
+    for u in (book.get("cover"), book.get("cover_alt")):
+        if not u: continue
+        try:
+            r = requests.get(u, headers=UA, timeout=20); r.raise_for_status()
+            im = Image.open(BytesIO(r.content)).convert("RGB")
+            if im.width >= 150 and im.height >= 200: print("표지:", u, im.size); return {"cover": im}
+        except Exception as e: print("표지 실패:", u, type(e).__name__)
+    return {}
 
 
 # ---------- 2. 줄거리 자료 (공식 API만 사용: 위키백과, Google Books, 네이버 검색 API) ----------
@@ -217,7 +234,8 @@ def main():
     print(json.dumps(j, ensure_ascii=False, indent=1))
     c, cap = build(region, pick, j, urls, pick.get("period", ""))
     img_rel = f"out/books-{region}-{day}.jpg"; books_render.card(c, img_rel)
-    import reel_data; reel_data.save("books", region, {"c": c, "rank": pick.get("rank"), "classic": bool(pick.get("classic")), "cards": [os.path.abspath(img_rel)]})
+    import reel_data; reel_data.save("books", region, {"c": c, "rank": pick.get("rank"), "classic": bool(pick.get("classic")), "weeks": pick.get("weeks"),
+                                                       "cards": [os.path.abspath(img_rel)]}, photos=cover_photo(pick))
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); print(cap); return
     with open(sf, "a", encoding="utf-8") as fh: fh.write(f"{day}|{pick['title']}\n")
     git_push(["out", "state"], f"books {region} {day} card")

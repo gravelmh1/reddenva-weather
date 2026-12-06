@@ -1,0 +1,20 @@
+"""시험용: 저장된 hobby-data(reel_in)에 실제 책 표지·넷플릭스 포스터를 붙인다 (게시 X)."""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import books, netflix, reel_data
+
+for r in ("kr", "us"):
+    try:
+        d = reel_data.load("books", r)
+        if d:
+            lst = books.aladin_list() if r == "kr" else books.nyt_list()
+            b = next((x for x in lst if x["title"] == d["c"]["title"]), lst[0])
+            ph = books.cover_photo(b); d["weeks"] = b.get("weeks")
+            reel_data.save("books", r, d, photos=ph)
+    except Exception as e: print("books", r, type(e).__name__, e)
+    try:
+        d = reel_data.load("netflix", r)
+        if d:
+            q = {"푸른길": "The Blue Road"}.get(d["c"]["title"], d["c"]["title"])
+            reel_data.save("netflix", r, d, photos=netflix.tmdb_photos(q, r))
+    except Exception as e: print("netflix", r, type(e).__name__, e)
