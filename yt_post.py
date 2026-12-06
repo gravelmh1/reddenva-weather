@@ -63,6 +63,23 @@ def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list) 
     return j["id"]
 
 
+def set_thumb(token: str, vid: str, cover_url: str) -> bool:
+    """Instagram 릴스 표지(첫 제목 장면 jpg)를 유튜브 섬네일로 (형 12/6: 섬네일이 인스타와 다름).
+    쇼츠 피드는 유튜브가 고른 장면을 쓸 수 있지만, 채널·검색·추천 목록에는 이 섬네일이 나온다."""
+    if not cover_url:
+        return False
+    try:
+        img = requests.get(cover_url, timeout=60); img.raise_for_status()
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                          params={"videoId": vid, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"},
+                          data=img.content, timeout=120)
+        r.raise_for_status()
+        print("YouTube 섬네일 = 인스타 표지:", vid); return True
+    except Exception as e:
+        print("::warning::YouTube 섬네일 설정 실패(영상은 올라감):", e, getattr(getattr(e, "response", None), "text", "")[:300]); return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", required=True, choices=list(weather.REGIONS))
@@ -100,6 +117,7 @@ def main():
     tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
     vid = upload(token, path, make_title(cap), make_description(cap), "ko" if a.region == "kr" else "en", tags)
     print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+    set_thumb(token, vid, v.get("cover_url") or "")
     lp = f"state/links-{a.region}.json"  # 게시물 주소 기록 (links.py와 같은 파일)
     try:
         d = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}

@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       region: {description: "kr / us", type: choice, options: [kr, us], default: us}
-      items: {description: "kind:slot 목록 (예: wrap:wrap baby:baby facts:weekly)", type: string, required: true}
+      items: {description: "kind:slot 목록 (예: wrap:wrap baby:baby facts:weekly)", type: string, default: ""}
       date: {description: "현지 날짜 YYYY-MM-DD", type: string, required: true}
+      thumbs: {description: "섬네일만 바꾸기: kind:영상ID 목록 (예: wrap:abc123). 비우면 올리기", type: string, default: ""}
 permissions:
   contents: write
 concurrency: {group: yt-backfill, cancel-in-progress: false}
@@ -25,10 +26,13 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
           ITEMS: ${{ inputs.items }}
+          THUMBS: ${{ inputs.thumbs }}
           R: ${{ inputs.region }}
           D: ${{ inputs.date }}
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for t in $THUMBS; do python yt_backfill.py --region "$R" --kind "${t%%:*}" --thumb-only "${t#*:}" --date "$D"; done
+          [ -n "$THUMBS" ] && exit 0
           for it in $ITEMS; do python yt_backfill.py --region "$R" --kind "${it%%:*}" --slot "${it##*:}" --date "$D" || echo "실패: $it"; done
           git add state
           git diff --cached --quiet || (git commit -q -m "$R youtube backfill" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

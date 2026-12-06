@@ -12,7 +12,11 @@ import yt_post
 ap = argparse.ArgumentParser()
 ap.add_argument("--region", required=True); ap.add_argument("--kind", required=True)
 ap.add_argument("--date", required=True); ap.add_argument("--slot", default="")
+ap.add_argument("--thumb-only", default="", help="이미 올린 영상 ID: 섬네일만 인스타 표지로 바꿈")
 a = ap.parse_args()
+cover = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'gravelmh1/reddenva-weather')}/releases/download/reels/{a.kind}-{a.region}-{a.date}.jpg"
+if a.thumb_only:
+    yt_post.set_thumb(yt_post.access_token(a.region), a.thumb_only, cover); raise SystemExit(0)
 if a.kind not in yt_post.YT_KINDS:
     raise SystemExit(f"쇼츠 대상 아님: {a.kind}")
 mark = f"state/{a.region}_yt_bf_{a.kind}_{a.date}.txt"
@@ -35,6 +39,7 @@ if not token:
 tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
 vid = yt_post.upload(token, path, yt_post.make_title(cap), yt_post.make_description(cap), "ko" if a.region == "kr" else "en", tags)
 print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+yt_post.set_thumb(token, vid, cover)
 os.makedirs("state", exist_ok=True); open(mark, "w").write(vid)
 if a.slot: open(sf, "w").write(a.date)
 lp = f"state/links-{a.region}.json"
