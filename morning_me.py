@@ -48,7 +48,7 @@ def board(now):
         v = f"{q['last']:,.{dp}f}"
         if q["unit"] == "$": v = "$" + v
         elif q["unit"] == "%": v = v + "%"
-        it = {"name": q["name"], "text": v, "pct": q["pct"]}
+        it = {"name": q["name"], "text": v, "pct": q["pct"], "spark": q.get("spark") or [], "prev": q.get("prev")}
         if q["kind"] == "bp": it.update(em=f"{q.get('bp', 0):+.0f}bp", sign=q.get("bp", 0))
         out.append(it)
     return out, raw, kospi
@@ -77,9 +77,10 @@ def calendar(now):
 
 
 QUERIES = [  # (이름, 검색어, 한국어?, 며칠 전부터)
-    ("kr", "코스피 OR 코스닥 OR 반도체 OR 환율 OR 한국은행 OR 삼성전자 OR SK하이닉스", True, 1),
-    ("us_ko", "뉴욕증시 OR 연준 OR 엔비디아 OR 국제유가 OR 미국 국채 OR 비트코인 OR 오픈AI", True, 1),
-    ("us", "stocks OR \"Wall Street\" OR Fed OR Treasury yields OR Nvidia OR bitcoin", False, 1),
+    ("kr", "코스피 OR 코스닥 OR 증시 OR 한국은행 OR 삼성전자 OR SK하이닉스 OR 금융위 OR 공매도 OR 밸류업", True, 1),
+    ("kr2", "반도체 OR HBM OR 수출 OR 정부 경제정책 OR 기업 실적 OR 환율", True, 1),
+    ("us_ko", "뉴욕증시 OR 연준 OR 엔비디아 OR 국제유가 OR 미국 국채 OR 오픈AI OR 트럼프 관세", True, 1),
+    ("us", "stocks OR \"Wall Street\" OR Fed OR earnings OR Nvidia OR OpenAI OR tariffs OR \"jobs report\"", False, 1),
     ("local", "\"San Gabriel\" OR Alhambra OR Arcadia OR Pasadena OR \"Temple City\" OR Rosemead OR \"San Marino\" OR \"Monterey Park\"", False, 3),
     ("la", "\"Los Angeles\" (county OR mayor OR Metro OR storm OR fire OR freeway OR LAPD OR housing)", False, 2),
     ("events", "(Pasadena OR Alhambra OR Arcadia OR \"San Gabriel Valley\" OR \"San Marino\" OR \"Monterey Park\") (festival OR \"tree lighting\" OR parade OR \"night market\" OR holiday event OR concert)", False, 10),
@@ -119,7 +120,10 @@ def write(now, nums, chipd, wx, items):
 - 종목 추천, 매수·매도 의견, "투자 권유 아님" 같은 문구 금지. 과장·공포 표현 금지, 차분하게.
 - 강조 표시를 꼭 씁니다: 오른 숫자 [[up:+3.9%]], 내린 숫자 [[dn:-5.0%]], 중립 숫자 [[b:42.8조]], 핵심 구절 노란 형광펜 [[hl:핵심 구절]].
 - 형광펜 [[hl:..]] 은 각 이야기의 key 에만 1개. bullets 에는 hl 쓰지 말고 숫자 강조만.
-- bullets 는 한 줄 안팎(35자 이내)으로 짧게.
+- bullets 는 한 줄 안팎(35자 이내)으로 짧게, 0~2개.
+- 뉴스는 "무슨 일이 있었나"만: 정책·발표·실적·계약·규제·지표 발표 같은 사건. "코스피 5% 하락", "나스닥 하락" 같은 지수 등락 요약·수급 요약·사이드카는 숫자판에 이미 있으니 절대 쓰지 마세요. 숫자판 숫자를 되풀이하지 마세요.
+- 별 내용 없는 뉴스(전망 칼럼, 광고, 단순 시황, 연예·사건사고)는 빼고, 같은 사건은 하나로 합치세요.
+- icon 은 이 중 하나: 💾 반도체 · 🤖 AI · 🏦 금리·중앙은행 · 💵 환율·달러 · 🛢️ 유가·원자재 · 📊 지표·고용·물가 · 🏛️ 정부·정책 · ⚖️ 규제·소송 · 🧾 실적 · 🚗 자동차 · 🔋 2차전지 · 💊 바이오 · 🪙 코인 · 🌏 무역·관세 · 🏢 기업 일반
 - 숫자 뒤 [날짜]가 그 숫자의 장 날짜입니다. 한국 장이 미국 장보다 먼저 끝났으면 미국 장 때문에 한국이 빠졌다고 쓰지 마세요 (시간 순서 지키기).
 - 변동 0.00% 인 숫자(주말·휴장)는 '보합'이라고만 쓰거나 빼세요. +0.00% 같은 표기 금지.
 - 회사 이름은 한국 언론 표기: OpenAI=오픈AI, Nvidia=엔비디아.
@@ -130,7 +134,8 @@ JSON 으로 답하세요:
  "hero_title": "코스피 장중 흐름을 한 줄로 (25자 이내)",
  "chips_title": "D램 현물과 GPU 임대료 흐름 한 줄 (25자 이내)",
  "chips_note": "반도체 현물 흐름을 해석하는 한두 문장 (70자 이내, [[hl:]] 1개)",
- "topics": [{{"tag": "한국|AI|미국|금리|환율|코인·원자재 중 하나", "title": "제목 (25자 이내)", "key": "핵심 한 줄 ([[hl:]] 1개)", "bullets": ["...", "...", "..."], "i": [관련 제목 번호]}}],   (정확히 5개, 서로 다른 주제, 한국 시장 1개 이상)
+ "us_news": [{{"icon": "아이콘 이모지 1개", "title": "무슨 일인지 (22자 이내, 회사·기관 이름이 주어)", "key": "왜 중요한지 한 줄 (40자 이내, [[hl:]] 1개)", "bullets": ["보충 한 줄", "보충 한 줄"], "i": [관련 제목 번호]}}],   (새벽 미국 장 주요 뉴스 정확히 4개: us/us_ko 묶음에서)
+ "kr_news": [{{"icon": "...", "title": "...", "key": "...", "bullets": ["...", "..."], "i": [...]}}],   (한국 증시 주요 뉴스 정확히 4개: kr/kr2 묶음에서)
  "local_news": [{{"text": "LA·동네 소식 한 줄 (40자 이내)", "i": 번호}}],   (local/la 묶음에서 생활에 영향 있는 것 0~2개, 사건사고·범죄 자극적인 것 제외)
  "events_title": "행사 카드 제목 (20자 이내)",
  "events": [{{"text": "[[b:요일 시간]] 장소·행사 (40자 이내)", "i": 번호}}],   (events/local 묶음에서 오늘~다음 주말 사이 가족 행사 0~5개, 날짜를 모르면 빼기)
@@ -160,7 +165,9 @@ def main():
         try: w = write(now, nums, chipd, wx, items); break
         except Exception as e: print("Gemini 실패", e); time.sleep(20 * (k + 1))
     url = lambda i: (items[int(i[0] if isinstance(i, list) else i)]["url"] if items and str(i[0] if isinstance(i, list) and i else i).isdigit() and int(i[0] if isinstance(i, list) else i) < len(items) else "") if i not in (None, []) else ""
-    topics = [{"tag": t.get("tag", ""), "title": t.get("title", ""), "key": t.get("key", ""), "bullets": t.get("bullets", [])[:3], "url": url(t.get("i"))} for t in (w.get("topics") or [])[:5]]
+    nw = lambda arr: [{"icon": t.get("icon", "📰")[:4], "title": t.get("title", ""), "key": t.get("key", ""), "bullets": (t.get("bullets") or [])[:2], "url": url(t.get("i"))} for t in (arr or [])[:4] if t.get("title")]
+    us_news, kr_news = nw(w.get("us_news")), nw(w.get("kr_news"))
+    topics = us_news + kr_news
     lx = lambda arr: [{"text": x.get("text", ""), "url": url(x.get("i"))} for x in (arr or []) if x.get("text")]
     kd = dt.date.fromisoformat(kospi["date"]) if kospi else None
     hk = None
@@ -173,7 +180,7 @@ def main():
          "board_cap": f"한국 = {kd.month}/{kd.day} 마감 · 미국 = {us_d[5:].replace('-', '/') if us_d else ''} 마감 · 환율·유가·금·코인 = 지금" if kd else "",
          "board": bd,
          "chips": ({"title": w.get("chips_title") or "반도체 현물가", "note": w.get("chips_note", ""), "dram": dram, "gpu": gpus} if dram or gpus else None),
-         "topics": topics, "wx": wx,
+         "us_news": us_news, "kr_news": kr_news, "wx": wx,
          "local": {"news": lx(w.get("local_news"))[:2], "events_title": w.get("events_title"), "events": lx(w.get("events"))[:5], "biz_title": w.get("biz_title"), "biz": lx(w.get("biz"))[:3]},
          "cal": safe(calendar, now) or [], "made": f"{now:%-m/%-d %H:%M} LA"}
     for k in ("dram",):
@@ -184,7 +191,7 @@ def main():
     html = tpl.replace("/*DATA*/null", data)
     out = f"out/me/morning-{day.isoformat()}.html"
     for f in (out, "out/me/morning-latest.html"): open(f, "w", encoding="utf-8").write(html)
-    print("페이지:", out, "이야기", len(topics), "행사", len(D["local"]["events"]))
+    print("페이지:", out, "미국", len(us_news), "한국", len(kr_news), "행사", len(D["local"]["events"]))
     if a.dry_run: return
     json.dump({"date": day.isoformat(), "made": now.isoformat()}, open(lp, "w"))
     from books import git_push

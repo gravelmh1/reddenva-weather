@@ -28,11 +28,14 @@ h2{font-size:20px;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig.sm{height:150px}
 svg text{font:13px "IBM Plex Sans KR",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule)}
-.q{padding:10px 4px;border-bottom:1px solid var(--rule)}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q{background:var(--soft);border-radius:10px;padding:10px 10px 6px}
+.q .mc{position:relative;aspect-ratio:4/3;margin-top:4px}
+.q .mc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .q i{font-style:normal;font-size:13px;color:var(--sub);display:block}
 .q b{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.q em{font-style:normal;font-size:14px;font-weight:600;margin-left:6px;white-space:nowrap}
+.q em{font-style:normal;font-size:14px;font-weight:600;display:block;white-space:nowrap}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .chip{background:var(--soft);border-radius:10px;padding:14px 14px 10px}
 .chip .t{font-size:14px;color:var(--sub)}
@@ -67,6 +70,15 @@ footer{padding-block:18px 40px;font-size:13px;color:var(--sub)}
 footer a{color:var(--sub)}
 footer p{margin:4px 0}
 .empty{color:var(--sub);font-size:15px}
+.nh{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.nh .fl{font-size:13px;font-weight:700;color:#fff;border-radius:4px;padding:2px 8px}
+.fl.us{background:#1d5bd8}.fl.kr{background:#d4202c}
+.news{display:grid;gap:12px}
+.n{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--rule);border-radius:12px}
+.n .ic{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px;line-height:1}
+.n h3{font-size:18px;margin:0 0 2px;line-height:1.35}
+.n .key{font-size:16px;font-weight:500;margin:2px 0 4px}
+.n ul{font-size:15px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -88,14 +100,16 @@ const TAGC={'한국':'t-kr','AI':'t-ai','반도체':'t-ai','미국':'t-us','금�
 const h=[];
 h.push(`<header><div class="mast"><b>아침 경제</b><span>${esc(D.date_label)} · 오전 6:00 LA</span></div><h1>${rich(D.head)}</h1><p class="lede">${rich(D.lede)}</p></header>`);
 if(D.hero&&D.hero.spark&&D.hero.spark.length>5) h.push(`<section><h2>${rich(D.hero.title)}</h2><p class="cap">${esc(D.hero.cap)}</p><div class="fig" id="hero"></div></section>`);
-h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map(q=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em></div>`).join('')}</div></section>`);
+h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map((q,i)=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em><div class="mc" id="mc${i}"></div></div>`).join('')}</div></section>`);
 if(D.chips){const c=D.chips;
  h.push(`<section><h2>${rich(c.title)}</h2><p class="cap">DRAMeXchange 현물 · SemiAnalysis GPU 지수 · 최근 3개월</p><div class="chips">`+
  (c.dram?`<div class="chip"><div class="t">DDR5 16Gb 현물</div><div class="v">$${num(c.dram.last,2)}</div><div class="d"><span class="${cls(c.dram.pct)}">하루 ${pct(c.dram.pct)}</span>${c.dram.w1!=null?`<span class="${cls(c.dram.w1)}">1주 ${pct(c.dram.w1)}</span>`:''}${c.dram.m1!=null?`<span class="${cls(c.dram.m1)}">1달 ${pct(c.dram.m1)}</span>`:''}</div><div class="fig sm" id="dram"></div></div>`:'')+
  (c.gpu.length?`<div class="chip"><div class="t">GPU 시간당 임대료</div><div class="v">${c.gpu.map(g=>`$${num(g.last,2)} <small>${esc(g.name)}</small>`).join(' · ')}</div><div class="d">${c.gpu.map(g=>g.w1!=null?`<span class="${cls(g.w1)}">${esc(g.name)} 1주 ${pct(g.w1)}</span>`:'').join('')}</div><div class="fig sm" id="gpu"></div></div>`:'')+
  `</div>${c.note?`<p class="note">${rich(c.note)}</p>`:''}</section>`);}
-h.push(`<section><h2>오늘의 이야기</h2><p class="cap">노란 줄 = 핵심 · <b class="up">빨강</b> 상승 · <b class="dn">파랑</b> 하락</p>`+
- (D.topics.length?D.topics.map(t=>`<div class="topic"><div class="th"><span class="tag ${TAGC[t.tag]||'t-etc'}">${esc(t.tag)}</span><h3>${rich(t.title)}${src(t.url)}</h3></div><p class="key">${rich(t.key)}</p><ul>${(t.bullets||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul></div>`).join(''):'<p class="empty">오늘은 뉴스 요약을 못 만들었어요. 숫자판과 차트만 확인해 주세요.</p>')+`</section>`);
+const NEWS=(t,f,arr)=>(arr||[]).length?`<section><div class="nh"><span class="fl ${f}">${f==='us'?'미국':'한국'}</span><h2 style="margin:0">${t}</h2></div><p class="cap">노란 줄 = 왜 중요한지 · 지수 등락은 위 숫자판에</p><div class="news">${arr.map(n=>`<div class="n"><div class="ic">${esc(n.icon)}</div><div><h3>${rich(n.title)}${src(n.url)}</h3><p class="key">${rich(n.key)}</p>${(n.bullets||[]).length?`<ul>${n.bullets.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>`:''}</div></div>`).join('')}</div></section>`:'';
+h.push(NEWS('새벽 미국 증시 주요 뉴스','us',D.us_news));
+h.push(NEWS('한국 증시 주요 뉴스','kr',D.kr_news));
+if(!(D.us_news||[]).length&&!(D.kr_news||[]).length) h.push('<section><p class="empty">오늘은 뉴스 요약을 못 만들었어요. 숫자판과 차트만 확인해 주세요.</p></section>');
 const L=D.local||{};
 h.push(`<section><h2>우리 동네 (LA · 샌개브리얼 밸리)</h2><div class="local">`+
  (D.wx?`<div class="lc"><div class="k">오늘 날씨 · 샌개브리얼</div><div class="big">${D.wx.hi}° <small>/ ${D.wx.lo}°F · ${esc(D.wx.sky)}${D.wx.rain>=30?` · 비 ${D.wx.rain}%`:''}</small></div>${(L.news||[]).length?`<ul>${L.news.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul>`:''}</div>`:'')+
@@ -126,8 +140,13 @@ const draw=()=>{
   const dr=$('#dram');if(dr){const q=D.chips.dram;line(dr,[{d:q.spark,c:q.m1<0?'--dn':'--up'}],{l:'3개월 전',r:'최근'});}
   const gp=$('#gpu');if(gp){const C=['--up','--sub','--dn'];line(gp,D.chips.gpu.map((g,i)=>({d:reb(g.spark),c:C[i%3],w:i?1.8:2.4,lab:i?'':`${g.name} ${pct((g.spark.at(-1)/g.spark[0]-1)*100)}`})),{l:'3개월 전',r:'최근'});}
 };
-const ro=new ResizeObserver(draw);['#hero','#dram','#gpu'].forEach(s=>{const e=$(s);if(e)ro.observe(e)});
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+const mini=()=>D.board.forEach((q,i)=>{const e=$('#mc'+i);if(!e||!(q.spark||[]).length)return;const d=q.spark,W=e.clientWidth,H=e.clientHeight,ref=q.prev??d[0];
+  const all=d.concat([ref]),lo=Math.min(...all),hi=Math.max(...all),pd=(hi-lo)*.1||1,x=j=>j*W/(d.length-1||1),y=v=>4+(hi+pd-v)*(H-8)/((hi-lo)+2*pd);
+  const c=css(q.pct>0?'--up':q.pct<0?'--dn':'--sub'),f=css(q.pct>0?'--upf':'--dnf');
+  e.innerHTML=`<svg><path d="M0,${H} ${d.map((v,j)=>`L${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ')} L${x(d.length-1)},${H} Z" fill="${f}"/><line x1="0" x2="${W}" y1="${y(ref)}" y2="${y(ref)}" stroke="${css('--sub')}" stroke-dasharray="3 3" stroke-width="1"/><polyline points="${d.map((v,j)=>`${x(j).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`;});
+const draw2=()=>{draw();mini();};
+const ro=new ResizeObserver(draw2);D.board.forEach((q,i)=>{const e=$('#mc'+i);if(e)ro.observe(e)});['#hero','#dram','#gpu'].forEach(s=>{const e=$(s);if(e)ro.observe(e)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw2);
 }
 </script>
 </body>
