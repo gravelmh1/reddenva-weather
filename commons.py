@@ -3,16 +3,26 @@ import re
 import requests
 
 H = {"User-Agent": "reddenva-reels/1.0 (https://github.com/gravelmh1/reddenva-weather)"}
-BAD = re.compile(r"map|animation|diagram|timelapse of a map|logo|slideshow|interview|speech|lecture|press conference|trailer|news|broadcast|tv|\bmusic\b|concert", re.I)
+BAD = re.compile(r"shoot|gun|police|crime|candidate|election|voices of|protest|riot|fire|accident|crash|funeral|war|military|attack|storm damage|flood|map|animation|diagram|timelapse of a map|logo|slideshow|interview|speech|lecture|press conference|trailer|news|broadcast|tv|\bmusic\b|concert", re.I)
 
 
 def _clean(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
 
 
-def video(terms, out, min_sec=6, max_sec=600):
-    """terms(검색어 여러 개) 중 처음 맞는 영상을 out(.webm)에 저장 → '작가 · 라이선스' (없으면 None)."""
+STOP = {"the", "and", "of", "in", "at", "on", "for", "usa", "united", "states"}
+
+
+def _words(term):
+    return [w.lower() for w in re.findall(r"[A-Za-z가-힣]+", term) if len(w) > 2 and w.lower() not in STOP]
+
+
+def video(terms, out, min_sec=6, max_sec=600, min_words=1):
+    """terms(검색어 여러 개) 중 처음 맞는 영상을 out(.webm)에 저장 → '작가 · 라이선스' (없으면 None).
+    엉뚱한 영상 방지: 검색어의 낱말이 전부 파일 제목에 있어야 함 (12/6 시험에서 다른 동네·사건 영상이 걸림)."""
     for term in [t for t in (terms if isinstance(terms, (list, tuple)) else [terms]) if t]:
+        ws = _words(term)
+        if len(ws) < min_words: continue
         try:
             j = requests.get("https://commons.wikimedia.org/w/api.php", headers=H, timeout=20, params={
                 "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 15, "gsrsearch": f"{term} filetype:video",
@@ -23,7 +33,8 @@ def video(terms, out, min_sec=6, max_sec=600):
             vi = (p.get("videoinfo") or [{}])[0]; md = vi.get("extmetadata") or {}
             lic = _clean((md.get("LicenseShortName") or {}).get("value"))
             dur = float(vi.get("duration") or 0)
-            if BAD.search(p.get("title", "")) or not (min_sec <= dur <= max_sec) or vi.get("height", 0) < 480: continue
+            tl = p.get("title", "").lower()
+            if not all(w in tl for w in ws) or BAD.search(p.get("title", "")) or not (min_sec <= dur <= max_sec) or vi.get("height", 0) < 480: continue
             if not re.search(r"CC|Public domain|PD", lic, re.I) or re.search(r"NC|ND", lic): continue
             ders = sorted([d for d in vi.get("derivatives") or [] if "webm" in d.get("type", "") and 480 <= int(d.get("height") or 0) <= 1080],
                           key=lambda d: int(d.get("height") or 0), reverse=True)
