@@ -20,6 +20,8 @@ DELETE_SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_DELETE_SINCE", "20
 
 def ig_delete(base, tok, it, rec, dry):
     """Threads에 올라간 게 확인된 Muse 카툰만 인스타에서 삭제 (IG Media Deleting API, Facebook 로그인 토큰)."""
+    if os.environ.get("MUSE_IG_DELETE", "0") != "1":  # 형 12/6: 토큰 권한 추가 안 함 → 인스타 삭제 끔 (켜려면 MUSE_IG_DELETE=1)
+        return
     t = dt.datetime.fromisoformat(it["timestamp"].replace("+0000", "+00:00"))
     if t < DELETE_SINCE or rec.get("ig_deleted") or not rec.get("threads"):
         return
