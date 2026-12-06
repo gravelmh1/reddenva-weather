@@ -75,7 +75,7 @@ def card(c: dict, out: str):
     y += 18
     nwet = len(c.get("wet") or []); tot = f"{c.get('v1', 0):.1f}mm" if mm else f"{c.get('v1', 0):.2f}\""
     if c.get("rain"):
-        if ko: info = f"이번 주 비·눈 올 확률: 최고 {c['v0']}%" if ask else (f"{nwet}일 동안 총 {tot}" if c.get("yes") else "월~금, 한 방울도 없었어요")
+        if ko: info = f"이번 주 비·눈 올 확률: 최고 {c['v0']}%" if ask else (f"{nwet}일 왔어요 · 총 {tot}" if c.get("yes") else "월~금, 한 방울도 없었어요")
         else: info = (f"Chance of rain this week: up to {c['v0']}%" if ask else
                       (f"Rain on {nwet} day{'s' if nwet > 1 else ''} · {tot} total" if c.get("yes") else "Not a drop, Monday to Friday"))
     elif ask:
