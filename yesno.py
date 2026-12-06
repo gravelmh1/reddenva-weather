@@ -55,14 +55,11 @@ def la_rain(day):
 # 주제: 매주 돌아가며 하나. step = 기준선 간격, fmt = 값 표시, q = 배경 영상 검색어
 TOPICS = [
     dict(id="gold", name="Gold", src="Yahoo Finance", sym="GC=F", step=50, unit="$", dp=0, per=" an ounce", q=["gold bars", "gold"],
-         ask="Will gold end the week {dir} {T}?", say="Will gold end the week {dir} {Ts} an ounce?",
-         yes="Gold had a golden week.", no="Gold is taking a little breather."),
+         ask="Will gold end the week {dir} {T}?", say="Will gold end the week {dir} {Ts} an ounce?"),
     dict(id="mortgage", name="30-year mortgage rate", src="Freddie Mac via FRED", fred="MORTGAGE30US", step=0.1, unit="%", dp=2, q=["house keys", "suburb houses"],
-         ask="Will Thursday's 30-year mortgage rate come in {dir} {T}?", say="Will the 30-year mortgage rate come in {dir} {Ts} this Thursday?",
-         yes="Good week for house hunters.", no="Rates are sitting tight this week."),
+         ask="Will Thursday's 30-year mortgage rate come in {dir} {T}?", say="Will the 30-year mortgage rate come in {dir} {Ts} this Thursday?"),
     dict(id="oil", name="Oil (WTI)", src="Yahoo Finance", sym="CL=F", step=2, unit="$", dp=2, per=" a barrel", q=["oil rig", "oil refinery"],
-         ask="Will oil end the week {dir} {T} a barrel?", say="Will oil end the week {dir} {Ts} a barrel?",
-         yes="Oil made its move.", no="Oil stayed put. Very relaxing."),
+         ask="Will oil end the week {dir} {T} a barrel?", say="Will oil end the week {dir} {Ts} a barrel?"),
     dict(id="spx", name="S&P 500", src="Yahoo Finance", sym="^GSPC", record=True, step=50, unit="", dp=0, q=["new york skyline", "wall street"],
          ask="Will the S&P 500 close at a new record high this week?", say="Will the S and P 500 close at a new record high this week?",
          ask2="Will the S&P 500 end the week {dir} {T}?", say2="Will the S and P 500 end the week {dir} {Ts}?",
@@ -71,16 +68,20 @@ TOPICS = [
          ask="Will it rain in Los Angeles this week?", say="Will it rain in Los Angeles this week?",
          yes="Umbrellas out, LA!", no="Sunny LA, as usual."),
     dict(id="tenyear", name="10-year Treasury yield", src="Yahoo Finance", sym="^TNX", step=0.05, unit="%", dp=2, q=["washington dc", "capitol"],
-         ask="Will the 10-year Treasury yield end the week {dir} {T}?", say="Will the 10-year Treasury yield end the week {dir} {Ts}?",
-         yes="Bonds made a move this week.", no="Bonds kept calm this week."),
+         ask="Will the 10-year Treasury yield end the week {dir} {T}?", say="Will the 10-year Treasury yield end the week {dir} {Ts}?"),
     dict(id="claims", name="Weekly jobless claims", src="U.S. Labor Dept. via FRED", fred="ICSA", step=10000, unit="", dp=0, q=["office workers", "city people"],
-         ask="Will Thursday's jobless claims come in {dir} {T}?", say="Will Thursday's jobless claims come in {dir} {Ts}?",
-         yes="Called it, data!", no="Data says not this time."),
+         ask="Will Thursday's jobless claims come in {dir} {T}?", say="Will Thursday's jobless claims come in {dir} {Ts}?"),
     dict(id="yen", name="Dollar vs. yen", src="Yahoo Finance", sym="JPY=X", step=1, unit="¥", dp=2, q=["tokyo street", "tokyo"],
-         ask="Will one dollar buy {dir} {T} at the end of the week?", say="Will one dollar buy {dir} {Ts} at the end of the week?",
-         yes="Big week for the dollar.", no="The yen held its ground."),
+         ask="Will one dollar buy {dir} {T} at the end of the week?", say="Will one dollar buy {dir} {Ts} at the end of the week?"),
 ]
 TOPIC = {t["id"]: t for t in TOPICS}
+YES_LINE, NO_LINE = "Nice one, YES team!", "Point for the NO team!"  # 방향(위·아래)과 상관없이 맞는 긍정 한마디
+
+
+def lines(t, q):
+    """주제 말장난은 비·신기록일 때만 (위/아래 질문에선 YES가 하락일 수도 있어서)."""
+    if t.get("rain") or q.get("record"): return t["yes"], t["no"]
+    return YES_LINE, NO_LINE
 
 
 def fmt(t, v, dp=None):
@@ -183,14 +184,14 @@ def main():
 
     import yesno_render
     img = f"out/yesno-us-{day}.jpg"; c = dict(cur, mode=mode, day=day, name=t["name"], unit=t["unit"], dp=t["dp"], handle="@reddenva.us",
-                                                  yes_line=t["yes"], no_line=t["no"], rain=bool(t.get("rain")), record=bool(cur.get("record")),
+                                                  yes_line=lines(t, cur)[0], no_line=lines(t, cur)[1], rain=bool(t.get("rain")), record=bool(cur.get("record")),
                                                   T_txt=fmt(t, cur["T"]) if not t.get("rain") else "", v0_txt=fmt(t, cur["v0"]) if not t.get("rain") else f"{cur['v0']}%",
                                                   v1_txt=(fmt(t, cur["v1"]) if "v1" in cur else ""), q=t["q"])
     yesno_render.card(c, img)
     if mode == "ask":
         cap = f"❓ {cur['text']}\nYES or NO? Answer on Friday.\n\n#yesorno #reddenva #{t['id']} #economy #money"
     else:
-        cap = f"{'✅ YES' if cur['yes'] else '❌ NO'} — {cur['text']}\n{(t['yes'] if cur['yes'] else t['no'])}\n\n#yesorno #reddenva #{t['id']} #economy #money"
+        cap = f"{'✅ YES' if cur['yes'] else '❌ NO'} — {cur['text']}\n{lines(t, cur)[0 if cur['yes'] else 1]}\n\n#yesorno #reddenva #{t['id']} #economy #money"
     import reel_data
     reel_data.save("yesno", "us", {"c": c, "cards": [os.path.abspath(img)], "day": day})
     if a.state != SF: json.dump(st, open(a.state, "w", encoding="utf-8"), ensure_ascii=False, indent=1)  # 시험용 기록

@@ -101,6 +101,8 @@ def card(c: dict, out: str):
         d.text((sx + sw / 2, sy + 105), t, font=sf, fill=col, anchor="mm")
         line = c["yes_line"] if yes else c["no_line"]
         d.text((M, 1180), line, font=fit(d, line, "Bold", 44, W - 2 * M - 230, 26), fill=NAVY)
+    p = Image.open(os.path.join(POSES, ("a04" if ask else ("a12" if c.get("yes") else "a11")) + ".png")).convert("RGBA"); p = p.crop(p.getbbox())
+    k = 200 / p.height; p = p.resize((int(p.width * k), 200), Image.LANCZOS); im.paste(p, (W - M - p.width + 20, 1060 if ask else 990), p)
     d.line([(M, H - 84), (W - M, H - 84)], fill=LINE, width=2)
     foot = f"Data: {c['src']} · No picks, no predictions. The data answers."
     d.text((M, H - 62), foot, font=fit(d, foot, "Medium", 22, W - 2 * M, 15), fill=GR)

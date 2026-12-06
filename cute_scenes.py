@@ -702,7 +702,7 @@ def yesno(d, ko=False):
     else:
         S.append(dict(type="ask", label="MONDAY'S QUESTION", label_bg=NAVY_T, body=c["text"], say="Monday's question: " + c["speak"], pose="a05", q=q))
         S.append(dict(type="reveal", label=lab_ans, big=big, data=c, say=say_ans, pose="a12" if c.get("yes") else "a11", q=q, min=3.6, stamp_at=2.2))
-        S.append(dict(type="outro", say=(t["yes"] if c.get("yes") else t["no"]) + " Have a great weekend!", end=True, min=3.4))
+        S.append(dict(type="outro", say=Y.lines(t, c)[0 if c.get("yes") else 1] + " Have a great weekend!", end=True, min=3.4))
     return meta, S
 
 
