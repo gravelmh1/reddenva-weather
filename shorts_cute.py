@@ -265,7 +265,7 @@ def ko_speak(text):
 # ------------------------------------------------------------------ 목소리
 _ST = {}
 PACE = {"ko": 1.22, "en": "+28%"}   # 기본 속도. meta pace="slow"면 천천히 (형 12/6: 디저트처럼 따라 하는 영상은 말 빠르면 안 됨)
-SLOW = {"ko": 1.0, "en": "+5%"}
+SLOW = {"ko": 1.1, "en": "+12%"}
 ST_DIR = os.environ.get("SUPERTONIC_DIR", os.path.expanduser("~/.supertonic"))
 
 
@@ -731,7 +731,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
-    _sv.ALLOW = set(meta.get("allow") or ())
+    _sv.ALLOW = set(meta.get("allow") or ()); _sv.BAN = set(meta.get("ban") or ())
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
         if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
