@@ -723,21 +723,21 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     if pr.returncode: raise RuntimeError("ffmpeg overlay 실패")
     run("-i", silent, "-frames:v", "1", "-q:v", "2", cover or out.replace(".mp4", "-cover.jpg"))
     pop = os.path.join(tmp, "pop.wav"); pop_wav(pop)
+    import bgm as _bgm; mood = meta.get("mood", "light")
     ins, flt, k = [], [], 0
     for i, sc in enumerate(S):
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
-            flt.append(f"[{k + 1}:a]aresample=44100,adelay={ms}|{ms},apad[a{k}]"); k += 1
+            flt.append(f"[{k + 1}:a]aresample=44100,volume={_bgm.voice_gain(sc['mp3']):.1f}dB,adelay={ms}|{ms},apad[a{k}]"); k += 1
         if i > 0 and not meta.get("nopop"):
             ins += ["-i", pop]; ms = int(starts[i] * 1000) + 40
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1
     music = None
     try:
-        import bgm; bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); bgm.render(f"{meta['day']}-{meta['kind']}-cute", total, music, meta.get("mood", "light"))
+        _bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); _bgm.render(f"{meta['day']}-{meta['kind']}-cute", total, music, mood)
     except Exception as e: print("배경음악 건너뜀:", e)
-    if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume=1.5,apad[m]")
-    mix = "".join(f"[a{j}]" for j in range(k)) + ("[m]" if music else "")
-    flt.append(f"{mix}amix=inputs={k + (1 if music else 0)}:normalize=0:duration=longest,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
+    if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume={_bgm.music_gain(mood):.1f}dB,apad[m]")
+    flt += _bgm.duck_mix([f"[a{j}]" for j in range(k)], "[m]" if music else None, total)  # 목소리가 확실히 위, 말할 땐 음악 더 작게
     run("-i", silent, *ins, "-filter_complex", ";".join(flt), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out)
     shutil.rmtree(tmp, ignore_errors=True)
     print("완성:", out, f"{total:.1f}s"); return total
