@@ -66,7 +66,10 @@ def loudest(p, dur, secs):
     return float(best)
 
 
-def title_png(day, ko, out):
+SUB = {"29641": ("베이스 한 잔 하실래요?", "A little bass break for you"), "36866": ("재즈 한 잔 하실래요?", "A little jazz break for you")}
+
+
+def title_png(day, ko, out, sub=None):
     """공통 섬네일 틀: 크림 카드 + 날짜 아이콘 + 큰 제목 2줄 + 한 줄 + 헤드폰 스티커. 배경은 영상 첫 장면(살짝 어둡게)."""
     t = TXT["kr" if ko else "us"]
     im = Image.new("RGBA", (W, H), (10, 12, 20, 110))
@@ -75,7 +78,7 @@ def title_png(day, ko, out):
     f1 = JUA(118) if ko else LG(120); f2 = JUA(190) if ko else LG(200)
     d.text((430, 330), t["t1"], font=f1, fill=NAVY, anchor="mm")
     d.text((430, 480), t["t2"], font=f2, fill=ORANGE, anchor="mm")
-    d.text((430, 640), t["sub"], font=(JUA(50) if ko else F("ExtraBold", 44)), fill=SOFT, anchor="mm")
+    d.text((430, 640), sub or t["sub"], font=(JUA(50) if ko else F("ExtraBold", 44)), fill=SOFT, anchor="mm")
     im.alpha_composite(C, ((W - C.width) // 2, 520))
     s = sticker("a20", 300); im.alpha_composite(s, (W - s.width - 70, 520 + C.height - 170))
     im.save(out)
@@ -102,7 +105,7 @@ def end_png(ko, out):
     im.save(out)
 
 
-def make(clip, region, out_mp4, day=None, ss=None, secs=20.0):
+def make(clip, region, out_mp4, day=None, ss=None, secs=20.0, sub=None):
     ko = region == "kr"; day = day or dt.date.today()
     w, h, dur, has_a = probe(clip)
     if not has_a: raise SystemExit("소리 없는 영상 → 쓰지 않음")
@@ -111,7 +114,7 @@ def make(clip, region, out_mp4, day=None, ss=None, secs=20.0):
     bpm, ph = beat(clip, ss, secs); per = 60 / bpm
     print(f"  {clip}: {w}x{h} {dur:.1f}s → {ss:.1f}+{secs:.1f}s, 박자 {bpm:.0f}BPM")
     tmp = tempfile.mkdtemp()
-    title_png(day, ko, f"{tmp}/title.png"); chip_png(ko, f"{tmp}/chip.png"); end_png(ko, f"{tmp}/end.png")
+    title_png(day, ko, f"{tmp}/title.png", sub); chip_png(ko, f"{tmp}/chip.png"); end_png(ko, f"{tmp}/end.png")
     nod = sticker("a20", 230); nod.save(f"{tmp}/nod.png")
     TT, E0 = 1.0, secs - 2.4   # 제목 1초, 끝인사 2.4초
     # 가로 영상은 가운데를 세로로 잘라 꽉 채움(살짝 확대). 색은 아주 조금만 또렷하게.
@@ -160,7 +163,7 @@ def main():
         for r in ("kr", "us"):
             name = f"{out}/groove{i + 1}-{r}.mp4"
             try:
-                bpm = make(clip, r, name, day); info.append(dict(file=name, src=src, id=vid, bpm=round(bpm)))
+                bpm = make(clip, r, name, day, sub=SUB.get(vid, (None, None))[0 if r == "kr" else 1]); info.append(dict(file=name, src=src, id=vid, bpm=round(bpm)))
             except Exception as e: print("실패", src, vid, r, e)
     json.dump(info, open(f"{out}/made.json", "w"), indent=1)
 
