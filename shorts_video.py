@@ -315,6 +315,7 @@ def fake_words(text):
 # ------------------------------------------------------------------ 배경 영상 (Pixabay)
 ALLOW = set()  # 금지어 중 이번 영상에선 허용할 것 (동물 영상은 forest·village 괜찮음)
 BAN = set()   # 시리즈별 추가 금지 태그 (디저트: 피자·DJ 믹서 등)
+NEED = set()  # 시리즈별 필수 태그(하나 이상) — 디저트는 음식·주방 영상만
 
 
 def pixabay(queries, need, used, tmp, idx):
@@ -332,7 +333,7 @@ def pixabay(queries, need, used, tmp, idx):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}; words = set(" ".join(tags).split())
             v = h["videos"]; big = v.get("large") or {}
             sharp = big.get("height", 0) >= 2160 or (big.get("height", 0) > big.get("width", 0) and big.get("height", 0) >= 1920)
-            return (sharp or not strict) and not (words & BAD) and kw <= words and h.get("type", "film") == "film"
+            return (sharp or not strict) and not (words & BAD) and kw <= words and (not NEED or words & NEED) and h.get("type", "film") == "film"
         hits = [h for h in r.json().get("hits", []) if h["id"] not in used and h.get("duration", 0) >= need + 1 and ok(h)]
         # 세로 영상 우선, 아니면 해상도 높은 것 (가운데를 세로로 잘라 쓰므로)
         def score(h):
