@@ -1,7 +1,11 @@
 """시험용: 저장된 hobby-data(reel_in)에 실제 책 표지·넷플릭스 포스터를 붙인다 (게시 X)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import books, netflix, reel_data
+import books, netflix, reel_data, requests, re
+try:  # 알라딘 검색 구조 확인용
+    t = requests.get("https://www.aladin.co.kr/search/wsearchresult.aspx", params={"SearchTarget": "Book", "SearchWord": "운수 좋은 날 현진건"}, headers=books.UA, timeout=20).text
+    print("알라딘 검색", len(t), "ss_book_box" in t, re.findall(r"<img[^>]{0,200}aladin[^>]{0,200}>", t)[:3])
+except Exception as e: print("알라딘 검색 실패", e)
 
 for r in ("kr", "us"):
     try:

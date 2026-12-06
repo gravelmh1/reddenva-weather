@@ -208,7 +208,7 @@ def build(region, j, items, day):
     return c, cap
 
 
-COMMONS_BAD = re.compile(r"map|seal|logo|flag|coat of arms|emblem|locator|diagram|chart|signature|icon|svg", re.I)
+COMMONS_BAD = re.compile(r"map|seal|logo|flag|coat of arms|emblem|locator|diagram|chart|signature|icon|svg|sign|notice|board|plaque|poster|banner|document|text|interior|portrait", re.I)
 
 
 def commons_photo(term):
@@ -220,6 +220,8 @@ def commons_photo(term):
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 12, "gsrsearch": f"{term} filetype:bitmap",
         "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}).json()
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    land = lambda p: (p.get("imageinfo") or [{}])[0].get("width", 0) > (p.get("imageinfo") or [{}])[0].get("height", 1)
+    pages = [p for p in pages if land(p)] + [p for p in pages if not land(p)]  # 풍경(가로) 사진 먼저
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
         lic = re.sub(r"<[^>]+>", "", (md.get("LicenseShortName") or {}).get("value", ""))
