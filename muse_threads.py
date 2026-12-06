@@ -11,7 +11,8 @@ import requests
 import publish
 from ig_post import IG_IDS
 
-MUSE = re.compile(r"^\s*(한국증시마감|새벽 미국시황마감|미국시황마감|US [A-Z]+ BRIEF)\s*·")  # Muse 카툰 캡션 첫 줄
+# Muse 카툰 캡션 첫 줄: 한국증시마감 · / 한국증시주말브리프 · / 새벽 미국시황마감 · / US CLOSING BRIEF · / US WEEKEND BRIEF · 등
+MUSE = re.compile(r"^\s*(한국증시|새벽 미국시황|미국시황|US [A-Z ]*BRIEF)[^\n·]{0,20}·")
 SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_SINCE", "2026-11-27T07:00:00+00:00"))
 # 형 12/6: 인스타 격자가 지저분해서 Muse 카툰은 Threads에만. Threads 복사가 확인된 뒤 인스타 글을 지운다 (이 시각 이후 글만)
 DELETE_SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_DELETE_SINCE", "2026-12-06T01:00:00+00:00"))
@@ -19,6 +20,8 @@ DELETE_SINCE = dt.datetime.fromisoformat(os.environ.get("MUSE_DELETE_SINCE", "20
 
 def ig_delete(base, tok, it, rec, dry):
     """Threads에 올라간 게 확인된 Muse 카툰만 인스타에서 삭제 (IG Media Deleting API, Facebook 로그인 토큰)."""
+    if os.environ.get("MUSE_IG_DELETE", "0") != "1":  # 형 12/6: 토큰 권한 추가 안 함 → 인스타 삭제 끔 (켜려면 MUSE_IG_DELETE=1)
+        return
     t = dt.datetime.fromisoformat(it["timestamp"].replace("+0000", "+00:00"))
     if t < DELETE_SINCE or rec.get("ig_deleted") or not rec.get("threads"):
         return
@@ -27,8 +30,10 @@ def ig_delete(base, tok, it, rec, dry):
     r = requests.delete(f"{base}/{it['id']}", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
     ok = r.ok and (r.json().get("success", True) if r.content else True)
     print("인스타 삭제", "완료" if ok else f"실패 {r.status_code} {r.text[:200]}", it.get("permalink"))
+    if not ok:
+        rec["ig_delete_error"] = f"{r.status_code} {r.text[:300]}"
     if ok:
-        rec["ig_deleted"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        rec.pop("ig_delete_error", None); rec["ig_deleted"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
 def main():

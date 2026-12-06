@@ -254,7 +254,11 @@ def real_photos(items, region):
                 places = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])["places"]
                 if len(places) == len(items): break
             except Exception: places = None
+        import commons
         for i, pl in enumerate(places or []):
+            vp = os.path.abspath(f"reel_in/news-{region}-n{i}v.webm"); os.makedirs("reel_in", exist_ok=True)
+            vc = commons.video([pl], vp, min_words=2)  # 주(州)·도 이름만이면 영상 X (엉뚱한 영상 방지)
+            if vc: cr[f"n{i}v"] = f"{pl} · {vc}"; cr[f"n{i}v_path"] = vp
             im, c = commons_photo(pl)
             print("실제 사진:", pl, "→", c or "없음")
             if im: ph[f"n{i}"] = im; cr[f"n{i}"] = f"{pl} · {c}"

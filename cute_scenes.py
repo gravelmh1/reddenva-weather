@@ -548,6 +548,8 @@ def trip(d, ko):
     ph = [d.get(k) for k in ("p0", "p1", "p2")]; ph = [p for p in ph if p] or [None]
     P = lambda i: dict(photo=ph[i % len(ph)], fx=fx[i % len(fx)][0], fy=fx[i % len(fx)][1])
     w = d.get("w") or []
+    import os
+    V = dict(clip=d["v0"], cont=False, ss=2.0, fx=.5, credit=d.get("v0_credit") or "Wikimedia Commons") if d.get("v0") and os.path.exists(d["v0"]) else None
     if ko:
         wl = "   ".join(f"{a} {_wx_word(z['code'], True)[1]} {z['hi']}도" + (f" 비 {z['rain']}%" if z.get("rain", 0) >= 40 else "") for a, z in zip("토일", w))
         rows = [(a, b) for a, b in (("가는 법", sp.get("how")), ("주말 날씨", wl), ("시간", sp.get("hours")), ("요금", sp.get("fee"))) if b][:3]
@@ -556,6 +558,7 @@ def trip(d, ko):
              dict(type="spot", badge=sp.get("area") or "이번 주말", name=sp["name"], line=j.get("why"), pose="a16",
                   say=f"이번 주말엔 {sp['name']} 어때요? " + _end(j.get("why"), True), **P(0))]
         if rows: S.append(dict(type="agenda", label="이렇게 가요", data=rows, pose="a02", say=_end(j.get("tip"), True) or "가는 길 정리했어요!", **P(1)))
+        if V: S.append(dict(type="bare", say="실제 모습은 이래요.", pose="a16", min=5.0, **V))  # 형 12/6: 실제 장소 영상
         if j.get("aside"): S.append(dict(type="bare", say=f"레드덴바 한마디: {_end(j['aside'], True)}", pose="a11", **P(2)))
         S.append(dict(type="outro", say="즐거운 주말 되세요!", min=3.4, **P(2)))
         return meta, S
@@ -566,6 +569,7 @@ def trip(d, ko):
          dict(type="spot", badge=sp.get("area") or "This weekend", name=sp["name"], line=j.get("why"), pose="a16",
               say=f"How about {sp['name']} this weekend? " + _end(j.get("why"), False), **P(0))]
     if rows: S.append(dict(type="agenda", label="PLAN THE TRIP", data=rows, pose="a02", say=_end(j.get("tip"), False) or "Here's the plan!", **P(1)))
+    if V: S.append(dict(type="bare", say="Here's what it really looks like.", pose="a16", min=5.0, **V))
     if j.get("aside"): S.append(dict(type="bare", say=f"Red Denva says: {_end(j['aside'], False)}", pose="a11", **P(2)))
     S.append(dict(type="outro", say="Have a fun weekend!", min=3.4, **P(2)))
     return meta, S
@@ -597,8 +601,9 @@ def _news_real(d, S):
     k = 0
     for sc in S:
         if sc["type"] != "text": continue
-        p = d.get(f"n{k}")
-        if p and os.path.exists(p): sc.update(photo=p, fx=.5, fy=.5, credit=((d.get("credits") or {}).get(f"n{k}") or "Wikimedia Commons")); sc.pop("q", None)
+        p = d.get(f"n{k}"); cr = d.get("credits") or {}; v = cr.get(f"n{k}v_path")
+        if v and os.path.exists(v): sc.update(clip=v, cont=False, ss=2.0, fx=.5, credit=cr.get(f"n{k}v") or "Wikimedia Commons"); sc.pop("q", None)  # 실제 장소 영상 먼저
+        elif p and os.path.exists(p): sc.update(photo=p, fx=.5, fy=.5, credit=(cr.get(f"n{k}") or "Wikimedia Commons")); sc.pop("q", None)
         k += 1
     return S
 
@@ -762,7 +767,7 @@ def dessert(d, ko):
     day = _day(d, "day"); L = "ko" if ko else "en"; nm = d[L]
     meta = _m(ko, "dessert", day, "오늘의 디저트" if ko else "TODAY'S DESSERT", ("오늘의", "디저트") if ko else ("TODAY'S", "DESSERT"),
               nm if ko else nm.upper(), pose="a11", mood="calm")
-    meta.update(pace="slow", nopop=True, allow={"village", "forest"}, ban={"pizza", "sauce", "tomato", "tomatoes", "cheese", "meat", "sausage", "dj", "music", "audio", "sound", "concrete", "cement", "paint", "clay", "pottery", "smoking", "beer", "wine", "alcohol", "juice", "smoothie", "soup", "blender", "orange", "drink", "cocktail", "iphone", "laptop", "computer", "macbook", "phone", "smartphone", "tablet", "easter", "fireplace", "fire", "flame", "flames", "candle", "candles", "mountain", "mountains", "landscape", "waterfall", "river", "sea", "ocean", "lake", "bird", "birds", "swan", "sky", "cloud", "clouds", "snow", "nature", "farm", "chicken", "hen", "wedding", "bride", "groom", "ice", "wok", "noodles", "noodle", "vegetables", "vegetable", "onion", "onions", "salad", "rice", "fish", "steak", "burger", "fries"},
+    meta.update(nopop=True, allow={"village", "forest"}, ban={"pizza", "sauce", "tomato", "tomatoes", "cheese", "meat", "sausage", "dj", "music", "audio", "sound", "concrete", "cement", "paint", "clay", "pottery", "smoking", "beer", "wine", "alcohol", "juice", "smoothie", "soup", "blender", "orange", "drink", "cocktail", "iphone", "laptop", "computer", "macbook", "phone", "smartphone", "tablet", "easter", "fireplace", "fire", "flame", "flames", "candle", "candles", "mountain", "mountains", "landscape", "waterfall", "river", "sea", "ocean", "lake", "bird", "birds", "swan", "sky", "cloud", "clouds", "snow", "nature", "farm", "chicken", "hen", "wedding", "bride", "groom", "ice", "wok", "noodles", "noodle", "vegetables", "vegetable", "onion", "onions", "salad", "rice", "fish", "steak", "burger", "fries"},
                 need={"baking", "bake", "baked", "bakery", "food", "dessert", "kitchen", "cooking", "cook", "pastry", "sweet", "sweets", "cake", "cookies", "cookie", "bread", "dough", "breakfast", "recipe", "homemade", "delicious", "chocolate", "pancakes", "pancake", "cheesecake", "cupcake", "muffins", "pie", "biscuits", "gingerbread", "fruit", "strawberries", "blueberries"})
     S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
          dict(type="spot", badge="오늘의 추천" if ko else "Today's pick", name=nm, line=d["info_" + L], pose="a05", q=d["q_hero"], min=4.0,

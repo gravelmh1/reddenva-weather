@@ -72,5 +72,16 @@
   "ig": "https://www.instagram.com/p/DglPrTpiU4W/",
   "threads": "17962905210014417",
   "at": "2026-12-06T00:02:17+00:00"
+ },
+ "18238025176322643": {
+  "ig": "https://www.instagram.com/p/Dgjr99ficRh/",
+  "threads": "17946470127392754",
+  "at": "2026-12-06T07:14:17+00:00"
+ },
+ "18141819136711208": {
+  "ig": "https://www.instagram.com/p/DgmQ0ZCjC24/",
+  "threads": "18110698082623845",
+  "at": "2026-12-06T07:14:40+00:00",
+  "ig_delete_error": "400 {\"error\":{\"message\":\"(#10) Insufficient permissions to access this data\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVjXMENQkujV1d0-DsQgcGR\"}}"
  }
 }
