@@ -43,8 +43,9 @@ def aladin_list():
             t = li.get_text(" ", strip=True)
             if "(지은이)" in t:
                 author = t.split("(지은이)")[0].strip(); break
+        link = a.get("href") or ""
         img = _al_img(box)  # 형 12/6: 진짜 자료 — 실제 표지 (출처: 알라딘)
-        out.append(dict(title=title, author=author, desc="", period=period, cover=re.sub(r"/cover(sum|\d+)?/", "/cover500/", img) if img else None, cover_alt=img))
+        out.append(dict(title=title, author=author, desc="", period=period, link=link, cover=re.sub(r"/cover(sum|\d+)?/", "/cover500/", img) if img else None, cover_alt=img))
         if len(out) >= 8: break
     if not out: raise RuntimeError("알라딘 페이지에서 책 목록을 못 읽음 (구조 변경 가능성)")
     return out
@@ -138,8 +139,37 @@ def naver_snippets(title, author):
     return [f"[네이버 검색 요약문 모음]\n" + "\n".join(lines[:60])] if lines else []
 
 
+def aladin_intro(link):
+    """형 12/6 '한국도 베스트셀러': 새 소설은 위키에 없음 → 알라딘 상품 페이지의 책소개·출판사 리뷰를 자료로 (결말 없는 공식 소개)."""
+    if not link: return []
+    try:
+        r = requests.get(link, headers=UA, timeout=25); r.raise_for_status(); soup = BeautifulSoup(r.text, "html.parser")
+        out = []
+        og = soup.select_one('meta[property="og:description"]')
+        if og and len(og.get("content", "")) > 40: out.append(og["content"].strip())
+        for box in soup.select("div.Ere_prod_mconts_box"):
+            hd = box.get_text(" ", strip=True)[:20]
+            if re.search(r"책소개|출판사|줄거리|리뷰", hd):
+                t = (box.select_one("div.Ere_prod_mconts_R") or box).get_text(" ", strip=True)
+                if len(t) > 80: out.append(t[:3000])
+        isbn = (re.search(r"ISBN\s*:?\s*(\d{13})", soup.get_text(" ")) or re.search(r"(97[89]\d{10})", r.text) or [None, None])[1]
+        item = (re.search(r"ItemId=(\d+)", link) or [None, None])[1]
+        for name in ("Introduce", "PublisherDesc"):
+            if not isbn: break
+            try:
+                g = requests.get("https://www.aladin.co.kr/shop/product/getContents.aspx", params={"ISBN": isbn, "name": name, "type": 0, "date": 0, "ItemId": item or ""},
+                                 headers=dict(UA, Referer=link), timeout=20)
+                t = BeautifulSoup(g.text, "html.parser").get_text(" ", strip=True)
+                if len(t) > 80: out.append(t[:3000])
+            except Exception: pass
+        out = list(dict.fromkeys(out))
+        print("알라딘 소개:", [len(x) for x in out])
+        return [f"[알라딘 책소개]\n{x}" for x in out]
+    except Exception as e: print("알라딘 소개 실패:", type(e).__name__, e); return []
+
+
 def gather(book, lang):
-    chunks = wiki_text(book["title"], book["author"], lang) + google_books(book["title"], book["author"])
+    chunks = wiki_text(book["title"], book["author"], lang) + google_books(book["title"], book["author"]) + (aladin_intro(book.get("link")) if lang == "ko" else [])
     print("자료:", [c.split("]")[0] + "]" for c in chunks])
     return "\n\n".join(chunks), []
 
@@ -236,6 +266,8 @@ def main():
     print("목록:", *[f"{b['rank']}. {b['title']} / {b['author']}" for b in lst], sep="\n  ")
     done = {l.split("|")[1] for l in posted if "|" in l}
     pick = None
+    seq = lambda b: bool(re.search(r"(\s|-)(\d{1,2})(권)?$|\b(vol\.?|book)\s*\d+$|\d+권", b["title"], re.I)) and not re.search(r"(\s|-)1(권)?$", b["title"])
+    lst = [b for b in lst if not seq(b)] + [b for b in lst if seq(b)]  # 시리즈 9·10권 같은 건 뒤로 (처음 보는 사람도 이해되는 책 먼저)
     for cand in lst:
         if cand["title"] in done: continue
         print("후보:", cand["rank"], cand["title"])
