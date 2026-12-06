@@ -684,7 +684,7 @@ def yesno(d, ko=False):
         now = f"Chance of rain: up to {c['v0']}%" if ask else (f'{c["v1"]:.2f}" of rain' if c.get("yes") else "Zero rain")
         big = f"{c['v0']}%" if ask else (f'{c["v1"]:.2f}"' if c.get("yes") else '0.00"')
         say_now = f"The forecast says up to {c['v0']} percent. Hmm!"
-        say_ans = (f"We got rain on {len(c.get('wet') or [])} day{'s' if len(c.get('wet') or []) > 1 else ''}. That's a YES!" if c.get("yes") else "Not a single drop. That's a NO!")
+        say_ans = (f"Rain on {len(c.get('wet') or [])} day{'s' if len(c.get('wet') or []) > 1 else ''}. That's a YES!" if c.get("yes") else "Not a single drop. That's a NO!")
         lab_now, lab_ans = "RAIN CHANCE  ·  MON-SUN", "RAIN  ·  MON-FRI"
     else:
         now = f"Now: {c['v0_txt']}"; big = c["v0_txt"] if ask else c["v1_txt"]

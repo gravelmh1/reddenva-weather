@@ -63,8 +63,9 @@ TOPICS = [
     dict(id="oil", name="Oil (WTI)", src="Yahoo Finance", sym="CL=F", step=2, unit="$", dp=2, per=" a barrel", q=["oil rig", "oil refinery"],
          ask="Will oil end the week {dir} {T} a barrel?", say="Will oil end the week {dir} {Ts} a barrel?",
          yes="Oil made its move.", no="Oil stayed put. Very relaxing."),
-    dict(id="spx", name="S&P 500", src="Yahoo Finance", sym="^GSPC", record=True, unit="", dp=0, q=["new york skyline", "wall street"],
+    dict(id="spx", name="S&P 500", src="Yahoo Finance", sym="^GSPC", record=True, step=50, unit="", dp=0, q=["new york skyline", "wall street"],
          ask="Will the S&P 500 close at a new record high this week?", say="Will the S and P 500 close at a new record high this week?",
+         ask2="Will the S&P 500 end the week {dir} {T}?", say2="Will the S and P 500 end the week {dir} {Ts}?",
          yes="New record! Confetti time.", no="No record this week. Maybe next one."),
     dict(id="rain", name="LA rain", src="Open-Meteo", rain=True, unit="in", dp=2, q=["los angeles", "rain street"],
          ask="Will it rain in Los Angeles this week?", say="Will it rain in Los Angeles this week?",
@@ -90,6 +91,7 @@ def fmt(t, v, dp=None):
 
 def say_num(t, v):
     """목소리용: $4,300 → '4,300 dollars', 6.10% → '6.1 percent'."""
+    v = round(v, t["dp"])
     s = f"{int(round(v)):,}" if abs(v - round(v)) < 1e-9 else f"{v:,.2f}".rstrip("0").rstrip(".")
     return {"$": f"{s} dollars", "¥": f"{s} yen", "%": f"{s} percent"}.get(t["unit"], s)
 
@@ -114,17 +116,19 @@ def make_question(t, day):
         return dict(topic=t["id"], date=day.isoformat(), dir="", T=0.01, v0=prob, text=t["ask"], speak=t["say"], src=t["src"],
                     bars=[[d.isoformat(), s[d][1]] for d in wk])
     v0 = s[ds[-1]]; past = [d for d in ds if d >= day - dt.timedelta(days=92)]
-    if t.get("record"):
-        hi = max(s[d] for d in ds if d >= day - dt.timedelta(days=365)); T = hi; up = True
-        ask, speak = t["ask"], t["say"]
+    hi = max(s[d] for d in ds if d >= day - dt.timedelta(days=365)) if t.get("record") else None
+    rec = bool(hi) and v0 >= hi * 0.98  # 신기록 질문은 기록에 2% 안쪽일 때만 (멀면 뻔한 NO)
+    if rec:
+        T = hi; up = True; ask, speak = t["ask"], t["say"]
     else:
+        if t.get("record"): t = dict(t, ask=t["ask2"], say=t["say2"])
         ref = s[[d for d in ds if d <= day - dt.timedelta(days=28)][-1]]; up = v0 >= ref  # 최근 4주 흐름 쪽으로 한 칸
         T = nice(v0, t["step"], up)
         if t["id"] == "yen": dirw = "more than" if up else "less than"
         else: dirw = ("above" if up else "below")
         ask = t["ask"].format(dir=dirw, T=fmt(t, T, 0 if t["unit"] in ("$", "") and T == round(T) else None))
         speak = t["say"].format(dir=dirw, Ts=say_num(t, T))
-    return dict(topic=t["id"], date=day.isoformat(), dir="up" if up else "down", T=T, v0=v0, v0_date=ds[-1].isoformat(), text=ask, speak=speak, src=t["src"],
+    return dict(topic=t["id"], record=rec, date=day.isoformat(), dir="up" if up else "down", T=T, v0=v0, v0_date=ds[-1].isoformat(), text=ask, speak=speak, src=t["src"],
                 spark=[[d.isoformat(), s[d]] for d in past])
 
 
@@ -140,7 +144,7 @@ def answer(qq, day):
         new = [d for d in ds if d > mon]
         if not new: raise RuntimeError("이번 주 발표가 아직 없음")
         v1 = s[new[-1]]
-    if t.get("record"):
+    if qq.get("record"):
         wk = [s[d] for d in ds if mon <= d <= day]; yes = max(wk) > qq["T"]
     else:
         yes = v1 > qq["T"] if qq["dir"] == "up" else v1 < qq["T"]
@@ -179,7 +183,7 @@ def main():
 
     import yesno_render
     img = f"out/yesno-us-{day}.jpg"; c = dict(cur, mode=mode, day=day, name=t["name"], unit=t["unit"], dp=t["dp"], handle="@reddenva.us",
-                                                  yes_line=t["yes"], no_line=t["no"], rain=bool(t.get("rain")), record=bool(t.get("record")),
+                                                  yes_line=t["yes"], no_line=t["no"], rain=bool(t.get("rain")), record=bool(cur.get("record")),
                                                   T_txt=fmt(t, cur["T"]) if not t.get("rain") else "", v0_txt=fmt(t, cur["v0"]) if not t.get("rain") else f"{cur['v0']}%",
                                                   v1_txt=(fmt(t, cur["v1"]) if "v1" in cur else ""), q=t["q"])
     yesno_render.card(c, img)

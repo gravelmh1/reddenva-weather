@@ -3,7 +3,7 @@ name: yesno-sample
 on:
   workflow_dispatch:
     inputs:
-      topics: { description: "주제들 (gold mortgage oil spx rain tenyear claims yen)", default: "gold spx rain" }
+      topics: { description: "주제들 (gold mortgage oil spx rain tenyear claims yen)", default: "gold spx rain mortgage" }
   push:
     branches: [claude/project-thread-d0gnta]
     paths: [yesno.py, yesno_render.py, cute_scenes.py, shorts_cute.py, .github/workflows/yesno-sample.yml]
@@ -25,7 +25,7 @@ jobs:
       - run: bash tools/cute_setup.sh us
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          TOPICS: ${{ inputs.topics || 'gold spx rain' }}
+          TOPICS: ${{ inputs.topics || 'gold spx rain mortgage' }}
         run: |
           mkdir -p yn
           for t in $TOPICS; do

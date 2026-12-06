@@ -31,7 +31,7 @@ def chart(c, w, h, prog=1.0, scale=1.0, dark=False):
         ans = c["mode"] == "answer"; mx = max([b for _, b in bars] + [0.2]) if ans else 100
         for i, (ds, v) in enumerate(bars):
             x = 20 + i * bw; day = dt.date.fromisoformat(ds); k = min(1.0, max(0.0, prog * 7 - i))
-            bh = (h - 90 * s) * (v / mx) * k; col = SKY if (v >= 0.01 if ans else v >= 50) else (190, 200, 215)
+            bh = (h - 130 * s) * (v / mx) * k; col = SKY if (v >= 0.01 if ans else v >= 50) else (190, 200, 215)
             d.rounded_rectangle([x + 10, h - 60 * s - max(bh, 6), x + bw - 10, h - 60 * s], int(14 * s), fill=col)
             d.text((x + bw / 2, h - 30 * s), day.strftime("%a").upper(), font=font("Bold", int(28 * s)), fill=soft, anchor="mm")
             if k >= 1:
@@ -74,7 +74,7 @@ def card(c: dict, out: str):
     y += 18
     if c.get("rain"):
         info = (f"Chance of rain this week: up to {c['v0']}%" if ask else
-                (f"Rain on {len(c.get('wet') or [])} day(s) · {c['v1']:.2f}\" total" if c.get("yes") else "Not a drop, Monday to Friday"))
+                (f"Rain on {len(c.get('wet') or [])} day{'s' if len(c.get('wet') or []) > 1 else ''} · {c['v1']:.2f}\" total" if c.get("yes") else "Not a drop, Monday to Friday"))
     elif ask:
         info = f"Now: {c['v0_txt']}" + ("" if not c.get("record") else f"  ·  record: {c['T_txt']}")
     else:
@@ -94,15 +94,13 @@ def card(c: dict, out: str):
             d.rounded_rectangle([x, by, x + bw2, by + 140], radius=40, fill=col)
             d.text((x + bw2 / 2, by + 70), t, font=font("Black", 76), fill=WHITE, anchor="mm")
         s = "Answer on Friday."; d.text((M, 1218), s, font=font("Bold", 36), fill=NAVY)
-    else:  # 도장
+    else:  # 도장 + 한마디
         yes = c["yes"]; col = YES if yes else NO; t = "YES" if yes else "NO"
         sf = font("Black", 150); sw = d.textlength(t, font=sf) + 110; sx, sy = M, 930
         d.rounded_rectangle([sx, sy, sx + sw, sy + 210], radius=36, outline=col, width=14)
         d.text((sx + sw / 2, sy + 105), t, font=sf, fill=col, anchor="mm")
         line = c["yes_line"] if yes else c["no_line"]
-        d.text((sx + sw + 40, sy + 70), line, font=fit(d, line, "Bold", 40, W - M - sx - sw - 40 - 180, 24), fill=NAVY)
-    p = Image.open(os.path.join(POSES, ("a04" if ask else ("a12" if c.get("yes") else "a11")) + ".png")).convert("RGBA"); p = p.crop(p.getbbox())
-    k = 200 / p.height; p = p.resize((int(p.width * k), 200), Image.LANCZOS); im.paste(p, (W - M - p.width + 20, 1060 if ask else 1000), p)
+        d.text((M, 1180), line, font=fit(d, line, "Bold", 44, W - 2 * M - 230, 26), fill=NAVY)
     d.line([(M, H - 84), (W - M, H - 84)], fill=LINE, width=2)
     foot = f"Data: {c['src']} · No picks, no predictions. The data answers."
     d.text((M, H - 62), foot, font=fit(d, foot, "Medium", 22, W - 2 * M, 15), fill=GR)
