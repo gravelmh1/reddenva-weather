@@ -67,12 +67,13 @@ def main():
             seen.add(k); cands.append(c)
     print("후보", len(cands))
     # 드럼 우선, 질문 순서대로 최대 90개
-    cands = cands[:90]
+    skip = set(int(x) for x in os.environ.get("SKIP", "").split(",") if x)
+    cands = [c for c in cands if c["id"] not in skip][:150]
     good = []
     for c in cands:
         try:
             r = probe(c)
-            if r: good.append(r)
+            if r and r["audio"] and (r.get("lufs") or -99) > -50: good.append(r)  # 진짜 소리 있는 것만
         except Exception as e: print("skip", c["id"], e)
     f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20) if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") else ImageFont.load_default()
     rows = []
