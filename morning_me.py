@@ -31,7 +31,8 @@ def sgv_wx(day):
             code = int(j["weather_code"][0] or 0)
             return {"hi": round(j["temperature_2m_max"][0]), "lo": round(j["temperature_2m_min"][0]), "rain": int(j["precipitation_probability_max"][0] or 0), "sky": sky(code, True)[0]}
         except Exception as e: print("날씨 실패", h, e)
-    return None
+    w = safe(B.today_wx, "us", day)  # LA 시내 예보라도 (재시도 포함)
+    return {"hi": w["hi"], "lo": w["lo"], "rain": w["rain"], "sky": sky({"sun": 0, "part": 1, "cloud": 3, "fog": 45, "rain": 61, "snow": 71, "storm": 95}.get(w["icon"], 3), True)[0]} if w else None
 
 
 def board(now):
@@ -119,6 +120,9 @@ def write(now, nums, chipd, wx, items):
 - 강조 표시를 꼭 씁니다: 오른 숫자 [[up:+3.9%]], 내린 숫자 [[dn:-5.0%]], 중립 숫자 [[b:42.8조]], 핵심 구절 노란 형광펜 [[hl:핵심 구절]].
 - 형광펜 [[hl:..]] 은 각 이야기의 key 에만 1개. bullets 에는 hl 쓰지 말고 숫자 강조만.
 - bullets 는 한 줄 안팎(35자 이내)으로 짧게.
+- 숫자 뒤 [날짜]가 그 숫자의 장 날짜입니다. 한국 장이 미국 장보다 먼저 끝났으면 미국 장 때문에 한국이 빠졌다고 쓰지 마세요 (시간 순서 지키기).
+- 변동 0.00% 인 숫자(주말·휴장)는 '보합'이라고만 쓰거나 빼세요. +0.00% 같은 표기 금지.
+- 회사 이름은 한국 언론 표기: OpenAI=오픈AI, Nvidia=엔비디아.
 
 JSON 으로 답하세요:
 {{"head": "오늘 시장 한 줄 결론 (35자 이내, 숫자 하나 [[up:]] 또는 [[dn:]] 로 강조)",
