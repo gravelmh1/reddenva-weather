@@ -1,0 +1,34 @@
+name: yt-backfill
+# 놓친 YouTube 쇼츠 올리기 (예: 유튜브 연결 전에 지나간 릴스). 손으로 실행. 같은 영상은 두 번 안 올림.
+on:
+  workflow_dispatch:
+    inputs:
+      region: {description: "kr / us", type: choice, options: [kr, us], default: us}
+      items: {description: "kind:slot 목록 (예: wrap:wrap baby:baby facts:weekly)", type: string, required: true}
+      date: {description: "현지 날짜 YYYY-MM-DD", type: string, required: true}
+permissions:
+  contents: write
+concurrency: {group: yt-backfill, cancel-in-progress: false}
+jobs:
+  bf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: 쇼츠 올리기
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+          ITEMS: ${{ inputs.items }}
+          R: ${{ inputs.region }}
+          D: ${{ inputs.date }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for it in $ITEMS; do python yt_backfill.py --region "$R" --kind "${it%%:*}" --slot "${it##*:}" --date "$D" || echo "실패: $it"; done
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$R youtube backfill" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
