@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-06T14:33:25Z",
+ "updated": "2026-12-06T14:40:24Z",
  "categories": [
   {
    "series": "books",
@@ -60,6 +60,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-06",
+   "date_label": "Sun, Dec 6, 2026",
+   "title": "Today's baby animal: Fox kit",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-06.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "Week Ahead",
