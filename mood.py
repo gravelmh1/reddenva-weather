@@ -27,7 +27,7 @@ def main():
     vu, cu = reel.upload([stem + ".mp4", stem + ".jpg"])
     c = CAP[season]
     cap = (f"{c[0]}\n\n#주말감성 {c[2]} #힐링 #주말 #레드덴바" if ko else f"{c[1]}\n\n#weekendmood {c[3]} #cozy #weekend #reddenva")
-    meta = {"date": day.isoformat(), "image_url": cu, "caption": cap, "title": "weekend mood"}
+    meta = {"date": day.isoformat(), "image_url": cu, "video_url": vu, "threads_video": True, "caption": cap, "title": "weekend mood"}
     json.dump(meta, open(f"out/mood-{a.region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"date": meta["date"], "image_url": cu, "video_url": vu, "cover_url": cu}, open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8"))
     print("주말 감성 준비 완료:", vu)
