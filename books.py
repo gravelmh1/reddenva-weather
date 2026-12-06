@@ -43,7 +43,8 @@ def aladin_list():
             t = li.get_text(" ", strip=True)
             if "(지은이)" in t:
                 author = t.split("(지은이)")[0].strip(); break
-        out.append(dict(title=title, author=author, desc="", period=period))
+        img = _al_img(box)  # 형 12/6: 진짜 자료 — 실제 표지 (출처: 알라딘)
+        out.append(dict(title=title, author=author, desc="", period=period, cover=re.sub(r"/cover(sum|\d+)?/", "/cover500/", img) if img else None, cover_alt=img))
         if len(out) >= 8: break
     if not out: raise RuntimeError("알라딘 페이지에서 책 목록을 못 읽음 (구조 변경 가능성)")
     return out
@@ -55,8 +56,46 @@ def nyt_list():
     r.raise_for_status(); res = r.json()["results"]; out = []
     for b in res["books"][:8]:
         out.append(dict(title=b["title"].title().replace("'S", "'s"), author=re.sub(r"^by\s+", "", b["author"], flags=re.I),
-                        desc=b.get("description", ""), period=res.get("published_date", "")))
+                        desc=b.get("description", ""), period=res.get("published_date", ""), cover=b.get("book_image"),
+                        weeks=b.get("weeks_on_list"), last=b.get("rank_last_week")))
     return out
+
+
+def _al_img(box):
+    for i in box.select("img"):
+        for k in ("src", "data-original", "data-src"):
+            u = i.get(k) or ""
+            if "aladin.co.kr/product" in u and "/cover" in u: return ("https:" + u) if u.startswith("//") else u.replace("http://", "https://")
+    return None
+
+
+def find_cover(book, region):
+    """순위표에 표지가 없을 때(고전 등): 한국 = 알라딘 검색 첫 결과, 미국 = Open Library 표지(무료 공개)."""
+    try:
+        if region == "kr":
+            r = requests.get("https://www.aladin.co.kr/search/wsearchresult.aspx", params={"SearchTarget": "Book", "SearchWord": f"{book['title']} {book.get('author', '')}".strip()}, headers=UA, timeout=20)
+            box = BeautifulSoup(r.text, "html.parser").select_one("div.ss_book_box")
+            img = (_al_img(box) if box else None) or next(iter(re.findall(r"(?:https?:)?//image\.aladin\.co\.kr/product/[^\"' >]*?/cover\w*/[^\"' >]+?\.(?:jpg|png)", r.text)), None)
+            if img and img.startswith("//"): img = "https:" + img
+            return [re.sub(r"/cover(sum|\d+)?/", "/cover500/", img), img] if img else []
+        j = requests.get("https://openlibrary.org/search.json", params={"title": book["title"], "author": book.get("author", ""), "limit": 3, "fields": "cover_i"}, headers=UA, timeout=20).json()
+        ci = next((d["cover_i"] for d in j.get("docs") or [] if d.get("cover_i")), None)
+        return [f"https://covers.openlibrary.org/b/id/{ci}-L.jpg"] if ci else []
+    except Exception as e: print("표지 검색 실패:", type(e).__name__, e); return []
+
+
+def cover_photo(book, region=None):
+    """실제 표지(알라딘·NYT가 주는 출판사 표지) → 릴스용. 없거나 실패하면 빈 dict (릴스는 표지 없이)."""
+    from io import BytesIO
+    from PIL import Image
+    for u in [book.get("cover"), book.get("cover_alt")] + (find_cover(book, region) if region else []):
+        if not u: continue
+        try:
+            r = requests.get(u, headers=UA, timeout=20); r.raise_for_status()
+            im = Image.open(BytesIO(r.content)).convert("RGB")
+            if im.width >= 150 and im.height >= 200: print("표지:", u, im.size); return {"cover": im}
+        except Exception as e: print("표지 실패:", u, type(e).__name__)
+    return {}
 
 
 # ---------- 2. 줄거리 자료 (공식 API만 사용: 위키백과, Google Books, 네이버 검색 API) ----------
@@ -217,7 +256,8 @@ def main():
     print(json.dumps(j, ensure_ascii=False, indent=1))
     c, cap = build(region, pick, j, urls, pick.get("period", ""))
     img_rel = f"out/books-{region}-{day}.jpg"; books_render.card(c, img_rel)
-    import reel_data; reel_data.save("books", region, {"c": c, "rank": pick.get("rank"), "classic": bool(pick.get("classic")), "cards": [os.path.abspath(img_rel)]})
+    import reel_data; reel_data.save("books", region, {"c": c, "rank": pick.get("rank"), "classic": bool(pick.get("classic")), "weeks": pick.get("weeks"),
+                                                       "cards": [os.path.abspath(img_rel)]}, photos=cover_photo(pick, region))
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); print(cap); return
     with open(sf, "a", encoding="utf-8") as fh: fh.write(f"{day}|{pick['title']}\n")
     git_push(["out", "state"], f"books {region} {day} card")

@@ -208,6 +208,60 @@ def build(region, j, items, day):
     return c, cap
 
 
+COMMONS_BAD = re.compile(r"map|seal|logo|flag|coat of arms|emblem|locator|diagram|chart|signature|icon|svg|sign|notice|board|plaque|poster|banner|document|text|interior|portrait", re.I)
+
+
+def commons_photo(term):
+    """위키미디어 공용에서 자유 이용(CC·퍼블릭 도메인) 실제 사진 한 장 → (PIL, '작가 · 라이선스')."""
+    from io import BytesIO
+    from PIL import Image
+    h = {"User-Agent": "reddenva-news/1.0 (https://github.com/gravelmh1/reddenva-weather)"}
+    j = requests.get("https://commons.wikimedia.org/w/api.php", headers=h, timeout=20, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 12, "gsrsearch": f"{term} filetype:bitmap",
+        "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600}).json()
+    pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    land = lambda p: (p.get("imageinfo") or [{}])[0].get("width", 0) > (p.get("imageinfo") or [{}])[0].get("height", 1)
+    pages = [p for p in pages if land(p)] + [p for p in pages if not land(p)]  # 풍경(가로) 사진 먼저
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
+        lic = re.sub(r"<[^>]+>", "", (md.get("LicenseShortName") or {}).get("value", ""))
+        if ii.get("mime") != "image/jpeg" or COMMONS_BAD.search(p.get("title", "")) or ii.get("width", 0) < 1000: continue
+        if not re.search(r"CC|Public domain|PD", lic, re.I) or re.search(r"NC|ND", lic): continue
+        art = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (md.get("Artist") or {}).get("value", ""))).strip()[:40]
+        try:
+            r = requests.get(ii.get("thumburl") or ii["url"], headers=h, timeout=30); r.raise_for_status()
+            return Image.open(BytesIO(r.content)).convert("RGB"), f"{art} · {lic}".strip(" ·")
+        except Exception: continue
+    return None, None
+
+
+def real_photos(items, region):
+    """형 12/6 '굿뉴스도 실제로': 소식이 일어난 실제 장소·기관 사진(위키미디어 공용, 출처 표기). 언론사 사진은 저작권 때문에 X."""
+    ph, cr = {}, {}
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key or not items: return ph, cr
+    try:
+        txt = "\n".join(f"{i + 1}. {x.get('head')} — {x.get('desc')} ({x.get('src')})" for i, x in enumerate(items))
+        prompt = (f"For each good-news story below (all in {'South Korea' if region == 'kr' else 'the United States'}), name the most specific REAL place where it happened "
+                  "that likely has photos on Wikimedia Commons: a city or town (e.g. 'Le Sueur, Minnesota', 'Chungju'), or a well-known landmark/organization building. "
+                  "English names. If unknown, use the province/state. Return ONLY JSON {\"places\": [\"...\", ...]} with exactly " + str(len(items)) + " entries.\n\n" + txt)
+        places = None
+        for m in models(key)[:3]:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key}, timeout=40,
+                              json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
+            if not r.ok: continue
+            try:
+                places = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])["places"]
+                if len(places) == len(items): break
+            except Exception: places = None
+        for i, pl in enumerate(places or []):
+            im, c = commons_photo(pl)
+            print("실제 사진:", pl, "→", c or "없음")
+            if im: ph[f"n{i}"] = im; cr[f"n{i}"] = f"{pl} · {c}"
+    except Exception as e: print("실제 사진 건너뜀:", type(e).__name__, e)
+    return ph, cr
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--region", required=True, choices=["kr", "us"])
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--force", action="store_true")
@@ -251,7 +305,9 @@ def main():
     for x in j["items"]: print("  ·", items[x["id"]]["src"], "|", items[x["id"]]["title"], "|", items[x["id"]]["link"][:80])
     c, cap = build(region, j, items, day)
     img_rel = f"out/news-{region}-{day}.jpg"; news_render.card3(c, img_rel)
-    import reel_data; reel_data.save("news", region, {"c": c, "cards": [os.path.abspath(img_rel)]})
+    import reel_data
+    ph, credits = real_photos(c["items"], region)
+    reel_data.save("news", region, {"c": c, "cards": [os.path.abspath(img_rel)], "credits": credits}, photos=ph)
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); print("CARDJSON " + json.dumps(c, ensure_ascii=False)); print(cap); return
     with open(sf, "a", encoding="utf-8") as fh: fh.write(f"{day}|" + "|".join(items[x["id"]]["title"] for x in j["items"]) + "\n")
     git_push(["out", "state"], f"news {region} {day} card")

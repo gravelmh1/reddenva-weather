@@ -461,6 +461,24 @@ class Painter:
         else:
             C = self.c(("sp", sc["i"]), mk); pop_in(cv, C, 0, 250, t, 0.05)
 
+    def bookcover(self, cv, t, sc):
+        """형 12/6 '진짜 자료': 실제 책 표지를 크게 (영상 위에 살짝 떠 있는 느낌) + 배지·제목·출처."""
+        def mk():
+            im = Image.open(sc["cover"]).convert("RGB"); h = 760; w = int(im.width * h / im.height)
+            if w > 600: w = 600; h = int(im.height * w / im.width)
+            im = im.resize((w, h), Image.LANCZOS)
+            out = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0)); sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+            ImageDraw.Draw(sh).rounded_rectangle([40, 52, 40 + w, 52 + h], 10, fill=(0, 0, 0, 150)); sh = sh.filter(ImageFilter.GaussianBlur(18))
+            out.alpha_composite(sh); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 8, fill=255)
+            out.paste(im, (40, 40), m); return out
+        C = self.c(("bk", sc["i"]), mk)
+        k = 1 + 0.025 * min(1, max(0, t - 0.4) / 3)  # 아주 천천히 다가옴
+        S2 = C if t < 0.4 else C.resize((int(C.width * k), int(C.height * k)), Image.LANCZOS)
+        pop_in(cv, S2, (W - S2.width) // 2, 270 - (S2.height - C.height) // 2 + int(6 * math.sin(t * 2.2)), t, 0.05, 0.5)
+        if t < 0.4: return
+        bd = self.c(("bkb", sc["i"]), lambda: tag(ko_clean(sc["badge"]), ORANGE, 38)); pop_in(cv, bd, center_x(bd), 270 + C.height - 30, t, 0.35)
+        cr = self.c(("bkc", sc["i"]), lambda: spr(sc["credit"], 26, (255, 255, 255), "Bold")); put(cv, cr, (W - cr.width) // 2, 270 + C.height - 30 + bd.height - 4, t, 0.6, 0.3, 10)
+
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
         def mk():
@@ -664,6 +682,9 @@ class Painter:
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
         getattr(self, sc["type"])(cv, ts, sc)
+        if sc.get("credit") and sc["type"] != "bookcover":  # 실제 사진 출처 (위키미디어 공용 등) — 맨 아래 작게
+            cr = self.c(("cr", sc["i"]), lambda: fit_spr("사진: " + sc["credit"] if self.ko else "Photo: " + sc["credit"], 24, 1000, fill=(255, 255, 255), weight="Bold"))
+            cv.alpha_composite(cr, ((W - cr.width) // 2, H - 70))
         if sc["type"] not in ("title", "outro"):
             if not self.m.get("clean"): self.header(cv)
             if sc.get("say"):
