@@ -1,0 +1,61 @@
+name: dessert-sample
+# 오늘의 디저트 릴스 시안 (형 12/6, 사모님 요청) — 게시 안 함. Pixabay 실제 베이킹 영상 → samples 브랜치 dessert/
+on:
+  workflow_dispatch:
+    inputs:
+      dessert: { description: "data/desserts.json 키", default: gingerbread }
+  push:
+    branches: [claude/project-thread-k418s5]
+    paths: [data/desserts.json, dessert_card.py, cute_scenes.py, shorts_cute.py, .github/workflows/dessert-sample.yml]
+concurrency:
+  group: dessert-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - name: Pixabay 베이킹 영상 수 확인
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          python - <<'PY'
+          import os, requests
+          key = os.environ["PIXABAY_API_KEY"]
+          for q in ["gingerbread", "gingerbread cookies", "christmas cookies", "cookies", "cookie cutter", "rolling pin", "rolling dough", "dough", "kneading dough",
+                    "mixing bowl", "whisk", "mixer", "baking", "baking ingredients", "flour", "cookies oven", "brownies", "brownie", "melted chocolate", "chocolate",
+                    "batter", "banana bread", "banana", "bread", "cake", "cupcakes", "cheesecake", "macarons", "croissant", "pancakes", "apple pie", "tiramisu", "muffins", "scones", "madeleine"]:
+              hits = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 200, "safesearch": "true"}, timeout=30).json().get("hits", [])
+              kw = set(q.split()); good = [h for h in hits if kw <= set(" ".join(t.strip().lower() for t in h["tags"].split(",")).split()) and h["duration"] >= 6]
+              print(f"{q:22s} {len(good):4d}")
+          PY
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          DESSERT: ${{ inputs.dessert || 'gingerbread' }}
+        run: |
+          mkdir -p sv
+          for r in kr us; do
+            python dessert_card.py $DESSERT $r sv/dessert-$DESSERT-$r-card.jpg 2026-12-06
+            python -c "import json; d=json.load(open('data/desserts.json'))['$DESSERT']; d['day']='2026-12-06'; d['cards']=['$PWD/sv/dessert-$DESSERT-$r-card.jpg']; json.dump(d, open('/tmp/d-$r.json','w'), ensure_ascii=False)"
+            python shorts_cute.py --kind dessert --json /tmp/d-$r.json --region $r --out sv/dessert-$DESSERT-$r.mp4 || echo "실패 $r"
+          done
+          ls -la sv
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p dessert && cp /tmp/s/sv/* dessert/ && git add dessert && git commit -qm "dessert samples" && git push -q origin samples && break
+            sleep 8
+          done

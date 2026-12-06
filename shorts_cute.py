@@ -264,6 +264,8 @@ def ko_speak(text):
 
 # ------------------------------------------------------------------ 목소리
 _ST = {}
+PACE = {"ko": 1.22, "en": "+28%"}   # 기본 속도. meta pace="slow"면 천천히 (형 12/6: 디저트처럼 따라 하는 영상은 말 빠르면 안 됨)
+SLOW = {"ko": 1.0, "en": "+5%"}
 ST_DIR = os.environ.get("SUPERTONIC_DIR", os.path.expanduser("~/.supertonic"))
 
 
@@ -278,7 +280,7 @@ def supertonic(text, wav, voice="F2"):
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     parts, words, t = [], [], 0.0
     for s in sents:
-        w, dur = tt(ko_speak(s), "ko", style, 10, 1.22)
+        w, dur = tt(ko_speak(s), "ko", style, 10, PACE["ko"])
         a = w[0, : int(sr * float(dur[0]))]; L = len(a) / sr
         toks = s.split(); tot = sum(len(x) for x in toks) or 1; c = 0
         for x in toks: words.append((t + L * c / tot, t + L * (c + len(x)) / tot, x)); c += len(x)
@@ -294,7 +296,7 @@ def speak(sc, ko, i, tmp, offline, voice):
         wav = os.path.join(tmp, f"v{i}.wav"); words, L = supertonic(sc["say"], wav); return wav, words, L
     mp3 = os.path.join(tmp, f"v{i}.mp3")
     try:
-        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate="+28%"); return mp3, words, L
+        words, L = tts(sc.get("speak") or sc["say"], voice, mp3, rate=PACE["en"]); return mp3, words, L
     except Exception as e:
         print("::warning::Ana 목소리 실패 → Kokoro:", e); wav = mp3.replace(".mp3", ".wav")
         words, L = kokoro_tts(sc.get("speak") or sc["say"], "af_heart", wav); return wav, words, L
@@ -718,6 +720,7 @@ def own_photo(src, secs, fx, fy, out):
 
 def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaNeural"):
     ko = meta["ko"]; tmp = tempfile.mkdtemp(prefix="cute-")
+    PACE.update(SLOW if meta.get("pace") == "slow" else {"ko": 1.22, "en": "+28%"})
     import shorts_video as _sv
     _sv.UP, _sv.DN = ((235, 64, 52), (52, 120, 235)) if ko else ((46, 204, 113), (255, 82, 82))  # 한국: 오르면 빨강·내리면 파랑
     S[:] = [s for s in S if s]

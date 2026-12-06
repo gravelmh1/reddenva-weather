@@ -364,7 +364,7 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+SEE = {"dessert", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
 
 # 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
 Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
@@ -756,6 +756,30 @@ def daily_baby(d, ko):
     return meta, S
 
 
+def dessert(d, ko):
+    """오늘의 디저트 (형 12/6, 사모님 요청): 레드덴바가 디저트 하나 추천 + 실제 베이킹 영상 위에 재료·4단계. 끝 = 레시피 카드 화면 가득.
+    d = data/desserts.json의 디저트 하나 + day. 목소리는 천천히 (형: 요즘 시안 말이 빠름)."""
+    day = _day(d, "day"); L = "ko" if ko else "en"; nm = d[L]
+    meta = _m(ko, "dessert", day, "오늘의 디저트" if ko else "TODAY'S DESSERT", ("오늘의", "디저트") if ko else ("TODAY'S", "DESSERT"),
+              nm if ko else nm.upper(), pose="a11", mood="calm")
+    meta.update(pace="slow", nopop=True, allow={"village", "forest"})
+    S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
+         dict(type="spot", badge="오늘의 추천" if ko else "Today's pick", name=nm, line=d["info_" + L], pose="a05", q=d["q_hero"], min=4.0,
+              say=(f"오늘의 디저트는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's dessert: {nm.lower()}! ") + d["why_" + L]),
+         dict(type="text", label="재료" if ko else "INGREDIENTS", body=", ".join(d["ing_" + L]), pose="a19", q=d["q_ing"], say=d["ing_say_" + L], min=4.0)]
+    poses = ["a12", "a11", "a00", "a12"]
+    for k, st in enumerate(d["steps"]):
+        sc = dict(type="text", label=st["lab_" + L], body=st[L], pose=poses[k % 4], q=st["q"], say=st["say_" + L], min=3.6, label_bg=ORANGE_T)
+        if not ko and st.get("speak_en"): sc["speak"] = st["speak_en"]
+        S.append(sc)
+    S += [dict(type="bare", say=d["end_" + L], q=d["q_hero"], pose="a16", end=True, min=3.0),
+          dict(type="outro", say="", q=d["q_hero"], min=4.0)]
+    return meta, S
+
+
+ORANGE_T = (238, 106, 40)
+
+
 def yesno(d, ko=False):
     """YES OR NO? 한·미. 월 = 질문, 금 = 정답. 데이터가 답한다 (레드덴바는 예측 안 함)."""
     c = d["c"]; day = _day(d, "day"); ask = c["mode"] == "ask"; q = c.get("q") or ["question"]; R = "kr" if ko else "us"
@@ -804,7 +828,7 @@ NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert}
 KINDS |= set(HOBBY)
 
 
