@@ -786,6 +786,17 @@ def dessert(d, ko):
 ORANGE_T = (238, 106, 40)
 
 
+CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "barcelona", "prague", "lisbon", "dubai", "singapore", "bangkok", "sydney",
+              "istanbul", "amsterdam", "budapest", "taipei", "seoul", "busan", "shanghai", "beijing", "toronto", "vancouver", "chicago", "seattle", "miami",
+              "boston", "denver", "portland", "austin", "nashville", "vegas", "honolulu", "hawaii", "york", "francisco", "diego", "angeles", "washington", "hong", "kong"}
+
+
+def _other_cities(d):
+    """다른 도시 이름이 태그에 있는 영상은 빼기 (교토 편에 도쿄 아사쿠사 영상이 나오던 문제). 이 도시 검색어에 든 단어는 허용."""
+    mine = {w for q in d["q_hero"] + [x for s in d["spots"] for x in s["q"]] + d["q_know"] + d["q_end"] for w in q.replace("px:", "").split()}
+    return CITY_WORDS - mine
+
+
 def city(d, ko):
     """오늘의 도시 (형 12/6): 한국판 = 세계 도시, 미국판 = 미국 도시. 실제 도시 영상(Pixabay·Pexels) 위에
     명소 3곳 + 알고 가요. 레드덴바·글은 작게(영상이 주인공). 끝 = 도시 카드 화면 가득. d = data/cities.json 도시 하나 + day."""
@@ -794,7 +805,8 @@ def city(d, ko):
               nm if ko else nm.upper(), pose="a16", mood="calm")
     meta.update(nopop=True, pexels=True, allow={"palace", "village", "forest", "world"},
                 ban={"ai", "generated", "horror", "military", "army", "helicopter", "police", "protest", "accident", "fire", "smoke", "crash", "burnout",
-                     "graveyard", "cemetery", "covid", "mask", "homeless", "war", "flag", "money", "banknote", "dice", "casino", "real", "estate"} | set(d.get("ban") or ()))
+                     "graveyard", "cemetery", "covid", "mask", "homeless", "war", "flag", "money", "banknote", "dice", "casino", "real", "estate",
+                     "container", "containers", "cargo", "freight", "shipping"} | set(d.get("ban") or ()) | _other_cities(d))
     S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
          dict(type="spot", badge=d["where_" + L], name=nm, line=d["line_" + L], pose="a16", q=d["q_hero"], min=4.2,
               say=(f"오늘의 도시는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's city: {nm}! ") + d["say_" + L])]
