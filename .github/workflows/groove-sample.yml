@@ -1,0 +1,39 @@
+name: groove-sample
+# 형 12/6 "오늘의 그루브"(드럼·펑크·재즈 연주 영상) 시안 — 게시 안 함. 결과는 samples 브랜치 groove/
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-pqhlnt]
+    paths: [tools/groove_probe.py, tools/groove_reel.py, .github/workflows/groove-sample.yml]
+concurrency:
+  group: groove-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install -q -r requirements.txt
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          mkdir -p groove
+          if [ -f tools/groove_reel.py ]; then python tools/groove_reel.py groove; else python tools/groove_probe.py groove; fi
+          ls -laR groove | head -50
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r groove /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p groove && cp -r /tmp/s/groove/* groove/ && git add groove && git commit -qm "groove samples" && git push -q origin samples && break
+            sleep 8
+          done
