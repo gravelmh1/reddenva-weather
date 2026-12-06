@@ -75,7 +75,8 @@ def find_cover(book, region):
         if region == "kr":
             r = requests.get("https://www.aladin.co.kr/search/wsearchresult.aspx", params={"SearchTarget": "Book", "SearchWord": f"{book['title']} {book.get('author', '')}".strip()}, headers=UA, timeout=20)
             box = BeautifulSoup(r.text, "html.parser").select_one("div.ss_book_box")
-            img = _al_img(box) if box else None
+            img = (_al_img(box) if box else None) or next(iter(re.findall(r"(?:https?:)?//image\.aladin\.co\.kr/product/[^\"' >]+?\.(?:jpg|png)", r.text)), None)
+            if img and img.startswith("//"): img = "https:" + img
             return [re.sub(r"/cover(sum|\d+)?/", "/cover500/", img), img] if img else []
         j = requests.get("https://openlibrary.org/search.json", params={"title": book["title"], "author": book.get("author", ""), "limit": 3, "fields": "cover_i"}, headers=UA, timeout=20).json()
         ci = next((d["cover_i"] for d in j.get("docs") or [] if d.get("cover_i")), None)
