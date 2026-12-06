@@ -1,0 +1,52 @@
+name: dessert-sample
+# 오늘의 디저트 릴스 시안 (형 12/6, 사모님 요청) — 게시 안 함. Pixabay 실제 베이킹 영상 → samples 브랜치 dessert/
+on:
+  workflow_dispatch:
+    inputs:
+      dessert: { description: "예: chocochip-kr auto-us", default: "" }
+  push:
+    branches: [claude/project-thread-k418s5]
+    paths: [dessert.py, tools/dessert_probe.py, data/desserts.json, dessert_card.py, cute_scenes.py, shorts_cute.py, .github/workflows/dessert-sample.yml]
+concurrency:
+  group: dessert-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - name: Pixabay 디저트 영상 수 확인
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: python tools/dessert_probe.py cookies cupcake cheesecake pancakes
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PICKS: ${{ inputs.dessert || 'strawberrycake-us basquecheese-kr' }}
+        run: |
+          mkdir -p sv
+          for p in $PICKS; do
+            k=${p%-*}; r=${p##*-}; rm -rf reel_in reel_out
+            if [ "$k" = auto ]; then python dessert.py --region $r --dry-run || echo "실패 $p"; else python dessert.py --region $r --dry-run --pick $k || echo "실패 $p"; fi
+            for f in reel_out/dessert-$r-*.mp4; do [ -f "$f" ] && cp "$f" sv/$p.mp4; done
+            cp out/dessert-$r-*.jpg sv/$p-card.jpg 2>/dev/null || true; rm -f out/dessert-*.jpg
+          done
+          ls -la sv
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p dessert2 && cp /tmp/s/sv/* dessert2/ && git add dessert2 && git commit -qm "dessert samples" && git push -q origin samples && break
+            sleep 8
+          done

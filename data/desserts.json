@@ -1,0 +1,1308 @@
+{
+ "_note": "오늘의 디저트 (형 12/6, 사모님 요청): 레시피 문장은 우리가 직접 쓴 것 (복사 X). 숫자는 흔히 쓰는 기본 배합. q = 장면별 Pixabay 검색어(태그 전부 일치 우선).",
+ "gingerbread": {
+  "ko": "진저브레드 쿠키",
+  "en": "Gingerbread Cookies",
+  "season": [
+   11,
+   12,
+   1
+  ],
+  "info_ko": "쉬움 · 30분 + 반죽 휴지 1시간 · 24개",
+  "info_en": "Easy · 30 min + 1 hr chill · makes 24",
+  "why_ko": "12월엔 생강 계피 향이죠.",
+  "why_en": "December smells like ginger and cinnamon.",
+  "ing_ko": [
+   "밀가루 375g",
+   "버터 170g (실온)",
+   "흑설탕 150g",
+   "당밀 120ml (없으면 꿀)",
+   "달걀 1개",
+   "생강가루 1큰술",
+   "계피가루 1작은술",
+   "베이킹소다 1작은술",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "3 cups flour",
+   "3/4 cup butter, soft",
+   "3/4 cup brown sugar",
+   "1/2 cup molasses",
+   "1 egg",
+   "1 Tbsp ground ginger",
+   "1 tsp cinnamon",
+   "1 tsp baking soda",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "재료는 밀가루, 버터, 흑설탕, 당밀, 달걀, 생강, 계피예요. 당밀 대신 꿀도 돼요.",
+  "ing_say_en": "Flour, butter, brown sugar, molasses, an egg, ginger and cinnamon.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 만들기",
+    "ko": "말랑한 버터에 흑설탕을 넣고 크림처럼 휘핑. 달걀, 당밀도 넣고 섞기.",
+    "say_ko": "말랑한 버터에 흑설탕을 넣고 휘핑, 달걀이랑 당밀도 넣어요.",
+    "lab_en": "1  CREAM",
+    "en": "Beat soft butter and brown sugar until fluffy. Mix in the egg and molasses.",
+    "say_en": "Beat butter and brown sugar until fluffy, then add the egg and molasses.",
+    "q": [
+     "butter baking",
+     "baking",
+     "flour"
+    ]
+   },
+   {
+    "lab_ko": "2  반죽 쉬게 하기",
+    "ko": "가루 재료를 넣고 한 덩어리로. 랩 씌워 냉장 1시간.",
+    "say_ko": "가루를 넣고 뭉친 다음, 냉장고에서 한 시간 쉬어요.",
+    "lab_en": "2  CHILL",
+    "en": "Add the dry ingredients, form a ball, wrap it, chill 1 hour.",
+    "say_en": "Add the dry stuff, make a ball, and chill it for an hour.",
+    "q": [
+     "kneading dough",
+     "dough",
+     "flour"
+    ]
+   },
+   {
+    "lab_ko": "3  밀고 찍기",
+    "ko": "6mm 두께로 밀어서 쿠키 틀로 콕콕.",
+    "say_ko": "6밀리로 밀어서 쿠키 틀로 콕콕.",
+    "lab_en": "3  ROLL & CUT",
+    "en": "Roll it 1/4 inch thick. Cut out little people.",
+    "say_en": "Roll it thin and cut out little people.",
+    "q": [
+     "cookie dough",
+     "baking cookies",
+     "cookies"
+    ]
+   },
+   {
+    "lab_ko": "4  굽고 꾸미기",
+    "ko": "175도 오븐에서 8~10분. 식으면 아이싱으로 얼굴 그리기.",
+    "say_ko": "175도에서 8분에서 10분! 식으면 얼굴을 그려 주세요.",
+    "lab_en": "4  BAKE & DECORATE",
+    "en": "350°F for 8 to 10 minutes. Cool, then decorate with icing.",
+    "say_en": "Bake eight to ten minutes. Cool, then add faces!",
+    "speak_en": "Bake at three fifty, eight to ten minutes. Cool, then add faces!",
+    "q": [
+     "gingerbread",
+     "christmas cookies"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 덜 구운 듯할 때 꺼내야 쫀득해요.",
+  "tip_en": "Tip: pull them out while the centers look a little soft.",
+  "end_ko": "오늘 오븐 수익률, 달달하게 상한가예요.",
+  "end_en": "Sweetest return of the week.",
+  "q_hero": [
+   "gingerbread",
+   "gingerbread cookies",
+   "christmas cookies"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "flour",
+   "baking"
+  ]
+ },
+ "brownie": {
+  "ko": "꾸덕 브라우니",
+  "en": "Fudgy Brownies",
+  "season": [],
+  "info_ko": "쉬움 · 40분 · 16조각",
+  "info_en": "Easy · 40 min · 16 squares",
+  "why_ko": "볼 하나로 끝나는 초콜릿 디저트예요.",
+  "why_en": "One bowl. Maximum chocolate.",
+  "ing_ko": [
+   "다크초콜릿 170g",
+   "버터 115g",
+   "설탕 200g",
+   "달걀 2개",
+   "밀가루 65g",
+   "코코아가루 20g",
+   "소금 한 꼬집",
+   "바닐라 1작은술"
+  ],
+  "ing_en": [
+   "6 oz dark chocolate",
+   "1/2 cup butter",
+   "1 cup sugar",
+   "2 eggs",
+   "1/2 cup flour",
+   "3 Tbsp cocoa powder",
+   "pinch of salt",
+   "1 tsp vanilla"
+  ],
+  "ing_say_ko": "재료는 다크초콜릿, 버터, 설탕, 달걀, 그리고 밀가루 조금이랑 코코아 가루예요.",
+  "ing_say_en": "You need dark chocolate, butter, sugar, two eggs, a little flour, and cocoa powder.",
+  "steps": [
+   {
+    "lab_ko": "1  녹이기",
+    "ko": "초콜릿과 버터를 같이 녹이기.",
+    "say_ko": "먼저 초콜릿이랑 버터를 같이 녹여요.",
+    "lab_en": "1  MELT",
+    "en": "Melt the chocolate and butter together.",
+    "say_en": "First, melt the chocolate and butter together.",
+    "q": [
+     "melted chocolate",
+     "chocolate",
+     "melting chocolate"
+    ]
+   },
+   {
+    "lab_ko": "2  섞기",
+    "ko": "설탕, 달걀, 바닐라 넣고 윤기 나게 섞기.",
+    "say_ko": "설탕, 달걀, 바닐라를 넣고 윤기 날 때까지 섞어요.",
+    "lab_en": "2  WHISK",
+    "en": "Whisk in sugar, eggs and vanilla until glossy.",
+    "say_en": "Whisk in the sugar, eggs and vanilla until it's glossy.",
+    "q": [
+     "whisk",
+     "mixing bowl",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  가루 넣기",
+    "ko": "밀가루, 코코아, 소금을 넣고 살살. 너무 많이 섞지 않기.",
+    "say_ko": "밀가루, 코코아, 소금을 넣고 살살 섞어요. 너무 많이 섞지 않는 게 포인트.",
+    "lab_en": "3  FOLD",
+    "en": "Fold in flour, cocoa and salt. Don't overmix.",
+    "say_en": "Fold in the flour, cocoa and salt. Don't overmix.",
+    "q": [
+     "chocolate batter",
+     "batter",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "175도에서 22~25분. 완전히 식혀서 자르기.",
+    "say_ko": "175도에서 22분에서 25분 구워요. 완전히 식힌 다음 자르세요.",
+    "lab_en": "4  BAKE",
+    "en": "350°F for 22 to 25 minutes. Cool fully, then cut.",
+    "say_en": "Bake for twenty-two to twenty-five minutes. Cool fully, then cut.",
+    "speak_en": "Bake at three fifty for twenty-two to twenty-five minutes. Cool fully, then cut.",
+    "q": [
+     "chocolate cake",
+     "chocolate",
+     "cake"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 가운데가 살짝 흔들릴 때 꺼내면 꾸덕해요.",
+  "tip_en": "Tip: take it out when the center still wobbles a bit.",
+  "end_ko": "초콜릿 비중, 오늘은 풀매수예요.",
+  "end_en": "Chocolate allocation: 100 percent.",
+  "q_hero": [
+   "chocolate cake",
+   "chocolate",
+   "cake"
+  ],
+  "q_ing": [
+   "chocolate",
+   "baking ingredients",
+   "baking"
+  ]
+ },
+ "bananabread": {
+  "ko": "바나나 브레드",
+  "en": "Banana Bread",
+  "season": [],
+  "info_ko": "쉬움 · 15분 + 굽기 55분 · 1덩어리",
+  "info_en": "Easy · 15 min + 55 min bake · 1 loaf",
+  "why_ko": "까맣게 익은 바나나의 최고의 변신이에요.",
+  "why_en": "The best glow-up for spotty bananas.",
+  "ing_ko": [
+   "잘 익은 바나나 3개",
+   "녹인 버터 75g",
+   "설탕 130g",
+   "달걀 1개",
+   "바닐라 1작은술",
+   "밀가루 190g",
+   "베이킹소다 1작은술",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "3 ripe bananas",
+   "1/3 cup melted butter",
+   "2/3 cup sugar",
+   "1 egg",
+   "1 tsp vanilla",
+   "1 1/2 cups flour",
+   "1 tsp baking soda",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "재료는 잘 익은 바나나 세 개, 녹인 버터, 설탕, 달걀, 밀가루면 돼요.",
+  "ing_say_en": "You need three ripe bananas, melted butter, sugar, one egg, and flour.",
+  "steps": [
+   {
+    "lab_ko": "1  으깨기",
+    "ko": "바나나를 포크로 으깨기.",
+    "say_ko": "먼저 바나나를 포크로 꾹꾹 으깨요.",
+    "lab_en": "1  MASH",
+    "en": "Mash the bananas with a fork.",
+    "say_en": "First, mash the bananas with a fork.",
+    "q": [
+     "banana",
+     "bananas"
+    ]
+   },
+   {
+    "lab_ko": "2  섞기",
+    "ko": "녹인 버터, 설탕, 달걀, 바닐라 넣고 섞기.",
+    "say_ko": "녹인 버터, 설탕, 달걀, 바닐라를 넣고 섞어요.",
+    "lab_en": "2  MIX",
+    "en": "Stir in melted butter, sugar, egg and vanilla.",
+    "say_en": "Stir in the melted butter, sugar, egg and vanilla.",
+    "q": [
+     "mixing bowl",
+     "whisk",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  가루 넣기",
+    "ko": "밀가루, 베이킹소다, 소금을 넣고 가볍게.",
+    "say_ko": "밀가루, 베이킹소다, 소금을 넣고 가볍게 섞어요.",
+    "lab_en": "3  FOLD",
+    "en": "Fold in flour, baking soda and salt.",
+    "say_en": "Fold in the flour, baking soda and salt.",
+    "q": [
+     "batter",
+     "flour",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "175도에서 55~60분. 꼬치로 찔러 깨끗하면 완성.",
+    "say_ko": "175도에서 55분에서 60분 구워요. 꼬치로 찔러서 깨끗하면 완성!",
+    "lab_en": "4  BAKE",
+    "en": "350°F for 55 to 60 minutes, until a skewer comes out clean.",
+    "say_en": "Bake for about an hour, until a skewer comes out clean.",
+    "speak_en": "Bake at three fifty for about an hour, until a skewer comes out clean.",
+    "q": [
+     "fresh bread",
+     "bread",
+     "baking"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 바나나는 껍질이 까말수록 달아요.",
+  "tip_en": "Tip: the spottier the banana, the sweeter the bread.",
+  "end_ko": "바나나 가치, 오늘 재평가 완료예요.",
+  "end_en": "Bananas: officially re-rated.",
+  "q_hero": [
+   "bread",
+   "fresh bread",
+   "baking"
+  ],
+  "q_ing": [
+   "banana",
+   "bananas",
+   "baking"
+  ]
+ },
+ "chocochip": {
+  "ko": "초코칩 쿠키",
+  "en": "Chocolate Chip Cookies",
+  "season": [],
+  "info_ko": "쉬움 · 30분 · 18개",
+  "info_en": "Easy · 30 min · makes 18",
+  "why_ko": "실패 없는 기본 중의 기본이에요.",
+  "why_en": "The classic that never misses.",
+  "ing_ko": [
+   "밀가루 190g",
+   "버터 115g (실온)",
+   "흑설탕 100g",
+   "설탕 50g",
+   "달걀 1개",
+   "바닐라 1작은술",
+   "베이킹소다 1/2작은술",
+   "소금 1/2작은술",
+   "초코칩 170g"
+  ],
+  "ing_en": [
+   "1 1/2 cups flour",
+   "1/2 cup butter, soft",
+   "1/2 cup brown sugar",
+   "1/4 cup sugar",
+   "1 egg",
+   "1 tsp vanilla",
+   "1/2 tsp baking soda",
+   "1/2 tsp salt",
+   "1 cup chocolate chips"
+  ],
+  "ing_say_ko": "밀가루, 버터, 흑설탕, 설탕, 달걀, 그리고 초코칩이면 돼요.",
+  "ing_say_en": "Flour, butter, two sugars, an egg, and lots of chocolate chips.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 만들기",
+    "ko": "버터에 흑설탕, 설탕을 넣고 부드럽게 휘핑. 달걀, 바닐라도.",
+    "say_ko": "버터에 설탕 두 가지를 넣고 휘핑, 달걀이랑 바닐라도 넣어요.",
+    "lab_en": "1  CREAM",
+    "en": "Beat butter with both sugars. Add the egg and vanilla.",
+    "say_en": "Beat the butter with both sugars, then add the egg and vanilla.",
+    "q": [
+     "mixer",
+     "butter",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  가루 넣기",
+    "ko": "밀가루, 베이킹소다, 소금을 넣고 가볍게 섞기.",
+    "say_ko": "가루 재료를 넣고 가볍게 섞어요.",
+    "lab_en": "2  MIX",
+    "en": "Stir in flour, baking soda and salt.",
+    "say_en": "Stir in the flour, baking soda and salt.",
+    "q": [
+     "flour",
+     "dough",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  초코칩",
+    "ko": "초코칩 넣고 한 숟갈씩 동그랗게 떠 놓기.",
+    "say_ko": "초코칩을 넣고 한 숟갈씩 동그랗게 떠 놓아요.",
+    "lab_en": "3  CHIPS",
+    "en": "Fold in the chips. Scoop into balls.",
+    "say_en": "Fold in the chips and scoop little balls.",
+    "q": [
+     "chocolate",
+     "cookie",
+     "cookies"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "180도에서 10~12분. 가장자리만 노릇하면 꺼내기.",
+    "say_ko": "180도에서 10분에서 12분! 가장자리만 노릇하면 꺼내요.",
+    "lab_en": "4  BAKE",
+    "en": "350°F for 10 to 12 minutes, until the edges are golden.",
+    "say_en": "Bake ten to twelve minutes, until the edges turn golden.",
+    "q": [
+     "cookies",
+     "cookie",
+     "oven"
+    ],
+    "speak_en": "Bake at three fifty for ten to twelve minutes, until the edges turn golden."
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 30분 냉장하면 더 도톰해요.",
+  "tip_en": "Tip: chill the dough 30 minutes for thicker cookies.",
+  "end_ko": "초코칩 비중 확대, 아주 좋은 결정이에요.",
+  "end_en": "More chips. Great allocation.",
+  "q_hero": [
+   "cookies",
+   "cookie",
+   "chocolate"
+  ],
+  "q_ing": [
+   "flour",
+   "baking",
+   "sugar"
+  ]
+ },
+ "buttercookie": {
+  "ko": "버터 쿠키",
+  "en": "Butter Cookies",
+  "season": [],
+  "info_ko": "쉬움 · 35분 · 30개",
+  "info_en": "Easy · 35 min · makes 30",
+  "why_ko": "버터 향 하나로 승부하는 쿠키예요.",
+  "why_en": "Simple, buttery, impossible to eat just one.",
+  "ing_ko": [
+   "버터 200g (실온)",
+   "슈가파우더 80g",
+   "달걀 1개",
+   "바닐라 1작은술",
+   "밀가루 250g",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "1 cup butter, soft",
+   "2/3 cup powdered sugar",
+   "1 egg",
+   "1 tsp vanilla",
+   "2 cups flour",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "버터, 슈가파우더, 달걀, 밀가루. 딱 네 가지면 돼요.",
+  "ing_say_en": "Just butter, powdered sugar, an egg and flour.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 만들기",
+    "ko": "버터와 슈가파우더를 하얗게 휘핑.",
+    "say_ko": "버터랑 슈가파우더를 하얗게 될 때까지 휘핑해요.",
+    "lab_en": "1  CREAM",
+    "en": "Beat butter and powdered sugar until pale.",
+    "say_en": "Beat the butter and powdered sugar until pale.",
+    "q": [
+     "butter",
+     "mixer",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  섞기",
+    "ko": "달걀, 바닐라를 넣고 섞은 뒤 밀가루, 소금 넣기.",
+    "say_ko": "달걀이랑 바닐라, 그다음 밀가루를 넣어요.",
+    "lab_en": "2  MIX",
+    "en": "Mix in the egg and vanilla, then flour and salt.",
+    "say_en": "Mix in the egg and vanilla, then the flour.",
+    "q": [
+     "flour",
+     "dough"
+    ]
+   },
+   {
+    "lab_ko": "3  모양 내기",
+    "ko": "짤주머니로 짜거나 동그랗게 빚기.",
+    "say_ko": "짤주머니로 짜거나 동글동글 빚어요.",
+    "lab_en": "3  SHAPE",
+    "en": "Pipe swirls or roll into little balls.",
+    "say_en": "Pipe little swirls, or roll small balls.",
+    "q": [
+     "cookies",
+     "dough",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "170도에서 12~15분. 바닥이 살짝 노릇하면 완성.",
+    "say_ko": "170도에서 12분에서 15분, 바닥이 노릇하면 완성!",
+    "lab_en": "4  BAKE",
+    "en": "340°F for 12 to 15 minutes, until lightly golden.",
+    "say_en": "Bake twelve to fifteen minutes, until lightly golden.",
+    "q": [
+     "biscuits",
+     "cookies",
+     "oven"
+    ],
+    "speak_en": "Bake at three forty for twelve to fifteen minutes, until lightly golden."
+   }
+  ],
+  "tip_ko": "꿀팁: 버터는 손가락으로 눌러 쑥 들어갈 정도로.",
+  "tip_en": "Tip: the butter should dent easily with a finger.",
+  "end_ko": "버터 향 지수, 오늘 최고가예요.",
+  "end_en": "Butter index: all-time high.",
+  "q_hero": [
+   "biscuits",
+   "cookies",
+   "cookie"
+  ],
+  "q_ing": [
+   "butter",
+   "flour",
+   "sugar"
+  ]
+ },
+ "strawberrycake": {
+  "ko": "딸기 생크림 케이크",
+  "en": "Strawberry Cream Cake",
+  "season": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "info_ko": "보통 · 1시간 30분 · 15cm 1개",
+  "info_en": "Medium · 1.5 hr · one 6-inch cake",
+  "why_ko": "딸기 철엔 이걸 꼭 한 번 만들어야죠.",
+  "why_en": "Strawberry season deserves a real cake.",
+  "ing_ko": [
+   "달걀 3개",
+   "설탕 90g",
+   "밀가루 90g",
+   "녹인 버터 20g",
+   "우유 20ml",
+   "생크림 300ml",
+   "설탕 (크림용) 30g",
+   "딸기 한 팩"
+  ],
+  "ing_en": [
+   "3 eggs",
+   "1/2 cup sugar",
+   "3/4 cup flour",
+   "1 1/2 Tbsp melted butter",
+   "1 1/2 Tbsp milk",
+   "1 1/4 cups heavy cream",
+   "2 1/2 Tbsp sugar (cream)",
+   "1 lb strawberries"
+  ],
+  "ing_say_ko": "달걀, 설탕, 밀가루로 시트를 굽고, 생크림이랑 딸기만 있으면 돼요.",
+  "ing_say_en": "Eggs, sugar and flour for the sponge, plus cream and strawberries.",
+  "steps": [
+   {
+    "lab_ko": "1  시트 반죽",
+    "ko": "달걀과 설탕을 뽀얗고 진하게 휘핑. 밀가루를 살살 섞기.",
+    "say_ko": "달걀이랑 설탕을 진하게 휘핑하고, 밀가루를 살살 섞어요.",
+    "lab_en": "1  SPONGE",
+    "en": "Whip eggs and sugar until thick. Gently fold in flour.",
+    "say_en": "Whip the eggs and sugar until thick, then gently fold in the flour.",
+    "q": [
+     "eggs",
+     "mixer",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  굽기",
+    "ko": "버터, 우유를 섞어 넣고 170도에서 25~30분.",
+    "say_ko": "버터랑 우유를 넣고 170도에서 25분에서 30분 구워요.",
+    "lab_en": "2  BAKE",
+    "en": "Fold in butter and milk. 340°F for 25 to 30 minutes.",
+    "say_en": "Fold in the butter and milk, and bake twenty-five to thirty minutes.",
+    "q": [
+     "cake",
+     "oven",
+     "baking"
+    ],
+    "speak_en": "Fold in the butter and milk, and bake at three forty for twenty-five to thirty minutes."
+   },
+   {
+    "lab_ko": "3  크림",
+    "ko": "차가운 생크림에 설탕 넣고 단단하게 휘핑.",
+    "say_ko": "차가운 생크림에 설탕을 넣고 단단하게 휘핑해요.",
+    "lab_en": "3  WHIP",
+    "en": "Whip cold cream with sugar until stiff.",
+    "say_en": "Whip the cold cream with sugar until stiff.",
+    "q": [
+     "cream",
+     "mixer"
+    ]
+   },
+   {
+    "lab_ko": "4  쌓기",
+    "ko": "식힌 시트를 반으로 잘라 크림, 딸기를 쌓고 덮기.",
+    "say_ko": "식힌 시트를 반 갈라서 크림이랑 딸기를 쌓아요.",
+    "lab_en": "4  STACK",
+    "en": "Split the cooled cake. Layer cream and berries.",
+    "say_en": "Split the cooled cake and layer cream and berries.",
+    "q": [
+     "strawberries",
+     "strawberry cake",
+     "cake"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 시트는 완전히 식혀야 크림이 안 녹아요.",
+  "tip_en": "Tip: cool the sponge fully so the cream won't melt.",
+  "end_ko": "딸기 비중 늘리기, 수익률 확실해요.",
+  "end_en": "Overweight strawberries. Solid call.",
+  "q_hero": [
+   "strawberry cake",
+   "birthday cake",
+   "strawberries"
+  ],
+  "q_ing": [
+   "eggs",
+   "flour",
+   "strawberries"
+  ]
+ },
+ "chococake": {
+  "ko": "원볼 초코 케이크",
+  "en": "One-Bowl Chocolate Cake",
+  "season": [],
+  "info_ko": "쉬움 · 50분 · 20cm 1개",
+  "info_en": "Easy · 50 min · one 8-inch cake",
+  "why_ko": "그릇 하나로 끝나는 촉촉한 초코 케이크예요.",
+  "why_en": "One bowl, super moist, all chocolate.",
+  "ing_ko": [
+   "밀가루 130g",
+   "설탕 150g",
+   "코코아가루 30g",
+   "베이킹파우더 1/2작은술",
+   "베이킹소다 1/2작은술",
+   "소금 한 꼬집",
+   "달걀 1개",
+   "우유 120ml",
+   "식용유 60ml",
+   "뜨거운 물 120ml"
+  ],
+  "ing_en": [
+   "1 cup flour",
+   "3/4 cup sugar",
+   "1/3 cup cocoa powder",
+   "1/2 tsp baking powder",
+   "1/2 tsp baking soda",
+   "pinch of salt",
+   "1 egg",
+   "1/2 cup milk",
+   "1/4 cup oil",
+   "1/2 cup hot water"
+  ],
+  "ing_say_ko": "밀가루, 설탕, 코코아, 달걀, 우유, 식용유, 그리고 뜨거운 물이에요.",
+  "ing_say_en": "Flour, sugar, cocoa, an egg, milk, oil, and hot water.",
+  "steps": [
+   {
+    "lab_ko": "1  가루 섞기",
+    "ko": "볼 하나에 가루 재료를 전부 넣고 섞기.",
+    "say_ko": "볼 하나에 가루 재료를 전부 넣고 섞어요.",
+    "lab_en": "1  DRY",
+    "en": "Whisk all the dry ingredients in one bowl.",
+    "say_en": "Whisk all the dry ingredients in one bowl.",
+    "q": [
+     "cocoa",
+     "flour",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  젖은 재료",
+    "ko": "달걀, 우유, 식용유를 넣고 매끈하게.",
+    "say_ko": "달걀, 우유, 식용유를 넣고 매끈하게 섞어요.",
+    "lab_en": "2  WET",
+    "en": "Add egg, milk and oil. Mix until smooth.",
+    "say_en": "Add the egg, milk and oil, and mix until smooth.",
+    "q": [
+     "eggs",
+     "mixer",
+     "chocolate"
+    ]
+   },
+   {
+    "lab_ko": "3  뜨거운 물",
+    "ko": "뜨거운 물을 부어 묽게. 이게 촉촉함의 비밀.",
+    "say_ko": "뜨거운 물을 부어요. 이게 촉촉함의 비밀!",
+    "lab_en": "3  HOT WATER",
+    "en": "Stir in hot water. Thin batter is the secret.",
+    "say_en": "Stir in the hot water. A thin batter is the secret.",
+    "q": [
+     "chocolate",
+     "cocoa"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "175도에서 30~35분. 꼬치가 깨끗하면 완성.",
+    "say_ko": "175도에서 30분에서 35분 구우면 완성!",
+    "lab_en": "4  BAKE",
+    "en": "350°F for 30 to 35 minutes, until a skewer comes out clean.",
+    "say_en": "Bake thirty to thirty-five minutes, until a skewer comes out clean.",
+    "q": [
+     "chocolate cake",
+     "cake",
+     "oven"
+    ],
+    "speak_en": "Bake at three fifty for thirty to thirty-five minutes, until a skewer comes out clean."
+   }
+  ],
+  "tip_ko": "꿀팁: 물 대신 따뜻한 커피를 넣으면 초코 맛이 진해져요.",
+  "tip_en": "Tip: swap the water for hot coffee for deeper chocolate.",
+  "end_ko": "초코 포트폴리오, 오늘 아주 탄탄해요.",
+  "end_en": "Chocolate portfolio: very strong.",
+  "q_hero": [
+   "chocolate cake",
+   "cake",
+   "chocolate"
+  ],
+  "q_ing": [
+   "cocoa",
+   "chocolate",
+   "flour"
+  ]
+ },
+ "cupcake": {
+  "ko": "바닐라 컵케이크",
+  "en": "Vanilla Cupcakes",
+  "season": [],
+  "info_ko": "쉬움 · 45분 · 12개",
+  "info_en": "Easy · 45 min · makes 12",
+  "why_ko": "아이랑 같이 꾸미기 딱 좋은 디저트예요.",
+  "why_en": "Perfect for decorating with the kids.",
+  "ing_ko": [
+   "밀가루 150g",
+   "베이킹파우더 1작은술",
+   "소금 한 꼬집",
+   "버터 115g (실온)",
+   "설탕 150g",
+   "달걀 2개",
+   "바닐라 2작은술",
+   "우유 120ml",
+   "(크림) 버터 115g",
+   "슈가파우더 240g",
+   "우유 2큰술"
+  ],
+  "ing_en": [
+   "1 1/4 cups flour",
+   "1 tsp baking powder",
+   "pinch of salt",
+   "1/2 cup butter, soft",
+   "3/4 cup sugar",
+   "2 eggs",
+   "2 tsp vanilla",
+   "1/2 cup milk",
+   "Frosting: 1/2 cup butter",
+   "2 cups powdered sugar",
+   "2 Tbsp milk"
+  ],
+  "ing_say_ko": "밀가루, 버터, 설탕, 달걀, 우유, 그리고 크림용 슈가파우더예요.",
+  "ing_say_en": "Flour, butter, sugar, eggs, milk, and powdered sugar for frosting.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 만들기",
+    "ko": "버터와 설탕을 휘핑하고 달걀, 바닐라 넣기.",
+    "say_ko": "버터랑 설탕을 휘핑하고, 달걀이랑 바닐라를 넣어요.",
+    "lab_en": "1  CREAM",
+    "en": "Beat butter and sugar. Add eggs and vanilla.",
+    "say_en": "Beat the butter and sugar, then add the eggs and vanilla.",
+    "q": [
+     "mixer",
+     "butter",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  반죽",
+    "ko": "가루 재료와 우유를 번갈아 넣고 섞기.",
+    "say_ko": "가루 재료랑 우유를 번갈아 넣고 섞어요.",
+    "lab_en": "2  BATTER",
+    "en": "Add flour and milk in turns.",
+    "say_en": "Add the flour and milk in turns.",
+    "q": [
+     "flour",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "컵에 2/3씩 채워 175도에서 18~20분.",
+    "say_ko": "컵에 삼분의 이씩 채워서 175도에서 18분에서 20분!",
+    "lab_en": "3  BAKE",
+    "en": "Fill cups 2/3 full. 350°F for 18 to 20 minutes.",
+    "say_en": "Fill the cups two thirds full and bake eighteen to twenty minutes.",
+    "q": [
+     "cupcake",
+     "oven",
+     "baking"
+    ],
+    "speak_en": "Fill the cups two thirds full and bake at three fifty for eighteen to twenty minutes."
+   },
+   {
+    "lab_ko": "4  꾸미기",
+    "ko": "식으면 버터크림을 짜 올리고 스프링클.",
+    "say_ko": "식으면 버터크림을 짜고 스프링클을 뿌려요.",
+    "lab_en": "4  FROST",
+    "en": "Cool, then pipe buttercream and add sprinkles.",
+    "say_en": "Let them cool, then pipe buttercream and add sprinkles!",
+    "q": [
+     "cupcake",
+     "cupcakes",
+     "sprinkles"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 크림은 컵케이크가 완전히 식은 뒤에.",
+  "tip_en": "Tip: frost only when they're completely cool.",
+  "end_ko": "귀여움 수익률, 12배예요.",
+  "end_en": "Twelve cupcakes. Twelve times the joy.",
+  "q_hero": [
+   "cupcake",
+   "cupcakes",
+   "birthday cake"
+  ],
+  "q_ing": [
+   "butter",
+   "sugar",
+   "flour"
+  ]
+ },
+ "pancake": {
+  "ko": "폭신 팬케이크",
+  "en": "Fluffy Pancakes",
+  "season": [],
+  "info_ko": "쉬움 · 20분 · 8장",
+  "info_en": "Easy · 20 min · makes 8",
+  "why_ko": "주말 아침을 디저트로 바꾸는 법이에요.",
+  "why_en": "The easiest way to make breakfast a dessert.",
+  "ing_ko": [
+   "밀가루 190g",
+   "설탕 2큰술",
+   "베이킹파우더 2작은술",
+   "소금 1/2작은술",
+   "우유 300ml",
+   "달걀 1개",
+   "녹인 버터 3큰술"
+  ],
+  "ing_en": [
+   "1 1/2 cups flour",
+   "2 Tbsp sugar",
+   "2 tsp baking powder",
+   "1/2 tsp salt",
+   "1 1/4 cups milk",
+   "1 egg",
+   "3 Tbsp melted butter"
+  ],
+  "ing_say_ko": "밀가루, 설탕, 베이킹파우더, 우유, 달걀, 녹인 버터예요.",
+  "ing_say_en": "Flour, sugar, baking powder, milk, an egg and melted butter.",
+  "steps": [
+   {
+    "lab_ko": "1  가루 섞기",
+    "ko": "밀가루, 설탕, 베이킹파우더, 소금 섞기.",
+    "say_ko": "가루 재료를 먼저 섞어요.",
+    "lab_en": "1  DRY",
+    "en": "Mix flour, sugar, baking powder and salt.",
+    "say_en": "Mix the flour, sugar, baking powder and salt.",
+    "q": [
+     "flour",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  반죽",
+    "ko": "우유, 달걀, 녹인 버터를 넣고 대충 섞기. 덩어리 조금 있어도 OK.",
+    "say_ko": "우유, 달걀, 버터를 넣고 대충 섞어요. 덩어리 조금 있어도 괜찮아요.",
+    "lab_en": "2  BATTER",
+    "en": "Add milk, egg and butter. A few lumps are fine.",
+    "say_en": "Add the milk, egg and butter. A few lumps are totally fine.",
+    "q": [
+     "eggs",
+     "mixer",
+     "pancakes"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "약불 팬에 한 국자. 기포가 올라오면 뒤집기.",
+    "say_ko": "약불에 한 국자 붓고, 기포가 올라오면 뒤집어요.",
+    "lab_en": "3  COOK",
+    "en": "Low heat, one ladle. Flip when bubbles appear.",
+    "say_en": "Low heat, one ladle. Flip when bubbles appear.",
+    "q": [
+     "pancakes",
+     "pancake"
+    ]
+   },
+   {
+    "lab_ko": "4  올리기",
+    "ko": "버터, 메이플 시럽, 과일 올리면 완성.",
+    "say_ko": "버터랑 시럽, 과일을 올리면 완성!",
+    "lab_en": "4  TOP",
+    "en": "Top with butter, maple syrup and fruit.",
+    "say_en": "Top with butter, maple syrup and fruit!",
+    "q": [
+     "pancakes",
+     "honey",
+     "strawberries"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 5분 쉬게 하면 더 폭신해요.",
+  "tip_en": "Tip: rest the batter 5 minutes for extra fluff.",
+  "end_ko": "팬케이크 쌓기, 오늘 신고가예요.",
+  "end_en": "Pancake stack: new high.",
+  "q_hero": [
+   "pancakes",
+   "pancake"
+  ],
+  "q_ing": [
+   "flour",
+   "eggs",
+   "milk"
+  ]
+ },
+ "applecrumble": {
+  "ko": "사과 크럼블",
+  "en": "Apple Crumble",
+  "season": [
+   9,
+   10,
+   11,
+   12,
+   1
+  ],
+  "info_ko": "쉬움 · 1시간 · 4~6인분",
+  "info_en": "Easy · 1 hr · serves 4 to 6",
+  "why_ko": "파이보다 쉽고, 맛은 파이 못지않아요.",
+  "why_en": "Easier than pie. Just as cozy.",
+  "ing_ko": [
+   "사과 4개",
+   "설탕 50g",
+   "계피 1작은술",
+   "레몬즙 1큰술",
+   "(토핑) 밀가루 100g",
+   "흑설탕 80g",
+   "오트밀 50g",
+   "차가운 버터 80g"
+  ],
+  "ing_en": [
+   "4 apples",
+   "1/4 cup sugar",
+   "1 tsp cinnamon",
+   "1 Tbsp lemon juice",
+   "Topping: 3/4 cup flour",
+   "1/3 cup brown sugar",
+   "1/2 cup oats",
+   "6 Tbsp cold butter"
+  ],
+  "ing_say_ko": "사과 네 개, 설탕, 계피, 그리고 토핑용 밀가루, 오트밀, 버터예요.",
+  "ing_say_en": "Four apples, sugar, cinnamon, plus flour, oats and butter for the topping.",
+  "steps": [
+   {
+    "lab_ko": "1  사과",
+    "ko": "사과를 깍둑 썰어 설탕, 계피, 레몬즙과 섞기.",
+    "say_ko": "사과를 깍둑 썰어서 설탕, 계피, 레몬즙이랑 섞어요.",
+    "lab_en": "1  APPLES",
+    "en": "Dice the apples. Toss with sugar, cinnamon and lemon.",
+    "say_en": "Dice the apples and toss with sugar, cinnamon and lemon.",
+    "q": [
+     "apple",
+     "apples"
+    ]
+   },
+   {
+    "lab_ko": "2  토핑",
+    "ko": "밀가루, 흑설탕, 오트밀에 찬 버터를 넣고 손으로 비벼 소보로처럼.",
+    "say_ko": "토핑 재료에 차가운 버터를 넣고 손으로 비벼 소보로처럼 만들어요.",
+    "lab_en": "2  TOPPING",
+    "en": "Rub cold butter into flour, sugar and oats until crumbly.",
+    "say_en": "Rub cold butter into the flour, sugar and oats until crumbly.",
+    "q": [
+     "butter",
+     "flour",
+     "dough"
+    ]
+   },
+   {
+    "lab_ko": "3  덮기",
+    "ko": "그릇에 사과를 깔고 토핑을 듬뿍.",
+    "say_ko": "그릇에 사과를 깔고 토핑을 듬뿍 올려요.",
+    "lab_en": "3  LAYER",
+    "en": "Apples in the dish. Crumble on top.",
+    "say_en": "Apples in the dish, crumble on top.",
+    "q": [
+     "apple",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "180도에서 35~40분. 윗면이 노릇하면 완성.",
+    "say_ko": "180도에서 35분에서 40분, 윗면이 노릇하면 완성!",
+    "lab_en": "4  BAKE",
+    "en": "350°F for 35 to 40 minutes, until golden.",
+    "say_en": "Bake thirty-five to forty minutes, until golden.",
+    "q": [
+     "apple pie",
+     "pie",
+     "oven"
+    ],
+    "speak_en": "Bake at three fifty for thirty-five to forty minutes, until golden."
+   }
+  ],
+  "tip_ko": "꿀팁: 따뜻할 때 아이스크림 한 스쿱 올려 보세요.",
+  "tip_en": "Tip: serve warm with a scoop of ice cream.",
+  "end_ko": "사과 가치, 오늘 따뜻하게 재평가예요.",
+  "end_en": "Apples, warmly re-rated.",
+  "q_hero": [
+   "apple pie",
+   "pie",
+   "apple"
+  ],
+  "q_ing": [
+   "apple",
+   "flour",
+   "butter"
+  ]
+ },
+ "bbmuffin": {
+  "ko": "블루베리 머핀",
+  "en": "Blueberry Muffins",
+  "season": [],
+  "info_ko": "쉬움 · 35분 · 12개",
+  "info_en": "Easy · 35 min · makes 12",
+  "why_ko": "아침에도 간식으로도 좋은 머핀이에요.",
+  "why_en": "Breakfast, snack, dessert. It does it all.",
+  "ing_ko": [
+   "밀가루 250g",
+   "설탕 150g",
+   "베이킹파우더 2작은술",
+   "소금 1/2작은술",
+   "우유 160ml",
+   "식용유 80ml",
+   "달걀 1개",
+   "바닐라 1작은술",
+   "블루베리 150g"
+  ],
+  "ing_en": [
+   "2 cups flour",
+   "3/4 cup sugar",
+   "2 tsp baking powder",
+   "1/2 tsp salt",
+   "2/3 cup milk",
+   "1/3 cup oil",
+   "1 egg",
+   "1 tsp vanilla",
+   "1 cup blueberries"
+  ],
+  "ing_say_ko": "밀가루, 설탕, 우유, 식용유, 달걀, 그리고 블루베리예요.",
+  "ing_say_en": "Flour, sugar, milk, oil, an egg, and blueberries.",
+  "steps": [
+   {
+    "lab_ko": "1  가루 섞기",
+    "ko": "밀가루, 설탕, 베이킹파우더, 소금 섞기.",
+    "say_ko": "가루 재료를 먼저 섞어요.",
+    "lab_en": "1  DRY",
+    "en": "Mix flour, sugar, baking powder and salt.",
+    "say_en": "Mix the flour, sugar, baking powder and salt.",
+    "q": [
+     "flour",
+     "sugar",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "2  젖은 재료",
+    "ko": "우유, 식용유, 달걀, 바닐라를 넣고 살짝만 섞기.",
+    "say_ko": "우유, 식용유, 달걀을 넣고 살짝만 섞어요.",
+    "lab_en": "2  WET",
+    "en": "Add milk, oil, egg and vanilla. Mix just until combined.",
+    "say_en": "Add the milk, oil, egg and vanilla. Mix just until combined.",
+    "q": [
+     "eggs",
+     "mixer",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  블루베리",
+    "ko": "블루베리를 넣고 머핀 컵에 가득.",
+    "say_ko": "블루베리를 넣고 컵에 가득 채워요.",
+    "lab_en": "3  BERRIES",
+    "en": "Fold in blueberries. Fill the cups to the top.",
+    "say_en": "Fold in the blueberries and fill the cups to the top.",
+    "q": [
+     "blueberries"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "190도에서 20~22분.",
+    "say_ko": "190도에서 20분에서 22분 구우면 완성!",
+    "lab_en": "4  BAKE",
+    "en": "375°F for 20 to 22 minutes.",
+    "say_en": "Bake twenty to twenty-two minutes.",
+    "q": [
+     "muffins",
+     "oven",
+     "baking"
+    ],
+    "speak_en": "Bake at three seventy-five for twenty to twenty-two minutes."
+   }
+  ],
+  "tip_ko": "꿀팁: 블루베리에 밀가루를 살짝 묻히면 가라앉지 않아요.",
+  "tip_en": "Tip: toss berries in a little flour so they don't sink.",
+  "end_ko": "블루베리 비중, 오늘 꽉 채웠어요.",
+  "end_en": "Fully allocated to blueberries.",
+  "q_hero": [
+   "muffins",
+   "blueberries",
+   "baking"
+  ],
+  "q_ing": [
+   "flour",
+   "blueberries",
+   "eggs"
+  ]
+ },
+ "lemoncake": {
+  "ko": "레몬 파운드케이크",
+  "en": "Lemon Pound Cake",
+  "season": [],
+  "info_ko": "보통 · 1시간 10분 · 1덩어리",
+  "info_en": "Medium · 1 hr 10 min · 1 loaf",
+  "why_ko": "상큼한 레몬 글레이즈가 포인트예요.",
+  "why_en": "Bright, buttery, with a lemon glaze.",
+  "ing_ko": [
+   "버터 170g (실온)",
+   "설탕 200g",
+   "달걀 3개",
+   "밀가루 190g",
+   "베이킹파우더 1작은술",
+   "소금 한 꼬집",
+   "레몬 1개 (껍질 + 즙)",
+   "우유 60ml",
+   "(글레이즈) 슈가파우더 120g",
+   "레몬즙 2큰술"
+  ],
+  "ing_en": [
+   "3/4 cup butter, soft",
+   "1 cup sugar",
+   "3 eggs",
+   "1 1/2 cups flour",
+   "1 tsp baking powder",
+   "pinch of salt",
+   "1 lemon (zest + juice)",
+   "1/4 cup milk",
+   "Glaze: 1 cup powdered sugar",
+   "2 Tbsp lemon juice"
+  ],
+  "ing_say_ko": "버터, 설탕, 달걀, 밀가루, 그리고 레몬 하나면 돼요.",
+  "ing_say_en": "Butter, sugar, eggs, flour, and one lemon.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 만들기",
+    "ko": "버터와 설탕을 휘핑, 달걀을 하나씩 넣기.",
+    "say_ko": "버터랑 설탕을 휘핑하고, 달걀을 하나씩 넣어요.",
+    "lab_en": "1  CREAM",
+    "en": "Beat butter and sugar. Add eggs one at a time.",
+    "say_en": "Beat the butter and sugar, and add the eggs one at a time.",
+    "q": [
+     "mixer",
+     "butter",
+     "eggs"
+    ]
+   },
+   {
+    "lab_ko": "2  레몬",
+    "ko": "레몬 껍질, 레몬즙, 우유, 가루 재료 넣고 섞기.",
+    "say_ko": "레몬 껍질이랑 즙, 우유, 가루 재료를 넣어요.",
+    "lab_en": "2  LEMON",
+    "en": "Add zest, juice, milk and the dry ingredients.",
+    "say_en": "Add the lemon zest, juice, milk and dry ingredients.",
+    "q": [
+     "lemon",
+     "flour"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "파운드 틀에 붓고 175도에서 45~50분.",
+    "say_ko": "틀에 붓고 175도에서 45분에서 50분 구워요.",
+    "lab_en": "3  BAKE",
+    "en": "Into a loaf pan. 350°F for 45 to 50 minutes.",
+    "say_en": "Pour into a loaf pan and bake forty-five to fifty minutes.",
+    "q": [
+     "cake",
+     "oven",
+     "baking"
+    ],
+    "speak_en": "Pour into a loaf pan and bake at three fifty for forty-five to fifty minutes."
+   },
+   {
+    "lab_ko": "4  글레이즈",
+    "ko": "식으면 슈가파우더 + 레몬즙을 주르륵.",
+    "say_ko": "식으면 레몬 글레이즈를 주르륵 뿌려요.",
+    "lab_en": "4  GLAZE",
+    "en": "Cool, then drizzle the lemon glaze.",
+    "say_en": "Let it cool, then drizzle the lemon glaze!",
+    "q": [
+     "lemon",
+     "cake"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 재료는 전부 실온이어야 분리되지 않아요.",
+  "tip_en": "Tip: room-temperature ingredients keep the batter smooth.",
+  "end_ko": "상큼함 지수, 오늘 상한가예요.",
+  "end_en": "Freshness index: limit up.",
+  "q_hero": [
+   "lemon",
+   "cake"
+  ],
+  "q_ing": [
+   "lemon",
+   "butter",
+   "eggs"
+  ]
+ },
+ "basquecheese": {
+  "ko": "바스크 치즈케이크",
+  "en": "Basque Cheesecake",
+  "season": [],
+  "info_ko": "쉬움 · 45분 + 냉장 4시간 · 15cm 1개",
+  "info_en": "Easy · 45 min + 4 hr chill · one 6-inch cake",
+  "why_ko": "일부러 태우는, 실패할 수 없는 치즈케이크예요.",
+  "why_en": "The cheesecake that's supposed to look burnt.",
+  "ing_ko": [
+   "크림치즈 450g (실온)",
+   "설탕 130g",
+   "달걀 3개",
+   "생크림 240ml",
+   "밀가루 1큰술",
+   "바닐라 1작은술"
+  ],
+  "ing_en": [
+   "16 oz cream cheese, soft",
+   "2/3 cup sugar",
+   "3 eggs",
+   "1 cup heavy cream",
+   "1 Tbsp flour",
+   "1 tsp vanilla"
+  ],
+  "ing_say_ko": "크림치즈, 설탕, 달걀, 생크림, 밀가루 한 숟갈. 이게 끝이에요.",
+  "ing_say_en": "Cream cheese, sugar, eggs, cream, one spoon of flour. That's it.",
+  "steps": [
+   {
+    "lab_ko": "1  풀기",
+    "ko": "크림치즈와 설탕을 매끈하게 풀기.",
+    "say_ko": "크림치즈랑 설탕을 매끈하게 풀어요.",
+    "lab_en": "1  SMOOTH",
+    "en": "Beat cream cheese and sugar until smooth.",
+    "say_en": "Beat the cream cheese and sugar until smooth.",
+    "q": [
+     "cream",
+     "mixer"
+    ]
+   },
+   {
+    "lab_ko": "2  섞기",
+    "ko": "달걀 하나씩, 생크림, 밀가루, 바닐라 순서로.",
+    "say_ko": "달걀을 하나씩, 그다음 생크림, 밀가루, 바닐라를 넣어요.",
+    "lab_en": "2  MIX",
+    "en": "Eggs one by one, then cream, flour and vanilla.",
+    "say_en": "Add the eggs one by one, then the cream, flour and vanilla.",
+    "q": [
+     "eggs",
+     "cream",
+     "baking"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "종이 구겨 깐 틀에 붓고 220도에서 30~35분. 윗면이 까맣게!",
+    "say_ko": "220도에서 30분에서 35분, 윗면이 까맣게 될 때까지!",
+    "lab_en": "3  BAKE",
+    "en": "Parchment-lined pan. 425°F for 30 to 35 minutes, until dark on top.",
+    "say_en": "Bake hot, thirty to thirty-five minutes, until the top is deep brown.",
+    "q": [
+     "cheesecake",
+     "oven"
+    ],
+    "speak_en": "Bake at four twenty-five for thirty to thirty-five minutes, until the top is deep brown."
+   },
+   {
+    "lab_ko": "4  식히기",
+    "ko": "가운데가 출렁일 때 꺼내 식힌 뒤 냉장 4시간.",
+    "say_ko": "가운데가 출렁일 때 꺼내서, 식힌 뒤 냉장 네 시간!",
+    "lab_en": "4  CHILL",
+    "en": "Pull it out while the center jiggles. Cool, then chill 4 hours.",
+    "say_en": "Pull it while the center still jiggles, then chill four hours.",
+    "q": [
+     "cheesecake",
+     "cake"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 하루 지나면 더 꾸덕하고 맛있어요.",
+  "tip_en": "Tip: it's even creamier the next day.",
+  "end_ko": "겉은 탔어도 속은 우량주예요.",
+  "end_en": "Burnt outside, blue chip inside.",
+  "q_hero": [
+   "cheesecake",
+   "cake"
+  ],
+  "q_ing": [
+   "cream",
+   "eggs",
+   "sugar"
+  ]
+ }
+}

@@ -215,6 +215,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
+      - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
+        if: ${{ always() && !inputs.dry_run && steps.slot.outputs.slot == 'weekly' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 주말 감성 깨우기 (주말엔 마감이 없어서 그 자리에 계절 영상, 형 12/5)
         if: ${{ steps.slot.outputs.mood == '1' && !inputs.dry_run }}
         env:
