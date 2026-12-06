@@ -588,6 +588,52 @@ class Painter:
         sky = self.c("ws", lambda: tag(w["sky"], BLUE, 50)); pop_in(cv, sky, 576, 620, t, 0.6)
         rn = self.c("wr", lambda: spr(sc["rain"], 46, SOFT)); put(cv, rn, 560, 720, t, 0.7, 0.3, 20)
 
+    # --- YES OR NO? (미국판 월 질문·금 정답, 형 12/6)
+    def ask(self, cv, t, sc):
+        """질문 카드: 라벨 + 큰 질문 + 지금 값."""
+        def mk():
+            ls = wrap(sc["body"], 66, 800)[:4]; sp = [spr(l, 66, NAVY, "Black") for l in ls]
+            info = spr(sc["info"], 44, SOFT, "Bold") if sc.get("info") else None
+            h = 170 + sum(x.height - 26 for x in sp) + (info.height + 10 if info else 0) + 30
+            C = card(920, h); C.alpha_composite(tag(sc["label"], sc.get("label_bg", ORANGE), 40), (100, 70)); y = 160
+            for x in sp: C.alpha_composite(x, (84, y)); y += x.height - 26
+            if info: C.alpha_composite(info, (84, y + 14))
+            return C
+        C = self.c(("ask", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
+
+    def graph(self, cv, t, sc):
+        """차트 카드: 라벨 + 큰 값 + 기준선 차트(왼쪽부터 그려짐)."""
+        import yesno_render
+        c = sc["data"]; C = self.c(("gc", sc["i"]), lambda: card(920, 820)); pop_in(cv, C, 0, 280, t, 0.05)
+        if t < 0.2: return
+        lab = self.c(("gl", sc["i"]), lambda: tag(sc["label"], NAVY, 40)); pop_in(cv, lab, 100, 370, t, 0.2)
+        big = self.c(("gb", sc["i"]), lambda: fit_spr(sc["big"], 120, 800, fill=NAVY, big=True)); put(cv, big, 84, 440, t, 0.3, 0.3, 20)
+        if t > 0.5: cv.alpha_composite(yesno_render.chart(c, 840, 470, ease((t - 0.5) / 1.4), scale=1.2), (80, 600))
+
+    def vote(self, cv, t, sc):
+        """YES / NO 큰 버튼 두 개 + '금요일에 정답'."""
+        def btn(txt, colr):
+            im = Image.new("RGBA", (440, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle([20, 34, 420, 284], 70, fill=tuple(int(v * .72) for v in colr) + (255,))
+            d.rounded_rectangle([20, 14, 420, 264], 70, fill=colr + (255,), outline=(255, 255, 255, 255), width=6)
+            d.text((220, 139), txt, font=LG(130), fill=(255, 255, 255), anchor="mm"); return im
+        for i, (txt, colr) in enumerate((("YES", (30, 170, 105)), ("NO", (226, 70, 56)))):
+            b = self.c(("vb", i), lambda: btn(txt, colr)); bob = int(10 * math.sin(t * 5 + i * 1.6)) if t > 1 else 0
+            pop_in(cv, b, 90 + i * 470, 420 + bob, t, 0.1 + i * 0.25, 0.5)
+        lab = self.c(("vl", sc["i"]), lambda: tag(sc["label"], NAVY, 46)); pop_in(cv, lab, center_x(lab), 790, t, 0.7)
+
+    def reveal(self, cv, t, sc):
+        """정답: 차트 카드 위에 YES/NO 도장 '쾅'."""
+        self.graph(cv, t, sc)
+        if t < sc.get("stamp_at", 1.6): return
+        yes = sc["data"].get("yes"); colr = (30, 170, 105) if yes else (226, 70, 56)
+        def st():
+            f = LG(220); txt = "YES" if yes else "NO"; d0 = ImageDraw.Draw(Image.new("L", (1, 1))); w = int(d0.textlength(txt, font=f)) + 120
+            im = Image.new("RGBA", (w + 40, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle([20, 20, w + 20, 310], 50, fill=(255, 255, 255, 235), outline=colr + (255,), width=18)
+            d.text((w / 2 + 20, 172), txt, font=f, fill=colr, anchor="mm"); return im.rotate(-8, expand=True, resample=Image.BICUBIC)
+        S = self.c(("rs", sc["i"]), st); pop_in(cv, S, center_x(S), 700, t, sc.get("stamp_at", 1.6), 0.35)
+
     def outro(self, cv, t, sc):
         cv.alpha_composite(self.c("odim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 80))))
         if self.card_path and os.path.exists(self.card_path):

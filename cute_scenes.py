@@ -674,8 +674,43 @@ def daily_baby(d, ko):
     return meta, S
 
 
+def yesno(d, ko=False):
+    """YES OR NO? (미국판만). 월 = 질문, 금 = 정답. 데이터가 답한다 (레드덴바는 예측 안 함)."""
+    c = d["c"]; day = _day(d, "day"); ask = c["mode"] == "ask"; q = c.get("q") or ["question"]
+    import yesno as Y
+    t = Y.TOPIC[c["topic"]]
+    meta = _m(False, "yesno", day, "YES OR NO?", ("YES", "OR NO?"), ("THIS WEEK  ·  " if ask else "FRIDAY ANSWER  ·  ") + t["name"].upper(), pose="a04" if ask else ("a12" if c.get("yes") else "a11"))
+    if c.get("rain"):
+        now = f"Chance of rain: up to {c['v0']}%" if ask else (f'{c["v1"]:.2f}" of rain' if c.get("yes") else "Zero rain")
+        big = f"{c['v0']}%" if ask else (f'{c["v1"]:.2f}"' if c.get("yes") else '0.00"')
+        say_now = f"The forecast says up to {c['v0']} percent. Hmm!"
+        say_ans = (f"We got rain on {len(c.get('wet') or [])} day{'s' if len(c.get('wet') or []) > 1 else ''}. That's a YES!" if c.get("yes") else "Not a single drop. That's a NO!")
+        lab_now, lab_ans = "RAIN CHANCE  ·  MON-SUN", "RAIN  ·  MON-FRI"
+    else:
+        now = f"Now: {c['v0_txt']}"; big = c["v0_txt"] if ask else c["v1_txt"]
+        if c.get("record"): say_now = f"The record is {Y.say_num(t, c['T'])}. Right now, {Y.say_num(t, c['v0'])}."
+        else: say_now = f"Right now it's {Y.say_num(t, c['v0'])}. The orange line is {Y.say_num(t, c['T'])}."
+        wk = "this week" if c["topic"] in ("mortgage", "claims") else "on Friday"
+        say_ans = f"{wk.capitalize()}: {Y.say_num(t, c['v1'])}. That's a {'YES' if c.get('yes') else 'NO'}!" if "v1" in c else ""
+        lab_now = f"{t['name'].upper()}  ·  3 MONTHS"; lab_ans = f"{t['name'].upper()}  ·  THIS WEEK"
+    S = [dict(type="title", q=q, min=1.0)]
+    if ask:
+        S.append(dict(type="ask", label="THIS WEEK'S QUESTION", body=c["text"], say="This week's question: " + c["speak"], pose="a05", q=q))
+        S.append(dict(type="graph", label=lab_now, big=big, data=c, say=say_now, pose="a08", q=q, min=3.2))
+        S.append(dict(type="vote", label="ANSWER ON FRIDAY", say="Yes or no? The data answers on Friday!", pose="a04", q=q, min=3.0))
+        S.append(dict(type="outro", say="Happy Monday!", min=3.0))
+    else:
+        S.append(dict(type="ask", label="MONDAY'S QUESTION", label_bg=NAVY_T, body=c["text"], say="Monday's question: " + c["speak"], pose="a05", q=q))
+        S.append(dict(type="reveal", label=lab_ans, big=big, data=c, say=say_ans, pose="a12" if c.get("yes") else "a11", q=q, min=3.6, stamp_at=2.2))
+        S.append(dict(type="outro", say=(t["yes"] if c.get("yes") else t["no"]) + " Have a great weekend!", end=True, min=3.4))
+    return meta, S
+
+
+NAVY_T = (28, 38, 66)
+
+
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno}
 KINDS |= set(HOBBY)
 
 
