@@ -1,8 +1,8 @@
 name: muse-threads
-# Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads에도 자동으로 복사 (매시간 확인, 새 글만, 중복 없음)
+# Muse(메타 AI)가 인스타에 올린 시장 카툰을 Threads로 옮김: Threads 복사 → 확인 후 인스타 글 삭제 (10분마다, 새 글만, 중복 없음)
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/10 * * * *"  # 인스타에 떠 있는 시간을 짧게 (10분마다)
   workflow_dispatch:
     inputs:
       dry_run:
