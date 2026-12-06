@@ -139,8 +139,8 @@ JSON 으로 답하세요:
  "hero_title": "코스피 장중 흐름을 한 줄로 (25자 이내)",
  "chips_title": "D램 현물과 GPU 임대료 흐름 한 줄 (25자 이내)",
  "chips_note": "반도체 현물 흐름을 해석하는 한두 문장 (70자 이내, [[hl:]] 1개)",
- "us_news": [{{"icon": "아이콘 이모지 1개", "title": "무슨 일인지 (22자 이내, 회사·기관 이름이 주어)", "key": "왜 중요한지 한 줄 (40자 이내, [[hl:]] 1개)", "bullets": ["보충 한 줄", "보충 한 줄"], "i": [관련 제목 번호]}}],   (새벽 미국 장 주요 뉴스 정확히 4개: us/us_ko 묶음에서)
- "kr_news": [{{"icon": "...", "title": "...", "key": "...", "bullets": ["...", "..."], "i": [...]}}],   (한국 증시 주요 뉴스 정확히 4개: kr/kr2 묶음에서)
+ "us_news": [{{"icon": "아이콘 이모지 1개", "title": "무슨 일인지 (22자 이내, 회사·기관 이름이 주어)", "key": "왜 중요한지 한 줄 (40자 이내, [[hl:]] 1개)", "bullets": ["보충 한 줄", "보충 한 줄"], "i": [관련 제목 번호]}}],   (새벽 미국 장 주요 뉴스 5개, 중요한 순: us/us_ko 묶음에서)
+ "kr_news": [{{"icon": "...", "title": "...", "key": "...", "bullets": ["...", "..."], "i": [...]}}],   (한국 증시 주요 뉴스 5개, 중요한 순: kr/kr2 묶음에서)
  "local_news": [{{"text": "LA·동네 소식 한 줄 (40자 이내)", "i": 번호}}],   (local/la 묶음에서 생활에 영향 있는 것 0~2개, 사건사고·범죄 자극적인 것 제외)
  "events_title": "행사 카드 제목 (20자 이내)",
  "events": [{{"text": "[[b:요일 시간]] 장소·행사 (40자 이내)", "i": 번호}}],   (events/local 묶음에서 오늘~다음 주말 사이 가족 행사 0~5개, 날짜를 모르면 빼기)
@@ -170,7 +170,10 @@ def main():
         try: w = write(now, nums, chipd, wx, items); break
         except Exception as e: print("Gemini 실패", e); time.sleep(20 * (k + 1))
     url = lambda i: (items[int(i[0] if isinstance(i, list) else i)]["url"] if items and str(i[0] if isinstance(i, list) and i else i).isdigit() and int(i[0] if isinstance(i, list) else i) < len(items) else "") if i not in (None, []) else ""
-    nw = lambda arr: [{"icon": t.get("icon", "📰")[:4], "title": t.get("title", ""), "key": t.get("key", ""), "bullets": (t.get("bullets") or [])[:2], "url": url(t.get("i"))} for t in (arr or [])[:4] if t.get("title")]
+    # 시장 전체 분위기·지수 등락 기사는 숫자판과 중복 → 코드로 한 번 더 거름 (5개 받아 4개 사용)
+    recap = re.compile(r"(증시|지수|코스피|코스닥|나스닥|다우|S&P|뉴욕증시|월가).{0,8}(안정|반등|하락|상승|급락|급등|마감|혼조|회복|약세|강세)")
+    nw = lambda arr: [{"icon": t.get("icon", "📰")[:4], "title": t.get("title", ""), "key": t.get("key", ""), "bullets": (t.get("bullets") or [])[:2], "url": url(t.get("i"))}
+                      for t in (arr or []) if t.get("title") and not recap.search(t.get("title", ""))][:4]
     us_news, kr_news = nw(w.get("us_news")), nw(w.get("kr_news"))
     topics = us_news + kr_news
     lx = lambda arr: [{"text": x.get("text", ""), "url": url(x.get("i"))} for x in (arr or []) if x.get("text")]
