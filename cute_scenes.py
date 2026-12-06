@@ -5,6 +5,7 @@
 말(say)은 말풍선에 그대로 나오고, 한국어는 shorts_cute.ko_speak가 숫자·영문을 읽기 좋게 바꿔 Supertonic에 넘긴다.
 """
 import datetime as dt
+import re
 
 KINDS = {"morning", "close", "wrap", "ahead"}
 KO_WD = "월화수목금토일"
@@ -363,7 +364,46 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"baby", "puppy", "facts", "doc", "trip", "babymix", "mood"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5)
+SEE = {"baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+
+# 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
+Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
+         "money", "coin", "coins", "cash", "bitcoin", "logo", "text", "map", "news", "newspaper", "screen", "phone", "war", "fire", "funeral", "sad", "crying", "hospital"}
+
+
+def _clean_q(qs):
+    out = []
+    for q in qs or []:
+        q = re.sub(r"[^a-z ]", " ", str(q).lower()).split()
+        if 1 <= len(q) <= 2 and not set(q) & Q_BAN and " ".join(q) not in out: out.append(" ".join(q))
+    return out
+
+
+def ai_q(texts, fallback):
+    """texts[i] = 장면 내용 설명(영어/한국어). → 장면마다 [검색어...] (Gemini 결과 + 기본). 키 없거나 실패하면 기본만."""
+    import json, os, requests
+    res = [[] for _ in texts]
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        prompt = ("You pick free stock video clips (Pixabay) as backgrounds for a cute, warm vertical short video. For each numbered scene, give 3 search queries "
+                  "in English: the first ONE common word, the others 1-2 common words, words that appear as Pixabay video tags. Concrete and visual "
+                  "(places, objects, nature, weather, actions, animals). Each scene should look different from the others. "
+                  "Never: person names, brands, titles, logos, text, screens, maps, money, weapons, police, blood, crime, scary, sad, hospital. "
+                  "For a crime or thriller story use calm atmosphere only (night city, rain street, neon lights, fog). Keep everything positive and cozy.\n\n"
+                  + "\n".join(f"{i + 1}. {t}" for i, t in enumerate(texts)) + '\n\nReturn ONLY JSON: {"q": [["q1","q2","q3"], ...]} with exactly ' + str(len(texts)) + " lists.")
+        try:
+            from books import models
+            for m in models(key)[:3]:
+                try:
+                    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key}, timeout=40,
+                                      json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}})
+                    if not r.ok: continue
+                    j = json.loads(re.sub(r"^```json|```$", "", r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
+                    if len(j.get("q") or []) == len(texts): res = [_clean_q(x) for x in j["q"]]; break
+                except Exception as e: print("  영상 검색어 Gemini:", m, type(e).__name__)
+        except Exception as e: print("  영상 검색어 건너뜀:", type(e).__name__, e)
+    out = [r + [f for f in fb if f not in r] for r, fb in zip(res, fallback)]
+    print("  영상 검색어:", out); return out
 
 
 def _m(ko, kind, day, series, title, sub, pose="a05", key=None, mood="light"):
@@ -683,6 +723,50 @@ BUILD = {("us", "wrap"): lambda d: wrap(d, False), ("kr", "wrap"): lambda d: wra
 ("us", "close"): us_close, ("us", "morning"): us_morning, ("kr", "close"): kr_close, ("kr", "morning"): kr_morning}
 
 
+def _scene_texts(kind, d, ko, S):
+    """장면마다 '어떤 영상이 어울리는지' 설명 (Gemini에 넘김). None = 그대로 둠."""
+    c = d.get("c") or {}; T = []
+    for k, sc in enumerate(S):
+        ty = sc["type"]; t = None
+        if kind == "netflix":
+            mood = f"{c.get('genre') or ''} TV series: {c.get('line') or c.get('title') or ''}"
+            t = {"title": "cozy movie night at home", "spot": f"The setting and atmosphere of this {mood}",
+                 "agenda": "relaxing on the couch watching TV at night, snacks", "outro": f"A different shot of the world of this {mood}"}.get(ty)
+        elif kind == "books":
+            st = f"{c.get('tag') or ''}. {(c.get('plot') or '')[:260]}"
+            t = {"title": "books, library, cozy reading", "spot": f"The setting of this novel: {st}",
+                 "outro": "reading a book by a window, cozy"}.get(ty)
+            if ty == "text": t = f"Another place or object from this story: {st}" if k <= 2 else "friends chatting happily at a cafe"
+        elif kind == "news":
+            its = [i for i in (c.get("items") or []) if i.get("head")]
+            if ty == "text":
+                n = sum(1 for x in S[:k] if x["type"] == "text"); it = its[n] if n < len(its) else {}
+                t = f"Good news story: {it.get('head', '')}. {it.get('desc', '')}"
+            else: t = {"title": "warm sunrise, kindness", "outro": "happy community, people smiling together"}.get(ty)
+        elif kind == "trip" and ty == "agenda":
+            t = f"Getting to {(d.get('spot') or {}).get('name', '')} ({'Seoul, Korea' if ko else 'Los Angeles, California'}): {(d.get('spot') or {}).get('how') or 'a short trip'}"
+        T.append(t)
+    return T
+
+
+def footage(kind, d, ko, S):
+    """형 12/6: 넷플릭스·책·좋은 뉴스·여행 — 장면마다 내용에 맞는 실제 영상 (Gemini 검색어 → Pixabay). 포스터·예고편 X(저작권)."""
+    if kind not in ("netflix", "books", "news", "trip"): return
+    T = _scene_texts(kind, d, ko, S); idx = [i for i, t in enumerate(T) if t]
+    if not idx: return
+    if kind == "trip":  # 가는 길 장면은 사진 대신 영상 (실제 장소 사진은 그대로)
+        fb = {i: (["subway", "seoul street", "train"] if ko else ["road trip", "highway", "driving"]) for i in idx}
+        for i in idx: S[i].pop("photo", None)
+    else: fb = {i: S[i].get("q") or [] for i in idx}
+    qs = ai_q([T[i] for i in idx], [fb[i] for i in idx])
+    for i, q in zip(idx, qs):
+        if not S[i].get("photo") and not S[i].get("clip") and q: S[i]["q"] = q
+
+
 def build(kind, region, d):
-    if kind in HOBBY: return HOBBY[kind](d, region == "kr")
+    if kind in HOBBY:
+        meta, S = HOBBY[kind](d, region == "kr")
+        try: footage(kind, d, region == "kr", S)
+        except Exception as e: print("영상 검색어 실패(기본 검색어로):", type(e).__name__, e)
+        return meta, S
     return BUILD[(region, kind)](d)

@@ -80,6 +80,16 @@ def fit_spr(text, size, maxw, **kw):
     return spr(text, size, **kw)
 
 
+def _fit2(text, size, maxw):
+    """한 줄에 안 들어가면 두 줄로 (가는 법처럼 긴 글이 카드 밖으로 나가지 않게)."""
+    s = fit_spr(text, size, maxw, fill=NAVY)
+    if s.width - 32 <= maxw: return s
+    ls = wrap(ko_clean(text), 34, maxw)[:2]; sp = [spr(l, 34, NAVY) for l in ls]
+    out = Image.new("RGBA", (max(x.width for x in sp), sum(x.height - 22 for x in sp) + 22), (0, 0, 0, 0)); y = 0
+    for x in sp: out.alpha_composite(x, (0, y)); y += x.height - 22
+    return out
+
+
 def card(w, h, r=46, fill=CREAM):
     im = Image.new("RGBA", (w + 80, h + 80), (0, 0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([40, 54, 40 + w, 54 + h], r, fill=(0, 0, 0, 120))
@@ -416,13 +426,17 @@ class Painter:
 
     def agenda(self, cv, t, sc):
         """일정표: data = [(언제, 무엇)]"""
+        if self.m.get("see") and not sc.get("_in"):  # 형 12/6: 영상 가리지 않게 78%로 줄여 위쪽에
+            L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); self.agenda(L, t, dict(sc, _in=True))
+            L = L.crop((0, 260, W, min(H, 300 + 150 + 118 * len(sc["data"]) + 40)))
+            L = L.resize((int(L.width * .78), int(L.height * .78)), Image.LANCZOS); cv.alpha_composite(L, (2, 240)); return
         rows = sc["data"]; C = self.c(("ac", sc["i"]), lambda: card(920, 150 + 118 * len(rows))); pop_in(cv, C, 0, 280, t, 0.05)
         if t < 0.2: return
         lab = self.c(("al", sc["i"]), lambda: tag(sc["label"], NAVY, 40)); pop_in(cv, lab, 100, 370, t, 0.2)
         for i, (when, what) in enumerate(rows):
             y = 475 + i * 118; dl = 0.3 + i * 0.15
             w = self.c(("aw", sc["i"], i), lambda: tag(when, ORANGE if i == 0 else BLUE, 34)); pop_in(cv, w, 100, y, t, dl)
-            n = self.c(("an", sc["i"], i), lambda: fit_spr(what, 46, 880 - 130 - w.width, fill=NAVY)); put(cv, n, 100 + w.width + 14, y - 8, t, dl + 0.05, 0.3, 16)
+            n = self.c(("an", sc["i"], i), lambda: _fit2(what, 46, 880 - 130 - w.width)); put(cv, n, 100 + w.width + 14, y - 8 - max(0, n.height - 90) // 2, t, dl + 0.05, 0.3, 16)
 
     # --- 취미 시리즈 (아기 동물·넷플릭스·책·여행·좋은 뉴스 등)
     def nametag(self, cv, t, sc):
@@ -450,13 +464,15 @@ class Painter:
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
         def mk():
-            f = 54 if len(sc["body"]) < 70 else 46; ls = wrap(ko_clean(sc["body"]), f, 780)[:5]
+            f = 54 if len(sc["body"]) < 70 else 46; ls = wrap(ko_clean(sc["body"]), f, 780)[:7 if self.m.get("see") else 5]
             sp = [spr(l, f, NAVY) for l in ls]; h = 170 + sum(x.height - 26 for x in sp) + 40
             if sc.get("by"): h += 60
             C = card(920, h); C.alpha_composite(tag(ko_clean(sc["label"]), sc.get("label_bg", NAVY), 38), (100, 70)); y = 160
             for x in sp: C.alpha_composite(x, (84, y)); y += x.height - 26
             if sc.get("by"): C.alpha_composite(spr(ko_clean(sc["by"]), 36, SOFT), (84, y + 6))
             return C
+        if self.m.get("see"):  # 형 12/6: 영상 중요한 시리즈는 글 카드도 작게 위로 (가운데 영상 보이게)
+            C = self.c(("txs", sc["i"]), lambda: (lambda c: c.resize((int(c.width * .78), int(c.height * .78)), Image.LANCZOS))(mk())); pop_in(cv, C, 40, 240, t, 0.05); return
         C = self.c(("tx", sc["i"]), mk); pop_in(cv, C, 0, 280, t, 0.05)
 
     def dram(self, cv, t, sc):
