@@ -762,7 +762,7 @@ def dessert(d, ko):
     day = _day(d, "day"); L = "ko" if ko else "en"; nm = d[L]
     meta = _m(ko, "dessert", day, "오늘의 디저트" if ko else "TODAY'S DESSERT", ("오늘의", "디저트") if ko else ("TODAY'S", "DESSERT"),
               nm if ko else nm.upper(), pose="a11", mood="calm")
-    meta.update(pace="slow", nopop=True, allow={"village", "forest"}, ban={"pizza", "sauce", "tomato", "tomatoes", "cheese", "meat", "sausage", "dj", "music", "audio", "sound", "concrete", "cement", "paint", "clay", "pottery", "smoking", "beer", "wine", "alcohol"})
+    meta.update(pace="slow", nopop=True, allow={"village", "forest"}, ban={"pizza", "sauce", "tomato", "tomatoes", "cheese", "meat", "sausage", "dj", "music", "audio", "sound", "concrete", "cement", "paint", "clay", "pottery", "smoking", "beer", "wine", "alcohol", "juice", "smoothie", "soup", "blender", "orange", "drink", "cocktail"})
     S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
          dict(type="spot", badge="오늘의 추천" if ko else "Today's pick", name=nm, line=d["info_" + L], pose="a05", q=d["q_hero"], min=4.0,
               say=(f"오늘의 디저트는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's dessert: {nm.lower()}! ") + d["why_" + L]),

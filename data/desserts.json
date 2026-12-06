@@ -45,9 +45,9 @@
         "en": "Beat soft butter and brown sugar until fluffy. Mix in the egg and molasses.",
         "say_en": "Beat butter and brown sugar until fluffy, then add the egg and molasses.",
         "q": [
-          "baking mixer",
-          "mixer",
-          "baking"
+          "butter baking",
+          "baking",
+          "flour"
         ]
       },
       {
@@ -85,9 +85,8 @@
         "say_en": "Bake eight to ten minutes. Cool, then add faces!",
         "speak_en": "Bake at three fifty, eight to ten minutes. Cool, then add faces!",
         "q": [
-          "christmas cookies",
           "gingerbread",
-          "cookies"
+          "christmas cookies"
         ]
       }
     ],
