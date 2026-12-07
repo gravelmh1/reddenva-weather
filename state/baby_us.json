@@ -9,38 +9,39 @@
   "pbv:53488",
   "pbv:104",
   "pbv:280224",
-  "pbv:209818"
+  "pbv:209818",
+  "pbv:265501"
  ],
  "recent": [
-  "schnauzer puppy",
   "fawn deer",
   "poodle puppy",
   "piglet",
-  "fox kit cub"
+  "fox kit cub",
+  "penguin chick"
  ],
  "pick": {
-  "week": "us-2026-12-06",
-  "id": "pbv:209818",
-  "artist": "VideoAnimals",
+  "week": "us-2026-12-07",
+  "id": "pbv:265501",
+  "artist": "Engin_Akyurt",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.65,
-  "focus_y": 0.32,
-  "name_ko": "아기 여우",
-  "name_en": "Fox kit",
+  "focus_x": 0.35,
+  "focus_y": 0.58,
+  "name_ko": "아기 오리",
+  "name_en": "Duckling",
   "lines_ko": [
-   "눈 내린 하얀 숲속에서.",
-   "바람을 느끼는 중."
+   "햇살 받으며 휴식 중.",
+   "보송보송한 털의 정석."
   ],
   "lines_en": [
-   "Enjoying the gentle winter breeze.",
-   "A moment of pure calmness."
+   "Soaking up the warm morning sun.",
+   "The definition of fluffy perfection."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/04/28/209818_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 12
+  "video": "https://cdn.pixabay.com/video/2025/03/18/265501_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 31
  }
 }
