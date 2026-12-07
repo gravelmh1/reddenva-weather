@@ -11,6 +11,7 @@ import argparse, datetime as dt, json, os, re, sys
 from zoneinfo import ZoneInfo
 import requests
 import weather
+import yt_meta
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -41,8 +42,8 @@ def make_description(caption: str) -> str:
     return (d + "\n\n#Shorts")[:4900]
 
 
-def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list) -> str:
-    body = {"snippet": {"title": title, "description": desc, "tags": tags[:15], "categoryId": "22",
+def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list, cat: str = "22") -> str:
+    body = {"snippet": {"title": title, "description": desc, "tags": tags[:20], "categoryId": cat,
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}}
     size = os.path.getsize(path)
@@ -158,9 +159,13 @@ def main():
         with open(path, "wb") as f:
             for c in r.iter_content(1 << 20): f.write(c)
     cap = meta.get("caption", "")
-    tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
-    vid = upload(token, path, make_title(cap), make_description(cap), "ko" if a.region == "kr" else "en", tags)
-    print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+    # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
+    pid = yt_meta.playlist_for(token, a.region, kind)
+    m = yt_meta.build(kind, a.region, cap, day, pid)
+    vid = upload(token, path, m["title"], m["description"], "ko" if a.region == "kr" else "en", m["tags"], m["categoryId"])
+    print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}  제목: {m['title']}")
+    yt_meta.add_to_playlist(token, pid, vid)
+    yt_meta.remember(a.region, vid, kind, day)
     # 형 12/7: 올리자마자 섬네일을 넣으면(영상 처리 중) 쇼츠 탭 목록용 섬네일이 안 만들어져 영상 중간 장면이 보임
     # → 처리 끝날 때까지 기다렸다 넣고, 다음 실행 때 한 번 더 넣도록 목록에도 남겨 둠
     wait_processed(token, vid)

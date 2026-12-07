@@ -1,0 +1,37 @@
+name: yt-channel
+# 유튜브 채널 정리 (형 12/7 구독자 늘리기): 지난 쇼츠 제목·설명 새 형식 + 시리즈 재생목록 + 채널 홈 선반 + 키워드.
+# 여러 번 돌려도 안전(이미 바뀐 영상은 건너뜀). dry=true면 출력만.
+on:
+  workflow_dispatch:
+    inputs:
+      region: {description: "kr / us / both", type: choice, options: [both, kr, us], default: both}
+      dry: {description: "바꾸지 않고 출력만", type: boolean, default: false}
+      force: {description: "새 형식 영상도 다시 쓰기", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency: {group: yt-backfill, cancel-in-progress: false}
+jobs:
+  ch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: 채널 정리
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          for r in $([ "${{ inputs.region }}" = both ] && echo "kr us" || echo "${{ inputs.region }}"); do
+            python yt_channel.py --region $r ${{ inputs.dry && '--dry' || '' }} ${{ inputs.force && '--force' || '' }} || echo "::warning::$r 실패"
+          done
+      - name: 기록 저장
+        if: ${{ !inputs.dry }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || (git commit -q -m "youtube channel tidy" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
