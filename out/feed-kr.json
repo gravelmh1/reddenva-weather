@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-07T01:05:48Z",
+ "updated": "2026-12-07T04:03:59Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "books",
+   "label": "이번 주 책",
+   "date": "2026-12-07",
+   "date_label": "2026.12.07 (월)",
+   "title": "지난주 한국소설 베스트 3위 《일일 반출록》 성해나",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-07.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
