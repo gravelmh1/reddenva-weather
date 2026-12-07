@@ -38,9 +38,12 @@ with requests.get(url, stream=True, timeout=120) as r:
 token = yt_post.access_token(a.region)
 if not token:
     raise SystemExit("YouTube 토큰 없음")
-tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
-vid = yt_post.upload(token, path, yt_post.make_title(cap), yt_post.make_description(cap), "ko" if a.region == "kr" else "en", tags)
+import yt_meta
+pid = yt_meta.playlist_for(token, a.region, a.kind)
+m = yt_meta.build(a.kind, a.region, cap, a.date, pid)
+vid = yt_post.upload(token, path, m["title"], m["description"], "ko" if a.region == "kr" else "en", m["tags"], m["categoryId"])
 print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
+yt_meta.add_to_playlist(token, pid, vid); yt_meta.remember(a.region, vid, a.kind, a.date)
 yt_post.set_thumb(token, vid, cover, a.region)
 os.makedirs("state", exist_ok=True); open(mark, "w").write(vid)
 if a.slot: open(sf, "w").write(a.date)
