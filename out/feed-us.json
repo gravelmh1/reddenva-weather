@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-07T14:44:39Z",
+ "updated": "2026-12-07T21:08:15Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "books",
+   "label": "Book of the week",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Last week's #8 on the NYT Hardcover Fiction list: Yesteryear by Caro Claire Burke",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-07.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
