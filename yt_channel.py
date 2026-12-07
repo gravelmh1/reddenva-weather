@@ -76,7 +76,12 @@ def pl_items(pid):
     if pid not in in_pl:
         s, t = set(), None
         while True:
-            j = get("playlistItems", part="contentDetails", playlistId=pid, maxResults=50, **({"pageToken": t} if t else {}))
+            try:
+                j = get("playlistItems", part="contentDetails", playlistId=pid, maxResults=50, **({"pageToken": t} if t else {}))
+            except requests.HTTPError as e:   # 방금 만든 재생목록은 잠깐 404 → 비어 있는 것으로
+                if e.response is not None and e.response.status_code == 404:
+                    break
+                raise
             s |= {it["contentDetails"]["videoId"] for it in j.get("items", [])}
             t = j.get("nextPageToken")
             if not t:
