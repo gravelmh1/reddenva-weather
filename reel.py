@@ -460,11 +460,18 @@ def cute(kind, region, stem, limit=660):
     if not reel_data.load(kind, region): return False
     code = (f"import json, reel_data, shorts_cute; d = reel_data.load({kind!r}, {region!r}); "
             f"shorts_cute.make({kind!r}, {region!r}, d, {stem + '.mp4'!r}, {stem + '.jpg'!r})")
-    try:
-        r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, timeout=limit)
-        ok = r.returncode == 0 and os.path.exists(stem + ".mp4") and os.path.getsize(stem + ".mp4") > 100000
-    except subprocess.TimeoutExpired:
-        ok = False; print("::warning::새 컨셉 릴스 시간 초과 → 기존 릴스")
+    if not os.environ.get("PIXABAY_API_KEY", "").strip():  # 12/7: 이 키가 빠져 보라색 기존 릴스로 나간 적 있음
+        print("::error::PIXABAY_API_KEY 없음 — 워크플로 이 단계 env에 넣어야 함 (영상 장면을 못 받음)")
+    ok = False
+    for attempt in (1, 2):  # 형 12/7: 실패(표지 검사 포함)하면 한 번 더 만들어 봄
+        try:
+            r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, timeout=min(limit // 2, 300) if attempt == 2 else limit)
+            ok = r.returncode == 0 and os.path.exists(stem + ".mp4") and os.path.getsize(stem + ".mp4") > 100000
+        except subprocess.TimeoutExpired:
+            ok = False; print("::warning::새 컨셉 릴스 시간 초과")
+            break
+        if ok: break
+        print(f"::warning::새 컨셉 릴스 {attempt}번째 실패" + (" → 한 번 더" if attempt == 1 else ""))
     if not ok: print("::warning::새 컨셉 릴스 실패 → 기존 릴스로 만듦")
     return ok
 

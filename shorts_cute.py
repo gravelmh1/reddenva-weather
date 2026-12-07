@@ -732,6 +732,21 @@ def read_time(sc, ko):
     return 0 if not n else min(9.0, 1.5 + n / (7 if ko else 14))
 
 
+def cover_problem(path):
+    """표지(첫 화면)에 밝은 제목 박스가 제자리에 있는지. 문제 없으면 "" (아이보리·연회색 둘 다 통과)."""
+    try:
+        im = Image.open(path).convert("RGB")
+        if im.size != (W, H): return f"크기 {im.size}"
+        for box in ((150, 1235, 340, 1330), (740, 1235, 930, 1330), (150, 360, 340, 420), (740, 360, 930, 420)):  # 박스 안 빈 곳(글씨·스티커 피함)
+            px = list(im.crop(box).resize((12, 12)).getdata())
+            r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
+            if min(r, g, b) < 195 or max(r, g, b) - min(r, g, b) > 45:
+                return f"제목 박스 없음 {box} 평균색 ({r:.0f},{g:.0f},{b:.0f})"
+        return ""
+    except Exception as e:
+        return f"표지 못 읽음: {e}"
+
+
 def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaNeural"):
     ko = meta["ko"]; tmp = tempfile.mkdtemp(prefix="cute-")
     import shorts_video as _sv
@@ -775,6 +790,9 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     pr.stdin.close(); pr.wait()
     if pr.returncode: raise RuntimeError("ffmpeg overlay 실패")
     run("-i", silent, "-frames:v", "1", "-q:v", "2", cover or out.replace(".mp4", "-cover.jpg"))
+    if S and S[0]["type"] == "title":  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
+        bad = cover_problem(cover or out.replace(".mp4", "-cover.jpg"))
+        if bad: raise RuntimeError("표지 검사 실패: " + bad)
     pop = os.path.join(tmp, "pop.wav"); pop_wav(pop)
     import bgm as _bgm; mood = meta.get("mood", "light")
     ins, flt, k = [], [], 0
