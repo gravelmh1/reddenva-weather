@@ -9,38 +9,39 @@
   "wm:File:My \"Lucky\" pug (9599634482).jpg",
   "pbv:154301",
   "pbv:211114",
-  "pbv:132493"
+  "pbv:132493",
+  "pbv:4251"
  ],
  "recent": [
-  "duckling",
   "pug puppy",
   "calf",
   "gosling",
-  "kitten"
+  "kitten",
+  "baby hedgehog hoglet"
  ],
  "pick": {
-  "week": "kr-2026-12-07",
-  "id": "pbv:132493",
-  "artist": "Marsel_beijing",
+  "week": "kr-2026-12-08",
+  "id": "pbv:4251",
+  "artist": "klimkin",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.47,
-  "focus_y": 0.45,
-  "name_ko": "아기 고양이",
-  "name_en": "Kitten",
+  "focus_x": 0.35,
+  "focus_y": 0.65,
+  "name_ko": "아기 고슴도치",
+  "name_en": "Baby hedgehog",
   "lines_ko": [
-   "햇살 아래 조용히 앉아있는 중.",
-   "바람을 느끼는 의젓한 자세."
+   "초록 풀밭 속 작은 모험 중.",
+   "발걸음마다 귀여움 가득."
   ],
   "lines_en": [
-   "Sitting quietly under the warm sun.",
-   "Enjoying the breeze with grace."
+   "A small adventure in the grass.",
+   "Every step is full of cuteness."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/09/25/132493-753631623_small.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 24
+  "video": "https://cdn.pixabay.com/video/2016/08/05/4251-177819851_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 16
  }
 }
