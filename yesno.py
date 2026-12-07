@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+OFF = {"kr"}  # 형 12/7: 한국판(코스피 질문) "별로" → 한국판 끔. 미국판만 계속
 TZ = {"us": ZoneInfo("America/Los_Angeles"), "kr": ZoneInfo("Asia/Seoul")}
 CITY = {"us": (34.05, -118.24, "America/Los_Angeles", "inch"), "kr": (37.57, 126.98, "Asia/Seoul", "mm")}
 
@@ -183,7 +184,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--region", default="us", choices=["us", "kr"]); ap.add_argument("--day"); ap.add_argument("--mode", choices=["ask", "answer"])
     ap.add_argument("--topic"); ap.add_argument("--state"); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-reel", action="store_true")
-    a = ap.parse_args(); R = a.region; SF = f"state/yesno_{R}.json"; stf = a.state or SF
+    a = ap.parse_args(); R = a.region
+    if R in OFF and not a.force: print(f"{R} YES OR NO는 꺼져 있음 → 건너뜀"); return
+    SF = f"state/yesno_{R}.json"; stf = a.state or SF
     today = dt.date.fromisoformat(a.day) if a.day else dt.datetime.now(TZ[R]).date(); day = today.isoformat()
     mode = a.mode or {0: "ask", 4: "answer"}.get(today.weekday())
     if not mode: print("월·금이 아님 → 건너뜀"); return
