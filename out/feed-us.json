@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-07T14:35:53Z",
+ "updated": "2026-12-07T14:44:39Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Today's baby animal: Duckling",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-07.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "Morning Brief",
