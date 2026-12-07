@@ -705,13 +705,14 @@ MOOD_END = {"winter": ("따뜻한 차 한 잔 하고 가요.", "Grab something w
 
 
 def baby_reel(d, ko):
-    """오늘의 아기 동물 (형 12/5): 그날 동물 하나(예: 아기 수달)를 여러 컷으로 설명·목소리 없이 쭉, 음악만."""
+    """형 12/7: 제목은 늘 "오늘의 아기 동물"(US "BABY ANIMAL"), 동물 이름은 아래 작은 글씨.
+    오늘의 아기 동물 (형 12/5): 그날 동물 하나(예: 아기 수달)를 여러 컷으로 설명·목소리 없이 쭉, 음악만."""
     import random
     day = _day(d, "day")
     pick = next((p for p in BABY_POOL if d.get("animal") in (p[0], p[1])), None) or random.Random(day.toordinal() * (2 if ko else 3)).choice(BABY_POOL)
     kn, en, q = pick
-    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", kn) if ko else ("TODAY'S", en.upper()),
-              "오늘의 아기 동물" if ko else "BABY ANIMAL OF THE DAY", pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
+    meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", "아기 동물") if ko else ("BABY", "ANIMAL"),
+              kn if ko else en.upper(), pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
     S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)]
     line = BABY_END.get(en, ("오늘도 귀여움 충전 완료!", "Cuteness recharged!"))[0 if ko else 1]
     S += [dict(type="bare", say=line, q=q, pose="a16", end=True, min=3.0), dict(type="outro", say="", q=q, min=1.6)]
