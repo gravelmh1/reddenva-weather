@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-07T21:08:15Z",
+ "updated": "2026-12-07T21:22:59Z",
  "categories": [
   {
    "series": "books",
@@ -84,6 +84,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-07.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Semis dropped 3.96%. Wake me when it's over.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
    ]
   },
   {
@@ -530,17 +541,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-11-24.jpg"
-   ]
-  },
-  {
-   "series": "books",
-   "label": "Book of the week",
-   "date": "2026-11-23",
-   "date_label": "Mon, Nov 23, 2026",
-   "title": "This week's classic: The Great Gatsby by F. Scott Fitzgerald",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-11-23.jpg"
    ]
   },
   {
