@@ -38,6 +38,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           if [ "${{ inputs.slot }}" = "weather" ] || [ "${{ inputs.slot }}" = "weekly" ] || [ "${{ inputs.slot }}" = "morning" ] || [ "${{ inputs.slot }}" = "close" ] || [ "${{ inputs.slot }}" = "wrap" ] || [ "${{ inputs.slot }}" = "ahead" ]; then echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"; else python post_slot.py us >> "$GITHUB_OUTPUT"; fi
           cat "$GITHUB_OUTPUT"
+      - name: 아침 경제(형 개인용) 확실히 만들기 — GitHub 새벽 예약이 빠지는 날 대비 (형 12/7)
+        if: ${{ !inputs.dry_run && steps.slot.outputs.slot == 'weather' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/morning-me.yml/dispatches -f ref=main || true
       - name: (주간·브리프) 시작할 때 post.json 비우기
         if: ${{ (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') && !inputs.dry_run }}
         run: |
