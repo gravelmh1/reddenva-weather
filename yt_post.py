@@ -85,13 +85,15 @@ def set_thumb(token: str, vid: str, cover_url: str, region: str = "") -> bool:
     except Exception as e:
         print("::warning::YouTube 섬네일 설정 실패(영상은 올라감, 나중에 다시 시도):", e, getattr(getattr(e, "response", None), "text", "")[:300])
         ok = False
+        if getattr(getattr(e, "response", None), "status_code", 0) == 404:   # 지워진 영상 → 목록에서 뺌
+            ok = None
     if region:
         p = _todo_path(region)
         todo = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-        if ok: todo.pop(vid, None)
+        if ok is not False: todo.pop(vid, None)
         else: todo[vid] = cover_url
         os.makedirs("state", exist_ok=True); json.dump(todo, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return ok
+    return bool(ok) if ok is not None else None
 
 
 def retry_thumbs(token: str, region: str) -> None:
@@ -99,7 +101,7 @@ def retry_thumbs(token: str, region: str) -> None:
     p = _todo_path(region)
     todo = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     for vid, cu in list(todo.items()):
-        if not set_thumb(token, vid, cu, region):
+        if set_thumb(token, vid, cu, region) is False:   # 권한 없음(403) 등 → 멈춤. 404(지워진 영상)는 넘어감
             break
 
 
