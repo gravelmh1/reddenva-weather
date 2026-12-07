@@ -731,7 +731,7 @@ def build(d, card, out, offline=False, region="us", voice="edge:en-US-AndrewMult
     music = None
     try:
         _bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); _bgm.render(f"{day}-shorts-close", total, music, "calm")
-    except Exception as e: print("배경음악 건너뜀:", e)
+    except Exception as e: raise RuntimeError(f"배경음악 실패 — 무음 릴스는 만들지 않음 (형 12/7): {e}")
     if k or music:
         if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume={_bgm.music_gain('calm'):.1f}dB,apad[m]")
         flt += _bgm.duck_mix([f"[a{j}]" for j in range(k)], "[m]" if music else None, total)

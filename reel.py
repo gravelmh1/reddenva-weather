@@ -442,6 +442,8 @@ def upload(paths):
     for a in assets:  # 오래된 것·같은 이름 정리
         if dt.datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cut or a["name"] in [os.path.basename(p) for p in paths]:
             gh("DELETE", f"{api}/releases/assets/{a['id']}")
+    for p in paths:  # 형 12/7: 어떤 경로로 만들었든 무음 릴스는 올리지 않음
+        if p.endswith(".mp4"): bgm.require_audio(p)
     urls = []
     for p in paths:
         ct = "video/mp4" if p.endswith(".mp4") else "image/jpeg"
@@ -499,7 +501,8 @@ def main():
     if a.local:
         data = build(a.kind, a.region); cov = a.local.replace(".mp4", "-cover.jpg")
         print("길이", render(data, a.local, cov, min(2.4, data["scenes"][0]["dur"] - .4)), "초 →", a.local, cov)
-        bgm.add(a.local, a.kind, f"{dt.date.today()}-{a.region}"); return
+        if not bgm.add(a.local, a.kind, f"{dt.date.today()}-{a.region}"): sys.exit("::error::배경음악 실패")
+        return
     if not enabled(a.region): print("릴스 꺼짐 (reels.json) → 카드 이미지로 게시"); return
     pj = f"out/{a.region}-post.json"; meta = json.load(open(pj, encoding="utf-8"))
     if not meta.get("image_url"): print("오늘 올릴 카드 없음"); return
@@ -518,7 +521,8 @@ def main():
         data = build(kind, a.region)
         dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
         print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
-        bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}")  # 배경음악 (실패하면 무음 그대로). 새 컨셉은 목소리+음악이 이미 들어 있음
+        if not bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}"):  # 배경음악. 새 컨셉은 목소리+음악이 이미 들어 있음
+            sys.exit("::error::배경음악 없는 릴스 → 게시 안 함 (형 12/7)")
     vu, cu = upload([stem + ".mp4", stem + ".jpg"])
     # post.json은 건드리지 않고 저장소에 안 올라가는 파일에 적는다(뒤 단계의 git pull --rebase를 막지 않게)
     json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": vu, "cover_url": cu},

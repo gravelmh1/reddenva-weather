@@ -101,20 +101,77 @@ def compose(seed: str, secs: float, mood: str = "cute"):
     return mid, dict(bpm=bpm, key=key, prog=prog, lead=lead, comp=comp)
 
 
+APT = ("sudo apt-get -o DPkg::Lock::Timeout=240 -o Acquire::Retries=3 -o Acquire::http::Timeout=30 "
+       "install -y -q --no-install-recommends fluidsynth fluid-soundfont-gm >/dev/null 2>&1")
+
+
+def _find_sf():
+    return next((p for p in ("/usr/share/sounds/sf2/FluidR3_GM.sf2", "/usr/share/sounds/sf2/default-GM.sf2") if os.path.exists(p)), None)
+
+
 def ensure():
-    """러너에 fluidsynth·사운드폰트·mido가 없으면 설치 (GitHub 러너는 sudo 가능)."""
+    """러너에 mido·fluidsynth·사운드폰트 준비. (형 12/7: 오리 릴스 무음 사건)
+    apt가 잠겨 있거나(앞 단계 apt가 덜 끝남) 느려도 기다렸다가 다시 시도하고,
+    그래도 안 되면 numpy 내장 신시사이저로 같은 곡을 만든다 → 음악이 빠지는 일은 없음."""
     global SF
     try: import mido  # noqa
     except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "mido"], check=True)
-    if not shutil.which("fluidsynth") or not SF:
-        subprocess.run("sudo apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null 2>&1 || "
-                       "(sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fluidsynth fluid-soundfont-gm >/dev/null)",
-                       shell=True, check=True, timeout=300)
-        SF = next((p for p in ("/usr/share/sounds/sf2/FluidR3_GM.sf2", "/usr/share/sounds/sf2/default-GM.sf2") if os.path.exists(p)), None)
+    SF = SF or _find_sf()
+    if shutil.which("fluidsynth") and SF: return True
+    for i in range(3):
+        cmd = APT if i == 0 else "sudo apt-get -o DPkg::Lock::Timeout=240 update -q >/dev/null 2>&1; " + APT
+        try: subprocess.run(cmd, shell=True, timeout=420)
+        except subprocess.TimeoutExpired: print(f"::warning::fluidsynth 설치 {i + 1}번째 시간 초과")
+        SF = _find_sf()
+        if shutil.which("fluidsynth") and SF: return True
+    print("::warning::fluidsynth 설치 실패 → 내장 신시사이저로 배경음악 만듦")
+    return False
 
 
 def ffmpeg():
     return shutil.which("ffmpeg") or __import__("imageio_ffmpeg").get_ffmpeg_exe()
+
+
+def _synth(mid, out_wav, sr=44100):
+    """fluidsynth 없이 numpy로 MIDI를 소리로 (부드러운 벨·베이스·플럭·패드·작은 타악기 + 가벼운 리버브)."""
+    import numpy as np, wave
+    prog = {}; notes = []; on = {}; t = 0.0
+    for m in mid:  # mido가 tempo를 반영해 초 단위 time을 줌
+        t += m.time
+        if m.type == "program_change": prog[m.channel] = m.program
+        elif m.type == "note_on" and m.velocity > 0: on[(m.channel, m.note)] = (t, m.velocity)
+        elif m.type in ("note_off", "note_on") and (m.channel, m.note) in on:
+            t0, v = on.pop((m.channel, m.note)); notes.append((m.channel, m.note, t0, max(.05, t - t0), v))
+    n = int((t + 2.5) * sr); buf = np.zeros(n); rng = np.random.default_rng(7)
+    for ch, nt, t0, d, v in notes:
+        a = v / 127; i0 = int(t0 * sr)
+        if ch == 9:  # 타악기
+            L = int((.35 if nt == 36 else .12) * sr); x = np.arange(L) / sr
+            if nt == 36: w = np.sin(2 * np.pi * (55 + 90 * np.exp(-x * 30)) * x) * np.exp(-x * 14) * .9
+            else:
+                w = np.diff(rng.standard_normal(L + 1)) * np.exp(-x * (60 if nt == 70 else 25)) * (.12 if nt == 70 else .25)
+        else:
+            f = 440 * 2 ** ((nt - 69) / 12); p = prog.get(ch, 0)
+            pad = ch == 2 and p >= 88; tail = .9 if pad else .35; L = int((d + tail) * sr); x = np.arange(L) / sr
+            if ch == 1:  # 베이스: 사인+약한 2배음
+                w = (np.sin(2 * np.pi * f * x) + .25 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 3) * .9
+            elif pad:
+                w = (np.sin(2 * np.pi * f * x) + .3 * np.sin(2 * np.pi * f * 1.003 * x)) * np.minimum(1, x / .25) * .5
+            elif ch == 0:  # 리드: 벨/마림바 느낌
+                w = (np.sin(2 * np.pi * f * x) + .35 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 9)
+                     + .12 * np.sin(2 * np.pi * f * 4.01 * x) * np.exp(-x * 18)) * np.exp(-x * 4.5) * .6
+            else:  # 반주: 부드러운 플럭
+                w = (np.sin(2 * np.pi * f * x) + .4 * np.sin(4 * np.pi * f * x) * np.exp(-x * 12)) * np.exp(-x * 6) * .45
+            rel = np.ones(L); k0 = min(L, int(d * sr)); rel[k0:] = np.exp(-np.arange(L - k0) / sr * (4 if pad else 10)); w = w * rel
+            w[:64] *= np.linspace(0, 1, 64)
+        e = min(n, i0 + len(w)); buf[i0:e] += a * w[:e - i0]
+    ir_n = int(1.2 * sr); ir = rng.standard_normal(ir_n) * np.exp(-np.arange(ir_n) / sr * 4.5); ir[0] = 0
+    wet = np.fft.irfft(np.fft.rfft(buf, n + ir_n) * np.fft.rfft(ir, n + ir_n))[:n]
+    buf = buf + .18 * wet / (np.abs(wet).max() + 1e-9) * np.abs(buf).max()
+    buf = buf / (np.abs(buf).max() + 1e-9) * .8
+    pcm = (np.stack([buf, buf], 1) * 32767).astype("<i2")
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(pcm.tobytes())
 
 
 def render(seed: str, secs: float, out_wav: str, mood: str = "cute"):
@@ -122,12 +179,31 @@ def render(seed: str, secs: float, out_wav: str, mood: str = "cute"):
     with tempfile.TemporaryDirectory() as d:
         mp, raw = os.path.join(d, "m.mid"), os.path.join(d, "raw.wav")
         mid.save(mp)
-        subprocess.run(["fluidsynth", "-ni", "-g", "0.6", "-r", "44100", "-F", raw, SF, mp], check=True, capture_output=True)
+        try:
+            if not (shutil.which("fluidsynth") and SF): raise RuntimeError("fluidsynth 없음")
+            subprocess.run(["fluidsynth", "-ni", "-g", "0.6", "-r", "44100", "-F", raw, SF, mp], check=True, capture_output=True, timeout=180)
+            info["synth"] = "fluidsynth"
+        except Exception as e:
+            print("::warning::fluidsynth 못 씀 → 내장 신시사이저:", e); _synth(mid, raw); info["synth"] = "builtin"
         fade = max(0.0, secs - 2.0)
         subprocess.run([ffmpeg(), "-y", "-v", "error", "-i", raw, "-t", f"{secs:.2f}",
                         "-af", f"afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=2,loudnorm=I={lufs}:TP=-3:LRA=7",
                         "-ar", "44100", out_wav], check=True)
+    if not has_audio(out_wav, -45): raise RuntimeError("배경음악 파일이 비어 있음")
     return info
+
+
+def has_audio(path: str, floor: float = -50.0) -> bool:
+    """소리 트랙이 있고 무음이 아니면 True (평균 음량이 floor dB보다 큼)."""
+    err = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", path, "-map", "0:a:0?", "-af", "volumedetect", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", err)
+    return bool(m) and float(m.group(1)) > floor
+
+
+def require_audio(path: str):
+    """형 12/7: 음악 없는 릴스는 절대 게시 금지 → 무음이면 에러로 멈춤."""
+    if not has_audio(path): raise RuntimeError(f"무음 영상 게시 금지: {path} 에 소리가 없음")
 
 
 def mux(video: str, wav: str, out: str):
@@ -184,7 +260,7 @@ def duck_mix(voice_labels, music_label, total: float, out_label="aout"):
 
 
 def add(video: str, kind: str, seed: str) -> bool:
-    """영상에 배경음악을 입힌다(제자리 교체). 실패하면 원래 무음 영상 그대로 두고 False."""
+    """영상에 배경음악을 입힌다(제자리 교체). 실패하면 False (부르는 쪽이 게시를 멈춤)."""
     try:
         ensure()
         mood = KIND_MOOD.get(kind, "light")
@@ -193,7 +269,7 @@ def add(video: str, kind: str, seed: str) -> bool:
         mux(video, wav, tmp); os.replace(tmp, video); os.remove(wav)
         print(f"배경음악 입힘 ({mood}):", info); return True
     except Exception as e:
-        print("::warning::배경음악 실패 → 무음 영상 그대로:", e); return False
+        print("::error::배경음악 실패:", e); return False
 
 
 if __name__ == "__main__":
