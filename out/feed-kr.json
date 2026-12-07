@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-07T04:09:45Z",
+ "updated": "2026-12-07T07:04:26Z",
  "categories": [
   {
    "series": "books",
@@ -95,6 +95,17 @@
    "text": "아침에도 간식으로도 좋은 머핀이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-07.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-07",
+   "date_label": "2026.12.07 (월)",
+   "title": "삼성전자 -2.36% 빠졌네요. 잡니다.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-07.jpg"
    ]
   },
   {
