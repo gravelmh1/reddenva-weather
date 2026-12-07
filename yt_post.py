@@ -96,6 +96,24 @@ def set_thumb(token: str, vid: str, cover_url: str, region: str = "") -> bool:
     return bool(ok) if ok is not None else None
 
 
+def wait_processed(token: str, vid: str, limit: int = 300) -> None:
+    """유튜브가 영상 처리를 끝낼 때까지 기다림(최대 5분). 실패해도 그냥 넘어감."""
+    import time
+    t0 = time.time()
+    while time.time() - t0 < limit:
+        try:
+            j = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"id": vid, "part": "status,processingDetails"},
+                             headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
+            it = (j.get("items") or [{}])[0]
+            ps = (it.get("processingDetails") or {}).get("processingStatus"); us = (it.get("status") or {}).get("uploadStatus")
+            if ps in ("succeeded", "failed", "terminated") or (ps is None and us == "processed"):
+                print("YouTube 처리 완료:", ps or us, f"{time.time() - t0:.0f}초"); return
+        except Exception as e:
+            print("처리 상태 확인 실패(무시):", e)
+        time.sleep(15)
+    print("YouTube 처리 기다리기 시간 초과 → 그래도 섬네일 넣고 다음 실행 때 다시 넣음")
+
+
 def retry_thumbs(token: str, region: str) -> None:
     """섬네일 못 바꾼 지난 쇼츠를 다시 시도 (채널 인증되면 자동으로 전부 고쳐짐). 첫 실패에서 멈춤."""
     p = _todo_path(region)
@@ -143,7 +161,14 @@ def main():
     tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
     vid = upload(token, path, make_title(cap), make_description(cap), "ko" if a.region == "kr" else "en", tags)
     print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}")
-    set_thumb(token, vid, v.get("cover_url") or "", a.region)
+    # 형 12/7: 올리자마자 섬네일을 넣으면(영상 처리 중) 쇼츠 탭 목록용 섬네일이 안 만들어져 영상 중간 장면이 보임
+    # → 처리 끝날 때까지 기다렸다 넣고, 다음 실행 때 한 번 더 넣도록 목록에도 남겨 둠
+    wait_processed(token, vid)
+    cu = v.get("cover_url") or ""
+    set_thumb(token, vid, cu, a.region)
+    if cu:
+        p = _todo_path(a.region); todo = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        todo[vid] = cu; json.dump(todo, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     lp = f"state/links-{a.region}.json"  # 게시물 주소 기록 (links.py와 같은 파일)
     try:
         d = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
