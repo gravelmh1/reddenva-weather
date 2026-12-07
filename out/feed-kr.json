@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-07T07:04:26Z",
+ "updated": "2026-12-07T21:08:40Z",
  "categories": [
   {
    "series": "books",
@@ -541,17 +541,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-kr-2026-11-24.jpg"
-   ]
-  },
-  {
-   "series": "books",
-   "label": "이번 주 책",
-   "date": "2026-11-23",
-   "date_label": "2026.11.23 (월)",
-   "title": "이번 주 아는 척 고전 《메밀꽃 필 무렵》 이효석",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-11-23.jpg"
    ]
   },
   {
