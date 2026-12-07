@@ -19,7 +19,7 @@ os.environ.setdefault("MONTSERRAT", os.path.join(FONTS, "Montserrat.ttf"))
 from shorts_video import (W, H, FPS, F, ease, back, with_alpha, put, pct_pill, spark_img, sticker, center_x, col,
                           ffmpeg, run, duration, tts, kokoro_tts, fake_words, align, pixabay, bg_clip)
 
-NAVY = (28, 38, 66); CREAM = (255, 248, 236); ORANGE = (238, 106, 40); SOFT = (120, 128, 148); BLUE = (70, 140, 230)
+NAVY = (28, 38, 66); CREAM = (255, 248, 236); DAYGRAY = (226, 229, 234); ORANGE = (238, 106, 40); SOFT = (120, 128, 148); BLUE = (70, 140, 230)
 KO_WD = "월화수목금토일"
 HANGUL = re.compile(r"[가-힣]")
 _FC = {}
@@ -88,6 +88,11 @@ def _fit2(text, size, maxw):
     out = Image.new("RGBA", (max(x.width for x in sp), sum(x.height - 22 for x in sp) + 22), (0, 0, 0, 0)); y = 0
     for x in sp: out.alpha_composite(x, (0, y)); y += x.height - 22
     return out
+
+
+def title_fill(day):
+    """형 12/6: 격자에서 날짜 구분 — 섬네일 제목 박스를 하루는 아이보리, 다음 날은 연회색, 번갈아 (현지 날짜 기준)."""
+    return CREAM if day.toordinal() % 2 == 0 else DAYGRAY
 
 
 def card(w, h, r=46, fill=CREAM):
@@ -377,7 +382,7 @@ class Painter:
     # --- 공통 섬네일 틀 (모든 시리즈 같은 자리)
     def title(self, cv, t, sc):
         cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 90))))
-        C = self.c("tcard", lambda: card(900, 1050, 60)); cv.alpha_composite(C, (center_x(C), 290))
+        C = self.c("tcard", lambda: card(900, 1050, 60, title_fill(self.day))); cv.alpha_composite(C, (center_x(C), 290))
         tile = self.c("ttile", lambda: date_tile(self.day, 230, self.ko)); cv.alpha_composite(tile, (center_x(tile), 380))
         l1, l2 = self.m["title"]
         a = self.c("t1", lambda: fit_spr(l1, 170, 820, fill=NAVY, big=True)); b = self.c("t2", lambda: fit_spr(l2, 220, 820, fill=ORANGE, big=True))
