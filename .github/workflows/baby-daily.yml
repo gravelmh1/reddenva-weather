@@ -113,6 +113,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CHROME_PATH: /usr/bin/google-chrome
+          # 12/7: 이 키가 빠져서 새 컨셉 영상이 실패 → 보라색 기존 릴스로 올라감. 영상 장면은 Pixabay에서 받으므로 꼭 필요
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python reel.py --region $REGION
       - name: 10시까지 기다리기
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
