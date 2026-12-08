@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-08T14:50:12Z",
+ "updated": "2026-12-08T21:12:55Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "news",
+   "label": "Good news",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "This week's good news: Top 3 · Dec 08, 2026",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-12-08.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
@@ -552,17 +563,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/puppy-us-2026-11-25.jpg"
-   ]
-  },
-  {
-   "series": "news",
-   "label": "Good news",
-   "date": "2026-11-24",
-   "date_label": "Tue, Nov 24, 2026",
-   "title": "This week's good news: Top 3 · Nov 24, 2026",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-11-24.jpg"
    ]
   },
   {
