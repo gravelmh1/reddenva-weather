@@ -10,38 +10,39 @@
   "pbv:104",
   "pbv:280224",
   "pbv:209818",
-  "pbv:265501"
+  "pbv:265501",
+  "pbv:210876"
  ],
  "recent": [
-  "fawn deer",
   "poodle puppy",
   "piglet",
   "fox kit cub",
-  "penguin chick"
+  "penguin chick",
+  "foal"
  ],
  "pick": {
-  "week": "us-2026-12-07",
-  "id": "pbv:265501",
-  "artist": "Engin_Akyurt",
+  "week": "us-2026-12-08",
+  "id": "pbv:210876",
+  "artist": "BlenderTimer",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.35,
-  "focus_y": 0.58,
-  "name_ko": "아기 오리",
-  "name_en": "Duckling",
+  "focus_x": 0.48,
+  "focus_y": 0.49,
+  "name_ko": "아기 말",
+  "name_en": "Foal",
   "lines_ko": [
-   "햇살 받으며 휴식 중.",
-   "보송보송한 털의 정석."
+   "폴짝 뛰며 달리는 중.",
+   "바쁜 네 개의 발."
   ],
   "lines_en": [
-   "Soaking up the warm morning sun.",
-   "The definition of fluffy perfection."
+   "Jumping around with joy.",
+   "Four busy little hooves."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/03/18/265501_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2024/05/06/210876_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 31
+  "dur": 30
  }
 }
