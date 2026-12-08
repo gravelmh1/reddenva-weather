@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-08T21:12:55Z",
+ "updated": "2026-12-08T21:21:00Z",
  "categories": [
   {
    "series": "books",
@@ -98,6 +98,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
+   ]
+  },
+  {
    "series": "books",
    "label": "Book of the week",
    "date": "2026-12-07",
@@ -124,7 +135,7 @@
    "label": "Closing Brief",
    "date": "2026-12-07",
    "date_label": "Mon, Dec 7, 2026",
-   "title": "Semis dropped 3.96%. Wake me when it's over.",
+   "title": "Nasdaq down 2.37% is a snooze.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
