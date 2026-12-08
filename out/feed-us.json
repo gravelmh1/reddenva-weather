@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-08T14:10:55Z",
+ "updated": "2026-12-08T14:36:45Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Nasdaq down 1.49% while futures are green.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
+   ]
+  },
   {
    "series": "books",
    "label": "Book of the week",
