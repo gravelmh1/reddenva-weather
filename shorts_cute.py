@@ -806,11 +806,12 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     music = None
     try:
         _bgm.ensure(); music = os.path.join(tmp, "bgm.wav"); _bgm.render(f"{meta['day']}-{meta['kind']}-cute", total, music, mood)
-    except Exception as e: print("배경음악 건너뜀:", e)
+    except Exception as e: raise RuntimeError(f"배경음악 실패 — 무음 릴스는 만들지 않음 (형 12/7): {e}")
     if music: ins += ["-i", music]; flt.append(f"[{k + 1}:a]volume={_bgm.music_gain(mood):.1f}dB,apad[m]")
     flt += _bgm.duck_mix([f"[a{j}]" for j in range(k)], "[m]" if music else None, total)  # 목소리가 확실히 위, 말할 땐 음악 더 작게
     run("-i", silent, *ins, "-filter_complex", ";".join(flt), "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", out)
     shutil.rmtree(tmp, ignore_errors=True)
+    _bgm.require_audio(out)
     print("완성:", out, f"{total:.1f}s"); return total
 
 
