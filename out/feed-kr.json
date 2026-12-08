@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-08T04:05:08Z",
+ "updated": "2026-12-08T04:12:54Z",
  "categories": [
   {
    "series": "books",
@@ -84,6 +84,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-08.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-08",
+   "date_label": "2026.12.08 (화)",
+   "title": "오늘의 디저트: 바닐라 컵케이크 🍰",
+   "text": "아이랑 같이 꾸미기 딱 좋은 디저트예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-08.jpg"
    ]
   },
   {
