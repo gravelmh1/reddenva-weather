@@ -277,17 +277,36 @@ def today_wx(region, day, when="today"):
 
 
 # ------------------------------------------------------------------ 뉴스 3줄 · 레드덴바 한마디 (Gemini, 실패하면 빼거나 규칙 문장)
-def gnews(q, ko, d0, d1):
-    q = f"{q} after:{d0.isoformat()} before:{(d1 + dt.timedelta(days=1)).isoformat()}"
+def _gnews_raw(q, ko):
     url = (f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=ko&gl=KR&ceid=KR:ko" if ko
            else f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=en-US&gl=US&ceid=US:en")
     items = []
-    for it in ET.fromstring(get(url).content).iter("item"):
+    try: root = ET.fromstring(get(url).content)
+    except Exception as e: print("구글 뉴스 실패", type(e).__name__); return items
+    for it in root.iter("item"):
         t = it.findtext("title") or ""; src = it.findtext("source") or ""
         try: pub = parsedate_to_datetime(it.findtext("pubDate"))
         except Exception: continue
         items.append({"title": re.sub(r"\s+-\s+[^-]+$", "", t).strip(), "src": src, "pub": pub, "url": it.findtext("link") or ""})
     return items
+
+
+def gnews(q, ko, d0, d1):
+    # 12/9 KR 모닝: after:/before: 검색이 0건으로 와서 뉴스 칸이 통째로 빠짐 → 0~2건이면 when:Nd로 한 번 더, 그래도 적으면 짧은 검색어로
+    days = max(1, (d1 - d0).days + 1)
+    items = _gnews_raw(f"{q} after:{d0.isoformat()} before:{(d1 + dt.timedelta(days=1)).isoformat()}", ko)
+    print("구글 뉴스 1차", len(items))
+    if len(items) < 8:
+        time.sleep(2); more = _gnews_raw(f"{q} when:{days + 1}d", ko); print("구글 뉴스 2차", len(more)); items += more
+    if len(items) < 8:
+        short = " OR ".join(q.split(" OR ")[:3])
+        time.sleep(2); more = _gnews_raw(f"{short} when:{days + 1}d", ko); print("구글 뉴스 3차", len(more)); items += more
+    seen, out = set(), []
+    for it in items:
+        k = it["title"][:40]
+        if k in seen: continue
+        seen.add(k); out.append(it)
+    return out
 
 
 def gem(prompt, temp=0.4):

@@ -819,6 +819,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
 def make(kind, region, d, out, cover=None, offline=False):
     import cute_scenes
     meta, S = cute_scenes.build(kind, region, d)
+    S = [sc for sc in S if sc]  # 12/9: 뉴스가 비면 news_scene이 None → 새 컨셉 릴스 전체가 실패했음
     for sc in S:  # 형 12/5: 모든 콘텐츠 첫 섬네일(제목) 장면은 1초 정도로 짧게 → 인사말 없이 1초
         if sc["type"] == "title": sc.update(say="", min=1.0)
     card_path = (d.get("cards") or [d.get("card")])[0]
