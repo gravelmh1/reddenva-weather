@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-08T22:13:26Z",
+ "updated": "2026-12-08T22:43:39Z",
  "categories": [
   {
    "series": "books",
@@ -80,7 +80,7 @@
    "label": "모닝 브리프",
    "date": "2026-12-09",
    "date_label": "2026.12.09 (수)",
-   "title": "하이닉스 2.77% 올랐네요",
+   "title": "하닉이만 겨우 웃었네요.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
