@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-08T04:12:54Z",
+ "updated": "2026-12-08T07:04:29Z",
  "categories": [
   {
    "series": "books",
@@ -109,6 +109,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-08",
+   "date_label": "2026.12.08 (화)",
+   "title": "코스피 5,328.41 올랐네요. 자야지.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-08.jpg"
+   ]
+  },
+  {
    "series": "books",
    "label": "이번 주 책",
    "date": "2026-12-07",
@@ -146,7 +157,7 @@
    "label": "마감 브리프",
    "date": "2026-12-07",
    "date_label": "2026.12.07 (월)",
-   "title": "삼성전자 -2.36% 빠졌네요. 잡니다.",
+   "title": "엔비디아 7.81% 밀렸네요.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-07.jpg"
