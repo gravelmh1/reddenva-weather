@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-09T05:05:49Z",
+ "updated": "2026-12-09T07:04:38Z",
  "categories": [
   {
    "series": "books",
@@ -106,6 +106,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-09",
+   "date_label": "2026.12.09 (수)",
+   "title": "삼성전자 -2.15%네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
    ]
   },
   {
