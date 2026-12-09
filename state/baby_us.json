@@ -11,38 +11,39 @@
   "pbv:280224",
   "pbv:209818",
   "pbv:265501",
-  "pbv:210876"
+  "pbv:210876",
+  "pbv:107526"
  ],
  "recent": [
-  "poodle puppy",
   "piglet",
   "fox kit cub",
   "penguin chick",
-  "foal"
+  "foal",
+  "polar bear cub"
  ],
  "pick": {
-  "week": "us-2026-12-08",
-  "id": "pbv:210876",
-  "artist": "BlenderTimer",
+  "week": "us-2026-12-09",
+  "id": "pbv:107526",
+  "artist": "Eaktas06",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.48,
-  "focus_y": 0.49,
-  "name_ko": "아기 말",
-  "name_en": "Foal",
+  "focus_x": 0.63,
+  "focus_y": 0.45,
+  "name_ko": "아기 북극곰",
+  "name_en": "Polar bear cub",
   "lines_ko": [
-   "폴짝 뛰며 달리는 중.",
-   "바쁜 네 개의 발."
+   "눈밭 위에서 아기곰 뒹굴며 놀기.",
+   "호기심 가득한 작은 발걸음."
   ],
   "lines_en": [
-   "Jumping around with joy.",
-   "Four busy little hooves."
+   "Playing on the soft snowy ground.",
+   "Taking small curious steps forward."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/05/06/210876_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/02/12/107526-678970937_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 30
+  "dur": 34
  }
 }
