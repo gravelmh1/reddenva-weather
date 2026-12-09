@@ -1,0 +1,44 @@
+name: dart-redo
+# 수요일 동전 던지기 릴스를 새 버전으로 다시 만들어 인스타 릴스 다시 게시 (수동 실행).
+# 인스타 옛 게시물은 API로 못 지움 → 형이 앱에서 지운 뒤 실행. Threads(카드)·유튜브는 건드리지 않음.
+on:
+  workflow_dispatch:
+    inputs:
+      region: { description: "kr / us", type: string, default: kr }
+permissions:
+  contents: write
+concurrency:
+  group: post-${{ inputs.region }}
+  cancel-in-progress: false
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      REGION: ${{ inputs.region }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        if: env.REGION == 'kr'
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh $REGION
+      - name: 새 영상 만들기 (Release에 덮어씀)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python tools/dart_redo.py $REGION
+      - name: Instagram 릴스 다시 게시
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: |
+          python ig_redo.py --region $REGION --kind dart --slot weekly --latest out/dart-$REGION-latest.json
+          git add state
+          git diff --cached --quiet || (git commit -q -m "$REGION dart instagram redo" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
