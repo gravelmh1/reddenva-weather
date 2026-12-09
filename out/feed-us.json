@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-09T21:22:04Z",
+ "updated": "2026-12-09T23:36:44Z",
  "categories": [
   {
    "series": "books",
@@ -84,6 +84,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "City of the day: Denver ✈️",
+   "text": "The Mile High City.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-09.jpg"
    ]
   },
   {
