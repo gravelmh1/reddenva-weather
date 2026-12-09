@@ -608,6 +608,13 @@ def _news_real(d, S):
     return S
 
 
+def _flip(up, word, say, q):
+    """형 12/9: 동전이 실제로 빙글빙글 도는 장면 (shorts_cute.Painter.flip). 던질 때 '핑', 떨어질 때 '쨍'."""
+    toss = .55; land = toss + 1.5
+    return dict(type="flip", up=up, word=word, say=say, pose="a04", q=q, toss=toss, min=4.4,
+                sfx=[(toss, "toss"), (land, "land"), (land + .34, "tink")])
+
+
 def dart(d, ko):
     c = d["c"]; day = _day(d, "day"); nw, last, rec = c.get("new") or {}, c.get("last"), c.get("rec") or {}
     up = nw.get("call") == "up"; idx = c.get("index_name") or ("코스피" if ko else "Nasdaq"); q = ["dice", "lucky"]
@@ -617,8 +624,9 @@ def dart(d, ko):
         if last:
             S.append(dict(type="spot", badge="지난주 결과", name="맞췄어요!" if last.get("hit") else "빗나갔어요!", line=f"누적 {rec.get('hit', 0)}승 {rec.get('miss', 0)}패",
                           say=("지난주 동전, 맞췄어요! 레드덴바 천재?" if last.get("hit") else "지난주 동전은 빗나갔어요. 동전도 쉬는 날이 있죠!"), pose="a12" if last.get("hit") else "a11", q=q))
+        S.append(_flip(up, "오른다!" if up else "내린다!", "동전, 던집니다!", q))
         S.append(dict(type="spot", badge=f"이번 주 {idx}", name="오른다!" if up else "내린다!", line=f"{nw.get('entry', 0):,.2f}에서 출발" if nw.get("entry") else None,
-                      say=f"동전 던졌어요... 이번 주 {idx}는 {'오른다' if up else '내린다'}! 결과는 다음 주 수요일에!", pose="a04" if up else "a15", q=q))
+                      say=f"이번 주 {idx}는 {'오른다' if up else '내린다'}! 결과는 다음 주 수요일에!", pose="a04" if up else "a16", q=q))
         S.append(dict(type="outro", say="동전 말은 재미로만 들어요!", min=3.2))
         return meta, S
     meta = _m(False, "dart", day, "COIN FLIP", ("COIN", "FLIP"), f"WEEK {c.get('week') or ''}  ·  {idx.upper()} UP OR DOWN?", pose="a04" if up else "a15")
@@ -626,8 +634,9 @@ def dart(d, ko):
     if last:
         S.append(dict(type="spot", badge="LAST WEEK", name="Nailed it!" if last.get("hit") else "Missed!", line=f"Record {rec.get('hit', 0)}-{rec.get('miss', 0)}",
                       say=("Last week's coin was right. Genius coin!" if last.get("hit") else "Last week's coin missed. Even coins need a day off!"), pose="a12" if last.get("hit") else "a11", q=q))
+    S.append(_flip(up, "UP!" if up else "DOWN!", "Here goes the coin!", q))
     S.append(dict(type="spot", badge=f"THIS WEEK  ·  {idx.upper()}", name="UP!" if up else "DOWN!", line=f"Starting at {nw.get('entry', 0):,.2f}" if nw.get("entry") else None,
-                  say=f"Flip... the coin says the {idx} goes {'up' if up else 'down'}! Results next Wednesday.", pose="a04" if up else "a15", q=q))
+                  say=f"The coin says the {idx} goes {'up' if up else 'down'}! Results next Wednesday.", pose="a04" if up else "a16", q=q))
     S.append(dict(type="outro", say="Just for fun, never advice from a coin!", min=3.2))
     return meta, S
 

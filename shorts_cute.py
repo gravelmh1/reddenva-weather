@@ -676,6 +676,63 @@ class Painter:
             d.text((w / 2 + 20, 172), txt, font=f, fill=colr, anchor="mm"); return im.rotate(-8, expand=True, resample=Image.BICUBIC)
         S = self.c(("rs", sc["i"]), st); pop_in(cv, S, center_x(S), 700, t, sc.get("stamp_at", 1.6), 0.35)
 
+    def flip(self, cv, t, sc):
+        """형 12/9: 동전이 진짜 빙글빙글 — 레드덴바 손에서 휙 던져 공중에서 돌고, 떨어져 '쨍' 튀고, 흔들흔들 멈추면 결과 면."""
+        import coin3d
+        ko = self.ko; up = sc["up"]
+        def colors():
+            return ((226, 58, 52), (52, 110, 226)) if ko else ((34, 170, 90), (226, 64, 56))
+        def mk():
+            cu, cd = colors(); wu, wd = ("오른다", "내린다") if ko else ("UP", "DOWN")
+            fu = coin3d.face(wu, True, cu, ko=ko); fd = coin3d.face(wd, False, cd, ko=ko)
+            return coin3d.Coin(fu, fd) if up else coin3d.Coin(fd, fu)
+        C = self.c("coin", mk)
+        cv.alpha_composite(self.c("fdim", lambda: Image.new("RGBA", (W, H), (12, 10, 24, 120))))
+        T0, TP, TL = sc["toss"], sc["toss"] + .72, sc["toss"] + 1.5          # 던짐·꼭대기·착지
+        X0, Y0, XP, YP, XL, YL = 300, 1150, 520, 450, 540, 790
+        N, TILT = 6, .75
+        if t < T0:   # 손 위에서 살짝 흔들 (곧 던질 준비)
+            k = ease(t / .35); x, y, s = X0, Y0 + 30 * (1 - k) - 10 * math.sin(t * 9), .42 * k + .01; th = .35 * math.sin(t * 6); roll = -12; blur = 0
+        elif t < TL:
+            u = (t - T0) / (TL - T0); x = X0 + (XL - X0) * (1 - (1 - u) ** 1.6)
+            y = (Y0 + (YP - Y0) * (1 - (1 - (t - T0) / (TP - T0)) ** 2)) if t < TP else (YP + (YL - YP) * ((t - TP) / (TL - TP)) ** 2)
+            s = .42 + .58 * ease(u); th = (2 * math.pi * N + TILT) * (1 - (1 - u) ** 1.35)
+            om = (2 * math.pi * N + TILT) * 1.35 * (1 - u) ** .35 / (TL - T0); blur = min(2.6, om * .07); roll = -12 + 22 * u - 10 * math.sin(u * math.pi)
+        else:
+            tau = t - TL; x, s = XL, 1.0; blur = 0
+            y = YL - 95 * abs(math.sin(math.pi * tau / .34)) * math.exp(-3.2 * tau) if tau < 1.0 else YL
+            th = TILT * math.exp(-3.6 * tau) * math.cos(10.5 * tau); roll = 10 * math.exp(-3 * tau) * math.cos(7 * tau)
+        settled = t - TL > .95
+        if settled:  # 빛 퍼짐 (살살 도는 금빛 줄기 + 원광)
+            g = ease((t - TL - .95) / .5)
+            def rays():
+                im = Image.new("RGBA", (1300, 1300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+                for k in range(16):
+                    a = 2 * math.pi * k / 16; b = a + .11
+                    d.polygon([(650, 650), (650 + 700 * math.cos(a), 650 + 700 * math.sin(a)), (650 + 700 * math.cos(b), 650 + 700 * math.sin(b))], fill=(255, 232, 140, 100))
+                glow = Image.new("RGBA", (1300, 1300), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([330, 330, 970, 970], fill=(255, 214, 110, 150))
+                im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70))); return im.filter(ImageFilter.GaussianBlur(3))
+            R = self.c("rays", rays).rotate((t - TL) * 14, resample=Image.BICUBIC)
+            R = with_alpha(R, g); cv.alpha_composite(R, (XL - 650, YL + 20 - 650))
+        # 바닥 그림자 (높이 떠 있을수록 작고 흐리게)
+        hgt = max(0.0, min(1.0, (YL - y) / (YL - YP))) if t >= T0 else 1.0
+        if t >= T0:
+            sw = int(420 * (1 - .55 * hgt)); sa = int(130 * (1 - .8 * hgt))
+            sh = Image.new("RGBA", (sw + 80, 120), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([40, 40, 40 + sw, 80], fill=(0, 0, 0, sa))
+            sh = sh.filter(ImageFilter.GaussianBlur(14)); cv.alpha_composite(sh, (XL - sh.width // 2, YL + 300))
+        im = C.draw(th, roll, blur)
+        if s < .999: im = im.resize((max(2, int(im.width * s)), max(2, int(im.height * s))), Image.BILINEAR)
+        cv.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+        if settled:  # 반짝 별 몇 개 + 결과 글자
+            g = (t - TL - .95)
+            for k, (dx, dy, ph) in enumerate(((-250, -230, 0), (260, -170, .9), (-210, 230, 1.7), (240, 250, 2.5), (10, -320, 3.3))):
+                a = max(0, math.sin(g * 4 + ph)); 
+                if a < .05: continue
+                r = 18 + 22 * a; d = ImageDraw.Draw(cv); cx, cy = XL + dx, YL + dy
+                d.polygon([(cx, cy - r), (cx + r * .25, cy - r * .25), (cx + r, cy), (cx + r * .25, cy + r * .25), (cx, cy + r), (cx - r * .25, cy + r * .25), (cx - r, cy), (cx - r * .25, cy - r * .25)], fill=(255, 246, 200, int(255 * a)))
+            cu, cd = colors(); wd = sc["word"]
+            lab = self.c("fres", lambda: tag(wd, cu if up else cd, 84)); pop_in(cv, lab, center_x(lab), YL + 305, t, TL + 1.05, .45)
+
     def outro(self, cv, t, sc):
         cv.alpha_composite(self.c("odim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 80))))
         if self.card_path and os.path.exists(self.card_path):
@@ -800,6 +857,11 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
             flt.append(f"[{k + 1}:a]aresample=44100,volume={_bgm.voice_gain(sc['mp3']):.1f}dB,adelay={ms}|{ms},apad[a{k}]"); k += 1
+        for off, kind in sc.get("sfx") or ():  # 동전 '핑'·'쨍' 같은 장면 효과음
+            import coin3d; w = os.path.join(tmp, f"sfx-{kind}.wav")
+            if not os.path.exists(w): coin3d.ping_wav(w, kind)
+            ins += ["-i", w]; ms = int((starts[i] + off) * 1000)
+            flt.append(f"[{k + 1}:a]volume={sc.get('sfx_gain', 0.55)},adelay={ms}|{ms},apad[a{k}]"); k += 1
         if i > 0 and not meta.get("nopop"):
             ins += ["-i", pop]; ms = int(starts[i] * 1000) + 40
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1
