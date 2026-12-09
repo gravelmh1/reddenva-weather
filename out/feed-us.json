@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-09T14:08:46Z",
+ "updated": "2026-12-09T14:35:28Z",
  "categories": [
   {
    "series": "books",
@@ -65,6 +65,17 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Nasdaq up 0.84% because why not.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
+   ]
+  },
+  {
    "series": "news",
    "label": "Good news",
    "date": "2026-12-08",
@@ -91,7 +102,7 @@
    "label": "Morning Brief",
    "date": "2026-12-08",
    "date_label": "Tue, Dec 8, 2026",
-   "title": "Nasdaq down 1.49% while futures are green.",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
