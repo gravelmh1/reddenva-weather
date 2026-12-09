@@ -608,6 +608,20 @@ def _news_real(d, S):
     return S
 
 
+def _last(last, rec, idx, ko, q):
+    """형 12/9: 맨 앞에 '지난주 동전이 뭐에 걸었고 지수는 실제로 어땠는지' — 베팅 → 실제 등락(숫자·그래프) → 적중/빗나감 도장."""
+    up = last.get("call") == "up"; hit = bool(last.get("hit")); r = float(last.get("result") or 0)
+    pct = f"{abs(r) * 100:.1f}%"
+    if ko:
+        say = (f"지난주 동전은 {'오른다' if up else '내린다'}였어요. {idx}는 {pct} {'올랐어요' if r > 0 else '내렸어요'}. "
+               + ("딱 맞혔어요!" if hit else "아쉽게 빗나갔어요!"))
+    else:
+        say = (f"Last week, the coin said {'up' if up else 'down'}. The {idx} {'rose' if r > 0 else 'fell'} {pct}. "
+               + ("Nailed it!" if hit else "So close, a miss!"))
+    return dict(type="lastweek", up=up, hit=hit, entry=last.get("entry"), exit=last.get("exit"), pct=r * 100, path=last.get("path"),
+                idx=idx, rec=rec, say=say, pose="a12" if hit else "a08", q=q, stamp_word=("딱" if ko else "Nailed") if hit else ("빗나갔어요" if ko else "miss"), min=5.0)
+
+
 def _flip(up, word, say, q):
     """형 12/9: 동전이 실제로 빙글빙글 도는 장면 (shorts_cute.Painter.flip). 던질 때 '핑', 떨어질 때 '쨍'."""
     toss = .55; land = toss + 1.5
@@ -621,9 +635,7 @@ def dart(d, ko):
     if ko:
         meta = _m(True, "dart", day, "동전 던지기", ("레드덴바의", "동전 던지기"), f"{c.get('week') or ''}주차  {idx} 오를까 내릴까", pose="a04" if up else "a15")
         S = [dict(type="title", say="안녕하세요, 레드덴바예요! 수요일엔 동전 던지기!", q=q, min=2.4)]
-        if last:
-            S.append(dict(type="spot", badge="지난주 결과", name="맞췄어요!" if last.get("hit") else "빗나갔어요!", line=f"누적 {rec.get('hit', 0)}승 {rec.get('miss', 0)}패",
-                          say=("지난주 동전, 맞췄어요! 레드덴바 천재?" if last.get("hit") else "지난주 동전은 빗나갔어요. 동전도 쉬는 날이 있죠!"), pose="a12" if last.get("hit") else "a11", q=q))
+        if last: S.append(_last(last, rec, idx, True, q))
         S.append(_flip(up, "오른다!" if up else "내린다!", "동전, 던집니다!", q))
         S.append(dict(type="spot", badge=f"이번 주 {idx}", name="오른다!" if up else "내린다!", line=f"{nw.get('entry', 0):,.2f}에서 출발" if nw.get("entry") else None,
                       say=f"이번 주 {idx}는 {'오른다' if up else '내린다'}! 결과는 다음 주 수요일에!", pose="a04" if up else "a16", q=q))
@@ -631,9 +643,7 @@ def dart(d, ko):
         return meta, S
     meta = _m(False, "dart", day, "COIN FLIP", ("COIN", "FLIP"), f"WEEK {c.get('week') or ''}  ·  {idx.upper()} UP OR DOWN?", pose="a04" if up else "a15")
     S = [dict(type="title", say="Hi, it's Red Denva! Wednesday means coin flip!", q=q, min=2.4)]
-    if last:
-        S.append(dict(type="spot", badge="LAST WEEK", name="Nailed it!" if last.get("hit") else "Missed!", line=f"Record {rec.get('hit', 0)}-{rec.get('miss', 0)}",
-                      say=("Last week's coin was right. Genius coin!" if last.get("hit") else "Last week's coin missed. Even coins need a day off!"), pose="a12" if last.get("hit") else "a11", q=q))
+    if last: S.append(_last(last, rec, idx, False, q))
     S.append(_flip(up, "UP!" if up else "DOWN!", "Here goes the coin!", q))
     S.append(dict(type="spot", badge=f"THIS WEEK  ·  {idx.upper()}", name="UP!" if up else "DOWN!", line=f"Starting at {nw.get('entry', 0):,.2f}" if nw.get("entry") else None,
                   say=f"The coin says the {idx} goes {'up' if up else 'down'}! Results next Wednesday.", pose="a04" if up else "a16", q=q))

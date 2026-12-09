@@ -275,19 +275,39 @@ ST_DIR = os.environ.get("SUPERTONIC_DIR", os.path.expanduser("~/.supertonic"))
 SLOW = {"on": False}  # 형 12/6 "너무 빨라 천천히": 취미(영상) 시리즈는 말도 천천히
 
 
+def _trim_voice(a, sr):
+    """형 12/9 "말 끊기던데": 예측 길이로 자르면 끝 음절이 잘리고 앞 무음이 길어 문장 사이가 뜸.
+    → 생성된 소리 전체에서 실제 말소리 구간만 남기고(앞 0.03초·뒤 0.15초 여유) 끝을 부드럽게."""
+    import numpy as np
+    a = np.asarray(a, dtype=np.float32); w = max(1, int(sr * .02))
+    if len(a) < w * 4: return a
+    env = np.sqrt(np.convolve(a ** 2, np.ones(w) / w, mode="same")); thr = max(env.max() * .04, 1e-4)
+    on = np.where(env > thr)[0]
+    if not len(on): return a
+    s0 = max(0, on[0] - int(sr * .03)); s1 = min(len(a), on[-1] + int(sr * .15)); a = a[s0:s1].copy()
+    f = min(len(a) // 4, int(sr * .06)); a[-f:] *= np.linspace(1, 0, f) ** 2; g = min(len(a) // 8, int(sr * .01)); a[:g] *= np.linspace(0, 1, g)
+    return a
+
+
 def supertonic(text, wav, voice="F2"):
     """Supertonic 3 (ONNX, CPU). 문장마다 따로 만들어 문장 시각을 알고, 문장 안은 글자 수 비율로 단어 시각."""
     import numpy as np, soundfile as sf
     if "tts" not in _ST:
         sys.path.insert(0, os.path.join(ST_DIR, "py")); import helper
         _ST["tts"] = helper.load_text_to_speech(os.path.join(ST_DIR, "assets", "onnx"), False)
+
+        class _Pad:  # 형 12/9 말 끊김: 길이 예측이 빠듯해 끝 음절이 잘림 → 0.25초 여유를 주고(_trim_voice가 남는 무음 정리)
+            def __init__(self, o): self.o = o
+            def run(self, *a, **k):
+                out = self.o.run(*a, **k); out[0] = out[0] + 0.25; return out
+        _ST["tts"].dp_ort = _Pad(_ST["tts"].dp_ort)
         _ST["style"] = helper.load_voice_style([os.path.join(ST_DIR, "assets", "voice_styles", f"{voice}.json")])
     tt, style = _ST["tts"], _ST["style"]; sr = tt.sample_rate
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     parts, words, t = [], [], 0.0
     for s in sents:
-        w, dur = tt(ko_speak(s), "ko", style, 10, 1.02 if SLOW["on"] else 1.22)
-        a = w[0, : int(sr * float(dur[0]))]; L = len(a) / sr
+        w, dur = tt(ko_speak(s), "ko", style, 10, 1.02 if SLOW["on"] else 1.15)
+        a = _trim_voice(w[0], sr); L = len(a) / sr
         toks = s.split(); tot = sum(len(x) for x in toks) or 1; c = 0
         for x in toks: words.append((t + L * c / tot, t + L * (c + len(x)) / tot, x)); c += len(x)
         parts += [a, np.zeros(int(sr * .12), dtype=a.dtype)]; t += L + .12
@@ -676,6 +696,43 @@ class Painter:
             d.text((w / 2 + 20, 172), txt, font=f, fill=colr, anchor="mm"); return im.rotate(-8, expand=True, resample=Image.BICUBIC)
         S = self.c(("rs", sc["i"]), st); pop_in(cv, S, center_x(S), 700, t, sc.get("stamp_at", 1.6), 0.35)
 
+    def lastweek(self, cv, t, sc):
+        """지난주 동전: 무엇에 걸었나(금화) → 지수 실제 등락(숫자 굴러감 + 그래프) → 적중/빗나감 도장 + 누적 전적."""
+        import coin3d
+        ko = self.ko; up = sc["up"]; hit = sc["hit"]
+        UPC, DNC = ((226, 58, 52), (52, 110, 226)) if ko else ((34, 170, 90), (226, 64, 56))
+        C = self.c(("lc", sc["i"]), lambda: card(920, 860)); pop_in(cv, C, 0, 270, t, 0.05)
+        if t < 0.2: return
+        lab = self.c(("ll", sc["i"]), lambda: tag("지난주 동전" if ko else "LAST WEEK'S COIN", ORANGE, 42)); pop_in(cv, lab, 100, 350, t, 0.2)
+        def coin_small():
+            f = coin3d.face(("오른다" if up else "내린다") if ko else ("UP" if up else "DOWN"), up, UPC if up else DNC, D=170, ko=ko)
+            return f
+        cs = self.c(("lcs", sc["i"]), coin_small); pop_in(cv, cs, 96, 430, t, 0.35, .45)
+        bet = self.c(("lb", sc["i"]), lambda: fit_spr((f"‘{'오른다' if up else '내린다'}’에 걸었어요" if ko else f"Bet: {'UP' if up else 'DOWN'}"), 66, 600, fill=NAVY, big=not ko))
+        put(cv, bet, 290, 470, t, 0.45, 0.3, 20)
+        if t < 1.0: return
+        il = self.c(("li", sc["i"]), lambda: tag(sc["idx"] if ko else sc["idx"].upper(), NAVY, 40)); pop_in(cv, il, 100, 640, t, 1.0)
+        k = ease((t - 1.1) / 1.2); val = sc["entry"] + (sc["exit"] - sc["entry"]) * k
+        num = fit_spr(f"{val:,.2f}", 120, 560, fill=NAVY, big=True); put(cv, num, 92, 702, t, 1.1, 0.3, 20)
+        frm = self.c(("lf", sc["i"]), lambda: fit_spr((f"{sc['entry']:,.2f}에서" if ko else f"from {sc['entry']:,.2f}"), 38, 400, fill=SOFT)); put(cv, frm, 100, 845, t, 1.2, 0.3, 16)
+        if t > 2.2:
+            pp = self.c(("lp", sc["i"]), lambda: pct_pill(sc["pct"], 62)); pop_in(cv, pp, 940 - pp.width, 720, t, 2.2)
+        path = sc.get("path") or [sc["entry"], sc["exit"]]
+        if t > 1.1: cv.alpha_composite(spark_img(path, 820, 150, sc["pct"], ease((t - 1.1) / 1.2)), (90, 895))
+        st_at = sc.get("stamp_t", 3.2)
+        if t >= st_at:
+            colr = ORANGE if hit else (120, 128, 148)
+            def stamp():
+                txt = ("적중!" if ko else "HIT!") if hit else ("빗나감" if ko else "MISS"); f = JUA(120) if ko else LG(120)
+                d0 = ImageDraw.Draw(Image.new("L", (1, 1))); w = int(d0.textlength(txt, font=f)) + 90
+                im = Image.new("RGBA", (w + 30, 210), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+                d.rounded_rectangle([15, 15, w + 15, 195], 36, fill=(255, 255, 255, 230), outline=colr + (255,), width=14)
+                d.text((w / 2 + 15, 108), txt, font=f, fill=colr, anchor="mm"); return im.rotate(10, expand=True, resample=Image.BICUBIC)
+            S2 = self.c(("lst", sc["i"]), stamp); pop_in(cv, S2, 960 - S2.width, 830, t, st_at, .35)
+            rec = sc["rec"]
+            rl = self.c(("lr", sc["i"]), lambda: tag((f"누적 {rec.get('hit', 0)}승 {rec.get('miss', 0)}패" if ko else f"RECORD {rec.get('hit', 0)}-{rec.get('miss', 0)}"), NAVY, 40))
+            pop_in(cv, rl, 940 - rl.width, 1052, t, st_at + .25)
+
     def flip(self, cv, t, sc):
         """형 12/9: 동전이 진짜 빙글빙글 — 레드덴바 손에서 휙 던져 공중에서 돌고, 떨어져 '쨍' 튀고, 흔들흔들 멈추면 결과 면."""
         import coin3d
@@ -813,6 +870,9 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + (1.0 if SLOW["on"] else 0.3), read_time(sc, ko) if SLOW["on"] else 0), 2)
+        if sc.get("stamp_word") and words:
+            hitw = next((w for w in words if sc["stamp_word"].lower() in w[2].lower()), None)
+            if hitw: sc["stamp_t"] = round(sc["v0"] + hitw[0], 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
