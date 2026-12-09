@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-09T21:08:30Z",
+ "updated": "2026-12-09T21:22:04Z",
  "categories": [
   {
    "series": "books",
@@ -98,6 +98,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ]
+  },
+  {
    "series": "news",
    "label": "Good news",
    "date": "2026-12-08",
@@ -121,17 +132,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-08",
-   "date_label": "Tue, Dec 8, 2026",
-   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-08",
    "date_label": "Tue, Dec 8, 2026",
@@ -139,6 +139,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
    ]
   },
   {
@@ -288,17 +299,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-04",
-   "date_label": "Fri, Dec 4, 2026",
-   "title": "Semis dropped 6.40%. Too early for a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-04",
    "date_label": "Fri, Dec 4, 2026",
@@ -306,6 +306,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-04",
+   "date_label": "Fri, Dec 4, 2026",
+   "title": "Semis dropped 6.40%. Too early for a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
    ]
   },
   {
@@ -377,17 +388,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -395,6 +395,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
    ]
   },
   {
@@ -596,17 +607,6 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-26-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-26-2.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Baby animal",
-   "date": "2026-11-25",
-   "date_label": "Wed, Nov 25, 2026",
-   "title": "Baby animal of the week: Akita puppy",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/puppy-us-2026-11-25.jpg"
    ]
   },
   {
