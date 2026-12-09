@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-09T04:03:50Z",
+ "updated": "2026-12-09T04:09:38Z",
  "categories": [
   {
    "series": "books",
@@ -84,6 +84,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-09",
+   "date_label": "2026.12.09 (수)",
+   "title": "오늘의 디저트: 초코칩 쿠키 🍰",
+   "text": "실패 없는 기본 중의 기본이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-09.jpg"
    ]
   },
   {
