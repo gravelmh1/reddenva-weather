@@ -275,19 +275,39 @@ ST_DIR = os.environ.get("SUPERTONIC_DIR", os.path.expanduser("~/.supertonic"))
 SLOW = {"on": False}  # 형 12/6 "너무 빨라 천천히": 취미(영상) 시리즈는 말도 천천히
 
 
+def _trim_voice(a, sr):
+    """형 12/9 "말 끊기던데": 예측 길이로 자르면 끝 음절이 잘리고 앞 무음이 길어 문장 사이가 뜸.
+    → 생성된 소리 전체에서 실제 말소리 구간만 남기고(앞 0.03초·뒤 0.15초 여유) 끝을 부드럽게."""
+    import numpy as np
+    a = np.asarray(a, dtype=np.float32); w = max(1, int(sr * .02))
+    if len(a) < w * 4: return a
+    env = np.sqrt(np.convolve(a ** 2, np.ones(w) / w, mode="same")); thr = max(env.max() * .04, 1e-4)
+    on = np.where(env > thr)[0]
+    if not len(on): return a
+    s0 = max(0, on[0] - int(sr * .03)); s1 = min(len(a), on[-1] + int(sr * .15)); a = a[s0:s1].copy()
+    f = min(len(a) // 4, int(sr * .06)); a[-f:] *= np.linspace(1, 0, f) ** 2; g = min(len(a) // 8, int(sr * .01)); a[:g] *= np.linspace(0, 1, g)
+    return a
+
+
 def supertonic(text, wav, voice="F2"):
     """Supertonic 3 (ONNX, CPU). 문장마다 따로 만들어 문장 시각을 알고, 문장 안은 글자 수 비율로 단어 시각."""
     import numpy as np, soundfile as sf
     if "tts" not in _ST:
         sys.path.insert(0, os.path.join(ST_DIR, "py")); import helper
         _ST["tts"] = helper.load_text_to_speech(os.path.join(ST_DIR, "assets", "onnx"), False)
+
+        class _Pad:  # 형 12/9 말 끊김: 길이 예측이 빠듯해 끝 음절이 잘림 → 0.25초 여유를 주고(_trim_voice가 남는 무음 정리)
+            def __init__(self, o): self.o = o
+            def run(self, *a, **k):
+                out = self.o.run(*a, **k); out[0] = out[0] + 0.25; return out
+        _ST["tts"].dp_ort = _Pad(_ST["tts"].dp_ort)
         _ST["style"] = helper.load_voice_style([os.path.join(ST_DIR, "assets", "voice_styles", f"{voice}.json")])
     tt, style = _ST["tts"], _ST["style"]; sr = tt.sample_rate
     sents = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
     parts, words, t = [], [], 0.0
     for s in sents:
-        w, dur = tt(ko_speak(s), "ko", style, 10, 1.02 if SLOW["on"] else 1.22)
-        a = w[0, : int(sr * float(dur[0]))]; L = len(a) / sr
+        w, dur = tt(ko_speak(s), "ko", style, 10, 1.02 if SLOW["on"] else 1.15)
+        a = _trim_voice(w[0], sr); L = len(a) / sr
         toks = s.split(); tot = sum(len(x) for x in toks) or 1; c = 0
         for x in toks: words.append((t + L * c / tot, t + L * (c + len(x)) / tot, x)); c += len(x)
         parts += [a, np.zeros(int(sr * .12), dtype=a.dtype)]; t += L + .12
@@ -676,6 +696,100 @@ class Painter:
             d.text((w / 2 + 20, 172), txt, font=f, fill=colr, anchor="mm"); return im.rotate(-8, expand=True, resample=Image.BICUBIC)
         S = self.c(("rs", sc["i"]), st); pop_in(cv, S, center_x(S), 700, t, sc.get("stamp_at", 1.6), 0.35)
 
+    def lastweek(self, cv, t, sc):
+        """지난주 동전: 무엇에 걸었나(금화) → 지수 실제 등락(숫자 굴러감 + 그래프) → 적중/빗나감 도장 + 누적 전적."""
+        import coin3d
+        ko = self.ko; up = sc["up"]; hit = sc["hit"]
+        UPC, DNC = ((226, 58, 52), (52, 110, 226)) if ko else ((34, 170, 90), (226, 64, 56))
+        C = self.c(("lc", sc["i"]), lambda: card(920, 860)); pop_in(cv, C, 0, 270, t, 0.05)
+        if t < 0.2: return
+        lab = self.c(("ll", sc["i"]), lambda: tag("지난주 동전" if ko else "LAST WEEK'S COIN", ORANGE, 42)); pop_in(cv, lab, 100, 350, t, 0.2)
+        def coin_small():
+            f = coin3d.face(("오른다" if up else "내린다") if ko else ("UP" if up else "DOWN"), up, UPC if up else DNC, D=170, ko=ko)
+            return f
+        cs = self.c(("lcs", sc["i"]), coin_small); pop_in(cv, cs, 96, 430, t, 0.35, .45)
+        bet = self.c(("lb", sc["i"]), lambda: fit_spr((f"‘{'오른다' if up else '내린다'}’에 걸었어요" if ko else f"Bet: {'UP' if up else 'DOWN'}"), 66, 600, fill=NAVY, big=not ko))
+        put(cv, bet, 290, 470, t, 0.45, 0.3, 20)
+        if t < 1.0: return
+        il = self.c(("li", sc["i"]), lambda: tag(sc["idx"] if ko else sc["idx"].upper(), NAVY, 40)); pop_in(cv, il, 100, 640, t, 1.0)
+        k = ease((t - 1.1) / 1.2); val = sc["entry"] + (sc["exit"] - sc["entry"]) * k
+        num = fit_spr(f"{val:,.2f}", 120, 560, fill=NAVY, big=True); put(cv, num, 92, 702, t, 1.1, 0.3, 20)
+        frm = self.c(("lf", sc["i"]), lambda: fit_spr((f"{sc['entry']:,.2f}에서" if ko else f"from {sc['entry']:,.2f}"), 38, 400, fill=SOFT)); put(cv, frm, 100, 845, t, 1.2, 0.3, 16)
+        if t > 2.2:
+            pp = self.c(("lp", sc["i"]), lambda: pct_pill(sc["pct"], 62)); pop_in(cv, pp, 940 - pp.width, 720, t, 2.2)
+        path = sc.get("path") or [sc["entry"], sc["exit"]]
+        if t > 1.1: cv.alpha_composite(spark_img(path, 820, 150, sc["pct"], ease((t - 1.1) / 1.2)), (90, 895))
+        st_at = sc.get("stamp_t", 3.2)
+        if t >= st_at:
+            colr = ORANGE if hit else (120, 128, 148)
+            def stamp():
+                txt = ("적중!" if ko else "HIT!") if hit else ("빗나감" if ko else "MISS"); f = JUA(120) if ko else LG(120)
+                d0 = ImageDraw.Draw(Image.new("L", (1, 1))); w = int(d0.textlength(txt, font=f)) + 90
+                im = Image.new("RGBA", (w + 30, 210), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+                d.rounded_rectangle([15, 15, w + 15, 195], 36, fill=(255, 255, 255, 230), outline=colr + (255,), width=14)
+                d.text((w / 2 + 15, 108), txt, font=f, fill=colr, anchor="mm"); return im.rotate(10, expand=True, resample=Image.BICUBIC)
+            S2 = self.c(("lst", sc["i"]), stamp); pop_in(cv, S2, 960 - S2.width, 830, t, st_at, .35)
+            rec = sc["rec"]
+            rl = self.c(("lr", sc["i"]), lambda: tag((f"누적 {rec.get('hit', 0)}승 {rec.get('miss', 0)}패" if ko else f"RECORD {rec.get('hit', 0)}-{rec.get('miss', 0)}"), NAVY, 40))
+            pop_in(cv, rl, 940 - rl.width, 1052, t, st_at + .25)
+
+    def flip(self, cv, t, sc):
+        """형 12/9: 동전이 진짜 빙글빙글 — 레드덴바 손에서 휙 던져 공중에서 돌고, 떨어져 '쨍' 튀고, 흔들흔들 멈추면 결과 면."""
+        import coin3d
+        ko = self.ko; up = sc["up"]
+        def colors():
+            return ((226, 58, 52), (52, 110, 226)) if ko else ((34, 170, 90), (226, 64, 56))
+        def mk():
+            cu, cd = colors(); wu, wd = ("오른다", "내린다") if ko else ("UP", "DOWN")
+            fu = coin3d.face(wu, True, cu, ko=ko); fd = coin3d.face(wd, False, cd, ko=ko)
+            return coin3d.Coin(fu, fd) if up else coin3d.Coin(fd, fu)
+        C = self.c("coin", mk)
+        cv.alpha_composite(self.c("fdim", lambda: Image.new("RGBA", (W, H), (12, 10, 24, 120))))
+        T0, TP, TL = sc["toss"], sc["toss"] + .72, sc["toss"] + 1.5          # 던짐·꼭대기·착지
+        X0, Y0, XP, YP, XL, YL = 300, 1150, 520, 450, 540, 790
+        N, TILT = 6, .75
+        if t < T0:   # 손 위에서 살짝 흔들 (곧 던질 준비)
+            k = ease(t / .35); x, y, s = X0, Y0 + 30 * (1 - k) - 10 * math.sin(t * 9), .42 * k + .01; th = .35 * math.sin(t * 6); roll = -12; blur = 0
+        elif t < TL:
+            u = (t - T0) / (TL - T0); x = X0 + (XL - X0) * (1 - (1 - u) ** 1.6)
+            y = (Y0 + (YP - Y0) * (1 - (1 - (t - T0) / (TP - T0)) ** 2)) if t < TP else (YP + (YL - YP) * ((t - TP) / (TL - TP)) ** 2)
+            s = .42 + .58 * ease(u); th = (2 * math.pi * N + TILT) * (1 - (1 - u) ** 1.35)
+            om = (2 * math.pi * N + TILT) * 1.35 * (1 - u) ** .35 / (TL - T0); blur = min(2.6, om * .07); roll = -12 + 22 * u - 10 * math.sin(u * math.pi)
+        else:
+            tau = t - TL; x, s = XL, 1.0; blur = 0
+            y = YL - 95 * abs(math.sin(math.pi * tau / .34)) * math.exp(-3.2 * tau) if tau < 1.0 else YL
+            th = TILT * math.exp(-3.6 * tau) * math.cos(10.5 * tau); roll = 10 * math.exp(-3 * tau) * math.cos(7 * tau)
+        settled = t - TL > .95
+        if settled:  # 빛 퍼짐 (살살 도는 금빛 줄기 + 원광)
+            g = ease((t - TL - .95) / .5)
+            def rays():
+                im = Image.new("RGBA", (1300, 1300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+                for k in range(16):
+                    a = 2 * math.pi * k / 16; b = a + .11
+                    d.polygon([(650, 650), (650 + 700 * math.cos(a), 650 + 700 * math.sin(a)), (650 + 700 * math.cos(b), 650 + 700 * math.sin(b))], fill=(255, 232, 140, 100))
+                glow = Image.new("RGBA", (1300, 1300), (0, 0, 0, 0)); ImageDraw.Draw(glow).ellipse([330, 330, 970, 970], fill=(255, 214, 110, 150))
+                im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70))); return im.filter(ImageFilter.GaussianBlur(3))
+            R = self.c("rays", rays).rotate((t - TL) * 14, resample=Image.BICUBIC)
+            R = with_alpha(R, g); cv.alpha_composite(R, (XL - 650, YL + 20 - 650))
+        # 바닥 그림자 (높이 떠 있을수록 작고 흐리게)
+        hgt = max(0.0, min(1.0, (YL - y) / (YL - YP))) if t >= T0 else 1.0
+        if t >= T0:
+            sw = int(420 * (1 - .55 * hgt)); sa = int(130 * (1 - .8 * hgt))
+            sh = Image.new("RGBA", (sw + 80, 120), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([40, 40, 40 + sw, 80], fill=(0, 0, 0, sa))
+            sh = sh.filter(ImageFilter.GaussianBlur(14)); cv.alpha_composite(sh, (XL - sh.width // 2, YL + 300))
+        im = C.draw(th, roll, blur)
+        if s < .999: im = im.resize((max(2, int(im.width * s)), max(2, int(im.height * s))), Image.BILINEAR)
+        cv.alpha_composite(im, (int(x - im.width / 2), int(y - im.height / 2)))
+        if settled:  # 반짝 별 몇 개 + 결과 글자
+            g = (t - TL - .95)
+            for k, (dx, dy, ph) in enumerate(((-250, -230, 0), (260, -170, .9), (-210, 230, 1.7), (240, 250, 2.5), (10, -320, 3.3))):
+                a = max(0, math.sin(g * 4 + ph)); 
+                if a < .05: continue
+                r = 18 + 22 * a; d = ImageDraw.Draw(cv); cx, cy = XL + dx, YL + dy
+                d.polygon([(cx, cy - r), (cx + r * .25, cy - r * .25), (cx + r, cy), (cx + r * .25, cy + r * .25), (cx, cy + r), (cx - r * .25, cy + r * .25), (cx - r, cy), (cx - r * .25, cy - r * .25)], fill=(255, 246, 200, int(255 * a)))
+            cu, cd = colors(); wd = sc["word"]
+            lab = self.c("fres", lambda: tag(wd, cu if up else cd, 84)); pop_in(cv, lab, center_x(lab), YL + 305, t, TL + 1.05, .45)
+
     def outro(self, cv, t, sc):
         cv.alpha_composite(self.c("odim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 80))))
         if self.card_path and os.path.exists(self.card_path):
@@ -756,6 +870,9 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
         sc["v0"] = 0.2; sc["dur"] = round(max(sc.get("min", 2.2), sc["v0"] + vlen + (1.0 if SLOW["on"] else 0.3), read_time(sc, ko) if SLOW["on"] else 0), 2)
+        if sc.get("stamp_word") and words:
+            hitw = next((w for w in words if sc["stamp_word"].lower() in w[2].lower()), None)
+            if hitw: sc["stamp_t"] = round(sc["v0"] + hitw[0], 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
     used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
@@ -800,6 +917,11 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         if sc.get("mp3"):
             ins += ["-i", sc["mp3"]]; ms = int((starts[i] + sc["v0"]) * 1000)
             flt.append(f"[{k + 1}:a]aresample=44100,volume={_bgm.voice_gain(sc['mp3']):.1f}dB,adelay={ms}|{ms},apad[a{k}]"); k += 1
+        for off, kind in sc.get("sfx") or ():  # 동전 '핑'·'쨍' 같은 장면 효과음
+            import coin3d; w = os.path.join(tmp, f"sfx-{kind}.wav")
+            if not os.path.exists(w): coin3d.ping_wav(w, kind)
+            ins += ["-i", w]; ms = int((starts[i] + off) * 1000)
+            flt.append(f"[{k + 1}:a]volume={sc.get('sfx_gain', 0.55)},adelay={ms}|{ms},apad[a{k}]"); k += 1
         if i > 0 and not meta.get("nopop"):
             ins += ["-i", pop]; ms = int(starts[i] * 1000) + 40
             flt.append(f"[{k + 1}:a]volume=0.35,adelay={ms}|{ms},apad[a{k}]"); k += 1

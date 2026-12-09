@@ -85,6 +85,9 @@ def main():
         st["picks"].append(new)
     done = [p for p in st["picks"][:-1] if "result" in p]
     last = done[-1] if done else None
+    if last:  # 형 12/9: 릴스 첫 장면에 지난주 지수 흐름(던진 날 → 오늘) 그래프
+        d0, d1 = dt.date.fromisoformat(last["date"]), dt.date.fromisoformat(last["date"]) + dt.timedelta(days=7)
+        last = dict(last, path=[c[k] for k in sorted(c) if d0 <= k <= d1] or [last["entry"], last["exit"]])
     rec = record(st["picks"][:-1])
     print(json.dumps({"new": new, "last": last, "rec": rec}, ensure_ascii=False))
 

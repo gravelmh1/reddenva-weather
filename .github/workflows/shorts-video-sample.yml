@@ -3,8 +3,8 @@ name: shorts-video-sample
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-j0utzm, claude/project-thread-5cq6x5, claude/project-thread-qid443]
-    paths: [bgm.py, commons.py, trips.py, books.py, netflix.py, news.py, tools/real_assets_sample.py, tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
+    branches: [claude/project-thread-txdpqk, claude/project-thread-j0utzm, claude/project-thread-5cq6x5, claude/project-thread-qid443]
+    paths: [coin3d.py, tools/coin_sample.py, bgm.py, commons.py, trips.py, books.py, netflix.py, news.py, tools/real_assets_sample.py, tools/pixabay_probe.py, data/animal_docs.json, shorts_video.py, shorts_cute.py, cute_scenes.py, tools/cute_setup.sh, .github/workflows/shorts-video-sample.yml]
 concurrency:
   group: shorts-video-sample
   cancel-in-progress: true
@@ -29,10 +29,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NYT_API_KEY: ${{ secrets.NYT_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          KINDS: ${{ github.ref_name == 'claude/project-thread-qid443' && 'trip-kr trip-us news-kr news-us' || '' }}
+          KINDS: ${{ github.ref_name == 'claude/project-thread-qid443' && 'trip-kr trip-us news-kr news-us' || github.ref_name == 'claude/project-thread-txdpqk' && 'dart-kr dart-us' || '' }}
         run: |
           mkdir -p sv reel_in
           git fetch -q origin samples && git archive FETCH_HEAD hobby-data/ | tar x && cp hobby-data/*.json hobby-data/*-photo.jpg hobby-data/*-p?.jpg hobby-data/*.mp4 reel_in/ && cp hobby-data/*-20*.jpg out/ ; rm -rf hobby-data
+          if [ "$GITHUB_REF_NAME" = claude/project-thread-txdpqk ]; then python tools/coin_sample.py; fi
           if [ "$GITHUB_REF_NAME" = claude/project-thread-qid443 ]; then python tools/real_assets_sample.py || true; ls reel_in; fi
           for k in ${KINDS:-weather-kr weather-us baby-kr baby-us mood-us}; do
             kind=${k%-*}; r=${k##*-}
