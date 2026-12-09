@@ -11,38 +11,39 @@
   "pbv:211114",
   "pbv:132493",
   "pbv:4251",
-  "pbv:199205"
+  "pbv:199205",
+  "pbv:85109"
  ],
  "recent": [
-  "calf",
   "gosling",
   "kitten",
   "baby hedgehog hoglet",
-  "duckling"
+  "duckling",
+  "baby goat"
  ],
  "pick": {
-  "week": "kr-2026-12-09",
-  "id": "pbv:199205",
+  "week": "kr-2026-12-10",
+  "id": "pbv:85109",
   "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.88,
-  "focus_y": 0.83,
-  "name_ko": "아기 오리",
-  "name_en": "Duckling",
+  "focus_x": 0.35,
+  "focus_y": 0.45,
+  "name_ko": "아기 염소",
+  "name_en": "Baby goat",
   "lines_ko": [
-   "물살 가르며 헤엄치는 중.",
-   "나만의 속도로 나아감."
+   "바위 위에서 세상을 내려다보는 중.",
+   "제법 의젓한 발걸음."
   ],
   "lines_en": [
-   "Paddling smoothly through water.",
-   "Moving at my own pace."
+   "Looking down at the world.",
+   "A confident tiny step."
   ],
-  "aside_ko": "심쿵",
+  "aside_ko": "귀여워",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/02/04/199205-909835664_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/08/15/85109-587630742_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 18
+  "dur": 21
  }
 }
