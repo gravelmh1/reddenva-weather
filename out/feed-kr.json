@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-09T01:05:26Z",
+ "updated": "2026-12-09T04:03:50Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "coin",
+   "label": "동전 던지기",
+   "date": "2026-12-09",
+   "date_label": "2026.12.09 (수)",
+   "title": "다음 주 수요일까지 코스피는… 오른다 📈 (레드덴바가 동전 던져서 정함)",
+   "text": "지난주 동전 빗나감 (코스피 -1.4%) · 누적 0승 1패",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-kr-2026-12-09.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
