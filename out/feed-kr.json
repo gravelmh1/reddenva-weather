@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-09T21:13:32Z",
+ "updated": "2026-12-09T22:06:00Z",
  "categories": [
   {
    "series": "books",
@@ -65,6 +65,17 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-10",
+   "date_label": "2026.12.10 (목)",
+   "title": "마이크론은 11.11% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-10.jpg"
+   ]
+  },
+  {
    "series": "coin",
    "label": "동전 던지기",
    "date": "2026-12-09",
@@ -102,7 +113,7 @@
    "label": "모닝 브리프",
    "date": "2026-12-09",
    "date_label": "2026.12.09 (수)",
-   "title": "하닉이만 겨우 웃었네요.",
+   "title": "삼성전자 -2.15%네요. 자야겠어요.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
