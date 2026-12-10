@@ -12,38 +12,39 @@
   "pbv:209818",
   "pbv:265501",
   "pbv:210876",
-  "pbv:107526"
+  "pbv:107526",
+  "pbv:1047"
  ],
  "recent": [
-  "piglet",
   "fox kit cub",
   "penguin chick",
   "foal",
-  "polar bear cub"
+  "polar bear cub",
+  "cocker spaniel puppy"
  ],
  "pick": {
-  "week": "us-2026-12-09",
-  "id": "pbv:107526",
-  "artist": "Eaktas06",
+  "week": "us-2026-12-10",
+  "id": "pbv:1047",
+  "artist": "Coverr-Free-Footage",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.63,
-  "focus_y": 0.45,
-  "name_ko": "아기 북극곰",
-  "name_en": "Polar bear cub",
+  "focus_x": 0.53,
+  "focus_y": 0.65,
+  "name_ko": "아기 강아지",
+  "name_en": "Puppy",
   "lines_ko": [
-   "눈밭 위에서 아기곰 뒹굴며 놀기.",
-   "호기심 가득한 작은 발걸음."
+   "초록 잔디 위에서 탐색 중.",
+   "세상 모든 것이 신기함."
   ],
   "lines_en": [
-   "Playing on the soft snowy ground.",
-   "Taking small curious steps forward."
+   "Exploring the green grass.",
+   "Everything is fascinating."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/02/12/107526-678970937_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2015/10/16/1047-142621385_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 34
+  "dur": 14
  }
 }
