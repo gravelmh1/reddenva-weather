@@ -7,7 +7,7 @@
 import datetime as dt
 import re
 
-KINDS = {"morning", "close", "wrap", "ahead"}
+KINDS = {"morning", "close", "wrap", "ahead", "deriv"}
 KO_WD = "월화수목금토일"
 EN_SECTOR = {"Tech": "tech", "Health": "health care", "Comm.": "communication stocks", "Discret.": "shopping stocks", "Staples": "consumer staples",
              "Financials": "banks", "Industrials": "industrials", "Energy": "energy", "Materials": "materials", "Utilities": "utilities", "Real estate": "real estate"}
@@ -885,6 +885,92 @@ def yesno(d, ko=False):
     return meta, S
 
 
+def _eok(v):
+    """억원 → 말하기 좋은 금액 (1조 넘으면 조)."""
+    a = abs(v); return f"{a / 10000:.1f}조 원" if a >= 10000 else f"{a:,.0f}억 원"
+
+
+def deriv_kr(d):
+    """목요일 파생 브리핑 (12/10: 마지막까지 옛 릴스였던 시리즈 → 레드덴바 진행). 숫자는 카드와 같은 것만."""
+    day = day_of(d); fut, spot = d.get("fut"), d.get("spot"); xm, nm = d.get("xm", ""), d.get("nm", "")
+    meta = dict(ko=True, day=day, kind="deriv", series="목요일 파생 브리핑", handle="@reddenva.kr", title=("목요일", "파생 브리핑"),
+                sub=f"{d['asof']} 마감 기준  코스피200 선물", key=("K200 선물", fut["pct"]) if fut else None, pose="a03", follow="@reddenva.kr", mood="light")
+    S = [dict(type="title", say="", pose="a05", q=["seoul skyline", "seoul city"], min=1.0)]
+    if fut and spot:
+        p = fut["pct"]
+        tail = " 오늘 기분 최고!" if p >= 1 else " 차곡차곡 좋아요!" if p > .05 else " 평화로운 하루!" if p > -.05 else " 숨 한번 크게 쉬고요!" if p > -1 else " 괜찮아요, 따뜻한 차 한잔!"
+        say = f"코스피200 선물은 {fut['last']:.2f}, {p1(p)}% {ko_verb(p)}. 현물은 {p1(spot['pct'])}% {ko_verb(spot['pct'])}.{tail}"
+        S.append(dict(type="duo", data=[("K200 선물", fut), ("K200 현물", spot)], say=say,
+                      pose="a04" if p >= 1 else "a12" if p > 0 else "a05" if p > -1 else "a15", q=["seoul night", "seoul city"]))
+    cum = d.get("cum") or {}
+    if cum and all(cum.get(k) for k in ("frn", "ins", "ind")):
+        who = {"frn": "외국인", "ins": "기관", "ind": "개인"}; c = {k: cum[k][-1] for k in who}
+        buy, sell = max(c, key=c.get), min(c, key=c.get)
+        say = f"{xm} 만기 이후 선물은 {josa(who[buy], '이', '가')} {_eok(c[buy])} 순매수, {josa(who[sell], '은', '는')} {_eok(c[sell])} 순매도했어요."
+        S.append(dict(type="flows", label=f"{xm} 만기 이후 누적 순매수 · 억원",
+                      data=[(who[k], cum[k], col, f"{cum[k][-1]:+,.0f}억") for k, col in (("frn", (240, 160, 75)), ("ins", (63, 199, 176)), ("ind", (169, 139, 255)))],
+                      say=say, pose="a08", q=["skyscrapers", "office building"]))
+    rows, parts = [], []
+    b = d.get("basis")
+    if b: rows.append(("베이시스", f"{b[0]:+.2f} ({'콘탱고' if b[0] > 0 else '백워데이션' if b[0] < 0 else '보합'})", None)); parts.append(f"베이시스는 {b[0]:+.2f}.")
+    v = d.get("vix")
+    if v: rows.append(("VIX", f"{v[0]:.2f} ({v[0] - v[1]:+.2f})", v[0] - v[1])); parts.append(f"VIX는 {v[0]:.1f}.")
+    k = d.get("ktb")
+    if k: rows.append(("국고채 10년", f"{k[0]:.3f}% ({(k[0] - k[1]) * 100:+.1f}bp)", (k[0] - k[1]) * 100)); parts.append(f"국고채 10년은 {k[0]:.2f}%.")
+    groups = [("이번 주 숫자", rows)] if rows else []
+    bd = d.get("bd")
+    if isinstance(bd, int):
+        groups.append((f"{nm} 만기", [("동시만기" if nm in ("3월", "6월", "9월", "12월") else "만기", "오늘!" if bd == 0 else f"D-{bd} 거래일", None)]))
+        parts.append(f"오늘은 {nm} 만기 날이에요!" if bd == 0 else f"{nm} 만기까지 {bd}거래일 남았어요.")
+    cr = d.get("credit")
+    if cr:  # 형 12/3: 거래소 → 기사 → 둘 다 없으면 이 칸만 보류
+        groups.append((f"신용잔고 · {cr[0]}", [("코스피", f"{cr[1]:.2f}조", None), ("코스닥", f"{cr[2]:.2f}조", None)]))
+    if groups: S.append(dict(type="board", data=groups, say=" ".join(parts), pose="a03", q=["city night", "skyscrapers"]))
+    cards = d.get("cards") or []
+    if len(cards) > 1: S.append(dict(type="outro", card=cards[0], say="", min=3.5))
+    S.append(dict(type="outro", card=cards[-1] if cards else None, say="오늘도 차분하게, 좋은 하루 보내세요!", min=4.5))
+    return meta, S
+
+
+def deriv_us(d):
+    day = day_of(d); fut, spot = d.get("fut"), d.get("spot"); xm, nm = d.get("xm", ""), d.get("nm", "")
+    meta = dict(ko=False, day=day, kind="deriv", series="THURSDAY DERIVATIVES", handle="@reddenva.us", title=("THURSDAY", "DERIVATIVES"),
+                sub=f"As of {d['asof']}  E-mini S&P 500", key=("ES FUTURES", fut["pct"]) if fut else None, pose="a03", follow="@reddenva.us", mood="light")
+    S = [dict(type="title", say="", pose="a05", q=["manhattan skyline", "new york skyline"], min=1.0)]
+    if fut and spot:
+        p = fut["pct"]; v = "rose" if p > .05 else "slipped" if p < -.05 else "held flat"
+        tail = " Great mood today!" if p >= 1 else " Nice and steady." if p > .05 else " A calm day." if p > -.05 else " Deep breath, all good." if p > -1 else " Time for a warm cup of tea."
+        S.append(dict(type="duo", data=[("ES FUTURES", fut), ("S&P 500", spot)], say=f"S&P 500 futures {v} {p1(p)} percent to {fut['last']:,.0f}.{tail}",
+                      pose="a04" if p >= 1 else "a12" if p > 0 else "a05" if p > -1 else "a15", q=["manhattan night", "wall street"]))
+    net = d.get("net") or {}
+    if net and all(len(net.get(k) or []) > 1 for k in ("lev", "am", "dl")):
+        nm_ = {"lev": "Hedge funds", "am": "Asset managers", "dl": "Dealers"}; ch = {k: [x - net[k][0] for x in net[k]] for k in nm_}
+        buy, sell = max(ch, key=lambda k: ch[k][-1]), min(ch, key=lambda k: ch[k][-1])
+        say = f"Since the {xm} expiry, {nm_[buy].lower()} added {abs(ch[buy][-1]):,} contracts and {nm_[sell].lower()} cut {abs(ch[sell][-1]):,}."
+        S.append(dict(type="flows", label=f"Since the {xm} expiry · net contracts",
+                      data=[(nm_[k], ch[k], col, f"{ch[k][-1]:+,}") for k, col in (("lev", (63, 199, 176)), ("am", (240, 160, 75)), ("dl", (169, 139, 255)))],
+                      say=say, pose="a08", q=["skyscrapers", "office building"]))
+    rows, parts = [], []
+    b = d.get("basis")
+    if b: rows.append(("Basis", f"{b[0]:+.2f} ({'contango' if b[0] > 0 else 'backwardation' if b[0] < 0 else 'flat'})", None))
+    v = d.get("vix")
+    if v: rows.append(("VIX", f"{v[0]:.2f} ({v[0] - v[1]:+.2f})", v[0] - v[1])); parts.append(f"VIX is at {v[0]:.1f}.")
+    t = d.get("ten")
+    if t: rows.append(("US 10Y", f"{t[0]:.2f}% ({(t[0] - t[1]) * 100:+.0f}bp)", (t[0] - t[1]) * 100)); parts.append(f"The ten-year yield is {t[0]:.2f} percent.")
+    groups = [("This week's numbers", rows)] if rows else []
+    m = d.get("margin")
+    if m: groups.append((f"Margin debt · {m[2]}", [("FINRA debit balances", f"${m[0]:.2f}T ({m[1]:+.1f}%)", m[1])]))
+    bd = d.get("bd")
+    if isinstance(bd, int):
+        groups.append((f"{nm} expiry", [("Quad witching", "Today!" if bd == 0 else f"D-{bd} trading days", None)]))
+        parts.append(f"And today is {nm} expiry day!" if bd == 0 else f"{nm} expiry is {bd} trading day{'s' if bd > 1 else ''} away.")
+    if groups: S.append(dict(type="board", data=groups, say=" ".join(parts), pose="a03", q=["city night", "skyscrapers"]))
+    cards = d.get("cards") or []
+    if len(cards) > 1: S.append(dict(type="outro", card=cards[0], say="", min=3.5))
+    S.append(dict(type="outro", card=cards[-1] if cards else None, say="Have a calm, happy day!", min=4.0))
+    return meta, S
+
+
 NAVY_T = (28, 38, 66)
 
 
@@ -894,7 +980,7 @@ KINDS |= set(HOBBY)
 
 
 BUILD = {("us", "wrap"): lambda d: wrap(d, False), ("kr", "wrap"): lambda d: wrap(d, True), ("us", "ahead"): lambda d: ahead(d, False), ("kr", "ahead"): lambda d: ahead(d, True),
-("us", "close"): us_close, ("us", "morning"): us_morning, ("kr", "close"): kr_close, ("kr", "morning"): kr_morning}
+("us", "close"): us_close, ("us", "morning"): us_morning, ("kr", "close"): kr_close, ("kr", "morning"): kr_morning, ("kr", "deriv"): deriv_kr, ("us", "deriv"): deriv_us}
 
 
 def _scene_texts(kind, d, ko, S):

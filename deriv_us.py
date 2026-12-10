@@ -87,7 +87,8 @@ def render(D, out1, out2):
     BASE = common[-1]; EXP, NEXT = expiries(BASE)
     post = [{"date": d, "fut": es[d], "spot": spx[d], "basis": round(es[d] - spx[d], 2)} for d in common if EXP < d <= BASE]
     last, prev = post[-1], post[-2]
-    bd = sum(1 for i in range(1, (NEXT - BASE).days + 1) if (BASE + dt.timedelta(i)).weekday() < 5 and BASE + dt.timedelta(i) not in NYSE_HOL)
+    TODAY = max(dt.datetime.now(ZoneInfo("America/Los_Angeles")).date(), BASE)  # 12/10: 남은 거래일은 게시하는 날 기준
+    bd = sum(1 for i in range(1, (NEXT - TODAY).days + 1) if (TODAY + dt.timedelta(i)).weekday() < 5 and TODAY + dt.timedelta(i) not in NYSE_HOL)
     vix = D["fred"]["VIXCLS"]; v_last, v_prev = (P(vix[-1][0]), vix[-1][1]), vix[-2][1]
     ten = D["fred"]["DGS10"]; t_last, t_prev = (P(ten[-1][0]), ten[-1][1]), ten[-2][1]
     xm = f"{EXP:%b}" if EXP.month != 9 else "Sept"; nm = f"{NEXT:%b}"
@@ -124,7 +125,7 @@ def render(D, out1, out2):
              ("Basis", f"{last['basis']:+.2f}", chg(dB), f"Prior {prev['basis']:+.2f} · {'contango' if last['basis'] > 0 else 'backwardation'}"),
              ("VIX", f"{v_last[1]:.2f}", chg(dV, pct=dV / v_prev * 100), f"{lab(v_last[0])} close"),
              ("US 10Y", f"{t_last[1]:.2f}%", chg((t_last[1] - t_prev) * 100, "bp", nd=0), f"{lab(t_last[0])} · Treasury"),
-             (f"{nm} expiry", f"D-{bd}", ("trading days", GOLD), f"{lab(NEXT)} quad witching")]
+             (f"{nm} expiry", f"D-{bd}" if bd else "TODAY", ("trading days" if bd else "expiry day", GOLD), f"{lab(NEXT)} quad witching")]
     for i, (t, v, (cs, cc), sub) in enumerate(cards):
         cx = 0.055 + (i % 3) * 0.3; top = 200 + (i // 3) * 214
         fig.add_artist(FancyBboxPatch((cx, fy(top + 196)), 0.285, 196 / Hp, boxstyle="round,pad=0,rounding_size=0.01", transform=fig.transFigure, fc=CARD, ec=EDGE, lw=1.2))
@@ -183,6 +184,9 @@ def render(D, out1, out2):
     reel_data.save("deriv", "us", {"asof": lab(BASE), "xm": xm, "nm": nm, "bd": bd,
                    "tiles": [[t, v, cs, sub, cc] for t, v, (cs, cc), sub in cards],
                    "net": {k: net[k][i0:] for k in net}, "net_d": {k: net[k][-1] - net[k][i0] for k in net}, "net_last": {k: net[k][-1] for k in net},
+                   "day": TODAY.isoformat(), "fut": {"last": last["fut"], "prev": prev["fut"], "pct": round((last["fut"] / prev["fut"] - 1) * 100, 2), "spark": [r["fut"] for r in post]},
+                   "spot": {"last": last["spot"], "prev": prev["spot"], "pct": round((last["spot"] / prev["spot"] - 1) * 100, 2), "spark": [r["spot"] for r in post]},
+                   "basis": [last["basis"], prev["basis"]], "vix": [v_last[1], v_prev], "ten": [t_last[1], t_prev],
                    "margin": [round(debit[-1], 2), round((debit[-1] - debit[-2]) / debit[-2] * 100, 1), f"{fmo[-1]:%b %Y}"],
                    "cards": [os.path.abspath(out1), os.path.abspath(out2)]})
     cap = (f"📊 Thursday Derivatives Briefing · S&P 500 futures, basis, VIX, CFTC positioning, margin debt · as of {lab(BASE)}\n\n"

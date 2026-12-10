@@ -587,6 +587,28 @@ class Painter:
                 pv = self.c(("bv", sc["i"], gi, ri), lambda: spr(val_t, 50, col(v) if v is not None else NAVY, "Black")); put(cv, pv, 940 - pv.width + 16, y - 10, t, dl, 0.3, 20)
                 y += 84; k += 1
 
+    def flows(self, cv, t, sc):
+        """누적 순매수처럼 0을 지나는 선 여러 개: 0선 + 선(왼쪽부터) + 이름·마지막 값 (12/10 파생 브리핑)."""
+        L = sc["data"]; C = self.c(("fc", sc["i"]), lambda: card(920, 640 + 76 * len(L))); pop_in(cv, C, 0, 280, t, 0.05)
+        if t < 0.2: return
+        lab = self.c(("fl", sc["i"]), lambda: fit_spr(sc["label"], 40, 820, fill=NAVY)); put(cv, lab, 84, 350, t, 0.2, 0.3, 10)
+        if t > 0.3:
+            w, h = 820, 400; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            allv = [x for _, v, _, _ in L for x in v] + [0]; lo, hi = min(allv), max(allv); rng = (hi - lo) or 1
+            Y = lambda x: 14 + (1 - (x - lo) / rng) * (h - 28)
+            d.line([(10, Y(0)), (w - 10, Y(0))], fill=(150, 155, 170, 200), width=3)
+            pr = ease((t - 0.3) / 1.3)
+            for _, v, c, _ in L:
+                if len(v) < 2: continue
+                pts = [(i / (len(v) - 1) * (w - 40) + 10, Y(x)) for i, x in enumerate(v)]; pts = pts[:max(2, int(len(pts) * pr))]
+                d.line(pts, fill=tuple(c) + (255,), width=7, joint="curve"); x, y = pts[-1]; d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=tuple(c) + (255,))
+            cv.alpha_composite(im, (90, 430))
+        for i, (nm_t, v, c, val_t) in enumerate(L):
+            y = 860 + i * 76; dl = 0.6 + i * 0.12
+            if t > dl: ImageDraw.Draw(cv).rounded_rectangle([100, y + 22, 130, y + 52], 8, fill=tuple(c) + (255,))
+            nm = self.c(("fn", sc["i"], i), lambda: spr(nm_t, 46, NAVY)); put(cv, nm, 134, y, t, dl, 0.3, 20)
+            pv = self.c(("fv", sc["i"], i), lambda: spr(val_t, 48, col(v[-1]), "Black")); put(cv, pv, 940 - pv.width + 16, y - 2, t, dl, 0.3, 20)
+
     def topics(self, cv, t, sc):
         """주요 뉴스 두 꼭지를 한 장에 (형: 뉴스 비중 있게 2장)."""
         y = 270
@@ -792,13 +814,14 @@ class Painter:
 
     def outro(self, cv, t, sc):
         cv.alpha_composite(self.c("odim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 80))))
-        if self.card_path and os.path.exists(self.card_path):
+        cp = sc.get("card") or self.card_path  # 12/10: 카드가 두 장인 시리즈(파생)는 장면마다 다른 카드
+        if cp and os.path.exists(cp):
             def mk():
-                im = Image.open(self.card_path).convert("RGBA"); k = 1040 / im.width; im = im.resize((1040, int(im.height * k)), Image.LANCZOS)
+                im = Image.open(cp).convert("RGBA"); k = 1040 / im.width; im = im.resize((1040, int(im.height * k)), Image.LANCZOS)
                 if im.height > 1500: k2 = 1500 / im.height; im = im.resize((int(im.width * k2), 1500), Image.LANCZOS)
                 m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
                 o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
-            c = self.c("oc", mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
+            c = self.c(("oc", cp), mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
         fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)  # 형: 팔로우·영업 멘트 X, 계정 이름만
 
     def frame(self, si, ts):
