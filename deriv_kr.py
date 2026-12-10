@@ -188,7 +188,9 @@ def render(D, base, out1, out2):
     post = [{"date": k, "close": D["fut"][k], "spot": D["spot"][k], "basis": round(D["fut"][k] - D["spot"][k], 2)} for k in sorted(D["fut"]) if EXP < k <= base and k in D["spot"]]
     last, prev = post[-1], post[-2]
     BASE = last["date"]
-    bd = sum(1 for i in range(1, (NEXT - BASE).days + 1) if (BASE + dt.timedelta(i)).weekday() < 5 and BASE + dt.timedelta(i) not in KRX_HOL)
+    # 12/10: 남은 거래일은 '게시하는 날' 기준 (목요일 만기날 아침에 D-1로 나간 적 있음)
+    TODAY = max(dt.datetime.now(KST).date(), BASE)
+    bd = sum(1 for i in range(1, (NEXT - TODAY).days + 1) if (TODAY + dt.timedelta(i)).weekday() < 5 and TODAY + dt.timedelta(i) not in KRX_HOL)
     inv = [(k, D["inv"][k]) for k in sorted(D["inv"]) if EXP < k <= BASE]
     cum = {"frn": [], "ins": [], "ind": []}; acc = {k: 0 for k in cum}
     for _, r in inv:
@@ -231,7 +233,7 @@ def render(D, base, out1, out2):
              ("베이시스", f"{last['basis']:+.2f}", chg(dB), f"전일 {prev['basis']:+.2f} · " + ("백워데이션" if last["basis"] < 0 else "콘탱고")),
              ("VIX", f"{vix[1]:.2f}", chg(vix[1] - vix_p[1], pct=(vix[1] - vix_p[1]) / vix_p[1] * 100), f"미국 {lab(vix[0])} 종가"),
              ("국고채 10년", f"{ktb[1]:.3f}%", chg((ktb[1] - ktb_p[1]) * 100, "bp", nd=1), f"{lab(ktb[0])} 종가"),
-             (f"{NEXT.month}월 만기", f"D-{bd}", ("거래일 남음", GOLD), f"{lab(NEXT)} " + ("동시만기" if NEXT.month in (3, 6, 9, 12) else "만기"))]
+             (f"{NEXT.month}월 만기", f"D-{bd}" if bd else "D-DAY", ("거래일 남음" if bd else "오늘 만기", GOLD), f"{lab(NEXT)} " + ("동시만기" if NEXT.month in (3, 6, 9, 12) else "만기"))]
     for i, (t, v, (cs, cc), sub) in enumerate(cards):
         cx = 0.055 + (i % 3) * 0.3; top = 200 + (i // 3) * 214
         fig.add_artist(FancyBboxPatch((cx, fy(top + 196)), 0.285, 196 / Hp, boxstyle="round,pad=0,rounding_size=0.01", transform=fig.transFigure, fc=CARD, ec=EDGE, lw=1.2))
@@ -251,7 +253,7 @@ def render(D, base, out1, out2):
     axb.axhline(0, color=GR, lw=0.8); style(axb); axb.set_xlim(-0.6, len(post) + 3); axb.set_xticks(ticks); axb.set_xticklabels(tl, color=GR)
     T(0.1, y1 + 404, "베이시스 (pt)   빨강 콘탱고 · 파랑 백워데이션", 12, c=GR)
     axb.annotate(f"{last['basis']:+.2f}", (x[-1], last["basis"]), xytext=(4, -16 if last["basis"] < 0 else 4), textcoords="offset points", color=UP if last["basis"] > 0 else DN, fontsize=12, fontweight="bold")
-    T(0.055, Hp - 34, "자료: 네이버 증권(선물·현물·국고채), Yahoo Finance(VIX)  ·  투자 권유 아님", 11.5, c=GR)
+    T(0.055, Hp - 34, "자료: 네이버 증권(선물·현물·국고채), Yahoo Finance(VIX)", 11.5, c=GR)
     fig.savefig("/tmp/_k1.png", facecolor=BG); plt.close(fig); stamp_png("/tmp/_k1.png", "kr")
     # ---------- 2장
     fig, fy, T = page(); head(fig, fy, T, 2)
@@ -299,7 +301,11 @@ def render(D, base, out1, out2):
     for src, dst in (("/tmp/_k1.png", out1), ("/tmp/_k2.png", out2)): Image.open(src).convert("RGB").save(dst, quality=92)
     import reel_data  # 릴스용 숫자
     reel_data.save("deriv", "kr", {"asof": lab(BASE), "xm": f"{EXP.month}월", "nm": f"{NEXT.month}월", "bd": bd,
-                   "tiles": [[t, v, cs, sub, cc] for t, v, (cs, cc), sub in cards], "cum": cum, "cum_last": {k: cum[k][-1] for k in cum},
+                   "tiles": [[t, v, cs, sub, cc] for t, v, (cs, cc), sub in cards], "cum": cum, "cum_last": {k: cum[k][-1] for k in cum}, "day": TODAY.isoformat(),
+                   "fut": {"last": last["close"], "prev": prev["close"], "pct": round((last["close"] / prev["close"] - 1) * 100, 2), "spark": [r["close"] for r in post]},
+                   "spot": {"last": last["spot"], "prev": prev["spot"], "pct": round((last["spot"] / prev["spot"] - 1) * 100, 2), "spark": [r["spot"] for r in post]},
+                   "basis": [last["basis"], prev["basis"]], "vix": [vix[1], vix_p[1]], "ktb": [ktb[1], ktb_p[1]],
+                   "credit": ([lab(CREDIT[-1][0]), CREDIT[-1][1], CREDIT[-1][2]] if len(CREDIT) >= 2 else None),
                    "cards": [os.path.abspath(out1), os.path.abspath(out2)]})
     return (f"목요일 파생 브리핑 · {lab(BASE).replace(' ', '')} 마감 기준\n\n"
             "#파생 #선물 #코스피200 #베이시스 #신용잔고 #레드덴바")

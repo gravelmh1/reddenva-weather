@@ -115,11 +115,11 @@ def deriv(d, region):
     for i, x in enumerate(ser): x["below"] = i == len(ser) - 1
     ser[1]["nolab"] = True
     chart = dict(type="chart", kicker=f"Since the {d['xm']} expiry", title="Who bought, who sold", unit="change in net contracts", series=ser, tickfmt="k",
-                 symmetric=False, foot="Source: CFTC · not investment advice", drawdur=2.2, dur=3.0 + 2.6)
+                 symmetric=False, foot="Source: CFTC", drawdur=2.2, dur=3.0 + 2.6)
     allv = ser[0]["v"] + ser[1]["v"]
     if min(allv) < 0 < max(allv): chart["symmetric"] = True
     tiles = [dict(l=t, v=v, c=cs, cc=cc) for t, v, cs, sub, cc in d["tiles"]]
-    t3 = dict(type="tiles", kicker="This week's numbers", title=f"As of {d['asof']}", tiles=tiles, nsz=92, foot="Sources: FRED, Yahoo Finance · not investment advice", dur=2.0 + 3.6)
+    t3 = dict(type="tiles", kicker="This week's numbers", title=f"As of {d['asof']}", tiles=tiles, nsz=92, foot="Sources: FRED, Yahoo Finance", dur=2.0 + 3.6)
     return theme("terminal"), [hook, chart, t3, cards_scene(d["cards"], False)]
 
 
@@ -134,11 +134,11 @@ def deriv_kr(d):
     for i, x in enumerate(ser): x["below"] = i == len(ser) - 1
     ser[1]["nolab"] = True
     chart = dict(type="chart", kicker=f"{d['xm']} 만기 이후", title="누가 사고 누가 팔았나", unit="누적 순매수 · 억원", series=ser, tickfmt="k",
-                 symmetric=False, foot="자료: 네이버 증권 · 투자 권유 아님", drawdur=2.2, dur=3.0 + 2.6)
+                 symmetric=False, foot="자료: 네이버 증권", drawdur=2.2, dur=3.0 + 2.6)
     allv = ser[0]["v"] + ser[-1]["v"]
     if min(allv) < 0 < max(allv): chart["symmetric"] = True
     tiles = [dict(l=t, v=v, c=cs, cc=cc) for t, v, cs, sub, cc in d["tiles"]]
-    t3 = dict(type="tiles", kicker="이번 주 숫자", title=f"{d['asof']} 마감 기준", tiles=tiles, nsz=92, foot="자료: 네이버 증권, Yahoo Finance · 투자 권유 아님", dur=2.0 + 3.6)
+    t3 = dict(type="tiles", kicker="이번 주 숫자", title=f"{d['asof']} 마감 기준", tiles=tiles, nsz=92, foot="자료: 네이버 증권, Yahoo Finance", dur=2.0 + 3.6)
     th = theme("terminal"); th["vars"].update(up="#ff5a5f", dn="#4d8dff")  # 한국식: 빨강 상승, 파랑 하락
     return th, [hook, chart, t3, cards_scene(d["cards"], True)]
 
@@ -453,7 +453,7 @@ def upload(paths):
     return urls
 
 
-CUTE_KINDS = {"morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "weather", "mood", "yesno", "dessert", "city"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
+CUTE_KINDS = {"deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "weather", "mood", "yesno", "dessert", "city"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
 
 
 def cute(kind, region, stem, limit=660):

@@ -8,6 +8,10 @@ on:
         description: "인스타를 지우고 다시 올릴 때 체크 (오늘 인스타 게시 기록을 지우고 다시 올림)"
         type: boolean
         default: false
+      threads:
+        description: "Threads에도 올림 (Threads는 이미 맞게 올라갔으면 끄기 — 중복 금지)"
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -16,7 +20,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,11 +41,23 @@ jobs:
           cp out/deriv-kr-latest.json out/kr-post.json
           python -c "import json;p='out/kr-post.json';m=json.load(open(p));m.setdefault('image_url3','');json.dump(m,open(p,'w'),ensure_ascii=False)"
           if [ "${{ inputs.redo_ig }}" = "true" ]; then rm -f state/kr_ig_deriv.txt; fi
+      - name: 한국어 목소리 모델 캐시 (레드덴바 진행 릴스)
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비 — 12/10부터 파생도 레드덴바 진행 릴스
+        continue-on-error: true
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh kr
       - name: 릴스 영상 만들기 (인스타는 릴스로. 실패하면 카드 이미지로)
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           pip install -q playwright imageio-ffmpeg
           CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
@@ -54,6 +70,7 @@ jobs:
           [ -f reel_out/kr-video.json ] || { echo "::error::릴스 영상이 없어 인스타 게시 안 함 (카드 이미지로 올리지 않음)"; exit 1; }
           python ig_post.py --region kr --slot deriv
       - name: Threads
+        if: ${{ inputs.threads }}
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
         run: python threads_post.py --region kr --kind deriv-
