@@ -1,8 +1,4 @@
 {
- "weather-2026-12-01": {
-  "instagram": "https://www.instagram.com/reel/DgaT3Q6MulA/",
-  "threads": "https://www.threads.com/@reddenva.us/post/DgaT8JVlNvt"
- },
  "baby-2026-12-01": {
   "instagram": "https://www.instagram.com/reel/Dgaqi2hBfCl/",
   "threads": "https://www.threads.com/@reddenva.us/post/Dgakstwmr1l"
@@ -243,5 +239,8 @@
  },
  "weekly-2026-12-10": {
   "instagram": "https://www.instagram.com/reel/DgyFmkoM6TS/"
+ },
+ "deriv-2026-12-10": {
+  "threads": "https://www.threads.com/@reddenva.us/post/DgyFuH9oF-6"
  }
 }
