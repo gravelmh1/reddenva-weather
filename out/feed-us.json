@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-10T21:07:31Z",
+ "updated": "2026-12-10T21:20:19Z",
  "categories": [
   {
    "series": "books",
@@ -100,6 +100,17 @@
   },
   {
    "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-10",
+   "date_label": "Thu, Dec 10, 2026",
+   "title": "Tech dropped 4.15%. Still going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-10.jpg"
+   ]
+  },
+  {
+   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-10",
    "date_label": "Thu, Dec 10, 2026",
@@ -144,17 +155,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -162,6 +162,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
    ]
   },
   {
@@ -400,17 +411,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Tech gained 1.84% today. I need a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-03",
    "date_label": "Thu, Dec 3, 2026",
@@ -418,6 +418,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-03.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Tech gained 1.84% today. I need a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
    ]
   },
   {
@@ -488,17 +499,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-01",
-   "date_label": "Tue, Dec 1, 2026",
-   "title": "Tech added 2.28% today. My paws stay on the keyboard.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-01.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-01",
    "date_label": "Tue, Dec 1, 2026",
@@ -506,6 +506,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-01.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-01",
+   "date_label": "Tue, Dec 1, 2026",
+   "title": "Tech added 2.28% today. My paws stay on the keyboard.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-01.jpg"
    ]
   },
   {
@@ -532,17 +543,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Nasdaq at +1.45% and my nap got interrupted.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-11-30",
    "date_label": "Mon, Nov 30, 2026",
@@ -550,6 +550,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-30.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-11-30",
+   "date_label": "Mon, Nov 30, 2026",
+   "title": "Nasdaq at +1.45% and my nap got interrupted.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-11-30.jpg"
    ]
   },
   {
@@ -640,17 +651,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-27.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Today's baby animal",
-   "date": "2026-11-26",
-   "date_label": "Thu, Nov 26, 2026",
-   "title": "Today's baby animal: Koala joey",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-11-26.jpg"
    ]
   },
   {
