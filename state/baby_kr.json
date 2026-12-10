@@ -12,38 +12,39 @@
   "pbv:132493",
   "pbv:4251",
   "pbv:199205",
-  "pbv:85109"
+  "pbv:85109",
+  "pbv:202576"
  ],
  "recent": [
-  "gosling",
   "kitten",
   "baby hedgehog hoglet",
   "duckling",
-  "baby goat"
+  "baby goat",
+  "labrador retriever puppy"
  ],
  "pick": {
-  "week": "kr-2026-12-10",
-  "id": "pbv:85109",
-  "artist": "NickyPe",
+  "week": "kr-2026-12-11",
+  "id": "pbv:202576",
+  "artist": "Mohamedksm",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.35,
-  "focus_y": 0.45,
-  "name_ko": "아기 염소",
-  "name_en": "Baby goat",
+  "focus_x": 0.42,
+  "focus_y": 0.38,
+  "name_ko": "아기 강아지",
+  "name_en": "Puppy",
   "lines_ko": [
-   "바위 위에서 세상을 내려다보는 중.",
-   "제법 의젓한 발걸음."
+   "초원 위에서 장난치는 중.",
+   "지치지 않는 발걸음."
   ],
   "lines_en": [
-   "Looking down at the world.",
-   "A confident tiny step."
+   "Playing on the green grass.",
+   "Endless energy and joy."
   ],
-  "aside_ko": "귀여워",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/08/15/85109-587630742_small.mp4",
+  "aside_ko": "부럽다",
+  "aside_en": "Jealous",
+  "video": "https://cdn.pixabay.com/video/2024/03/01/202576-918431455_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 21
+  "dur": 24
  }
 }
