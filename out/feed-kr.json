@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-10T04:16:47Z",
+ "updated": "2026-12-10T07:04:17Z",
  "categories": [
   {
    "series": "books",
@@ -96,6 +96,17 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-10-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-10-2.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-10",
+   "date_label": "2026.12.10 (목)",
+   "title": "다들 신났어요. 저는 그냥 누워서 볼게요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-10.jpg"
    ]
   },
   {
