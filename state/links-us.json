@@ -1,8 +1,4 @@
 {
- "weather-2026-12-02": {
-  "instagram": "https://www.instagram.com/reel/DgcuwtAhz5g/",
-  "threads": "https://www.threads.com/@reddenva.us/post/Dgcu1JDldiv"
- },
  "morning-2026-12-02": {
   "instagram": "https://www.instagram.com/reel/DgcyR7LgElO/",
   "threads": "https://www.threads.com/@reddenva.us/post/DgcyW4QFcTG"
@@ -247,5 +243,8 @@
  "weather-2026-12-11": {
   "instagram": "https://www.instagram.com/reel/Dgz6XwVBw3d/",
   "threads": "https://www.threads.com/@reddenva.us/post/Dgz6eM_kZ20"
+ },
+ "morning-2026-12-11": {
+  "instagram": "https://www.instagram.com/reel/Dgz9eGfhcWI/"
  }
 }
