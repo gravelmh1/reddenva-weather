@@ -13,38 +13,39 @@
   "pbv:265501",
   "pbv:210876",
   "pbv:107526",
-  "pbv:1047"
+  "pbv:1047",
+  "pbv:264385"
  ],
  "recent": [
-  "fox kit cub",
   "penguin chick",
   "foal",
   "polar bear cub",
-  "cocker spaniel puppy"
+  "cocker spaniel puppy",
+  "lion cub"
  ],
  "pick": {
-  "week": "us-2026-12-10",
-  "id": "pbv:1047",
-  "artist": "Coverr-Free-Footage",
+  "week": "us-2026-12-11",
+  "id": "pbv:264385",
+  "artist": "MikoEP",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.53,
-  "focus_y": 0.65,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.45,
+  "focus_y": 0.48,
+  "name_ko": "아기 사자",
+  "name_en": "Lion cub",
   "lines_ko": [
-   "초록 잔디 위에서 탐색 중.",
-   "세상 모든 것이 신기함."
+   "풀숲에서 장난치는 중.",
+   "용맹한 사자의 걸음걸이."
   ],
   "lines_en": [
-   "Exploring the green grass.",
-   "Everything is fascinating."
+   "Practicing fierce steps.",
+   "Ready to rule the grass."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2015/10/16/1047-142621385_large.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 14
+  "video": "https://cdn.pixabay.com/video/2025/03/13/264385_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 15
  }
 }
