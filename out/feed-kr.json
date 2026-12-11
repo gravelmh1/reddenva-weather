@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-11T21:09:23Z",
+ "updated": "2026-12-11T22:04:31Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "주간 정리",
+   "date": "2026-12-12",
+   "date_label": "2026.12.12 (토)",
+   "title": "삼성전자 주간 -5.97% 푹 쉬었네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-12-12.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
