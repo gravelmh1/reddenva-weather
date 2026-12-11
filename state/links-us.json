@@ -1,8 +1,4 @@
 {
- "close-2026-12-01": {
-  "instagram": "https://www.instagram.com/reel/Dga71s8vlM8/",
-  "threads": "https://www.threads.com/@reddenva.us/post/Dga76YZmCrm"
- },
  "weather-2026-12-02": {
   "instagram": "https://www.instagram.com/reel/DgcuwtAhz5g/",
   "threads": "https://www.threads.com/@reddenva.us/post/Dgcu1JDldiv"
@@ -247,5 +243,8 @@
   "instagram": "https://www.instagram.com/reel/Dgyto_9MKaH/",
   "threads": "https://www.threads.com/@reddenva.us/post/Dgytt8cjUeK",
   "youtube": "https://youtube.com/shorts/ge19Qnta3_w"
+ },
+ "weather-2026-12-11": {
+  "instagram": "https://www.instagram.com/reel/Dgz6XwVBw3d/"
  }
 }
