@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-11T04:05:23Z",
+ "updated": "2026-12-11T04:13:29Z",
  "categories": [
   {
    "series": "books",
@@ -73,6 +73,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-11.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-11",
+   "date_label": "2026.12.11 (금)",
+   "title": "오늘의 디저트: 바나나 브레드 🍰",
+   "text": "까맣게 익은 바나나의 최고의 변신이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-11.jpg"
    ]
   },
   {
