@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-11T18:05:13Z",
+ "updated": "2026-12-11T21:06:51Z",
  "categories": [
   {
    "series": "books",
@@ -73,6 +73,19 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-11.jpg"
+   ]
+  },
+  {
+   "series": "trip",
+   "label": "Weekend trip",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "Weekend pick from LA: Solvang (Solvang, CA)",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-3.jpg"
    ]
   },
   {
