@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-11T14:09:10Z",
+ "updated": "2026-12-11T14:34:58Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "Basically flat. Even the market looks sleepy.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
