@@ -13,38 +13,39 @@
   "pbv:4251",
   "pbv:199205",
   "pbv:85109",
-  "pbv:202576"
+  "pbv:202576",
+  "pbv:20791"
  ],
  "recent": [
-  "kitten",
   "baby hedgehog hoglet",
   "duckling",
   "baby goat",
-  "labrador retriever puppy"
+  "labrador retriever puppy",
+  "gosling"
  ],
  "pick": {
-  "week": "kr-2026-12-11",
-  "id": "pbv:202576",
-  "artist": "Mohamedksm",
+  "week": "kr-2026-12-12",
+  "id": "pbv:20791",
+  "artist": "DeanMarston",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.42,
-  "focus_y": 0.38,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
+  "focus_x": 0.79,
+  "focus_y": 0.45,
+  "name_ko": "아기 거위",
+  "name_en": "Gosling",
   "lines_ko": [
-   "초원 위에서 장난치는 중.",
-   "지치지 않는 발걸음."
+   "초록 풀밭 속에서 아침 식사 중.",
+   "부리로 콕콕 맛을 보는 모습."
   ],
   "lines_en": [
-   "Playing on the green grass.",
-   "Endless energy and joy."
+   "Busy tasting the morning grass.",
+   "One tiny nibble at a time."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2024/03/01/202576-918431455_small.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2019/01/18/20791-312431898_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 24
+  "dur": 19
  }
 }
