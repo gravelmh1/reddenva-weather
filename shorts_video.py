@@ -345,13 +345,17 @@ def baby_ok(path, what):
         from books import models
         n = duration(path) or 6; parts = []
         for k in (.15, .5, .85):
-            f = path + f".g{k}.jpg"; run("-ss", f"{n * k:.2f}", "-i", path, "-frames:v", "1", "-vf", "scale=480:-1", "-q:v", "4", f)
+            f = path + f".g{k}.jpg"; run("-ss", f"{n * k:.2f}", "-i", path, "-frames:v", "1", "-vf", "crop='min(iw,ih*9/16)':ih,scale=360:-2", "-q:v", "4", f)  # 릴스에 실제로 보이는 세로 화면
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(f, "rb").read()).decode()}}); os.remove(f)
-        prompt = (f"These are 3 moments of one stock video found with the search '{what}'. It will be a cut in a cheerful 'Baby animal of the day' reel. "
-                  "Answer ok=true ONLY if in ALL moments the main subject is a clearly YOUNG baby animal (puppy/kitten-age: round face, small body; NOT an adult or adolescent), "
-                  "visible enough to recognise (not an extreme close-up of a nose or eye), and the mood is cute and happy (not sad, sick, caged, dirty, scary). "
+        prompt = (f"These are 3 moments of one stock video found with the search '{what}', cropped exactly as viewers will see them in a vertical reel. "
+                  "It will be a cut in a cheerful 'Baby animal of the day' reel, and only the cutest clips may pass. Be a strict photo editor. "
+                  "Answer ok=true ONLY if in ALL moments: the main subject is a clearly YOUNG baby animal (puppy/kitten-age: round face, small body; NOT an adult or adolescent); "
+                  "the baby is big in frame and mostly inside the picture (not a tiny dot, not cut off at the edge, not an extreme close-up of a nose or eye); "
+                  "its face is visible and it looks sweet (reject bare teeth, wide-open mouth, play-biting, rough play, blur, dark or dull footage); "
+                  "and the mood is cute and happy (not sad, sick, caged, dirty, scary). "
                   'Return ONLY JSON {"ok": true|false, "why": "short"}')
-        for m in models(key)[:3]:
+        ms = models(key); ms = [m for m in ms if "lite" not in m][:2] + [m for m in ms if "lite" in m][:1]  # 판단은 lite보다 엄격한 모델로
+        for m in ms:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
                               json={"contents": [{"parts": [{"text": prompt}] + parts}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, timeout=60)
             if not r.ok: continue
