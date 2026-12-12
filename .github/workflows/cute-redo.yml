@@ -45,6 +45,9 @@ jobs:
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
           K="${{ inputs.kind }}"; cp out/$K-$R-latest.json /tmp/latest.json
+          case "${{ inputs.script }}" in brief.py*)  # 브리프 카드는 playwright로 그림
+            pip install -q playwright; export CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
+            [ -n "$CHROME_PATH" ] || python -m playwright install --with-deps chromium;; esac
           python ${{ inputs.script }} --region $R --dry-run --force  # 인자 허용: 예) brief.py --kind wrap --from-json out/x.json --out /tmp/x.jpg
           git checkout -- out state 2>/dev/null || true; cp /tmp/latest.json out/$K-$R-latest.json
           python tools/cute_redo.py --region $R --kind $K --slot "${{ inputs.slot }}"
