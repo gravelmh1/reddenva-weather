@@ -401,35 +401,29 @@ class Painter:
 
     # --- 공통 섬네일 틀 (모든 시리즈 같은 자리)
     def title(self, cv, t, sc):
-        cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 90))))
-        C = self.c("tcard", lambda: card(900, 1050, 60, title_fill(self.day))); cv.alpha_composite(C, (center_x(C), 290))
-        tile = self.c("ttile", lambda: date_tile(self.day, 230, self.ko)); cv.alpha_composite(tile, (center_x(tile), 380))
-        l1, l2 = self.m["title"]
-        a = self.c("t1", lambda: fit_spr(l1, 170, 820, fill=NAVY, big=True)); b = self.c("t2", lambda: fit_spr(l2, 220, 820, fill=ORANGE, big=True))
-        cv.alpha_composite(a, (center_x(a), 640)); cv.alpha_composite(b, (center_x(b), 640 + a.height - 14))
-        sub = self.c("ts", lambda: fit_spr(self.m["sub"], 40, 820, fill=SOFT)); cv.alpha_composite(sub, (center_x(sub), 1040))
-        key = self.m.get("key")
-        if key:
-            lab = self.c("tk", lambda: spr(key[0], 58, NAVY, "Black")); pp = self.c("tp", lambda: pct_pill(key[1], 58))
-            x = (W - (lab.width - 32 + 20 + pp.width)) // 2
-            cv.alpha_composite(lab, (x - 16, 1136 - 16 + (pp.height - lab.height + 32) // 2)); cv.alpha_composite(pp, (x + lab.width - 32 + 20, 1136))
-        st = self.c("tst", lambda: sticker(self.m["pose"], 330))
-        if st: cv.alpha_composite(st, (center_x(st), 1290 + int(6 * math.sin(t * 3.2))))
-
-    def title_top(self, cv, t, sc):
-        """12/11 형: 제목 박스를 위쪽 3분의 1 정도로 줄이고 글씨는 크게 (격자에서 영상이 보이게). 3:4 격자 자르기(위아래 240px)를 피해 y 250~."""
-        def mk():
-            Wb, Hb = 1000, 520; C = card(Wb, Hb, 54, title_fill(self.day))
-            tile = date_tile(self.day, 210, self.ko); C.alpha_composite(tile, (40 + 36, 40 + (Hb - tile.height) // 2 - 30))
-            l1, l2 = self.m["title"]; x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
-            a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
-            sub = fit_spr(self.m["sub"], 46, mw, fill=SOFT)
-            hh = a.height - 30 + b.height - 30 + sub.height - 20; y = 40 + (Hb - hh) // 2 - 6
-            C.alpha_composite(a, (x0, y)); y += a.height - 30; C.alpha_composite(b, (x0, y)); y += b.height - 30; C.alpha_composite(sub, (x0 + 4, y + 12))
-            return C
-        C = self.c("ttop", mk); cv.alpha_composite(C, (center_x(C), 250))
-        st = self.c("ttopst", lambda: sticker(self.m["pose"], 230))
+        """공통 섬네일 틀 (형 12/11): 제목 박스는 위쪽 3분의 1, 글씨는 크게 → 아래 3분의 2에 영상이 보임.
+        인스타 격자(3:4)는 위아래 240px을 자르므로 박스는 y 290부터. 박스 크기·자리는 모든 시리즈 같음 (key 있으면 한 줄 더)."""
+        cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 40))))
+        C = self.c("tcard", self._title_box); cv.alpha_composite(C, (center_x(C), 250))
+        st = self.c("tst", lambda: sticker(self.m["pose"], 230))
         if st: cv.alpha_composite(st, (W - st.width - 10, 250 + C.height - 150 + int(5 * math.sin(t * 3.2))))
+
+    title_top = title
+
+    def _title_box(self):
+        key = self.m.get("key"); Wb, Hb = 1000, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
+        tile = date_tile(self.day, 210, self.ko); x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
+        l1, l2 = self.m["title"]
+        a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
+        sub = fit_spr(self.m["sub"], 46, mw, fill=SOFT)
+        hh = a.height - 30 + b.height - 30 + sub.height - 8; y = 40 + (520 - hh) // 2 - 6
+        C.alpha_composite(tile, (40 + 36, 40 + (520 - tile.height) // 2 - 30))
+        C.alpha_composite(a, (x0, y)); y += a.height - 30; C.alpha_composite(b, (x0, y)); y += b.height - 30; C.alpha_composite(sub, (x0 + 4, y + 12))
+        if key:  # 그날 핵심 숫자 (코스피 +1.2% 등) — 박스 아래 줄 가운데
+            lab = spr(key[0], 66, NAVY, "Black"); pp = pct_pill(key[1], 66)
+            x = 40 + (Wb - (lab.width - 32 + 20 + pp.width)) // 2; yk = 40 + 520 - 10
+            C.alpha_composite(lab, (x - 16, yk - 16 + (pp.height - lab.height + 32) // 2)); C.alpha_composite(pp, (x + lab.width - 32 + 20, yk))
+        return C
 
     def big(self, cv, t, sc):
         q = sc["data"]; C = self.c(("bc", sc["i"]), lambda: card(920, 580)); pop_in(cv, C, 0, 280, t, 0.05)
@@ -915,7 +909,7 @@ def cover_problem(path):
     try:
         im = Image.open(path).convert("RGB")
         if im.size != (W, H): return f"크기 {im.size}"
-        for box in ((150, 1235, 340, 1330), (740, 1235, 930, 1330), (150, 360, 340, 420), (740, 360, 930, 420)):  # 박스 안 빈 곳(글씨·스티커 피함)
+        for box in ((100, 680, 300, 780), (860, 305, 980, 330), (120, 305, 320, 330)):  # 12/11 위쪽 3분의 1 박스 안 빈 곳(글씨·날짜·스티커 피함)
             px = list(im.crop(box).resize((12, 12)).getdata())
             r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
             if min(r, g, b) < 195 or max(r, g, b) - min(r, g, b) > 45:

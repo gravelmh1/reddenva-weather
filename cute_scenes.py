@@ -744,7 +744,7 @@ def baby_reel(d, ko):
     return meta, S
 
 
-HOOK_FIRST = os.environ.get("BABY_HOOK", "0") == "1"  # 12/12 형 OK 전엔 시안 브랜치에서만
+HOOK_FIRST = os.environ.get("BABY_HOOK", "1") == "1"  # 12/12 형 OK 전엔 시안 브랜치에서만
 
 
 MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["snowing night", "snow night"], ["snow cabin", "cabin snow"], ["snowy mountains", "snow mountains"],
