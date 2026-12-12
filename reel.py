@@ -429,6 +429,13 @@ def gh(method, url, **kw):
 
 
 def upload(paths):
+    """paths를 릴리스에 올리고 그 주소들을 같은 순서로 돌려줌. 표지(x.jpg) 옆에 유튜브 섬네일(x-yt.jpg)이 있으면 같이 올림(주소는 안 돌려줌, 이름 규칙으로 찾음)."""
+    extra = [p[:-4] + "-yt.jpg" for p in paths if p.endswith(".jpg") and os.path.exists(p[:-4] + "-yt.jpg")]
+    urls = _upload(paths + extra)
+    return urls[:len(paths)]
+
+
+def _upload(paths):
     repo = os.environ["GITHUB_REPOSITORY"]; api = f"https://api.github.com/repos/{repo}"
     r = gh("GET", f"{api}/releases/tags/reels")
     if r.status_code == 404:

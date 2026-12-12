@@ -90,6 +90,12 @@ def _fit2(text, size, maxw):
     return out
 
 
+def _max_size(text, maxw, start=160):
+    size = start
+    while size > 40 and spr(text, size, big=True).width - 32 > maxw: size -= 4
+    return size
+
+
 def title_fill(day):
     """형 12/6: 격자에서 날짜 구분 — 섬네일 제목 박스를 하루는 아이보리, 다음 날은 연회색, 번갈아 (현지 날짜 기준)."""
     return CREAM if day.toordinal() % 2 == 0 else DAYGRAY
@@ -411,6 +417,38 @@ class Painter:
         if st: cv.alpha_composite(st, (40 + 920 - st.width + 10, y0 + 40 - st.height + 60 + int(5 * math.sin(t * 3.2))))
 
     title_top = title
+
+    def yt_cover(self, cv):
+        """유튜브 쇼츠 섬네일 (형 12/12): 인스타 표지와 같은 자리·크기의 제목 박스, 날짜 아이콘 없이 주제 제목 두 줄."""
+        C = self._yt_box(); y0 = 1580 + 40 - C.height; cv.alpha_composite(C, (0, y0))
+        st = sticker(self.m["pose"], 220)
+        if st: cv.alpha_composite(st, (40 + 920 - st.width + 10, y0 + 40 - st.height + 60))
+
+    def _yt_box(self):
+        """윗줄(남색) + 큰 아랫줄(주황), 가운데 정렬. 아랫줄은 한 줄/두 줄 중 글씨가 더 큰 쪽 (형: 글씨는 크게). 박스는 인스타 표지와 같은 920x520."""
+        l1, l2 = self.m["yt"]["thumb"]; Wb, Hb = 920, 520; mw = Wb - 120; gap = 26
+        lay = [[l2]]
+        ws = l2.split()
+        if len(ws) > 1:
+            cut = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+            lay.append([" ".join(ws[:cut]), " ".join(ws[cut:])])
+
+        def build(lines, cap):
+            sz = min([cap] + [_max_size(x, mw, cap) for x in lines])
+            while True:
+                b = [spr(x, sz, ORANGE, big=True) for x in lines]
+                a = spr(l1, min(108, max(60, int(sz * .7)), _max_size(l1, mw, 108)), NAVY, big=True)
+                rows = [a] + b; hh = sum(x.height for x in rows) - gap * (len(rows) - 1) - 24
+                if hh <= Hb - 70 or sz <= 60: return sz, rows, hh
+                sz -= 6
+        if HANGUL.search(l2):  # 한글은 두 글자짜리가 혼자 떨어지면 어색함("분홍색인 / 이유") → 그럴 땐 한 줄
+            lay = [L for L in lay if len(L) == 1 or min(len(x.replace(" ", "")) for x in L) >= 3]
+        res = [build(L, 196 if len(L) == 1 else 180) for L in lay]
+        best = max(res, key=lambda r: r[0])
+        _, rows, hh = best
+        C = card(Wb, Hb, 54, CREAM); y = 40 + (Hb - hh) // 2 - 16
+        for x in rows: C.alpha_composite(x, (40 + (Wb - x.width) // 2, y)); y += x.height - gap
+        return C
 
     def _title_box(self):
         key = self.m.get("key"); Wb, Hb = 920, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
@@ -971,6 +1009,12 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
         f0 = os.path.join(tmp, "f0.png"); run("-ss", "0.6", "-i", bg, "-frames:v", "1", f0)
         cv = Image.open(f0).convert("RGBA"); cv.alpha_composite(P.shade); P.title(cv, 0.6, {})
         cv.convert("RGB").save(cover or out.replace(".mp4", "-cover.jpg"), quality=92)
+    if meta.get("yt"):  # 형 12/12: 유튜브 쇼츠 섬네일 = 같은 첫 장면 + 날짜 없는 주제 제목 (…-yt.jpg, reel.upload가 같이 올림)
+        try:
+            f0 = os.path.join(tmp, "f0yt.png"); run("-ss", "0.6", "-i", bg, "-frames:v", "1", f0)
+            cv = Image.open(f0).convert("RGBA"); cv.alpha_composite(P.shade); P.yt_cover(cv)
+            yp = (cover or out.replace(".mp4", "-cover.jpg"))[:-4] + "-yt.jpg"; cv.convert("RGB").save(yp, quality=92); print("유튜브 섬네일:", yp, meta["yt"])
+        except Exception as e: print("::warning::유튜브 섬네일 실패(인스타 표지로 대신):", e)
     if S and (S[0]["type"] == "title" or meta.get("cover_title")):  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
         bad = cover_problem(cover or out.replace(".mp4", "-cover.jpg"))
         if bad: raise RuntimeError("표지 검사 실패: " + bad)
@@ -1009,6 +1053,10 @@ def make(kind, region, d, out, cover=None, offline=False):
     for sc in S:  # 형 12/5: 모든 콘텐츠 첫 섬네일(제목) 장면은 1초 정도로 짧게 → 인사말 없이 1초
         if sc["type"] == "title": sc.update(say="", min=1.0)
     card_path = (d.get("cards") or [d.get("card")])[0]
+    try:  # 형 12/12: 유튜브는 날짜 대신 주제 제목 (yt_topic.py). 날짜가 필요한 시리즈는 None
+        import yt_topic; t = yt_topic.topic(kind, region, yt_topic.ident_from_data(kind, d), meta["day"])
+        if t: meta["yt"] = t
+    except Exception as e: print("유튜브 주제 제목 실패(무시):", e)
     return render(meta, S, card_path, out, cover, offline)
 
 
