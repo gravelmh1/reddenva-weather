@@ -14,38 +14,39 @@
   "pbv:210876",
   "pbv:107526",
   "pbv:1047",
-  "pbv:264385"
+  "pbv:264385",
+  "pbv:67979"
  ],
  "recent": [
-  "penguin chick",
   "foal",
   "polar bear cub",
   "cocker spaniel puppy",
-  "lion cub"
+  "lion cub",
+  "kitten"
  ],
  "pick": {
-  "week": "us-2026-12-11",
-  "id": "pbv:264385",
-  "artist": "MikoEP",
+  "week": "us-2026-12-12",
+  "id": "pbv:67979",
+  "artist": "Kmeel_com",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.48,
-  "name_ko": "아기 사자",
-  "name_en": "Lion cub",
+  "focus_x": 0.35,
+  "focus_y": 0.32,
+  "name_ko": "아기 고양이",
+  "name_en": "Kitten",
   "lines_ko": [
-   "풀숲에서 장난치는 중.",
-   "용맹한 사자의 걸음걸이."
+   "노란 배경 아래서 위를 보는 중.",
+   "호기심 가득한 눈망울."
   ],
   "lines_en": [
-   "Practicing fierce steps.",
-   "Ready to rule the grass."
+   "Looking up under the bright yellow.",
+   "Eyes full of pure curiosity."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/03/13/264385_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 15
+  "video": "https://cdn.pixabay.com/video/2021/03/14/67979-524668337_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 23
  }
 }
