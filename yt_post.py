@@ -97,6 +97,18 @@ def set_thumb(token: str, vid: str, cover_url: str, region: str = "") -> bool:
     return bool(ok) if ok is not None else None
 
 
+def yt_cover(cover_url: str) -> str:
+    """형 12/12: 날짜 없는 주제 제목 섬네일(표지 옆 …-yt.jpg)이 있으면 그걸, 없으면 인스타 표지."""
+    if not cover_url.endswith(".jpg"): return cover_url
+    yu = cover_url[:-4] + "-yt.jpg"
+    try:
+        if requests.head(yu, allow_redirects=True, timeout=30).ok: return yu
+    except Exception:
+        pass
+    print("유튜브 주제 섬네일 없음 → 인스타 표지로")
+    return cover_url
+
+
 def wait_processed(token: str, vid: str, limit: int = 300) -> None:
     """유튜브가 영상 처리를 끝낼 때까지 기다림(최대 5분). 실패해도 그냥 넘어감."""
     import time
@@ -161,7 +173,8 @@ def main():
     cap = meta.get("caption", "")
     # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
     pid = yt_meta.playlist_for(token, a.region, kind)
-    m = yt_meta.build(kind, a.region, cap, day, pid)
+    import yt_topic
+    m = yt_meta.build(kind, a.region, cap, day, pid, ident=yt_topic.ident_from_post(kind, meta))
     vid = upload(token, path, m["title"], m["description"], "ko" if a.region == "kr" else "en", m["tags"], m["categoryId"])
     print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}  제목: {m['title']}")
     yt_meta.add_to_playlist(token, pid, vid)
@@ -169,7 +182,7 @@ def main():
     # 형 12/7: 올리자마자 섬네일을 넣으면(영상 처리 중) 쇼츠 탭 목록용 섬네일이 안 만들어져 영상 중간 장면이 보임
     # → 처리 끝날 때까지 기다렸다 넣고, 다음 실행 때 한 번 더 넣도록 목록에도 남겨 둠
     wait_processed(token, vid)
-    cu = v.get("cover_url") or ""
+    cu = yt_cover(v.get("cover_url") or "") if m.get("topic") else (v.get("cover_url") or "")
     set_thumb(token, vid, cu, a.region)
     if cu:
         p = _todo_path(a.region); todo = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}

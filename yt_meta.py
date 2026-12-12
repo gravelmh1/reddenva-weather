@@ -1,7 +1,7 @@
 """유튜브 쇼츠 제목·설명·태그·카테고리·재생목록 (형 12/7: 쇼츠 구독자 늘리기).
 
 검색에 걸리게:
-- 제목 = 시리즈 이름(+날짜) | 핵심 한 줄 + 대표 해시태그. 시리즈 이름은 늘 원래 이름 그대로(형 12/7).
+- 제목 = 날짜가 필요한 시리즈(브리프·YES OR NO·동전)만 시리즈 이름+날짜 | 핵심 한 줄. 나머지는 주제 제목(yt_topic, 형 12/12).
 - 설명 = 핵심 한 줄 + 시리즈 소개(검색어 포함) + 블로그·인스타·Threads 링크 + 재생목록 링크 + 해시태그.
 - 영업 멘트("구독해주세요" 등)는 넣지 않음(형 규칙).
 - 시리즈마다 재생목록을 자동으로 만들고 새 쇼츠를 넣음 → 채널 홈 선반·연속 재생.
@@ -73,8 +73,9 @@ def _date_label(region: str, day: str) -> str:
     return f"{d.month}월 {d.day}일" if region == "kr" else f"{EN_MON[d.month - 1]} {d.day}"
 
 
-def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "") -> dict:
-    """제목·설명·태그·카테고리. kind가 표에 없으면 옛 방식(캡션 첫 줄)."""
+def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "", ident: str = None) -> dict:
+    """제목·설명·태그·카테고리. kind가 표에 없으면 옛 방식(캡션 첫 줄).
+    형 12/12: 날짜가 필요 없는 시리즈는 주제 제목(yt_topic) — "플라밍고가 분홍색인 이유 #동물상식"."""
     s = SERIES.get(kind, {}).get(region)
     hook = _hook(caption) or "Red Denva"
     cap_tags = [t.lstrip("#") for t in re.findall(r"#[^\s#]+", caption)]
@@ -93,11 +94,17 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "")
     else:
         hook_t = hook
     title = (hook_t if own else f"{head} | {hook_t}") + tag_line
+    import yt_topic
+    if ident is None: ident = yt_topic.ident_from_post(kind, {"caption": caption})
+    tp = yt_topic.topic(kind, region, ident, day) if s else None
+    if tp:
+        t = tp["title"]; t = t if len(t) <= 100 - len(tag_line) else t[:100 - len(tag_line) - 1].rstrip(" ,·:|(") + "…"
+        title = t + tag_line
     hashtags = []
     for t in [main_tag, "Shorts", BRAND_TAG[region]] + cap_tags:
         if t.lower() not in {h.lower() for h in hashtags}:
             hashtags.append(t)
-    lines = [hook]
+    lines = ([tp["title"], ""] if tp else []) + [hook]
     if about:
         lines += ["", about]
     lines += [""] + [f"{n}: {u}" for n, u in LINKS[region]]
@@ -111,7 +118,7 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "")
         t = t.replace("<", "").replace(">", "").strip()
         if t and t.lower() not in {x.lower() for x in tags} and total + len(t) + 3 < 480:
             tags.append(t); total += len(t) + 3
-    return {"title": title, "description": desc, "tags": tags, "categoryId": cat, "series": name}
+    return {"title": title, "description": desc, "tags": tags, "categoryId": cat, "series": name, "topic": tp}
 
 
 # ---------- 재생목록 ----------
