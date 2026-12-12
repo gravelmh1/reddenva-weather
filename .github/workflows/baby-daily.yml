@@ -89,6 +89,9 @@ jobs:
           BABY_HOOK=0 python -c "import reel, sys; sys.exit(0 if reel.cute('baby', '$REGION', 'reel_out/baby-$REGION-before') else 1)" || true
           BABY_HOOK=1 python -c "import reel, sys; sys.exit(0 if reel.cute('baby', '$REGION', 'reel_out/baby-$REGION-after') else 1)"
           cp out/baby-*.jpg reel_out/ || true
+          # 시안 파일을 릴스 보관함(reels 릴리스)에도 올림 — 이름 앞에 draft- (실제 게시 파일과 안 겹치게)
+          cd reel_out && for f in baby-$REGION-before* baby-$REGION-after*; do [ -f "$f" ] && mv "$f" "draft-$f"; done; cd ..
+          GH_TOKEN=${{ github.token }} python -c "import reel, glob; print(reel.upload(sorted(glob.glob('reel_out/draft-*'))))" || true
       - uses: actions/upload-artifact@v4
         if: steps.go.outputs.run == 'true' && env.DRY == '1'
         with:
