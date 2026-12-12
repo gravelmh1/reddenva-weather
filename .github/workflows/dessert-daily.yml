@@ -99,8 +99,7 @@ jobs:
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         run: |
           python feed.py $REGION || true
-          git add out state
-          git diff --cached --quiet || (git commit -q -m "$REGION dessert ready" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dessert ready" out state
       - name: 14시까지 기다리기
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         env:
@@ -119,20 +118,18 @@ jobs:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
-          git pull --rebase -q || git rebase --abort 2>/dev/null || true
+          bash tools/git_sync.sh $REGION
           python ig_post.py --region $REGION --slot dessert
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION dessert instagram posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dessert instagram posted" state
       - name: Threads 게시 (레시피 카드)
         if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
         run: |
-          git pull --rebase -q || git rebase --abort 2>/dev/null || true
+          bash tools/git_sync.sh $REGION
           python threads_post.py --region $REGION --kind dessert-
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION dessert threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dessert threads posted" state
       - name: YouTube Shorts 게시 (같은 영상, 연결 전엔 건너뜀)
         if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         continue-on-error: true
@@ -143,7 +140,6 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
-          git pull --rebase -q || git rebase --abort 2>/dev/null || true
+          bash tools/git_sync.sh $REGION
           python yt_post.py --region $REGION --slot dessert
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION dessert youtube posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dessert youtube posted" state
