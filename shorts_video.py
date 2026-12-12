@@ -319,6 +319,22 @@ NEED = set()  # 시리즈별 필수 태그(하나 이상) — 디저트는 음�
 PEXELS = {"on": False}  # 오늘의 도시(12/6): Pixabay에 없는 도시·명소는 Pexels(무료)에서 찾음
 
 
+COLOR = {"on": False}  # 12/12 아기 동물 시안: 흑백·우울한 톤 영상 빼기 (회색 강아지 클로즈업이 슬퍼 보였음)
+
+
+def colorful(path):
+    """영상 3군데 프레임의 평균 채도가 너무 낮으면(흑백·회색 톤) False."""
+    try:
+        from PIL import Image
+        n = duration(path) or 6; sats = []
+        for k in (.2, .5, .8):
+            f = path + f".{k}.png"; run("-ss", f"{n * k:.2f}", "-i", path, "-frames:v", "1", "-vf", "scale=160:-1", f)
+            px = list(Image.open(f).convert("HSV").getdata()); sats.append(sum(p[1] for p in px) / len(px) / 255); os.remove(f)
+        return sum(sats) / len(sats) >= 0.14
+    except Exception as e:
+        print("  채도 검사 실패(통과):", e); return True
+
+
 def pixabay(queries, need, used, tmp, idx):
     import requests
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
@@ -360,7 +376,9 @@ def pixabay(queries, need, used, tmp, idx):
                 resp.raise_for_status()
                 with open(out, "wb") as fh:
                     for chunk in resp.iter_content(1 << 20): fh.write(chunk)
-            used.add(h["id"]); print(f"  배경 {idx}: '{qu}' #{h['id']} {pick['width']}x{pick['height']} {h['duration']}s by {h.get('user')}")
+            used.add(h["id"])
+            if COLOR["on"] and not colorful(out): print(f"  배경 {idx}: #{h['id']} 흑백·칙칙한 영상 → 건너뜀"); continue
+            print(f"  배경 {idx}: '{qu}' #{h['id']} {pick['width']}x{pick['height']} {h['duration']}s by {h.get('user')}")
             return out, h.get("duration", need + 2)
         if PEXELS["on"] and strict:
             got = pexels(qu, need, used, tmp, idx)

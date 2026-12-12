@@ -735,7 +735,7 @@ def baby_reel(d, ko):
               kn if ko else en.upper(), pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
     line = BABY_END.get(en, ("오늘도 귀여움 충전 완료!", "Cuteness recharged!"))[0 if ko else 1]
     if HOOK_FIRST:  # 12/12 시안: 첫 0초부터 제일 귀여운 장면 (제목 카드는 표지 이미지로만), 끝은 첫 장면으로 이어지는 루프
-        meta.update(cover_title=True)
+        meta.update(cover_title=True, color=True, ban={"sad", "lonely", "homeless", "stray", "abandoned", "monochrome", "old", "sick", "cage", "shelter"})
         S = [dict(type="hook", say="", q=q, min=2.8)] + [dict(type="bare", say="", q=q, min=3.0) for _ in range(4)]
         S += [dict(type="bare", say=line, q=q, pose="a16", end=True, share=True, min=3.4)]
         return meta, S
