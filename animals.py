@@ -303,7 +303,7 @@ def main():
     img_rel = f"out/{kind}-{region}-{day}.jpg"; animals_render.card(card, img_rel)
     import reel_data
     reel_data.save(kind, region, {"c": {k: v for k, v in card.items() if k != "photo"}, "cards": [os.path.abspath(img_rel)], "video": vpath,
-                                     "vdur": pick.get("dur"), "day": day}, photos={"photo": photo})
+                                     "vdur": pick.get("dur"), "day": day, "vid_id": pick.get("id")}, photos={"photo": photo})
     json.dump(hist, open(pf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); print(cap); return
     git_push(["out", "state"], f"{kind} {region} {day} card")

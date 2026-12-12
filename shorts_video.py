@@ -319,6 +319,53 @@ NEED = set()  # 시리즈별 필수 태그(하나 이상) — 디저트는 음�
 PEXELS = {"on": False}  # 오늘의 도시(12/6): Pixabay에 없는 도시·명소는 Pexels(무료)에서 찾음
 
 
+COLOR = {"on": False}  # 12/12 아기 동물 시안: 흑백·우울한 톤 영상 빼기 (회색 강아지 클로즈업이 슬퍼 보였음)
+
+
+def colorful(path):
+    """영상 3군데 프레임의 평균 채도가 너무 낮으면(흑백·회색 톤) False."""
+    try:
+        from PIL import Image
+        n = duration(path) or 6; sats = []
+        for k in (.2, .5, .8):
+            f = path + f".{k}.png"; run("-ss", f"{n * k:.2f}", "-i", path, "-frames:v", "1", "-vf", "scale=160:-1", f)
+            px = list(Image.open(f).convert("HSV").getdata()); sats.append(sum(p[1] for p in px) / len(px) / 255); os.remove(f)
+        return sum(sats) / len(sats) >= 0.14
+    except Exception as e:
+        print("  채도 검사 실패(통과):", e); return True
+
+
+def baby_ok(path, what):
+    """12/12 아기 동물 시안: 장면 3개를 Gemini에게 보여주고 '아기 동물이 주인공이고 귀여운지' 확인 (어른 고양이 코 클로즈업 같은 컷 빼기).
+    키가 없거나 Gemini가 안 되면 통과."""
+    import base64, json as _j, requests
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: return True
+    try:
+        from books import models
+        n = duration(path) or 6; parts = []
+        for k in (.15, .5, .85):
+            f = path + f".g{k}.jpg"; run("-ss", f"{n * k:.2f}", "-i", path, "-frames:v", "1", "-vf", "crop='min(iw,ih*9/16)':ih,scale=360:-2", "-q:v", "4", f)  # 릴스에 실제로 보이는 세로 화면
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(f, "rb").read()).decode()}}); os.remove(f)
+        prompt = (f"These are 3 moments of one stock video found with the search '{what}', cropped exactly as viewers will see them in a vertical reel. "
+                  "It will be a cut in a cheerful 'Baby animal of the day' reel, and only the cutest clips may pass. Be a strict photo editor. "
+                  "Answer ok=true ONLY if in ALL moments: the main subject is a clearly YOUNG baby animal (puppy/kitten-age: round face, small body; NOT an adult or adolescent); "
+                  "the baby is big in frame and mostly inside the picture (not a tiny dot, not cut off at the edge, not an extreme close-up of a nose or eye); "
+                  "its face is visible and it looks sweet (reject bare teeth, wide-open mouth, play-biting, rough play, blur, dark or dull footage); "
+                  "and the mood is cute and happy (not sad, sick, caged, dirty, scary). "
+                  'Return ONLY JSON {"ok": true|false, "why": "short"}')
+        ms = models(key); ms = [m for m in ms if "lite" not in m][:2] + [m for m in ms if "lite" in m][:1]  # 판단은 lite보다 엄격한 모델로
+        for m in ms:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
+                              json={"contents": [{"parts": [{"text": prompt}] + parts}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, timeout=60)
+            if not r.ok: continue
+            j = _j.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            if not j.get("ok"): print("   ", j.get("why", ""))
+            return bool(j.get("ok"))
+    except Exception as e: print("  Gemini 확인 실패(통과):", e)
+    return True
+
+
 def pixabay(queries, need, used, tmp, idx):
     import requests
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
@@ -352,7 +399,7 @@ def pixabay(queries, need, used, tmp, idx):
             vert = (big.get("height", 0) or med.get("height", 0)) > (big.get("width", 0) or med.get("width", 0))
             return (vert, big.get("height", 0) >= 2160 or (vert and big.get("height", 0) >= 1920), h.get("downloads", 0))
         hits.sort(key=score, reverse=True)
-        for h in hits[:4]:
+        for h in hits[:8 if COLOR["on"] else 4]:
             v = h["videos"]; pick = next((v[k] for k in ("large", "medium") if v.get(k, {}).get("url") and v[k].get("height", 0) >= 1080), None)
             if not pick: continue
             out = os.path.join(tmp, f"src{idx}.mp4")
@@ -360,7 +407,10 @@ def pixabay(queries, need, used, tmp, idx):
                 resp.raise_for_status()
                 with open(out, "wb") as fh:
                     for chunk in resp.iter_content(1 << 20): fh.write(chunk)
-            used.add(h["id"]); print(f"  배경 {idx}: '{qu}' #{h['id']} {pick['width']}x{pick['height']} {h['duration']}s by {h.get('user')}")
+            used.add(h["id"])
+            if COLOR["on"] and not colorful(out): print(f"  배경 {idx}: #{h['id']} 흑백·칙칙한 영상 → 건너뜀"); continue
+            if COLOR["on"] and not baby_ok(out, qu): print(f"  배경 {idx}: #{h['id']} 아기 아님·안 귀여움(Gemini) → 건너뜀"); continue
+            print(f"  배경 {idx}: '{qu}' #{h['id']} {pick['width']}x{pick['height']} {h['duration']}s by {h.get('user')}")
             return out, h.get("duration", need + 2)
         if PEXELS["on"] and strict:
             got = pexels(qu, need, used, tmp, idx)

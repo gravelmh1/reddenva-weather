@@ -5,6 +5,7 @@
 말(say)은 말풍선에 그대로 나오고, 한국어는 shorts_cute.ko_speak가 숫자·영문을 읽기 좋게 바꿔 Supertonic에 넘긴다.
 """
 import datetime as dt
+import os
 import re
 
 KINDS = {"morning", "close", "wrap", "ahead", "deriv"}
@@ -732,10 +733,18 @@ def baby_reel(d, ko):
     kn, en, q = pick
     meta = _m(ko, "babymix", day, "오늘의 아기 동물" if ko else "BABY ANIMAL", ("오늘의", "아기 동물") if ko else ("BABY", "ANIMAL"),
               kn if ko else en.upper(), pose="a11", mood="cute"); meta.update(nopop=True, need_footage=True, allow={"forest", "village"})
-    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)]
     line = BABY_END.get(en, ("오늘도 귀여움 충전 완료!", "Cuteness recharged!"))[0 if ko else 1]
+    if HOOK_FIRST:  # 12/12 시안: 첫 0초부터 제일 귀여운 장면 (제목 카드는 표지 이미지로만), 끝은 첫 장면으로 이어지는 루프
+        meta.update(cover_title=True, color=True, ban={"sad", "lonely", "homeless", "stray", "abandoned", "monochrome", "old", "sick", "cage", "shelter"})
+        S = [dict(type="hook", say="", q=q, min=2.8)] + [dict(type="bare", say="", q=q, min=3.0) for _ in range(4)]
+        S += [dict(type="bare", say=line, q=q, pose="a16", end=True, share=True, min=3.4)]
+        return meta, S
+    S = [dict(type="title", say="", q=q, min=2.0)] + [dict(type="bare", say="", q=q, min=3.2) for _ in range(7)]
     S += [dict(type="bare", say=line, q=q, pose="a16", end=True, min=3.0), dict(type="outro", say="", q=q, min=1.6)]
     return meta, S
+
+
+HOOK_FIRST = os.environ.get("BABY_HOOK", "1") == "1"  # 12/12 형 OK 전엔 시안 브랜치에서만
 
 
 MOOD_Q = {"winter": [["snowfall forest", "snow forest"], ["snowing night", "snow night"], ["snow cabin", "cabin snow"], ["snowy mountains", "snow mountains"],
@@ -777,7 +786,17 @@ def daily_baby(d, ko):
     v = d.get("video")
     if v and str(v).endswith(".mp4"):  # 그날 고른 영상(사진 카드와 같은 영상)을 첫 컷으로
         fx = ((d.get("c") or {}).get("focus") or [.5, .5])[0]
-        S[1] = dict(S[1], clip=v, cont=False, fx=fx, min=4.0)
+        if S[0]["type"] == "hook":  # 시안: 첫 장면 = 그날 영상의 가운데쯤(동물이 움직이는 구간), 끝 장면 = 바로 그 앞 구간 → 다시 재생될 때 끊김 없이 이어짐
+            import shorts_video as _sv
+            try: n = _sv.duration(v)
+            except Exception: n = 0
+            h0 = round(min(max(0.0, n - S[0]["min"] - 0.3), max(S[-1]["min"], n * 0.35)), 2) if n else 0.0
+            S[0] = dict(S[0], clip=v, cont=False, fx=fx, ss=h0)
+            m = re.match(r"pbv:(\d+)$", str(d.get("vid_id") or ""))
+            if m: meta["used"] = [int(m.group(1))]  # 첫 장면 영상이 뒤 컷에 또 나오지 않게
+            if h0 >= S[-1]["min"]: S[-1] = dict(S[-1], clip=v, cont=False, fx=fx, ss=round(h0 - S[-1]["min"], 2), loop_to=h0)
+        else:
+            S[1] = dict(S[1], clip=v, cont=False, fx=fx, min=4.0)
     return meta, S
 
 

@@ -401,20 +401,29 @@ class Painter:
 
     # --- 공통 섬네일 틀 (모든 시리즈 같은 자리)
     def title(self, cv, t, sc):
-        cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 90))))
-        C = self.c("tcard", lambda: card(900, 1050, 60, title_fill(self.day))); cv.alpha_composite(C, (center_x(C), 290))
-        tile = self.c("ttile", lambda: date_tile(self.day, 230, self.ko)); cv.alpha_composite(tile, (center_x(tile), 380))
+        """공통 섬네일 틀 (형 12/11): 제목 박스는 위쪽 3분의 1, 글씨는 크게 → 아래 3분의 2에 영상이 보임.
+        인스타 격자(3:4)는 위아래 240px을 자르므로 박스는 y 290부터. 박스 크기·자리는 모든 시리즈 같음 (key 있으면 한 줄 더)."""
+        cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 40))))
+        C = self.c("tcard", self._title_box); cv.alpha_composite(C, (center_x(C), 250))
+        st = self.c("tst", lambda: sticker(self.m["pose"], 230))
+        if st: cv.alpha_composite(st, (W - st.width - 10, 250 + C.height - 150 + int(5 * math.sin(t * 3.2))))
+
+    title_top = title
+
+    def _title_box(self):
+        key = self.m.get("key"); Wb, Hb = 1000, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
+        tile = date_tile(self.day, 210, self.ko); x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
         l1, l2 = self.m["title"]
-        a = self.c("t1", lambda: fit_spr(l1, 170, 820, fill=NAVY, big=True)); b = self.c("t2", lambda: fit_spr(l2, 220, 820, fill=ORANGE, big=True))
-        cv.alpha_composite(a, (center_x(a), 640)); cv.alpha_composite(b, (center_x(b), 640 + a.height - 14))
-        sub = self.c("ts", lambda: fit_spr(self.m["sub"], 40, 820, fill=SOFT)); cv.alpha_composite(sub, (center_x(sub), 1040))
-        key = self.m.get("key")
-        if key:
-            lab = self.c("tk", lambda: spr(key[0], 58, NAVY, "Black")); pp = self.c("tp", lambda: pct_pill(key[1], 58))
-            x = (W - (lab.width - 32 + 20 + pp.width)) // 2
-            cv.alpha_composite(lab, (x - 16, 1136 - 16 + (pp.height - lab.height + 32) // 2)); cv.alpha_composite(pp, (x + lab.width - 32 + 20, 1136))
-        st = self.c("tst", lambda: sticker(self.m["pose"], 330))
-        if st: cv.alpha_composite(st, (center_x(st), 1290 + int(6 * math.sin(t * 3.2))))
+        a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
+        sub = fit_spr(self.m["sub"], 46, mw, fill=SOFT)
+        hh = a.height - 30 + b.height - 30 + sub.height - 8; y = 40 + (520 - hh) // 2 - 6
+        C.alpha_composite(tile, (40 + 36, 40 + (520 - tile.height) // 2 - 30))
+        C.alpha_composite(a, (x0, y)); y += a.height - 30; C.alpha_composite(b, (x0, y)); y += b.height - 30; C.alpha_composite(sub, (x0 + 4, y + 12))
+        if key:  # 그날 핵심 숫자 (코스피 +1.2% 등) — 박스 아래 줄 가운데
+            lab = spr(key[0], 66, NAVY, "Black"); pp = pct_pill(key[1], 66)
+            x = 40 + (Wb - (lab.width - 32 + 20 + pp.width)) // 2; yk = 40 + 520 - 10
+            C.alpha_composite(lab, (x - 16, yk - 16 + (pp.height - lab.height + 32) // 2)); C.alpha_composite(pp, (x + lab.width - 32 + 20, yk))
+        return C
 
     def big(self, cv, t, sc):
         q = sc["data"]; C = self.c(("bc", sc["i"]), lambda: card(920, 580)); pop_in(cv, C, 0, 280, t, 0.05)
@@ -473,6 +482,32 @@ class Painter:
 
     def bare(self, cv, t, sc):
         """영상이 주인공: 위 헤더·레드덴바·말풍선만."""
+        if sc.get("share"): self.share(cv, t)
+
+    def hook(self, cv, t, sc):
+        """12/12 시안: 첫 0초부터 동물 영상 화면 가득. 날짜 아이콘+시리즈 제목은 왼쪽 위에 작게, 1초 뒤 사라짐 (영상 안 가리게)."""
+        a = 1.0 if t < 1.0 else max(0.0, 1 - (t - 1.0) / 0.3)
+        if a <= 0: return
+        def mk():
+            L = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
+            tile = date_tile(self.day, 100, self.ko); L.alpha_composite(tile, (44, 96))
+            t1 = tag(self.m["series"], ORANGE, 40); L.alpha_composite(t1, (168, 104))
+            t2 = spr(self.m["sub"], 32, (255, 255, 255)); L.alpha_composite(t2, (168 - 16 + 8, 104 + t1.height + 2))
+            return L
+        L = self.c("hookL", mk); cv.alpha_composite(L if a >= 1 else with_alpha(L, a), (0, 0))
+
+    def share(self, cv, t):
+        """끝 장면 위쪽 작은 알약: 친구에게 보내기 (팔로우·영업 멘트 X, 공유만)."""
+        def mk():
+            txt = "이 영상 보면 웃을 친구에게 보내기" if self.ko else "Send this to someone who needs a smile"
+            p = tag(txt, (255, 255, 255), 38, fg=NAVY); ic = 74
+            im = Image.new("RGBA", (p.width + ic + 14, max(p.height, ic)), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im); d.ellipse([0, (im.height - ic) // 2, ic, (im.height + ic) // 2], fill=ORANGE + (255,))
+            cx, cy, r = ic // 2, im.height // 2, ic * .3   # 종이비행기
+            d.polygon([(cx - r, cy - r * .15), (cx + r, cy - r * .9), (cx + r * .35, cy + r)], fill=(255, 255, 255, 255))
+            d.polygon([(cx - r * .05, cy + r * .1), (cx + r, cy - r * .9), (cx + r * .1, cy + r * .55)], fill=(255, 214, 190, 255))
+            im.alpha_composite(p, (ic + 14, (im.height - p.height) // 2)); return im
+        pl = self.c("share", mk); pop_in(cv, pl, center_x(pl), 250, t, 0.5, 0.45)
 
     def spot(self, cv, t, sc):
         """위쪽 작은 이름표: 배지 + 큰 이름 (+ 한 줄). 영상·사진이 잘 보이게 작게."""
@@ -874,7 +909,7 @@ def cover_problem(path):
     try:
         im = Image.open(path).convert("RGB")
         if im.size != (W, H): return f"크기 {im.size}"
-        for box in ((150, 1235, 340, 1330), (740, 1235, 930, 1330), (150, 360, 340, 420), (740, 360, 930, 420)):  # 박스 안 빈 곳(글씨·스티커 피함)
+        for box in ((100, 680, 300, 780), (860, 305, 980, 330), (120, 305, 320, 330)):  # 12/11 위쪽 3분의 1 박스 안 빈 곳(글씨·날짜·스티커 피함)
             px = list(im.crop(box).resize((12, 12)).getdata())
             r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
             if min(r, g, b) < 195 or max(r, g, b) - min(r, g, b) > 45:
@@ -898,8 +933,8 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
             if hitw: sc["stamp_t"] = round(sc["v0"] + hitw[0], 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
-    used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
-    _sv.ALLOW = set(meta.get("allow") or ()); _sv.BAN = set(meta.get("ban") or ()); _sv.NEED = set(meta.get("need") or ()); _sv.PEXELS["on"] = bool(meta.get("pexels"))
+    used, parts, first_src, acc0, seen = set(meta.get("used") or ()), [], None, 0.0, []
+    _sv.ALLOW = set(meta.get("allow") or ()); _sv.BAN = set(meta.get("ban") or ()); _sv.NEED = set(meta.get("need") or ()); _sv.PEXELS["on"] = bool(meta.get("pexels")); _sv.COLOR["on"] = bool(meta.get("color"))
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]
         if sc.get("clip") and os.path.exists(sc["clip"]):  # 시리즈 자체 영상(아기 동물 등) — 장면이 바뀌어도 이어서 재생
@@ -930,7 +965,11 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     pr.stdin.close(); pr.wait()
     if pr.returncode: raise RuntimeError("ffmpeg overlay 실패")
     run("-i", silent, "-frames:v", "1", "-q:v", "2", cover or out.replace(".mp4", "-cover.jpg"))
-    if S and S[0]["type"] == "title":  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
+    if meta.get("cover_title"):  # 12/12 시안: 영상은 동물부터 시작, 표지(격자·섬네일)는 지금처럼 날짜+시리즈 제목 카드
+        f0 = os.path.join(tmp, "f0.png"); run("-ss", "0.6", "-i", bg, "-frames:v", "1", f0)
+        cv = Image.open(f0).convert("RGBA"); cv.alpha_composite(P.shade); P.title(cv, 0.6, {})
+        cv.convert("RGB").save(cover or out.replace(".mp4", "-cover.jpg"), quality=92)
+    if S and (S[0]["type"] == "title" or meta.get("cover_title")):  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
         bad = cover_problem(cover or out.replace(".mp4", "-cover.jpg"))
         if bad: raise RuntimeError("표지 검사 실패: " + bad)
     pop = os.path.join(tmp, "pop.wav"); pop_wav(pop)
