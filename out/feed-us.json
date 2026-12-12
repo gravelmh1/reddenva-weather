@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-12T14:10:01Z",
+ "updated": "2026-12-12T14:33:55Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Weekly Recap",
+   "date": "2026-12-12",
+   "date_label": "Sat, Dec 12, 2026",
+   "title": "Russell down -4.57%. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-us-2026-12-12.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
