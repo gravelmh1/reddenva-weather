@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-11T22:14:30Z",
+ "updated": "2026-12-12T04:03:47Z",
  "categories": [
   {
    "series": "books",
@@ -73,6 +73,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-12.jpg"
+   ]
+  },
+  {
+   "series": "facts",
+   "label": "동물 상식",
+   "date": "2026-12-12",
+   "date_label": "2026.12.12 (토)",
+   "title": "플라밍고: 분홍색은 먹는 것 때문이다.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-12-12.jpg"
    ]
   },
   {
