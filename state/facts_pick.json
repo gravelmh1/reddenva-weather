@@ -2,18 +2,19 @@
  "used": [
   "wm:File:Common wombat (Vombatus ursinus tasmaniensis) juvenile Maria Island.jpg",
   "wm:File:Lesser short-nosed fruit bat (Cynopterus brachyotis).jpg",
-  "wm:File:Struthio camelus - male - Rülzheim.jpg"
+  "wm:File:Struthio camelus - male - Rülzheim.jpg",
+  "wm:File:Flamant rose Thyna009.jpg"
  ],
  "pick": {
-  "week": "2026-W49",
-  "n": 27,
-  "id": "wm:File:Struthio camelus - male - Rülzheim.jpg",
-  "artist": "H. Zell",
-  "license": "CC BY-SA 3.0",
+  "week": "2026-W50",
+  "n": 4,
+  "id": "wm:File:Flamant rose Thyna009.jpg",
+  "artist": "El Golli Mohamed",
+  "license": "CC BY-SA 4.0",
   "src": "Wikimedia Commons",
-  "focus_x": 0.53,
-  "focus_y": 0.32,
-  "aside_ko": "눈이 뇌보다 크다니",
-  "aside_en": "Eyes > Brain"
+  "focus_x": 0.35,
+  "focus_y": 0.38,
+  "aside_ko": "신기하네",
+  "aside_en": "Fascinating"
  }
 }
