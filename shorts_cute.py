@@ -473,6 +473,32 @@ class Painter:
 
     def bare(self, cv, t, sc):
         """영상이 주인공: 위 헤더·레드덴바·말풍선만."""
+        if sc.get("share"): self.share(cv, t)
+
+    def hook(self, cv, t, sc):
+        """12/12 시안: 첫 0초부터 동물 영상 화면 가득. 날짜 아이콘+시리즈 제목은 왼쪽 위에 작게, 1초 뒤 사라짐 (영상 안 가리게)."""
+        a = 1.0 if t < 1.0 else max(0.0, 1 - (t - 1.0) / 0.3)
+        if a <= 0: return
+        def mk():
+            L = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
+            tile = date_tile(self.day, 100, self.ko); L.alpha_composite(tile, (44, 96))
+            t1 = tag(self.m["series"], ORANGE, 40); L.alpha_composite(t1, (168, 104))
+            t2 = spr(self.m["sub"], 32, (255, 255, 255)); L.alpha_composite(t2, (168 - 16 + 8, 104 + t1.height + 2))
+            return L
+        L = self.c("hookL", mk); cv.alpha_composite(L if a >= 1 else with_alpha(L, a), (0, 0))
+
+    def share(self, cv, t):
+        """끝 장면 위쪽 작은 알약: 친구에게 보내기 (팔로우·영업 멘트 X, 공유만)."""
+        def mk():
+            txt = "이 영상 보면 웃을 친구에게 보내기" if self.ko else "Send this to someone who needs a smile"
+            p = tag(txt, (255, 255, 255), 38, fg=NAVY); ic = 74
+            im = Image.new("RGBA", (p.width + ic + 14, max(p.height, ic)), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im); d.ellipse([0, (im.height - ic) // 2, ic, (im.height + ic) // 2], fill=ORANGE + (255,))
+            cx, cy, r = ic // 2, im.height // 2, ic * .3   # 종이비행기
+            d.polygon([(cx - r, cy - r * .15), (cx + r, cy - r * .9), (cx + r * .35, cy + r)], fill=(255, 255, 255, 255))
+            d.polygon([(cx - r * .05, cy + r * .1), (cx + r, cy - r * .9), (cx + r * .1, cy + r * .55)], fill=(255, 214, 190, 255))
+            im.alpha_composite(p, (ic + 14, (im.height - p.height) // 2)); return im
+        pl = self.c("share", mk); pop_in(cv, pl, center_x(pl), 250, t, 0.5, 0.45)
 
     def spot(self, cv, t, sc):
         """위쪽 작은 이름표: 배지 + 큰 이름 (+ 한 줄). 영상·사진이 잘 보이게 작게."""
@@ -930,7 +956,11 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     pr.stdin.close(); pr.wait()
     if pr.returncode: raise RuntimeError("ffmpeg overlay 실패")
     run("-i", silent, "-frames:v", "1", "-q:v", "2", cover or out.replace(".mp4", "-cover.jpg"))
-    if S and S[0]["type"] == "title":  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
+    if meta.get("cover_title"):  # 12/12 시안: 영상은 동물부터 시작, 표지(격자·섬네일)는 지금처럼 날짜+시리즈 제목 카드
+        f0 = os.path.join(tmp, "f0.png"); run("-ss", "0.6", "-i", bg, "-frames:v", "1", f0)
+        cv = Image.open(f0).convert("RGBA"); cv.alpha_composite(P.shade); P.title(cv, 0.6, {})
+        cv.convert("RGB").save(cover or out.replace(".mp4", "-cover.jpg"), quality=92)
+    if S and (S[0]["type"] == "title" or meta.get("cover_title")):  # 형 12/7: 게시 전 표지 검사 — 제목 박스가 없으면 실패로 (reel.cute가 한 번 더 만듦)
         bad = cover_problem(cover or out.replace(".mp4", "-cover.jpg"))
         if bad: raise RuntimeError("표지 검사 실패: " + bad)
     pop = os.path.join(tmp, "pop.wav"); pop_wav(pop)
