@@ -924,7 +924,7 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
             if hitw: sc["stamp_t"] = round(sc["v0"] + hitw[0], 2)
         sc["bub"] = Bubble(align(sc["say"], words), ko) if sc.get("say") else None; print(f"  {sc['type']}: {sc['dur']:.2f}s  “{sc['say']}”")
     total = sum(s["dur"] for s in S); print(f"총 {total:.1f}초")
-    used, parts, first_src, acc0, seen = set(), [], None, 0.0, []
+    used, parts, first_src, acc0, seen = set(meta.get("used") or ()), [], None, 0.0, []
     _sv.ALLOW = set(meta.get("allow") or ()); _sv.BAN = set(meta.get("ban") or ()); _sv.NEED = set(meta.get("need") or ()); _sv.PEXELS["on"] = bool(meta.get("pexels")); _sv.COLOR["on"] = bool(meta.get("color"))
     for i, sc in enumerate(S):
         part = os.path.join(tmp, f"bg{i}.mp4"); src, sl = None, 0; at = acc0; acc0 += sc["dur"]

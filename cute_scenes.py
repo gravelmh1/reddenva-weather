@@ -792,6 +792,8 @@ def daily_baby(d, ko):
             except Exception: n = 0
             h0 = round(min(max(0.0, n - S[0]["min"] - 0.3), max(S[-1]["min"], n * 0.35)), 2) if n else 0.0
             S[0] = dict(S[0], clip=v, cont=False, fx=fx, ss=h0)
+            m = re.match(r"pbv:(\d+)$", str(d.get("vid_id") or ""))
+            if m: meta["used"] = [int(m.group(1))]  # 첫 장면 영상이 뒤 컷에 또 나오지 않게
             if h0 >= S[-1]["min"]: S[-1] = dict(S[-1], clip=v, cont=False, fx=fx, ss=round(h0 - S[-1]["min"], 2), loop_to=h0)
         else:
             S[1] = dict(S[1], clip=v, cont=False, fx=fx, min=4.0)
