@@ -416,6 +416,21 @@ class Painter:
         st = self.c("tst", lambda: sticker(self.m["pose"], 330))
         if st: cv.alpha_composite(st, (center_x(st), 1290 + int(6 * math.sin(t * 3.2))))
 
+    def title_top(self, cv, t, sc):
+        """12/11 형: 제목 박스를 위쪽 3분의 1 정도로 줄이고 글씨는 크게 (격자에서 영상이 보이게). 3:4 격자 자르기(위아래 240px)를 피해 y 250~."""
+        def mk():
+            Wb, Hb = 1000, 520; C = card(Wb, Hb, 54, title_fill(self.day))
+            tile = date_tile(self.day, 210, self.ko); C.alpha_composite(tile, (40 + 36, 40 + (Hb - tile.height) // 2 - 30))
+            l1, l2 = self.m["title"]; x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
+            a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
+            sub = fit_spr(self.m["sub"], 46, mw, fill=SOFT)
+            hh = a.height - 30 + b.height - 30 + sub.height - 20; y = 40 + (Hb - hh) // 2 - 6
+            C.alpha_composite(a, (x0, y)); y += a.height - 30; C.alpha_composite(b, (x0, y)); y += b.height - 30; C.alpha_composite(sub, (x0 + 4, y + 12))
+            return C
+        C = self.c("ttop", mk); cv.alpha_composite(C, (center_x(C), 250))
+        st = self.c("ttopst", lambda: sticker(self.m["pose"], 230))
+        if st: cv.alpha_composite(st, (W - st.width - 10, 250 + C.height - 150 + int(5 * math.sin(t * 3.2))))
+
     def big(self, cv, t, sc):
         q = sc["data"]; C = self.c(("bc", sc["i"]), lambda: card(920, 580)); pop_in(cv, C, 0, 280, t, 0.05)
         if t < 0.2: return
