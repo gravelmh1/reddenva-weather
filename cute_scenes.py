@@ -102,14 +102,14 @@ def chips_scene(d, ko):
     out = []
     if ko:
         if dram: out.append(dict(type="dram", data=dram, pose="a03", q=["microchip", "circuit board"], label="DDR5 16Gb D램 현물가", week="1주 변동",
-                                 span="최근 흐름 · DRAMeXchange", say=f"D램 현물가는 1주일 새 {p1(w1)}% {ko_verb(w1)}. 지금 {dram['last']:.2f}달러예요."))
+                                 span="최근 흐름 · DRAMeXchange", say=f"D램 현물가는 {'1주일 새' if dram.get('w1') is not None else '최근'} {p1(w1)}% {ko_verb(w1)}. 지금 {dram['last']:.2f}달러예요."))
         if gpu: out.append(dict(type="gpu", data=gpu, pose="a14", q=["server room", "data center"], label="GPU 임대료 (시작=100)", per_hour="${:.2f}/시간",
                                 span="최근 흐름 · SemiAnalysis GPU Index",
                                 say=f"GPU 빌리는 값은 H100 한 시간에 {h100['last']:.2f}달러, {p1(h100['pct'])}% {ko_verb(h100['pct'])}." if h100 else "GPU 임대료 흐름이에요."))
         return out
     verb = "ticked up" if w1 > 0.05 else "slipped" if w1 < -0.05 else "held steady"
     if dram: out.append(dict(type="dram", data=dram, pose="a03", q=["microchip", "circuit board"], label="DDR5 16Gb SPOT", week="1-week change",
-                             span="Recent trend · DRAMeXchange", say=f"Memory chip prices {verb} {p1(w1)} percent this week, now {dram['last']:.2f} dollars."))
+                             span="Recent trend · DRAMeXchange", say=f"Memory chip prices {verb} {p1(w1)} percent {'this week' if dram.get('w1') is not None else 'lately'}, now {dram['last']:.2f} dollars."))
     if gpu: out.append(dict(type="gpu", data=gpu, pose="a14", q=["server room", "data center"], label="GPU RENT (START = 100)", per_hour="${:.2f}/hr",
                             span="Recent trend · SemiAnalysis GPU Index",
                             say=f"Renting an H100 costs {h100['last']:.2f} dollars an hour." if h100 else "Here's GPU rent."))

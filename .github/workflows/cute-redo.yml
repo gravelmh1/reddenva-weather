@@ -8,6 +8,7 @@ on:
       kind: { description: "시리즈 (facts, city, dessert …)", type: string, default: facts }
       script: { description: "카드 스크립트 (facts.py, city.py …) — --dry-run --force로 재료만 다시 만듦", type: string, default: facts.py }
       slot: { description: "링크 저장 이름 (13시 요일 시리즈 = weekly, 나머지 = kind와 같게)", type: string, default: weekly }
+      card: { description: "(선택) 다시 그린 카드를 저장소에 반영할 경로 예) out/wrap-us-2026-12-12.jpg — script가 /tmp/같은이름.jpg 로 그렸을 때", type: string, default: "" }
 permissions:
   contents: write
 concurrency:
@@ -44,15 +45,16 @@ jobs:
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
           K="${{ inputs.kind }}"; cp out/$K-$R-latest.json /tmp/latest.json
-          python "${{ inputs.script }}" --region $R --dry-run --force
+          python ${{ inputs.script }} --region $R --dry-run --force  # 인자 허용: 예) brief.py --kind wrap --from-json out/x.json --out /tmp/x.jpg
           git checkout -- out state 2>/dev/null || true; cp /tmp/latest.json out/$K-$R-latest.json
           python tools/cute_redo.py --region $R --kind $K --slot "${{ inputs.slot }}"
       - if: always()
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          cp state/links-$R.json /tmp/links.json
+          cp state/links-$R.json /tmp/links.json; C="${{ inputs.card }}"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git checkout -q -f -B redo-state origin/main && cp /tmp/links.json state/links-$R.json
+            if [ -n "$C" ] && [ -f "/tmp/$(basename $C)" ]; then cp "/tmp/$(basename $C)" "$C"; git add "$C"; fi
             git add state; git diff --cached --quiet && break
             git commit -qm "$R ${{ inputs.kind }} reel redo" && git push -q origin HEAD:main && break; sleep 7
           done
