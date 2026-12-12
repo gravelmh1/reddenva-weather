@@ -404,14 +404,16 @@ class Painter:
         """공통 섬네일 틀 (형 12/11): 제목 박스는 위쪽 3분의 1, 글씨는 크게 → 아래 3분의 2에 영상이 보임.
         인스타 격자(3:4)는 위아래 240px을 자르므로 박스는 y 290부터. 박스 크기·자리는 모든 시리즈 같음 (key 있으면 한 줄 더)."""
         cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 40))))
-        C = self.c("tcard", self._title_box); cv.alpha_composite(C, (center_x(C), 250))
-        st = self.c("tst", lambda: sticker(self.m["pose"], 230))
-        if st: cv.alpha_composite(st, (W - st.width - 10, 250 + C.height - 150 + int(5 * math.sin(t * 3.2))))
+        # 12/11 형: 박스는 아래쪽 3분의 1. 아래 끝 y 1580 = 격자(3:4, y 240~1680) 안 + 릴스 캡션(아래 ~320px) 위.
+        # 폭 920, 왼쪽 정렬(x 40~960) → 오른쪽 좋아요·댓글 버튼 줄(x 960~) 안 가림
+        C = self.c("tcard", self._title_box); y0 = 1580 + 40 - C.height; cv.alpha_composite(C, (0, y0))
+        st = self.c("tst", lambda: sticker(self.m["pose"], 220))
+        if st: cv.alpha_composite(st, (40 + 920 - st.width + 10, y0 + 40 - st.height + 60 + int(5 * math.sin(t * 3.2))))
 
     title_top = title
 
     def _title_box(self):
-        key = self.m.get("key"); Wb, Hb = 1000, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
+        key = self.m.get("key"); Wb, Hb = 920, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
         tile = date_tile(self.day, 210, self.ko); x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
         l1, l2 = self.m["title"]
         a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
@@ -909,7 +911,7 @@ def cover_problem(path):
     try:
         im = Image.open(path).convert("RGB")
         if im.size != (W, H): return f"크기 {im.size}"
-        for box in ((100, 680, 300, 780), (860, 305, 980, 330), (120, 305, 320, 330)):  # 12/11 위쪽 3분의 1 박스 안 빈 곳(글씨·날짜·스티커 피함)
+        for box in ((100, 1520, 300, 1565), (100, 1450, 300, 1480), (700, 1568, 880, 1576)):  # 12/11 아래쪽 박스 안 빈 곳(글씨·날짜·핵심 숫자 피함)
             px = list(im.crop(box).resize((12, 12)).getdata())
             r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
             if min(r, g, b) < 195 or max(r, g, b) - min(r, g, b) > 45:
