@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-11T21:19:53Z",
+ "updated": "2026-12-12T01:46:00Z",
  "categories": [
   {
    "series": "books",
@@ -84,6 +84,17 @@
    "text": "Easier than pie. Just as cozy. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-11.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "City of the day: Chicago ✈️",
+   "text": "Big skyline, even bigger lake.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-11.jpg"
    ]
   },
   {
