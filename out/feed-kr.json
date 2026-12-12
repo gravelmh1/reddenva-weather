@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-12T04:08:58Z",
+ "updated": "2026-12-12T21:08:25Z",
  "categories": [
   {
    "series": "books",
@@ -695,39 +695,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-11-29.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "오늘의 아기 동물",
-   "date": "2026-11-28",
-   "date_label": "2026.11.28 (토)",
-   "title": "오늘의 아기 동물: 아기 강아지",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-11-28.jpg"
-   ]
-  },
-  {
-   "series": "facts",
-   "label": "동물 상식",
-   "date": "2026-11-28",
-   "date_label": "2026.11.28 (토)",
-   "title": "웜뱃: 똥이 정육면체 모양이다.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-11-28.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "주간 정리",
-   "date": "2026-11-28",
-   "date_label": "2026.11.28 (토)",
-   "title": "코스닥이 +9.81% 올랐네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-11-28.jpg"
    ]
   },
   {
