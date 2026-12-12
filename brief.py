@@ -8,6 +8,7 @@
 결과: out/{kind}-{region}-YYYY-MM-DD.jpg, out/{kind}-{region}-latest.json
 """
 import argparse, datetime as dt, json, os, re, subprocess, sys, time, urllib.parse
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
@@ -154,7 +155,6 @@ def k200_basis(day):
 
 
 # ------------------------------------------------------------------ 반도체 현물가 (이 채널의 메인): D램 현물 · GPU 임대료
-QPX = "https://chip.qpx.kr/prices/{}"  # DRAMeXchange 현물 표를 매일 남긴 이력 (차트용)
 DX_ITEMS = [("DDR5 16Gb (2Gx8) 4800/5600", "DDR5 16Gb"), ("DDR4 16Gb (2Gx8) 3200", "DDR4 16Gb"), ("DDR4 8Gb (1Gx8) 3200", "DDR4 8Gb"), ("MLC 64Gb 8GBx8", "NAND 64Gb")]
 
 
@@ -182,10 +182,24 @@ def dramx():
     return out, when
 
 
-def dram_hist(slug="dram-spot__ddr5-16gb-2gx8-4800-5600"):
-    t = get(QPX.format(slug)).text
-    rows = re.findall(r'<td class="strong mono">(\d{4}-\d\d-\d\d)</td><td class="num">([\d.]+)</td><td class="num">([\d.]+)</td><td class="num strong">([\d.]+)</td>', t)
-    return sorted((dt.date.fromisoformat(a), float(avg)) for a, hi, lo, avg in rows)
+DRAM_LOG = Path(__file__).parent / "out" / "dram-ddr5-hist.json"  # 12/12: qpx.kr 이력 페이지 폐쇄(410) → 매일 DRAMeXchange 값을 직접 쌓음
+
+
+def dram_hist():
+    """DDR5 16Gb 일별 이력 [(date, 평균가)] — 우리 저장소에 쌓은 기록."""
+    j = json.loads(DRAM_LOG.read_text())
+    return sorted((dt.date.fromisoformat(a), float(v)) for a, v in j["hist"])
+
+
+def dram_log(d, last):
+    """오늘 값을 이력에 추가/갱신 (같은 날은 덮어씀, 1년치만 유지)."""
+    try:
+        j = json.loads(DRAM_LOG.read_text()) if DRAM_LOG.exists() else {"name": "DDR5 16Gb (2Gx8) 4800/5600", "hist": []}
+        h = {a: v for a, v in j["hist"]}; h[d.isoformat()] = round(last, 4)
+        cut = (d - dt.timedelta(days=400)).isoformat()
+        j["hist"] = sorted([a, v] for a, v in h.items() if a >= cut)
+        DRAM_LOG.write_text(json.dumps(j, ensure_ascii=False, indent=0))
+    except Exception as e: print("D램 이력 저장 실패", e)
 
 
 def drams(now):
@@ -197,6 +211,7 @@ def drams(now):
     if "DDR5 16Gb" in tab:
         last, pc = tab["DDR5 16Gb"]; d = (when or now).astimezone(KST).date()
         hist = [x for x in ser if x[0] < d] + [(d, last)]
+        dram_log(d, last)
     elif ser:
         hist = ser; d, last = ser[-1]; pc = None
     else: hist = []
