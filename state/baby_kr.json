@@ -15,38 +15,39 @@
   "pbv:85109",
   "pbv:202576",
   "pbv:20791",
-  "pbv:124097"
+  "pbv:124097",
+  "pbv:132645"
  ],
  "recent": [
-  "duckling",
   "baby goat",
   "labrador retriever puppy",
   "gosling",
-  "pomeranian puppy"
+  "pomeranian puppy",
+  "french bulldog puppy"
  ],
  "pick": {
-  "week": "kr-2026-12-13",
-  "id": "pbv:124097",
-  "artist": "Marsel_beijing",
+  "week": "kr-2026-12-14",
+  "id": "pbv:132645",
+  "artist": "vistagrandy",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.35,
-  "focus_y": 0.45,
+  "focus_x": 0.85,
+  "focus_y": 0.38,
   "name_ko": "아기 강아지",
   "name_en": "Puppy",
   "lines_ko": [
-   "창밖 풍경 보며 바람 느끼는 중.",
-   "여행 체질은 따로 있음."
+   "풀장 앞에서 눈치 살피는 중.",
+   "물놀이는 아직 생각 없음."
   ],
   "lines_en": [
-   "Enjoying the breeze outside.",
-   "A natural born traveler."
+   "Checking out the pool edge.",
+   "Swimming can wait for today."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2022/07/14/124097-730204502_small.mp4",
+  "aside_ko": "귀여워",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2022/09/26/132645-754563644_large.mp4",
   "vw": 1080,
   "vh": 1920,
-  "dur": 14
+  "dur": 16
  }
 }
