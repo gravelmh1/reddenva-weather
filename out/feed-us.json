@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-12T21:11:09Z",
+ "updated": "2026-12-13T14:09:52Z",
  "categories": [
   {
    "series": "books",
@@ -322,17 +322,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-08",
-   "date_label": "Tue, Dec 8, 2026",
-   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-08",
    "date_label": "Tue, Dec 8, 2026",
@@ -340,6 +329,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
    ]
   },
   {
@@ -489,17 +489,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-04",
-   "date_label": "Fri, Dec 4, 2026",
-   "title": "Semis dropped 6.40%. Too early for a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-04",
    "date_label": "Fri, Dec 4, 2026",
@@ -507,6 +496,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-04.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-04",
+   "date_label": "Fri, Dec 4, 2026",
+   "title": "Semis dropped 6.40%. Too early for a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-04.jpg"
    ]
   },
   {
@@ -578,17 +578,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-02",
    "date_label": "Wed, Dec 2, 2026",
@@ -596,6 +585,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-02",
+   "date_label": "Wed, Dec 2, 2026",
+   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
    ]
   },
   {
@@ -706,39 +706,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-11-29.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Today's baby animal",
-   "date": "2026-11-28",
-   "date_label": "Sat, Nov 28, 2026",
-   "title": "Today's baby animal: Koala joey",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-11-28.jpg"
-   ]
-  },
-  {
-   "series": "facts",
-   "label": "Animal facts",
-   "date": "2026-11-28",
-   "date_label": "Sat, Nov 28, 2026",
-   "title": "Wombat: Its poop is cube-shaped.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-us-2026-11-28.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Weekly Recap",
-   "date": "2026-11-28",
-   "date_label": "Sat, Nov 28, 2026",
-   "title": "Everyone's thrilled. I'll be lying down.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-us-2026-11-28.jpg"
    ]
   },
   {
