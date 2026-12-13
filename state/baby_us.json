@@ -15,38 +15,39 @@
   "pbv:107526",
   "pbv:1047",
   "pbv:264385",
-  "pbv:67979"
+  "pbv:67979",
+  "pbv:112696"
  ],
  "recent": [
-  "foal",
   "polar bear cub",
   "cocker spaniel puppy",
   "lion cub",
-  "kitten"
+  "kitten",
+  "baby elephant calf"
  ],
  "pick": {
-  "week": "us-2026-12-12",
-  "id": "pbv:67979",
-  "artist": "Kmeel_com",
+  "week": "us-2026-12-13",
+  "id": "pbv:112696",
+  "artist": "Arunkumar_Purakkattu",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.35,
-  "focus_y": 0.32,
-  "name_ko": "아기 고양이",
-  "name_en": "Kitten",
+  "focus_x": 0.31,
+  "focus_y": 0.63,
+  "name_ko": "아기 코끼리",
+  "name_en": "Baby elephant",
   "lines_ko": [
-   "노란 배경 아래서 위를 보는 중.",
-   "호기심 가득한 눈망울."
+   "뒤뚱거리며 물살 헤쳐가는 중.",
+   "작은 발걸음의 모험."
   ],
   "lines_en": [
-   "Looking up under the bright yellow.",
-   "Eyes full of pure curiosity."
+   "Wading through the shallow stream.",
+   "Taking small steps with courage."
   ],
-  "aside_ko": "심쿵",
+  "aside_ko": "귀여워",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/03/14/67979-524668337_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/04/02/112696-695433068_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 23
+  "dur": 22
  }
 }
