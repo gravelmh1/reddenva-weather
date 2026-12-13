@@ -1,0 +1,168 @@
+{
+ "region": "us",
+ "kind": "ahead",
+ "title": "Week Ahead",
+ "kicker": "WEEK AHEAD",
+ "sub": "Dec 14 – Dec 20 · New York time",
+ "mood": "flat",
+ "pose": "a05",
+ "facts": {
+  "Thu after close": "Micron Technology earnings",
+  "Mon after close": "Oracle earnings",
+  "Tue 8:30 am": "PPI",
+  "Wed 8:30 am": "Retail sales"
+ },
+ "sections": [
+  {
+   "type": "week",
+   "title": "Day by day · LA weather",
+   "days": [
+    {
+     "date": "2026-12-14",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 75,
+      "lo": 48,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "after close",
+       "n": "Oracle earnings",
+       "k": "earn",
+       "r": 8
+      }
+     ]
+    },
+    {
+     "date": "2026-12-15",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 73,
+      "lo": 55,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "8:15 am",
+       "n": "ADP jobs",
+       "k": "macro",
+       "r": 6
+      },
+      {
+       "t": "8:30 am",
+       "n": "PPI",
+       "k": "macro",
+       "r": 7
+      }
+     ]
+    },
+    {
+     "date": "2026-12-16",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 73,
+      "lo": 61,
+      "rain": 0
+     },
+     "ev": [
+      {
+       "t": "8:30 am",
+       "n": "Retail sales",
+       "k": "macro",
+       "r": 7
+      }
+     ]
+    },
+    {
+     "date": "2026-12-17",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 72,
+      "lo": 60,
+      "rain": 1
+     },
+     "ev": [
+      {
+       "t": "8:15 am",
+       "n": "ECB rate decision",
+       "k": "macro",
+       "r": 7
+      },
+      {
+       "t": "10 pm",
+       "n": "BoJ rate decision",
+       "k": "macro",
+       "r": 7
+      },
+      {
+       "t": "after close",
+       "n": "Micron Technology earnings",
+       "k": "earn",
+       "r": 9
+      }
+     ]
+    },
+    {
+     "date": "2026-12-18",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 72,
+      "lo": 60,
+      "rain": 1
+     },
+     "ev": [
+      {
+       "t": "10 am",
+       "n": "UMich sentiment",
+       "k": "macro",
+       "r": 5
+      }
+     ]
+    },
+    {
+     "date": "2026-12-19",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 74,
+      "lo": 61,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-20",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 72,
+      "lo": 61,
+      "rain": 20
+     },
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "hook": {
+  "kicker": "Week ahead",
+  "lines": [
+   "Thu [[acc:Micron Technology earnings]]",
+   "Mon [[acc:Oracle earnings]]"
+  ]
+ },
+ "foot": "Source: Nasdaq economic & earnings calendars, Open-Meteo · times ET",
+ "wx": null,
+ "comment": "Retail sales at 8:30 am on Wed.",
+ "news": [],
+ "day": "2026-12-13",
+ "handle": "@reddenva.us",
+ "made": "2026-12-13T06:31:58.197800-08:00",
+ "hot": []
+}
