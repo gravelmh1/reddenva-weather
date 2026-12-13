@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-13T04:04:45Z",
+ "updated": "2026-12-13T04:10:47Z",
  "categories": [
   {
    "series": "books",
@@ -73,6 +73,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-13.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-13",
+   "date_label": "2026.12.13 (일)",
+   "title": "오늘의 디저트: 레몬 파운드케이크 🍰",
+   "text": "상큼한 레몬 글레이즈가 포인트예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-13.jpg"
    ]
   },
   {
@@ -178,17 +189,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-11",
-   "date_label": "2026.12.11 (금)",
-   "title": "KORU가 -15.39%네요. 자고 싶어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-11.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-11",
    "date_label": "2026.12.11 (금)",
@@ -196,6 +196,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-11.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-11",
+   "date_label": "2026.12.11 (금)",
+   "title": "KORU가 -15.39%네요. 자고 싶어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-11.jpg"
    ]
   },
   {
@@ -234,17 +245,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-10",
-   "date_label": "2026.12.10 (목)",
-   "title": "마이크론은 11.11% 올랐네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-10.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-10",
    "date_label": "2026.12.10 (목)",
@@ -252,6 +252,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-10.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-10",
+   "date_label": "2026.12.10 (목)",
+   "title": "마이크론은 11.11% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-10.jpg"
    ]
   },
   {
@@ -289,17 +300,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-09",
-   "date_label": "2026.12.09 (수)",
-   "title": "삼성전자 -2.15%네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-09",
    "date_label": "2026.12.09 (수)",
@@ -307,6 +307,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-09",
+   "date_label": "2026.12.09 (수)",
+   "title": "삼성전자 -2.15%네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
    ]
   },
   {
@@ -523,17 +534,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-04",
-   "date_label": "2026.12.04 (금)",
-   "title": "많이 빠졌어요. 오늘은 앱을 안 여는 것도 방법이에요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-04",
    "date_label": "2026.12.04 (금)",
@@ -541,6 +541,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-04.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-04",
+   "date_label": "2026.12.04 (금)",
+   "title": "많이 빠졌어요. 오늘은 앱을 안 여는 것도 방법이에요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-04.jpg"
    ]
   },
   {
@@ -556,17 +567,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-03",
-   "date_label": "2026.12.03 (목)",
-   "title": "하이닉스 5.69% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-03",
    "date_label": "2026.12.03 (목)",
@@ -574,6 +574,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-03.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-03",
+   "date_label": "2026.12.03 (목)",
+   "title": "하이닉스 5.69% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-03.jpg"
    ]
   },
   {
@@ -644,17 +655,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-01",
-   "date_label": "2026.12.01 (화)",
-   "title": "코스피 5,284.58 올랐네요. 눈 감겨요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-01.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-01",
    "date_label": "2026.12.01 (화)",
@@ -662,6 +662,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-01.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-01",
+   "date_label": "2026.12.01 (화)",
+   "title": "코스피 5,284.58 올랐네요. 눈 감겨요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-01.jpg"
    ]
   },
   {
@@ -688,17 +699,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-11-30",
-   "date_label": "2026.11.30 (월)",
-   "title": "마이크론 7.60% 뛰었네요. 졸려요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-11-30",
    "date_label": "2026.11.30 (월)",
@@ -706,6 +706,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-11-30.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-11-30",
+   "date_label": "2026.11.30 (월)",
+   "title": "마이크론 7.60% 뛰었네요. 졸려요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-11-30.jpg"
    ]
   },
   {
