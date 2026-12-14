@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-14T18:09:06Z",
+ "updated": "2026-12-14T21:03:26Z",
  "categories": [
   {
    "series": "books",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "series": "books",
+   "label": "Book of the week",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "Last week's #1 on the NYT Hardcover Fiction list: Project Hail Mary by Andy Weir",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-14.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
