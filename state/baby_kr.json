@@ -16,38 +16,39 @@
   "pbv:202576",
   "pbv:20791",
   "pbv:124097",
-  "pbv:132645"
+  "pbv:132645",
+  "pbv:37477"
  ],
  "recent": [
-  "baby goat",
   "labrador retriever puppy",
   "gosling",
   "pomeranian puppy",
-  "french bulldog puppy"
+  "french bulldog puppy",
+  "welsh corgi puppy"
  ],
  "pick": {
-  "week": "kr-2026-12-14",
-  "id": "pbv:132645",
-  "artist": "vistagrandy",
+  "week": "kr-2026-12-15",
+  "id": "pbv:37477",
+  "artist": "ElfinFox",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.85,
-  "focus_y": 0.38,
+  "focus_x": 0.52,
+  "focus_y": 0.45,
   "name_ko": "아기 강아지",
   "name_en": "Puppy",
   "lines_ko": [
-   "풀장 앞에서 눈치 살피는 중.",
-   "물놀이는 아직 생각 없음."
+   "나란히 모여 깊은 잠에 빠짐.",
+   "꿈속에서 달리는 중."
   ],
   "lines_en": [
-   "Checking out the pool edge.",
-   "Swimming can wait for today."
+   "Sleeping together in a cozy pile.",
+   "Running fast in a sweet dream."
   ],
-  "aside_ko": "귀여워",
+  "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/09/26/132645-754563644_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 16
+  "video": "https://cdn.pixabay.com/video/2020/04/28/37477-414024732_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 24
  }
 }
