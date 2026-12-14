@@ -1,0 +1,25 @@
+name: cooking-sample
+# 오늘의 요리 릴스 시안 (형 12/14) — 게시 안 함. Pixabay 실제 요리 영상 → samples 브랜치 cooking/
+on:
+  workflow_dispatch:
+    inputs:
+      dish: { description: "예: tacos-us bulgogi-kr", default: "" }
+  push:
+    branches: [claude/project-thread-l6232p]
+    paths: [cooking.py, cooking_card.py, tools/dish_probe.txt, data/dishes.json, cute_scenes.py, shorts_cute.py, shorts_video.py, .github/workflows/cooking-sample.yml]
+concurrency:
+  group: cooking-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pixabay 요리 영상 수
+        env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
+        run: |
+          pip install -q requests
+          xargs -a tools/dish_probe.txt python tools/city_probe.py || true
