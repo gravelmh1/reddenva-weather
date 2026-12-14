@@ -8,3 +8,13 @@ r = requests.get(f"{B}/{IG_IDS[region]}/media", params={"fields": "id,timestamp,
 for m in r.json().get("data", []): print(m["timestamp"], m["id"], m.get("media_product_type"), m.get("permalink"), (m.get("caption") or "")[:30].replace("\n", " "))
 if mid:
     print("특정:", requests.get(f"{B}/{mid}", params={"fields": "id,timestamp,media_product_type,media_type,permalink,is_shared_to_feed,media_url,thumbnail_url,like_count"}, headers=H, timeout=30).text)
+if os.environ.get("PROBE"):
+    # 게시 안 함: 그림 컨테이너만 만들어 보고(올리지 않은 컨테이너는 24시간 뒤 사라짐) 서버가 받아 주는지 확인 (12/14 KR 500 장애 진단)
+    img = "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-14.jpg"
+    r = requests.post(f"{B}/{IG_IDS[region]}/media", data={"image_url": img, "caption": "probe"}, headers=H, timeout=60)
+    print("IG 컨테이너 시험:", r.status_code, r.text[:200])
+    tt = os.environ.get(f"THREADS_TOKEN_{region.upper()}")
+    if tt:
+        me = requests.get(f"{publish.TH}/me", params={"fields": "id"}, headers={"Authorization": f"Bearer {tt}"}, timeout=30).json()
+        r = requests.post(f"{publish.TH}/{me.get('id')}/threads", data={"media_type": "IMAGE", "image_url": img, "text": "probe"}, headers={"Authorization": f"Bearer {tt}"}, timeout=60)
+        print("Threads 컨테이너 시험:", r.status_code, r.text[:200])
