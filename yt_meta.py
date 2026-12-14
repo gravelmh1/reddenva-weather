@@ -22,6 +22,8 @@ SERIES = {
              "us": ("Weekend Mood", False, "A calm seasonal scene for your weekend — snow, campfires, ocean views.", "weekendmood", ["weekend mood", "cozy", "relaxing", "nature", "aesthetic"], "19")},
     "dessert": {"kr": ("오늘의 디저트", False, "매일 오후 2시, 집에서 따라 만드는 디저트 한 가지. 레시피는 영상 끝에 있어요.", "오늘의디저트", ["디저트", "홈베이킹", "베이킹", "디저트레시피", "간식만들기"], "26"),
                 "us": ("Today's Dessert", False, "One easy dessert every afternoon at 2 PM — full recipe at the end.", "dessert", ["dessert", "home baking", "baking", "dessert recipe", "easy recipe"], "26")},
+    "dish": {"kr": ("오늘의 요리", False, "매일 오후 5시, 오늘 저녁 메뉴 고민 끝! 집에서 따라 만드는 요리 한 가지. 레시피는 영상 끝에 있어요.", "오늘의요리", ["요리", "집밥", "레시피", "저녁메뉴", "간단요리"], "26"),
+             "us": ("What's for Dinner?", False, "One easy dinner idea every day at 5 PM — full recipe at the end.", "dinnerideas", ["dinner ideas", "easy recipe", "home cooking", "what's for dinner", "quick dinner"], "26")},
     "city": {"kr": ("오늘의 도시", False, "평일 저녁 7시, 세계 도시 한 곳을 진짜 풍경으로 짧게 여행해요.", "세계여행", ["세계여행", "여행", "여행지추천", "도시여행", "랜선여행"], "19"),
              "us": ("Today's City", False, "Every weekday at 7 PM, a quick real-footage trip to one American city.", "travel", ["travel", "USA travel", "city guide", "travel shorts", "things to do"], "19")},
     "trip": {"kr": ("주말 나들이", False, "이번 주말 서울에서 가볼 만한 곳 한 군데.", "서울나들이", ["서울나들이", "서울가볼만한곳", "주말나들이", "데이트코스"], "19"),
@@ -86,7 +88,7 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "",
     head = name + (f" {_date_label(region, day)}" if dated else "")
     # 캡션이 이미 시리즈 이름으로 시작하면(예: "오늘의 아기 동물: 아기 고양이") 그대로
     low = hook.lower().replace("’", "'")
-    own = low.startswith(name.lower()) or (kind == "dessert" and low.startswith(("today's dessert", "오늘의 디저트")))
+    own = low.startswith(name.lower()) or (kind == "dessert" and low.startswith(("today's dessert", "오늘의 디저트"))) or (kind == "dish" and low.startswith(("what's for dinner", "오늘의 요리")))
     tag_line = f" #{main_tag}"
     room = 100 - len(tag_line) - (0 if own else len(head) + 3)
     if len(hook) > room:

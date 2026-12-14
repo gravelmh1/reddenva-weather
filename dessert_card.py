@@ -11,15 +11,19 @@ W, H = 1080, 1440
 BROWN = (122, 72, 40)
 
 
-def load(key):
-    return json.load(open(os.path.join(ROOT, "data", "desserts.json"), encoding="utf-8"))[key]
+FILES = {"dessert": "desserts.json", "dish": "dishes.json"}   # 오늘의 요리(형 12/14)도 같은 카드
+TAGS = {"dessert": ("오늘의 디저트", "TODAY'S DESSERT"), "dish": ("오늘의 요리", "WHAT'S FOR DINNER?")}
 
 
-def render(key, region, out, day=None):
-    d = load(key); ko = region == "kr"; day = day or dt.date.today(); L = "ko" if ko else "en"
+def load(key, kind="dessert"):
+    return json.load(open(os.path.join(ROOT, "data", FILES[kind]), encoding="utf-8"))[key]
+
+
+def render(key, region, out, day=None, kind="dessert"):
+    d = load(key, kind); ko = region == "kr"; day = day or dt.date.today(); L = "ko" if ko else "en"
     im = Image.new("RGBA", (W, H), CREAM + (255,)); dr = ImageDraw.Draw(im)
     im.alpha_composite(date_tile(day, 150, ko), (50, 50))
-    im.alpha_composite(tag("오늘의 디저트" if ko else "TODAY'S DESSERT", ORANGE, 40), (230, 70))
+    im.alpha_composite(tag(TAGS[kind][0 if ko else 1], ORANGE, 40), (230, 70))
     im.alpha_composite(spr("@reddenva.kr" if ko else "@reddenva.us", 30, SOFT), (222, 132))
     nm = fit_spr(d[L] if ko else d[L].upper(), 104, 960, fill=NAVY, big=not ko); im.alpha_composite(nm, (44, 220))
     y = 220 + nm.height - 10

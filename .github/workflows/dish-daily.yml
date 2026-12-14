@@ -1,0 +1,146 @@
+name: dish-daily
+# 매일 17시(서울 KST / LA) "오늘의 요리" 릴스 (형 12/14: 디저트 반응이 좋아서 요리도. 한국판 = 한국인이 좋아하는 음식, 미국판 = 미국인이 좋아하는 음식).
+# Make가 깨우는 13시 요일 시리즈(post-kr/us)가 끝나면 wait=true로 깨운다 → 미리 만들고 17시에 게시. 한국 마감(16시대)·한국 아침(LA 14시대)도 한 번 더 깨움(예비).
+# 아래 예약 실행도 예비(GitHub 예약은 자주 늦거나 빠짐). Instagram = 릴스, Threads = 레시피 카드, YouTube Shorts = 같은 영상. 영상이 안 만들어지면 올리지 않음.
+# 같은 날 두 번 올리지 않음(state/{region}_ig_dish.txt).
+on:
+  schedule:
+    - cron: "15 7 * * *"    # 한국 16:15 KST (예비)
+    - cron: "15 0 * * *"    # 미국 16:15 PST (예비, UTC로는 다음 날)
+    - cron: "15 23 * * *"   # 미국 16:15 PDT (예비)
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "kr / us"
+        type: choice
+        options: [kr, us]
+        default: kr
+      dry_run:
+        description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
+        type: boolean
+        default: true
+      wait:
+        description: "현지 17시까지 기다렸다 올리기 (13시 요일 시리즈가 자동으로 켬)"
+        type: boolean
+        default: false
+      pick:
+        description: "요리 지정 (비우면 자동, 예: aglio)"
+        type: string
+        default: ""
+permissions:
+  contents: write
+jobs:
+  dish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      REGION_IN: ${{ github.event_name == 'schedule' && 'auto' || inputs.region }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+      PICK: ${{ inputs.pick }}
+    concurrency:
+      group: dish-daily-${{ inputs.region || 'auto' }}   # 예비 예약 실행과 겹치면 줄 서서, 뒤 실행은 '이미 올림'으로 건너뜀 (중복 금지)
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
+        id: go
+        run: |
+          # 예약 실행은 늦게 깨거나 앞 실행 뒤에서 줄 서 있다 시작해서, 받아 둔 기록이 옛것일 수 있음 → 최신 state를 먼저 받아서 판단 (12/11 미국: 이미 올린 뒤 중복 실행이 돌다 실패)
+          git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- state || echo "최신 기록 못 받음 → 받아 둔 기록으로 판단"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, os, sys
+          from zoneinfo import ZoneInfo
+          r = os.environ["REGION_IN"]
+          if r == "auto":  # 한국 15~19시 = UTC 06~10시, 미국 15~19시 = UTC 22~03시 → 겹치지 않음
+              r = "kr" if 15 <= dt.datetime.now(ZoneInfo("Asia/Seoul")).hour <= 19 else "us"
+          open(os.environ["GITHUB_ENV"], "a").write(f"REGION={r}\n")
+          now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
+          sf = f"state/{r}_ig_dish.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
+          sched = "${{ github.event_name }}" == "schedule"
+          ok = bool(os.environ.get("DRY")) or (not done and (not sched or 15 <= now.hour <= 19))
+          print("run=" + ("true" if ok else "false"))
+          print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.go.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: 준비
+        if: steps.go.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          pip install -r requirements.txt
+      - name: 한국 목소리 모델 캐시
+        if: steps.go.outputs.run == 'true' && env.REGION == 'kr'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh $REGION
+      - name: 오늘의 요리 고르고 영상 만들기 (Pixabay 실제 요리 영상)
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python dish.py --region $REGION ${DRY:+--dry-run} ${PICK:+--pick $PICK}
+      - uses: actions/upload-artifact@v4
+        if: steps.go.outputs.run == 'true' && env.DRY == '1'
+        with:
+          name: dish-${{ env.REGION }}
+          path: |
+            reel_out/*.mp4
+            out/dish-*.jpg
+      - name: 기록 저장 (레시피 카드·고른 요리·블로그 목록)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        run: |
+          python feed.py $REGION || true
+          bash tools/git_sync.sh $REGION "$REGION dish ready" out state
+      - name: 17시까지 기다리기
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          WAIT: ${{ github.event_name == 'schedule' && 'true' || inputs.wait }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, time
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("Asia/Seoul" if os.environ["REGION"] == "kr" else "America/Los_Angeles"); now = dt.datetime.now(tz)
+          wait = (now.replace(hour=17, minute=0, second=0, microsecond=0) - now).total_seconds()
+          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 18300 if os.environ.get("WAIT") == "true" else 0)))
+          PY
+      - name: Instagram 게시 (릴스)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+        run: |
+          bash tools/git_sync.sh $REGION
+          python ig_post.py --region $REGION --slot dish
+          bash tools/git_sync.sh $REGION "$REGION dish instagram posted" state
+      - name: Threads 게시 (레시피 카드)
+        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+        run: |
+          bash tools/git_sync.sh $REGION
+          python threads_post.py --region $REGION --kind dish-
+          bash tools/git_sync.sh $REGION "$REGION dish threads posted" state
+      - name: YouTube Shorts 게시 (같은 영상, 연결 전엔 건너뜀)
+        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          bash tools/git_sync.sh $REGION
+          python yt_post.py --region $REGION --slot dish
+          bash tools/git_sync.sh $REGION "$REGION dish youtube posted" state

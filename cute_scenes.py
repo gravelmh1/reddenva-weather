@@ -365,7 +365,7 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"dessert", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+SEE = {"dessert", "dish", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
 
 # 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
 Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
@@ -800,17 +800,19 @@ def daily_baby(d, ko):
     return meta, S
 
 
-def dessert(d, ko):
+def dessert(d, ko, kind="dessert"):
     """오늘의 디저트 (형 12/6, 사모님 요청): 레드덴바가 디저트 하나 추천 + 실제 베이킹 영상 위에 재료·4단계. 끝 = 레시피 카드 화면 가득.
     d = data/desserts.json의 디저트 하나 + day. 목소리는 천천히 (형: 요즘 시안 말이 빠름)."""
     day = _day(d, "day"); L = "ko" if ko else "en"; nm = d[L]
-    meta = _m(ko, "dessert", day, "오늘의 디저트" if ko else "TODAY'S DESSERT", ("오늘의", "디저트") if ko else ("TODAY'S", "DESSERT"),
+    dish = kind == "dish"
+    meta = _m(ko, kind, day, ("오늘의 요리" if ko else "WHAT'S FOR DINNER?") if dish else ("오늘의 디저트" if ko else "TODAY'S DESSERT"),
+              (("오늘의", "요리") if ko else ("WHAT'S FOR", "DINNER?")) if dish else (("오늘의", "디저트") if ko else ("TODAY'S", "DESSERT")),
               nm if ko else nm.upper(), pose="a11", mood="calm")
     meta.update(nopop=True, allow={"village", "forest"}, ban={"pizza", "sauce", "tomato", "tomatoes", "cheese", "meat", "sausage", "dj", "music", "audio", "sound", "concrete", "cement", "paint", "clay", "pottery", "smoking", "beer", "wine", "alcohol", "juice", "smoothie", "soup", "blender", "orange", "drink", "cocktail", "iphone", "laptop", "computer", "macbook", "phone", "smartphone", "tablet", "easter", "fireplace", "fire", "flame", "flames", "candle", "candles", "mountain", "mountains", "landscape", "waterfall", "river", "sea", "ocean", "lake", "bird", "birds", "swan", "sky", "cloud", "clouds", "snow", "nature", "farm", "chicken", "hen", "wedding", "bride", "groom", "ice", "wok", "noodles", "noodle", "vegetables", "vegetable", "onion", "onions", "salad", "rice", "fish", "steak", "burger", "fries"},
                 need={"baking", "bake", "baked", "bakery", "food", "dessert", "kitchen", "cooking", "cook", "pastry", "sweet", "sweets", "cake", "cookies", "cookie", "bread", "dough", "breakfast", "recipe", "homemade", "delicious", "chocolate", "pancakes", "pancake", "cheesecake", "cupcake", "muffins", "pie", "biscuits", "gingerbread", "fruit", "strawberries", "blueberries"})
     S = [dict(type="title", say="", q=d["q_hero"], min=1.0),
          dict(type="spot", badge="오늘의 추천" if ko else "Today's pick", name=nm, line=d["info_" + L], pose="a05", q=d["q_hero"], min=4.0,
-              say=(f"오늘의 디저트는 {josa(nm, '이에요', '예요')}! " if ko else f"Today's dessert: {nm.lower()}! ") + d["why_" + L]),
+              say=(f"오늘의 {'요리' if dish else '디저트'}는 {josa(nm, '이에요', '예요')}! " if ko else (f"What's for dinner? {nm}! " if dish else f"Today's dessert: {nm.lower()}! ")) + d["why_" + L]),
          dict(type="text", label="재료" if ko else "INGREDIENTS", body=", ".join(d["ing_" + L]), pose="a19", q=d["q_ing"], say=d["ing_say_" + L], min=4.0)]
     poses = ["a12", "a11", "a00", "a12"]
     for k, st in enumerate(d["steps"]):
@@ -823,6 +825,30 @@ def dessert(d, ko):
 
 
 ORANGE_T = (238, 106, 40)
+
+
+DISH_NEED = {"food", "cooking", "cook", "cooked", "kitchen", "recipe", "meal", "dish", "dinner", "lunch", "cuisine", "chef", "homemade", "delicious", "tasty",
+             "pasta", "spaghetti", "steak", "beef", "meat", "pork", "chicken", "pizza", "burger", "hamburger", "cheeseburger", "salmon", "shrimp", "seafood",
+             "curry", "rice", "noodle", "noodles", "ramen", "kimchi", "stew", "soup", "grill", "grilling", "grilled", "barbecue", "bbq", "frying", "fried", "fry",
+             "skillet", "wok", "garlic", "onion", "egg", "eggs", "butter", "cheese", "dough", "tofu", "sauce", "oven", "pepperoni", "mozzarella", "fillet", "broth"}
+DISH_BAN = {"ai", "generated", "anime", "lofi", "cartoon", "animation", "illustration", "aquarium", "tank", "underwater", "diving", "fishing", "fisherman", "boat", "ship",
+            "sea", "ocean", "river", "lake", "beach", "farm", "hen", "rooster", "chick", "chicks", "poultry", "cow", "cows", "cattle", "pig", "pigs", "piglet", "sheep",
+            "goat", "bird", "birds", "flamingo", "pet", "dog", "cat", "slaughter", "butcher", "carcass", "halloween", "pumpkin", "easter", "candle", "candles",
+            "smoking", "cigarette", "beer", "wine", "alcohol", "cocktail", "whiskey", "martial", "kickboxing", "boxing", "muay", "forest", "fog", "mist", "mountain",
+            "landscape", "sky", "drone", "aerial", "dubai", "skyline", "street", "vendor", "crowd", "festival", "father", "feeding", "baby", "child", "kid", "mukbang",
+            "fireplace", "bonfire", "campfire", "wildfire", "axe", "log", "wood", "firewood", "garden", "harvest", "harvesting", "field", "plant", "tree", "flower",
+            "lotus", "lily", "cake", "dessert", "cookie", "cookies", "candy", "ice", "iphone", "phone", "laptop", "computer", "tablet", "dj", "music",
+            "woman", "girl", "dress", "model", "fashion", "portrait", "blender", "smoothie", "package", "packaging", "packaged", "supermarket", "grocery", "shop", "store"}
+
+
+def dish(d, ko):
+    """오늘의 요리 (형 12/14, 디저트 반응이 좋아서): 디저트와 같은 틀. 한국판 = 한국인이 좋아하는 음식, 미국판 = 미국인이 좋아하는 음식.
+    실제 요리 영상(Pixabay) 위에 재료·4단계, 끝 = 레시피 카드 화면 가득. d = data/dishes.json의 요리 하나 + day."""
+    meta, S = dessert(d, ko, kind="dish")
+    meta.update(ban=DISH_BAN, need=DISH_NEED)
+    return meta, S
+
+
 
 
 CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "barcelona", "prague", "lisbon", "dubai", "singapore", "bangkok", "sydney",
@@ -994,7 +1020,7 @@ NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "city": city}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city}
 KINDS |= set(HOBBY)
 
 

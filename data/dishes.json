@@ -1,0 +1,823 @@
+{
+ "_note": "오늘의 요리 (형 12/14): 레시피 문장은 우리가 직접 쓴 것 (복사 X). 숫자는 흔히 쓰는 기본 배합. regions = 올리는 나라. q = 장면별 Pixabay 검색어. Pixabay 영상 수 확인 후 넣은 메뉴만 (타코·만두·떡볶이 등은 영상 부족으로 뺌). 장면 영상은 사람이 섬네일 보고 고른 pb:번호 우선(형 12/14, 자동 검색은 엉뚱한 영상이 섞임). 연어·감바스·카레·라면은 맞는 실제 영상이 부족해 보류.",
+ "aglio": {
+  "ko": "알리오 올리오",
+  "en": "Spaghetti Aglio e Olio",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "마늘, 올리브유, 면. 재료 셋이면 끝나는 파스타예요.",
+  "why_en": "Garlic, olive oil and pasta. Three ingredients, done.",
+  "ing_ko": [
+   "스파게티 200g",
+   "마늘 6쪽 (편 썰기)",
+   "올리브유 5큰술",
+   "페페론치노 3~4개",
+   "소금",
+   "파슬리 조금"
+  ],
+  "ing_en": [
+   "7 oz spaghetti",
+   "6 garlic cloves, sliced",
+   "1/3 cup olive oil",
+   "Red pepper flakes",
+   "Salt",
+   "Parsley"
+  ],
+  "ing_say_ko": "스파게티, 마늘, 올리브유, 페페론치노. 이게 거의 다예요.",
+  "ing_say_en": "Spaghetti, garlic, olive oil and chili flakes. That's about it.",
+  "steps": [
+   {
+    "lab_ko": "1  삶기",
+    "ko": "소금물에 면을 1분 덜 삶고, 면수 한 컵은 남겨 두기.",
+    "say_ko": "소금물에 면을 1분 덜 삶아요. 면수 한 컵은 꼭 남겨 두세요.",
+    "lab_en": "1  BOIL",
+    "en": "Boil in salty water, 1 minute less than the box. Save a cup of the water.",
+    "say_en": "Boil the pasta one minute less than the box says, and save a cup of that water.",
+    "q": [
+     "pb:327639",
+     "pb:248803",
+     "spaghetti",
+     "pasta"
+    ]
+   },
+   {
+    "lab_ko": "2  마늘",
+    "ko": "약불에 올리브유와 마늘을 노릇하게, 페페론치노 톡톡.",
+    "say_ko": "약한 불에 올리브유랑 마늘을 노릇하게 익혀요.",
+    "lab_en": "2  GARLIC",
+    "en": "Warm oil and garlic on low until golden. Add the pepper flakes.",
+    "say_en": "Warm the oil and garlic on low until golden.",
+    "q": [
+     "pb:4570",
+     "garlic",
+     "olive oil"
+    ]
+   },
+   {
+    "lab_ko": "3  섞기",
+    "ko": "면과 면수 반 컵을 넣고 빠르게 흔들어 섞기.",
+    "say_ko": "면이랑 면수 반 컵을 넣고, 빠르게 섞어서 윤기 나게!",
+    "lab_en": "3  TOSS",
+    "en": "Add pasta and half the water. Toss fast until glossy.",
+    "say_en": "Add the pasta and half the water, and toss until glossy!",
+    "q": [
+     "pb:33260",
+     "pasta",
+     "pan"
+    ]
+   },
+   {
+    "lab_ko": "4  마무리",
+    "ko": "소금으로 간하고 파슬리 솔솔. 바로 먹기!",
+    "say_ko": "소금 간 하고 파슬리 솔솔. 바로 드세요!",
+    "lab_en": "4  FINISH",
+    "en": "Salt to taste, parsley on top. Eat right away!",
+    "say_en": "Salt to taste, parsley on top, and eat right away!",
+    "q": [
+     "pb:33255",
+     "spaghetti",
+     "pasta"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 마늘은 갈색 되기 전, 노릇할 때가 딱이에요.",
+  "tip_en": "Tip: pull the garlic at golden, before it turns brown.",
+  "end_ko": "재료는 셋, 만족도는 만점이에요.",
+  "end_en": "Three ingredients, five-star returns.",
+  "q_hero": [
+   "pb:250276",
+   "pb:250274",
+   "pb:4667",
+   "spaghetti",
+   "pasta"
+  ],
+  "q_ing": [
+   "pb:11592",
+   "pb:11606",
+   "garlic",
+   "pasta"
+  ]
+ },
+ "steak": {
+  "ko": "팬 스테이크",
+  "en": "Pan-Seared Steak",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 20분 · 2인분",
+  "info_en": "Medium · 20 min · serves 2",
+  "why_ko": "버터 끼얹기 하나로 집에서도 스테이크 하우스처럼!",
+  "why_en": "Steakhouse steak at home. The butter baste is the secret.",
+  "ing_ko": [
+   "스테이크 2장 (2.5cm)",
+   "소금, 후추",
+   "식용유 1큰술",
+   "버터 2큰술",
+   "마늘 3쪽",
+   "로즈메리 (선택)"
+  ],
+  "ing_en": [
+   "2 steaks, 1 inch thick",
+   "Salt and pepper",
+   "1 Tbsp oil",
+   "2 Tbsp butter",
+   "3 garlic cloves",
+   "Rosemary (optional)"
+  ],
+  "ing_say_ko": "스테이크, 소금, 후추, 버터, 마늘. 준비 끝!",
+  "ing_say_en": "Steak, salt, pepper, butter and garlic. Ready!",
+  "steps": [
+   {
+    "lab_ko": "1  준비",
+    "ko": "고기는 30분 전에 꺼내 물기 닦고 소금, 후추.",
+    "say_ko": "고기는 30분 전에 꺼내서, 물기 닦고 소금 후추!",
+    "lab_en": "1  PREP",
+    "en": "Take steaks out 30 min early. Pat dry, salt and pepper.",
+    "say_en": "Take the steaks out thirty minutes early. Pat dry, then salt and pepper.",
+    "q": [
+     "pb:14127",
+     "steak",
+     "meat"
+    ]
+   },
+   {
+    "lab_ko": "2  굽기",
+    "ko": "연기 날 만큼 달군 팬에 한 면 3분, 뒤집어 3분.",
+    "say_ko": "아주 뜨거운 팬에 한 면 3분, 뒤집어서 3분!",
+    "lab_en": "2  SEAR",
+    "en": "Smoking-hot pan. 3 minutes a side for medium-rare.",
+    "say_en": "Smoking hot pan, three minutes a side for medium rare.",
+    "q": [
+     "pb:72000",
+     "steak",
+     "pan"
+    ]
+   },
+   {
+    "lab_ko": "3  버터",
+    "ko": "버터, 마늘을 넣고 녹은 버터를 숟가락으로 끼얹기.",
+    "say_ko": "버터랑 마늘을 넣고, 녹은 버터를 계속 끼얹어요.",
+    "lab_en": "3  BASTE",
+    "en": "Add butter and garlic. Spoon the butter over and over.",
+    "say_en": "Add butter and garlic, and spoon it over the steak.",
+    "q": [
+     "pb:72930",
+     "steak",
+     "butter"
+    ]
+   },
+   {
+    "lab_ko": "4  쉬기",
+    "ko": "도마에서 5분 쉬었다가 썰기.",
+    "say_ko": "도마에서 5분 쉬었다가 썰어요.",
+    "lab_en": "4  REST",
+    "en": "Rest 5 minutes, then slice.",
+    "say_en": "Let it rest five minutes, then slice.",
+    "q": [
+     "pb:11654",
+     "steak",
+     "beef"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 쉬는 5분이 육즙을 지켜 줘요.",
+  "tip_en": "Tip: the 5-minute rest keeps it juicy.",
+  "end_ko": "기다림도 투자예요. 5분 버티면 육즙 배당!",
+  "end_en": "Patience pays. Rest five minutes, collect the juicy dividend.",
+  "q_hero": [
+   "pb:290585",
+   "pb:127250",
+   "pb:16406",
+   "pb:284",
+   "steak",
+   "beef"
+  ],
+  "q_ing": [
+   "pb:14241",
+   "steak",
+   "meat"
+  ]
+ },
+ "pizza": {
+  "ko": "홈메이드 피자",
+  "en": "Homemade Pepperoni Pizza",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 1시간 30분 · 30cm 1판",
+  "info_en": "Medium · 1 hr 30 min · one 12-inch pizza",
+  "why_ko": "반죽부터 직접! 생각보다 훨씬 쉬운 피자예요.",
+  "why_en": "Pizza from scratch is easier than you think.",
+  "ing_ko": [
+   "강력분 250g",
+   "미지근한 물 160ml",
+   "드라이 이스트 4g",
+   "소금 1작은술",
+   "토마토소스 5큰술",
+   "모차렐라 150g",
+   "페퍼로니 한 줌"
+  ],
+  "ing_en": [
+   "2 cups bread flour",
+   "2/3 cup warm water",
+   "1 tsp instant yeast",
+   "1 tsp salt",
+   "1/3 cup pizza sauce",
+   "1 1/2 cups mozzarella",
+   "Pepperoni"
+  ],
+  "ing_say_ko": "밀가루, 물, 이스트, 소스, 치즈, 페퍼로니!",
+  "ing_say_en": "Flour, water, yeast, sauce, cheese and pepperoni!",
+  "steps": [
+   {
+    "lab_ko": "1  반죽",
+    "ko": "가루, 물, 이스트, 소금을 10분 치대고 1시간 발효.",
+    "say_ko": "반죽을 10분 치대고, 한 시간 발효해요.",
+    "lab_en": "1  DOUGH",
+    "en": "Knead flour, water, yeast and salt 10 min. Rise 1 hour.",
+    "say_en": "Knead the dough ten minutes, then let it rise one hour.",
+    "q": [
+     "pb:141840",
+     "pb:156878",
+     "dough",
+     "pizza"
+    ]
+   },
+   {
+    "lab_ko": "2  펴기",
+    "ko": "반죽을 동그랗게 펴고 소스는 얇게.",
+    "say_ko": "반죽을 동그랗게 펴고, 소스는 얇게!",
+    "lab_en": "2  STRETCH",
+    "en": "Stretch into a circle. Spread the sauce thin.",
+    "say_en": "Stretch it into a circle and spread the sauce thin.",
+    "q": [
+     "pb:79907",
+     "pb:11991",
+     "pizza",
+     "dough"
+    ]
+   },
+   {
+    "lab_ko": "3  토핑",
+    "ko": "치즈 듬뿍, 그 위에 페퍼로니.",
+    "say_ko": "치즈 듬뿍, 그 위에 페퍼로니!",
+    "lab_en": "3  TOP",
+    "en": "Lots of cheese, then pepperoni.",
+    "say_en": "Lots of cheese, then pepperoni!",
+    "q": [
+     "pb:6079",
+     "pb:365720",
+     "pizza",
+     "cheese"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "250도로 달군 오븐에서 10~12분.",
+    "say_ko": "250도 오븐에서 10분에서 12분!",
+    "lab_en": "4  BAKE",
+    "en": "Hottest oven, 500°F, for 10 to 12 minutes.",
+    "say_en": "Bake in your hottest oven, ten to twelve minutes.",
+    "q": [
+     "pb:86799",
+     "pb:203351",
+     "pizza",
+     "oven"
+    ],
+    "speak_en": "Bake at five hundred degrees for ten to twelve minutes."
+   }
+  ],
+  "tip_ko": "꿀팁: 오븐 팬을 같이 달궈 두면 바닥이 바삭해요.",
+  "tip_en": "Tip: preheat a sheet pan in the oven for a crispy bottom.",
+  "end_ko": "한 판으로 여덟 조각, 완벽한 분산 투자!",
+  "end_en": "One pie, eight slices. Perfectly diversified.",
+  "q_hero": [
+   "pb:149678",
+   "pb:72945",
+   "pb:143100",
+   "pb:80139",
+   "pizza",
+   "cheese"
+  ],
+  "q_ing": [
+   "pb:84899",
+   "dough",
+   "pizza"
+  ]
+ },
+ "smashburger": {
+  "ko": "스매시 버거",
+  "en": "Smash Burgers",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 15분 · 버거 4개",
+  "info_en": "Easy · 15 min · makes 4",
+  "why_ko": "꾹 눌러 굽는 게 전부! 바삭한 테두리가 매력이에요.",
+  "why_en": "Smash them flat for crispy, lacy edges.",
+  "ing_ko": [
+   "다진 소고기 450g",
+   "소금, 후추",
+   "체다치즈 4장",
+   "햄버거 빵 4개",
+   "양파, 피클",
+   "케첩, 머스터드"
+  ],
+  "ing_en": [
+   "1 lb ground beef",
+   "Salt and pepper",
+   "4 cheese slices",
+   "4 burger buns",
+   "Onion and pickles",
+   "Ketchup and mustard"
+  ],
+  "ing_say_ko": "다진 소고기, 치즈, 빵, 그리고 좋아하는 소스!",
+  "ing_say_en": "Ground beef, cheese, buns and your favorite sauce!",
+  "steps": [
+   {
+    "lab_ko": "1  나누기",
+    "ko": "고기를 공 4개로 나누기. 주무르지 말고 살살.",
+    "say_ko": "고기를 공 네 개로 나눠요. 살살!",
+    "lab_en": "1  BALLS",
+    "en": "Split the beef into 4 loose balls. Don't overwork it.",
+    "say_en": "Split the beef into four loose balls. Go easy!",
+    "q": [
+     "pb:321027",
+     "burger",
+     "beef"
+    ]
+   },
+   {
+    "lab_ko": "2  누르기",
+    "ko": "아주 뜨거운 팬에 올리고 뒤집개로 꾹! 소금, 후추.",
+    "say_ko": "아주 뜨거운 팬에 올리고, 뒤집개로 꾹 눌러요!",
+    "lab_en": "2  SMASH",
+    "en": "Very hot pan. Smash flat with a spatula. Salt and pepper.",
+    "say_en": "Very hot pan. Smash it flat with a spatula!",
+    "q": [
+     "pb:14151",
+     "hamburger",
+     "grill"
+    ]
+   },
+   {
+    "lab_ko": "3  치즈",
+    "ko": "2분 뒤 뒤집고 치즈 올려 1분.",
+    "say_ko": "2분 뒤에 뒤집고, 치즈 올려서 1분!",
+    "lab_en": "3  CHEESE",
+    "en": "Flip after 2 minutes. Cheese on, 1 more minute.",
+    "say_en": "Flip after two minutes, add cheese, one more minute.",
+    "q": [
+     "pb:381240",
+     "cheeseburger",
+     "burger"
+    ]
+   },
+   {
+    "lab_ko": "4  쌓기",
+    "ko": "구운 빵에 패티, 양파, 피클, 소스.",
+    "say_ko": "구운 빵에 패티, 양파, 피클, 소스까지!",
+    "lab_en": "4  STACK",
+    "en": "Toasted bun, patty, onion, pickles, sauce.",
+    "say_en": "Toasted bun, patty, onion, pickles and sauce!",
+    "q": [
+     "pb:36007",
+     "pb:36006",
+     "hamburger",
+     "burger"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 누르는 건 처음 한 번만! 또 누르면 육즙이 빠져요.",
+  "tip_en": "Tip: smash once only, or the juices escape.",
+  "end_ko": "꾹 눌러도 맛은 반등해요.",
+  "end_en": "Smashed flat, but the flavor only goes up.",
+  "q_hero": [
+   "pb:381237",
+   "pb:381241",
+   "pb:381236",
+   "pb:383258",
+   "pb:381247",
+   "burger",
+   "hamburger"
+  ],
+  "q_ing": [
+   "pb:219126",
+   "burger",
+   "beef"
+  ]
+ },
+ "friedchicken": {
+  "ko": "바삭 프라이드치킨",
+  "en": "Crispy Fried Chicken",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 1시간 (재우기 포함) · 2~3인분",
+  "info_en": "Medium · 1 hr with soaking · serves 2-3",
+  "why_ko": "치킨집처럼 바삭하게, 두 번 튀기는 게 비결이에요.",
+  "why_en": "Takeout-level crunch at home. The secret? Fry it twice.",
+  "ing_ko": [
+   "닭 (다리, 날개) 1kg",
+   "우유 300ml",
+   "소금 1작은술",
+   "튀김가루 1컵",
+   "전분 1/2컵",
+   "후추, 마늘가루",
+   "튀김용 기름"
+  ],
+  "ing_en": [
+   "2 lbs chicken pieces",
+   "1 1/4 cups buttermilk",
+   "1 tsp salt",
+   "1 cup flour",
+   "1/2 cup cornstarch",
+   "Paprika, garlic powder",
+   "Oil for frying"
+  ],
+  "ing_say_ko": "닭, 우유, 튀김가루, 전분. 그리고 기름!",
+  "ing_say_en": "Chicken, buttermilk, flour, cornstarch and oil!",
+  "steps": [
+   {
+    "lab_ko": "1  재우기",
+    "ko": "닭을 우유와 소금에 30분 재우기.",
+    "say_ko": "닭을 우유랑 소금에 30분 재워요.",
+    "lab_en": "1  SOAK",
+    "en": "Soak the chicken in buttermilk and salt, 30 minutes.",
+    "say_en": "Soak the chicken in buttermilk and salt for thirty minutes.",
+    "q": [
+     "pb:11703",
+     "fried chicken",
+     "chicken"
+    ]
+   },
+   {
+    "lab_ko": "2  옷 입히기",
+    "ko": "가루를 섞어 꾹꾹 눌러 묻히기.",
+    "say_ko": "가루를 섞어서 꾹꾹 눌러 묻혀요.",
+    "lab_en": "2  COAT",
+    "en": "Mix the dry stuff. Press it onto the chicken.",
+    "say_en": "Mix the dry stuff and press it on.",
+    "q": [
+     "pb:140931",
+     "pb:140932",
+     "fried chicken",
+     "flour"
+    ]
+   },
+   {
+    "lab_ko": "3  튀기기",
+    "ko": "170도 기름에 10~12분.",
+    "say_ko": "170도 기름에서 10분에서 12분!",
+    "lab_en": "3  FRY",
+    "en": "Fry at 340°F for 10 to 12 minutes.",
+    "say_en": "Fry ten to twelve minutes.",
+    "q": [
+     "pb:132936",
+     "fried chicken",
+     "frying"
+    ],
+    "speak_en": "Fry at three forty for ten to twelve minutes."
+   },
+   {
+    "lab_ko": "4  한 번 더",
+    "ko": "건져서 5분 쉬고, 1~2분 더 튀기면 바삭!",
+    "say_ko": "건져서 5분 쉬고, 한 번 더 튀기면 바삭!",
+    "lab_en": "4  AGAIN",
+    "en": "Rest 5 minutes, fry 1 to 2 more. Extra crunch!",
+    "say_en": "Rest five minutes, then fry once more. Extra crunch!",
+    "q": [
+     "pb:59785",
+     "pb:227131",
+     "fried chicken",
+     "chicken"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 제일 두꺼운 조각 속까지 익었는지 꼭 확인!",
+  "tip_en": "Tip: the thickest piece should hit 165°F inside.",
+  "end_ko": "두 번 튀기면 바삭함도 복리예요.",
+  "end_en": "Fry twice. The crunch compounds.",
+  "q_hero": [
+   "pb:178935",
+   "pb:181892",
+   "pb:200129",
+   "fried chicken",
+   "chicken"
+  ],
+  "q_ing": [
+   "pb:11674",
+   "fried chicken",
+   "chicken"
+  ]
+ },
+ "kimchifriedrice": {
+  "ko": "김치볶음밥",
+  "en": "Kimchi Fried Rice",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "냉장고 속 김치와 찬밥이면 충분해요.",
+  "why_en": "Leftover rice plus kimchi. The best 15-minute dinner.",
+  "ing_ko": [
+   "찬밥 2공기",
+   "잘 익은 김치 1컵",
+   "햄 100g",
+   "대파 1/2대",
+   "참기름",
+   "달걀 2개"
+  ],
+  "ing_en": [
+   "2 cups day-old rice",
+   "1 cup kimchi, chopped",
+   "4 oz Spam or bacon",
+   "2 green onions",
+   "Sesame oil",
+   "2 eggs"
+  ],
+  "ing_say_ko": "찬밥, 김치, 햄, 그리고 달걀!",
+  "ing_say_en": "Leftover rice, kimchi, Spam and eggs!",
+  "steps": [
+   {
+    "lab_ko": "1  파 기름",
+    "ko": "기름에 대파를 볶아 향 내고 햄 넣기.",
+    "say_ko": "대파를 볶아서 향을 내고, 햄을 넣어요.",
+    "lab_en": "1  SIZZLE",
+    "en": "Sizzle green onion in oil, then the Spam.",
+    "say_en": "Sizzle the green onion in oil, then add the Spam.",
+    "q": [
+     "pb:227137",
+     "frying pan",
+     "cooking"
+    ]
+   },
+   {
+    "lab_ko": "2  김치",
+    "ko": "김치 넣고 3분 볶기.",
+    "say_ko": "김치 넣고 3분 볶아요.",
+    "lab_en": "2  KIMCHI",
+    "en": "Add kimchi. Fry 3 minutes.",
+    "say_en": "Add the kimchi and fry three minutes.",
+    "q": [
+     "pb:153727",
+     "kimchi",
+     "cooking"
+    ]
+   },
+   {
+    "lab_ko": "3  밥",
+    "ko": "밥 넣고 꾹꾹 누르며 볶기, 참기름 한 바퀴.",
+    "say_ko": "밥 넣고 꾹꾹 눌러 볶다가, 참기름 한 바퀴!",
+    "lab_en": "3  RICE",
+    "en": "Add rice. Press and fry. Drizzle sesame oil.",
+    "say_en": "Add the rice, press and fry, then a drizzle of sesame oil.",
+    "q": [
+     "pb:174220",
+     "fried rice",
+     "rice"
+    ]
+   },
+   {
+    "lab_ko": "4  달걀",
+    "ko": "달걀프라이 올리면 완성!",
+    "say_ko": "달걀프라이 올리면 완성!",
+    "lab_en": "4  EGG",
+    "en": "Top with a fried egg. Done!",
+    "say_en": "Top it with a fried egg. Done!",
+    "q": [
+     "pb:290890",
+     "fried egg",
+     "egg"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 김치가 시어질수록 볶음밥은 더 맛있어요.",
+  "tip_en": "Tip: the sourer the kimchi, the better.",
+  "end_ko": "찬밥도 김치 만나면 가치 재평가!",
+  "end_en": "Leftover rice, revalued.",
+  "q_hero": [
+   "pb:226638",
+   "pb:11695",
+   "pb:322357",
+   "pb:207514",
+   "fried rice",
+   "kimchi"
+  ],
+  "q_ing": [
+   "pb:224220",
+   "kimchi",
+   "rice"
+  ]
+ },
+ "porkbelly": {
+  "ko": "삼겹살 구이",
+  "en": "Korean BBQ Pork Belly",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "굽기만 하면 끝! 쌈 싸 먹는 게 정석이에요.",
+  "why_en": "Korean BBQ at home: grill it, wrap it in lettuce.",
+  "ing_ko": [
+   "삼겹살 600g",
+   "소금, 후추",
+   "상추, 깻잎",
+   "쌈장",
+   "마늘, 고추",
+   "김치"
+  ],
+  "ing_en": [
+   "1 1/2 lbs pork belly",
+   "Salt and pepper",
+   "Lettuce leaves",
+   "Ssamjang",
+   "Garlic",
+   "Kimchi"
+  ],
+  "ing_say_ko": "삼겹살, 쌈채소, 쌈장, 마늘. 끝!",
+  "ing_say_en": "Pork belly, lettuce, ssamjang and garlic!",
+  "steps": [
+   {
+    "lab_ko": "1  올리기",
+    "ko": "달군 팬이나 그릴에 고기 올리기.",
+    "say_ko": "뜨겁게 달군 팬에 고기를 올려요.",
+    "lab_en": "1  GRILL",
+    "en": "Lay pork belly on a hot pan or grill.",
+    "say_en": "Lay the pork belly on a hot pan or grill.",
+    "q": [
+     "pb:7702",
+     "pork belly",
+     "grill"
+    ]
+   },
+   {
+    "lab_ko": "2  뒤집기",
+    "ko": "한 번만 뒤집기! 앞뒤 노릇하게.",
+    "say_ko": "뒤집기는 딱 한 번! 앞뒤 노릇하게.",
+    "lab_en": "2  FLIP ONCE",
+    "en": "Flip once, until golden on both sides.",
+    "say_en": "Flip once, until golden on both sides.",
+    "q": [
+     "pb:319445",
+     "pork belly",
+     "barbecue"
+    ]
+   },
+   {
+    "lab_ko": "3  자르기",
+    "ko": "가위로 한입 크기, 김치, 마늘도 같이 굽기.",
+    "say_ko": "가위로 한입 크기로 자르고, 김치랑 마늘도 같이 구워요.",
+    "lab_en": "3  SNIP",
+    "en": "Snip into bites. Grill kimchi and garlic too.",
+    "say_en": "Snip into bites, and grill some kimchi and garlic too.",
+    "q": [
+     "pb:180295",
+     "barbecue",
+     "grill"
+    ]
+   },
+   {
+    "lab_ko": "4  쌈",
+    "ko": "상추에 고기, 쌈장, 마늘 올려 한입에!",
+    "say_ko": "상추에 고기, 쌈장, 마늘 올려서 한입에!",
+    "lab_en": "4  WRAP",
+    "en": "Lettuce, pork, ssamjang, garlic. One big bite!",
+    "say_en": "Lettuce, pork, ssamjang and garlic. One big bite!",
+    "q": [
+     "pb:128829",
+     "korean food",
+     "barbecue"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 김치를 고기 기름에 구우면 별미!",
+  "tip_en": "Tip: grill the kimchi in the pork fat. Trust us.",
+  "end_ko": "뒤집기는 딱 한 번, 장기 보유가 정석!",
+  "end_en": "Flip once and hold. Classic strategy.",
+  "q_hero": [
+   "pb:227108",
+   "pb:73196",
+   "pb:319444",
+   "pb:319445",
+   "pork belly",
+   "barbecue"
+  ],
+  "q_ing": [
+   "pb:319443",
+   "pork belly",
+   "pork"
+  ]
+ },
+ "kimchistew": {
+  "ko": "김치찌개",
+  "en": "Kimchi Stew",
+  "regions": [
+   "kr"
+  ],
+  "info_ko": "쉬움 · 30분 · 2~3인분",
+  "info_en": "Easy · 30 min · serves 2-3",
+  "why_ko": "한국인의 소울푸드! 잘 익은 김치면 반은 성공이에요.",
+  "why_en": "Korea's ultimate comfort food, cozy and spicy.",
+  "ing_ko": [
+   "잘 익은 김치 2컵",
+   "돼지고기 200g",
+   "두부 1/2모",
+   "대파 1대",
+   "고춧가루 1큰술",
+   "물 500ml"
+  ],
+  "ing_en": [
+   "2 cups ripe kimchi",
+   "8 oz pork belly",
+   "1/2 block tofu",
+   "1 green onion",
+   "1 Tbsp gochugaru",
+   "2 cups water"
+  ],
+  "ing_say_ko": "김치, 돼지고기, 두부, 대파. 이게 다예요.",
+  "ing_say_en": "Kimchi, pork, tofu and green onion.",
+  "steps": [
+   {
+    "lab_ko": "1  볶기",
+    "ko": "냄비에 돼지고기 볶다가 김치 넣고 5분.",
+    "say_ko": "냄비에 돼지고기를 볶다가, 김치 넣고 5분!",
+    "lab_en": "1  FRY",
+    "en": "Fry the pork, then the kimchi, 5 minutes.",
+    "say_en": "Fry the pork, then the kimchi, for five minutes.",
+    "q": [
+     "pb:227137",
+     "pork",
+     "cooking"
+    ]
+   },
+   {
+    "lab_ko": "2  끓이기",
+    "ko": "물, 고춧가루 넣고 15분 보글보글.",
+    "say_ko": "물이랑 고춧가루 넣고 15분 보글보글.",
+    "lab_en": "2  SIMMER",
+    "en": "Add water and chili flakes. Simmer 15 minutes.",
+    "say_en": "Add water and chili flakes, and simmer fifteen minutes.",
+    "q": [
+     "pb:223079",
+     "stew",
+     "korean food"
+    ]
+   },
+   {
+    "lab_ko": "3  두부",
+    "ko": "두부 넣고 5분 더.",
+    "say_ko": "두부 넣고 5분 더!",
+    "lab_en": "3  TOFU",
+    "en": "Add tofu. 5 more minutes.",
+    "say_en": "Add the tofu, five more minutes.",
+    "q": [
+     "pb:11636",
+     "tofu",
+     "stew"
+    ]
+   },
+   {
+    "lab_ko": "4  마무리",
+    "ko": "대파 올리고 밥이랑 같이!",
+    "say_ko": "대파 올리고 밥이랑 같이!",
+    "lab_en": "4  SERVE",
+    "en": "Green onion on top. Serve with rice!",
+    "say_en": "Green onion on top, and serve with rice!",
+    "q": [
+     "pb:95440",
+     "stew",
+     "rice"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 김치 국물 한 국자 넣으면 깊은 맛이 확!",
+  "tip_en": "Tip: a splash of kimchi juice adds big flavor.",
+  "end_ko": "오래 묵힐수록 깊어지는 맛, 김치는 가치주예요.",
+  "end_en": "Like a good investment, kimchi gets better with time.",
+  "q_hero": [
+   "pb:24473",
+   "pb:142758",
+   "pb:91002",
+   "stew",
+   "korean food"
+  ],
+  "q_ing": [
+   "pb:224220",
+   "kimchi",
+   "pork"
+  ]
+ }
+}
