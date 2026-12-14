@@ -1,8 +1,4 @@
 {
- "mood-2026-12-05": {
-  "instagram": "https://www.instagram.com/reel/DglvARZh968/",
-  "youtube": "https://youtube.com/shorts/GSV2uPhjPVk"
- },
  "weather-2026-12-06": {
   "instagram": "https://www.instagram.com/reel/DgnCGylh1Rj/",
   "threads": "https://www.threads.com/@reddenva.us/post/DgnCL5REbyQ"
@@ -263,5 +259,8 @@
  "weather-2026-12-14": {
   "instagram": "https://www.instagram.com/reel/Dg7om2Vhxxl/",
   "threads": "https://www.threads.com/@reddenva.us/post/Dg7osDBlh9Q"
+ },
+ "yesno-2026-12-14": {
+  "instagram": "https://www.instagram.com/reel/Dg7pNkSBnle/"
  }
 }
