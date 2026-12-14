@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-14T04:11:23Z",
+ "updated": "2026-12-14T07:04:35Z",
  "categories": [
   {
    "series": "books",
@@ -95,6 +95,17 @@
    "text": "그릇 하나로 끝나는 촉촉한 초코 케이크예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-14",
+   "date_label": "2026.12.14 (월)",
+   "title": "코스피 5,131.24 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-14.jpg"
    ]
   },
   {
