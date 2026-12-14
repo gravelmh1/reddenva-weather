@@ -6,7 +6,7 @@ on:
       dish: { description: "예: tacos-us bulgogi-kr", default: "" }
   push:
     branches: [claude/project-thread-l6232p]
-    paths: [dish.py, dessert_card.py, tools/dish_probe.txt, data/dishes.json, cute_scenes.py, shorts_cute.py, shorts_video.py, .github/workflows/cooking-sample.yml]
+    paths: [dish.py, dessert_card.py, tools/dish_sheet.txt, tools/dish_sheet.py, tools/dish_sheet.only, data/dishes.json, cute_scenes.py, shorts_cute.py, shorts_video.py, .github/workflows/cooking-sample.yml]
 concurrency:
   group: cooking-sample
   cancel-in-progress: true
@@ -22,7 +22,19 @@ jobs:
         env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
         run: |
           pip install -q requests
-          xargs -a tools/dish_probe.txt python tools/city_probe.py || true
+          pip install -q pillow
+          xargs -a tools/dish_sheet.txt python tools/dish_sheet.py || true
+      - name: 후보 섬네일만 저장 (시안 렌더 건너뜀)
+        if: ${{ hashFiles('tools/dish_sheet.only') != '' }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          mkdir /tmp/sh && cp sheets/* /tmp/sh/
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            rm -rf cooking-sheets; mkdir -p cooking-sheets && cp /tmp/sh/* cooking-sheets/ && git add -A cooking-sheets && git commit -qm "cooking sheets" && git push -q origin samples && break
+            sleep 8
+          done
+          exit 1
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements.txt
