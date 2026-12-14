@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-14T21:15:00Z",
+ "updated": "2026-12-14T21:19:52Z",
  "categories": [
   {
    "series": "books",
@@ -110,6 +110,17 @@
    "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "A bit lower. Staying under the blanket.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-14.jpg"
    ]
   },
   {
@@ -262,7 +273,7 @@
    "label": "Closing Brief",
    "date": "2026-12-11",
    "date_label": "Fri, Dec 11, 2026",
-   "title": "Semis gained 4.24% today. Still tired.",
+   "title": "Basically flat. Even the market looks sleepy.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-11.jpg"
