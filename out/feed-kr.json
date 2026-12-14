@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-14T08:51:53Z",
+ "updated": "2026-12-14T21:07:30Z",
  "categories": [
   {
    "series": "books",
@@ -25,6 +25,10 @@
   {
    "series": "dessert",
    "label": "오늘의 디저트"
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리"
   },
   {
    "series": "city",
@@ -739,50 +743,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-01.jpg"
-   ]
-  },
-  {
-   "series": "books",
-   "label": "이번 주 책",
-   "date": "2026-11-30",
-   "date_label": "2026.11.30 (월)",
-   "title": "이번 주 아는 척 고전 《동백꽃》 김유정",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "오늘의 아기 동물",
-   "date": "2026-11-30",
-   "date_label": "2026.11.30 (월)",
-   "title": "오늘의 아기 동물: 아기 토끼",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-11-30",
-   "date_label": "2026.11.30 (월)",
-   "title": "마이크론 7.60% 뛰었네요. 졸려요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-11-30",
-   "date_label": "2026.11.30 (월)",
-   "title": "마이크론 7.60% 뛰었네요. 졸려요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-11-30.jpg"
    ]
   },
   {
