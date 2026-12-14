@@ -6,7 +6,7 @@ on:
       dish: { description: "예: tacos-us bulgogi-kr", default: "" }
   push:
     branches: [claude/project-thread-l6232p]
-    paths: [cooking.py, cooking_card.py, tools/dish_probe.txt, data/dishes.json, cute_scenes.py, shorts_cute.py, shorts_video.py, .github/workflows/cooking-sample.yml]
+    paths: [dish.py, dessert_card.py, tools/dish_probe.txt, data/dishes.json, cute_scenes.py, shorts_cute.py, shorts_video.py, .github/workflows/cooking-sample.yml]
 concurrency:
   group: cooking-sample
   cancel-in-progress: true
@@ -15,7 +15,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Pixabay 요리 영상 수
@@ -23,3 +23,33 @@ jobs:
         run: |
           pip install -q requests
           xargs -a tools/dish_probe.txt python tools/city_probe.py || true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PICKS: ${{ inputs.dish || 'porkbelly-kr smashburger-us aglio-kr steak-us' }}
+        run: |
+          mkdir -p sv
+          for p in $PICKS; do
+            k=${p%-*}; r=${p##*-}; rm -rf reel_in reel_out
+            python dish.py --region $r --dry-run --pick $k || echo "실패 $p"
+            for f in reel_out/dish-$r-*.mp4; do [ -f "$f" ] && cp "$f" sv/$p.mp4; done
+            for f in reel_out/dish-$r-*.jpg; do [ -f "$f" ] && cp "$f" sv/$p-cover.jpg; done
+            cp out/dish-$r-*.jpg sv/$p-card.jpg 2>/dev/null || true; rm -f out/dish-*.jpg
+          done
+          ls -la sv
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            rm -rf cooking; mkdir -p cooking && cp /tmp/s/sv/* cooking/ && git add -A cooking && git commit -qm "cooking samples" && git push -q origin samples && break
+            sleep 8
+          done

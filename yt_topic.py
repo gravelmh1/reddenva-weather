@@ -15,6 +15,34 @@ import datetime as dt, re
 
 DATED = {"morning", "close", "wrap", "ahead", "yesno", "dart"}   # 날짜가 필요한 콘텐츠 → 예전 제목 그대로
 
+# ---------------------------------------------------------------- 오늘의 요리 (data/dishes.json key, 형 12/14). 답이 영상(재료·4단계·한 줄 설명)에 있는 것만
+DISH = {
+    "aglio": (("재료 3개면 끝", "알리오 올리오"), "재료 3개로 끝내는 알리오 올리오",
+              ("JUST 3 INGREDIENTS", "AGLIO E OLIO"), "Spaghetti Aglio e Olio with Just 3 Ingredients"),
+    "steak": (("스테이크 하우스 비법", "버터 끼얹기"), "집에서 스테이크 하우스처럼 굽는 비법",
+              ("THE STEAKHOUSE SECRET", "BUTTER BASTE"), "The Steakhouse Secret to Pan-Seared Steak at Home"),
+    "pizza": (("반죽부터 직접", "홈메이드 피자"), "생각보다 쉬운 홈메이드 피자, 반죽부터",
+              ("FROM SCRATCH", "HOMEMADE PIZZA"), "Homemade Pepperoni Pizza from Scratch"),
+    "smashburger": (("꾹 누르면 바삭", "스매시 버거"), "꾹 눌러 굽는 스매시 버거가 바삭한 이유",
+                    ("WHY SMASH IT?", "SMASH BURGERS"), "Why Smash Burgers Get Those Crispy Edges"),
+    "friedchicken": (("두 번 튀기는 이유", "바삭 프라이드치킨"), "치킨을 두 번 튀기는 이유",
+                     ("THE SECRET: FRY TWICE", "FRIED CHICKEN"), "Why You Should Fry Chicken Twice"),
+    "salmon": (("팬 하나로 15분", "갈릭 버터 연어"), "팬 하나로 15분, 갈릭 버터 연어",
+               ("ONE PAN, 15 MIN", "GARLIC BUTTER SALMON"), "15-Minute Garlic Butter Salmon in One Pan"),
+    "gambas": (("빵 찍어 먹는", "감바스 알 아히요"), "빵 찍어 먹는 감바스 알 아히요 15분 레시피",
+               ("15-MINUTE", "GARLIC SHRIMP"), "15-Minute Spanish Garlic Shrimp"),
+    "curry": (("덩어리 없는 비법", "치킨 카레"), "카레가 덩어리지지 않는 비법",
+              ("35-MINUTE", "COCONUT CHICKEN CURRY"), "Easy 35-Minute Coconut Chicken Curry"),
+    "ramen": (("맛집 라면 비법", "업그레이드 라면"), "늘 먹던 라면을 맛집 라면으로 바꾸는 법",
+              ("RESTAURANT-STYLE", "INSTANT RAMEN"), "How to Make Instant Ramen Taste Restaurant-Style"),
+    "kimchifriedrice": (("찬밥 구출 작전", "김치볶음밥"), "찬밥으로 만드는 15분 김치볶음밥",
+                        ("LEFTOVER RICE?", "KIMCHI FRIED RICE"), "Got Leftover Rice? 15-Minute Kimchi Fried Rice"),
+    "porkbelly": (("뒤집기는 한 번만", "삼겹살 구이"), "삼겹살은 몇 번 뒤집어야 할까?",
+                  ("KOREAN BBQ AT HOME", "PORK BELLY"), "Korean BBQ Pork Belly at Home"),
+    "kimchistew": (("깊은 맛의 비밀", "김치찌개"), "김치찌개 깊은 맛의 비밀",
+                   ("KOREAN COMFORT FOOD", "KIMCHI STEW"), "Kimchi Stew: Korea's Ultimate Comfort Food"),
+}
+
 # ---------------------------------------------------------------- 디저트 (data/desserts.json key)
 # 답이 영상(재료·4단계·한 줄 설명)에 있는 것만
 DESSERT = {
@@ -170,6 +198,10 @@ def topic(kind, region, ident="", day=None):
         e = DESSERT.get(ident)
         if not e: return None
         return {"thumb": e[0], "title": e[1]} if ko else {"thumb": e[2], "title": e[3]}
+    if kind == "dish":
+        e = DISH.get(ident)
+        if not e: return None
+        return {"thumb": e[0], "title": e[1]} if ko else {"thumb": e[2], "title": e[3]}
     if kind == "city":
         e = (CITY_KR if ko else CITY_US).get(ident)
         if not e: return None
@@ -210,7 +242,7 @@ def topic(kind, region, ident="", day=None):
 def ident_from_data(kind, d):
     """영상 만들 때 (reel_data) — 섬네일용."""
     c = d.get("c") or {}
-    if kind in ("dessert", "city"): return d.get("key") or ""
+    if kind in ("dessert", "dish", "city"): return d.get("key") or ""
     if kind in ("baby", "puppy"): return c.get("name") or d.get("animal") or ""
     if kind == "facts": return _fact_en(c.get("name") or "")
     if kind in ("netflix", "books"): return c.get("title") or ""
@@ -222,7 +254,7 @@ def ident_from_post(kind, meta):
     """올릴 때 (out/*-latest.json) — 유튜브 제목용. 섬네일과 같은 주인공이 나오게."""
     cap = meta.get("caption") or ""
     first = next((l.strip() for l in cap.splitlines() if l.strip()), "")
-    if kind in ("dessert", "city"):
+    if kind in ("dessert", "dish", "city"):
         if meta.get("key"): return meta["key"]
         nm = (meta.get("title") or "").strip()
         return _key_by_name(kind, nm)
@@ -268,8 +300,8 @@ def _key_by_name(kind, nm):
     import json, os
     root = os.path.dirname(os.path.abspath(__file__))
     try:
-        if kind == "dessert":
-            d = json.load(open(os.path.join(root, "data", "desserts.json"), encoding="utf-8"))
+        if kind in ("dessert", "dish"):
+            d = json.load(open(os.path.join(root, "data", "desserts.json" if kind == "dessert" else "dishes.json"), encoding="utf-8"))
             return next((k for k, v in d.items() if isinstance(v, dict) and nm in (v.get("ko"), v.get("en"))), "")
         c = json.load(open(os.path.join(root, "data", "cities.json"), encoding="utf-8"))
         for r in ("kr", "us"):
