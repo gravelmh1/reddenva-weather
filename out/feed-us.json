@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-14T21:03:26Z",
+ "updated": "2026-12-14T21:10:17Z",
  "categories": [
   {
    "series": "books",
@@ -88,6 +88,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "Today's dessert: Strawberry Cream Cake 🍰",
+   "text": "Strawberry season deserves a real cake. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-14.jpg"
    ]
   },
   {
