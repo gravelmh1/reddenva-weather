@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-14T14:46:27Z",
+ "updated": "2026-12-14T18:09:06Z",
  "categories": [
   {
    "series": "books",
@@ -25,6 +25,10 @@
   {
    "series": "dessert",
    "label": "Today's dessert"
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner"
   },
   {
    "series": "city",
