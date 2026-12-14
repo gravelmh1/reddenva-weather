@@ -12,15 +12,31 @@ def ig_base(token: str) -> str:
 TH = "https://graph.threads.net/v1.0"
 
 
+# 컨테이너 만들기(/media, /threads)는 실패해도 아무것도 안 올라가서 여러 번 다시 해도 중복이 안 생김.
+# 12/14 KST 13~14시 Meta 서버가 500을 몇 분씩 내서 책·디저트가 통째로 빠짐(30초 안에 3번만 다시 해서) →
+# 서버 오류(5xx)면 약 8분 동안 간격을 늘려 가며 다시 해 봄. 게시(_publish)는 중복 위험이 있어 예전처럼 3번만.
+PATIENT_WAITS = (5, 10, 20, 30, 45, 60, 90, 120, 120)
+
+
 def _post(url, data, token, retries=3):
+    safe = not url.endswith("_publish")
+    waits = PATIENT_WAITS if safe else tuple(5 * (i + 1) for i in range(retries))
     last = None
-    for i in range(retries):
-        r = requests.post(url, data=data, headers={"Authorization": f"Bearer {token}"}, timeout=60)
-        if r.ok:
-            return r.json()
-        last = r
-        time.sleep(5 * (i + 1))
-    raise RuntimeError(f"{url} 실패: {last.status_code} {last.text[:300]}")
+    for i, w in enumerate(waits + (0,)):
+        try:
+            r = requests.post(url, data=data, headers={"Authorization": f"Bearer {token}"}, timeout=60)
+        except requests.RequestException as e:
+            if not safe: raise
+            print(f"연결 오류 → {w}초 뒤 다시: {e}"); last = None
+        else:
+            if r.ok:
+                return r.json()
+            last = r
+            if safe and r.status_code < 500 and i >= retries - 1: break  # 요청 자체 문제(4xx)는 오래 기다려도 소용없음
+            if safe and r.status_code >= 500 and i < len(waits): print(f"서버 오류 {r.status_code} → {w}초 뒤 다시 ({i + 1}번째)")
+        if i == len(waits): break
+        time.sleep(w)
+    raise RuntimeError(f"{url} 실패: {last.status_code} {last.text[:300]}" if last is not None else f"{url} 연결 실패")
 
 
 def instagram(region: str, image_url: str, caption: str) -> str:
