@@ -1,6 +1,8 @@
 name: city-daily
 # 평일(월~금) 19시(서울 KST / LA) "오늘의 도시" 여행 릴스 (형 12/6). 한국판 = 세계 도시, 미국판 = 미국 도시.
 # 예약 실행이 17~18시에 깨어나 영상을 미리 만들고 19시까지 기다렸다 게시 (GitHub 예약은 늦거나 빠질 수 있어 두 번).
+# 12/14: GitHub 예약이 한국 쪽은 6시간 넘게 늦게 와서(밤 11시~새벽) 한국판이 한 번도 못 올라감 → Make가 확실히 깨우는
+#        post-kr이 대신 깨움: 한국 = 마감 브리프(16시대 KST), 미국 = 한국 아침 브리프(LA 14~15시). wait=true로 19시까지 기다림.
 # Instagram = 릴스, Threads = 도시 카드, YouTube Shorts = 같은 영상. 영상이 안 만들어지면 올리지 않음. 같은 날 두 번 올리지 않음(state/{region}_ig_city.txt).
 on:
   schedule:
@@ -32,7 +34,7 @@ permissions:
 jobs:
   city:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     env:
       REGION_IN: ${{ github.event_name == 'schedule' && 'auto' || inputs.region }}
       DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
@@ -55,7 +57,10 @@ jobs:
           now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
           sf = f"state/{r}_ig_city.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           sched = "${{ github.event_name }}" == "schedule"
-          ok = bool(os.environ.get("DRY")) or (not done and (not sched or (now.weekday() < 5 and 15 <= now.hour <= 19)))
+          kick = "${{ inputs.wait }}" == "true"  # post-kr이 깨운 실행: 평일이고 19시 전일 때만
+          ok = bool(os.environ.get("DRY")) or (not done and (
+              (now.weekday() < 5 and 15 <= now.hour <= 19) if sched else
+              (now.weekday() < 5 and now.hour <= 19) if kick else True))
           print("run=" + ("true" if ok else "false"))
           print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
           PY
@@ -111,7 +116,7 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Seoul" if os.environ["REGION"] == "kr" else "America/Los_Angeles"); now = dt.datetime.now(tz)
           wait = (now.replace(hour=19, minute=0, second=0, microsecond=0) - now).total_seconds()
-          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 12600 if os.environ.get("WAIT") == "true" else 0)))
+          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 20400 if os.environ.get("WAIT") == "true" else 0)))
           PY
       - name: Instagram 게시 (릴스)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
