@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-14T21:10:17Z",
+ "updated": "2026-12-14T21:15:00Z",
  "categories": [
   {
    "series": "books",
@@ -99,6 +99,17 @@
    "text": "Strawberry season deserves a real cake. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "What's for dinner? Homemade Pepperoni Pizza 🍳",
+   "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-14.jpg"
    ]
   },
   {
@@ -732,50 +743,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-01.jpg"
-   ]
-  },
-  {
-   "series": "books",
-   "label": "Book of the week",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Last week's #1 on the NYT Hardcover Fiction list: Dungeon Crawler Carl by Matt Dinniman",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Today's baby animal",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Today's baby animal: Puppy",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Nasdaq at +1.45% and my nap got interrupted.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-11-30",
-   "date_label": "Mon, Nov 30, 2026",
-   "title": "Nasdaq at +1.45% and my nap got interrupted.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-30.jpg"
    ]
   },
   {
