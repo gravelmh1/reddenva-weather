@@ -16,36 +16,37 @@
   "pbv:1047",
   "pbv:264385",
   "pbv:67979",
-  "pbv:112696"
+  "pbv:112696",
+  "pbv:85106"
  ],
  "recent": [
-  "polar bear cub",
   "cocker spaniel puppy",
   "lion cub",
   "kitten",
-  "baby elephant calf"
+  "baby elephant calf",
+  "baby goat"
  ],
  "pick": {
-  "week": "us-2026-12-13",
-  "id": "pbv:112696",
-  "artist": "Arunkumar_Purakkattu",
+  "week": "us-2026-12-14",
+  "id": "pbv:85106",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.31,
-  "focus_y": 0.63,
-  "name_ko": "아기 코끼리",
-  "name_en": "Baby elephant",
+  "focus_x": 0.58,
+  "focus_y": 0.38,
+  "name_ko": "아기 염소",
+  "name_en": "Baby goat",
   "lines_ko": [
-   "뒤뚱거리며 물살 헤쳐가는 중.",
-   "작은 발걸음의 모험."
+   "바위 위에서 균형 잡는 중.",
+   "멋진 자세 완성."
   ],
   "lines_en": [
-   "Wading through the shallow stream.",
-   "Taking small steps with courage."
+   "Balancing gracefully on a rock.",
+   "A perfect little posture."
   ],
   "aside_ko": "귀여워",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/04/02/112696-695433068_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/08/15/85106-587630739_small.mp4",
   "vw": 1920,
   "vh": 1080,
   "dur": 22

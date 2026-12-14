@@ -19,6 +19,7 @@ header{border-bottom:3px solid var(--ink);padding-block:calc(env(safe-area-inset
 .mast b{font-size:15px}
 .mast span{font-size:13px;color:var(--sub);white-space:nowrap}
 h1{font-size:clamp(28px,6.4vw,42px);line-height:1.2;letter-spacing:-.02em;margin:18px 0 10px}
+.chk{background:#f4f7f1;border-radius:12px;padding:10px 14px}.chk.ok{font-size:14px}.chk ul{margin:4px 0 8px;padding-left:18px}.chk p{margin:4px 0}
 .lede{font-size:17px;margin:0 0 6px}
 .up{color:var(--up)}.dn{color:var(--dn)}
 section{padding-block:22px;border-bottom:1px solid var(--rule)}
@@ -99,6 +100,7 @@ const src=u=>href(u)?` <span class="src"><a href="${href(u)}">원문</a></span>`
 const TAGC={'한국':'t-kr','AI':'t-ai','반도체':'t-ai','미국':'t-us','금리':'t-rate','환율':'t-rate','코인·원자재':'t-cm','원자재':'t-cm','코인':'t-cm'};
 const h=[];
 h.push(`<header><div class="mast"><b>아침 경제</b><span>${esc(D.date_label)} · 오전 6:00 LA</span></div><h1>${rich(D.head)}</h1><p class="lede">${rich(D.lede)}</p></header>`);
+if(D.check){const C=D.check;h.push(C.ok?`<section class="chk ok"><b>게시 점검</b> ${esc(C.line)}</section>`:`<section class="chk"><h2>어제 게시 점검</h2>${C.rows.map(r=>`<p><b>${esc(r.flag)} ${esc(r.day)}</b> ${r.lines.length?'':'모두 정상 ✅'}</p>${r.lines.length?`<ul>${r.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`).join('')}</section>`);}
 if(D.hero&&D.hero.spark&&D.hero.spark.length>5) h.push(`<section><h2>${rich(D.hero.title)}</h2><p class="cap">${esc(D.hero.cap)}</p><div class="fig" id="hero"></div></section>`);
 h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map((q,i)=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em><div class="mc" id="mc${i}"></div></div>`).join('')}</div></section>`);
 if(D.chips){const c=D.chips;

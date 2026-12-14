@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-13T21:09:15Z",
+ "updated": "2026-12-14T14:46:27Z",
  "categories": [
   {
    "series": "books",
@@ -64,6 +64,28 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "Today's baby animal: Baby goat",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-14",
+   "date_label": "Mon, Dec 14, 2026",
+   "title": "Nasdaq up 1.09% while I nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-14.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
@@ -728,28 +750,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-11-30.jpg"
-   ]
-  },
-  {
-   "series": "netflix",
-   "label": "Netflix",
-   "date": "2026-11-29",
-   "date_label": "Sun, Nov 29, 2026",
-   "title": "Last week's #1 series on Netflix US: The Body",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-11-29.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Week Ahead",
-   "date": "2026-11-29",
-   "date_label": "Sun, Nov 29, 2026",
-   "title": "Fri 8:30 am jobs report. Whatever.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-11-29.jpg"
    ]
   },
   {
