@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-14T07:04:35Z",
+ "updated": "2026-12-14T08:51:53Z",
  "categories": [
   {
    "series": "books",
@@ -95,6 +95,17 @@
    "text": "그릇 하나로 끝나는 촉촉한 초코 케이크예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-14.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "오늘의 도시",
+   "date": "2026-12-14",
+   "date_label": "2026.12.14 (월)",
+   "title": "오늘의 도시: 런던 ✈️",
+   "text": "큰 박물관이 대부분 무료예요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-14.jpg"
    ]
   },
   {
