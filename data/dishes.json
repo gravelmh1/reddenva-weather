@@ -1,5 +1,5 @@
 {
- "_note": "오늘의 요리 (형 12/14): 레시피 문장은 우리가 직접 쓴 것 (복사 X). 숫자는 흔히 쓰는 기본 배합. regions = 올리는 나라. q = 장면별 Pixabay 검색어. Pixabay 영상 수 확인 후 넣은 메뉴만 (타코·만두·떡볶이 등은 영상 부족으로 뺌).",
+ "_note": "오늘의 요리 (형 12/14): 레시피 문장은 우리가 직접 쓴 것 (복사 X). 숫자는 흔히 쓰는 기본 배합. regions = 올리는 나라. q = 장면별 Pixabay 검색어. Pixabay 영상 수 확인 후 넣은 메뉴만 (타코·만두·떡볶이 등은 영상 부족으로 뺌). 장면 영상은 사람이 섬네일 보고 고른 pb:번호 우선(형 12/14, 자동 검색은 엉뚱한 영상이 섞임). 연어·감바스·카레·라면은 맞는 실제 영상이 부족해 보류.",
  "aglio": {
   "ko": "알리오 올리오",
   "en": "Spaghetti Aglio e Olio",
@@ -38,6 +38,8 @@
     "en": "Boil in salty water, 1 minute less than the box. Save a cup of the water.",
     "say_en": "Boil the pasta one minute less than the box says, and save a cup of that water.",
     "q": [
+     "pb:327639",
+     "pb:248803",
      "spaghetti",
      "pasta"
     ]
@@ -50,6 +52,7 @@
     "en": "Warm oil and garlic on low until golden. Add the pepper flakes.",
     "say_en": "Warm the oil and garlic on low until golden.",
     "q": [
+     "pb:4570",
      "garlic",
      "olive oil"
     ]
@@ -62,6 +65,7 @@
     "en": "Add pasta and half the water. Toss fast until glossy.",
     "say_en": "Add the pasta and half the water, and toss until glossy!",
     "q": [
+     "pb:33260",
      "pasta",
      "pan"
     ]
@@ -74,6 +78,7 @@
     "en": "Salt to taste, parsley on top. Eat right away!",
     "say_en": "Salt to taste, parsley on top, and eat right away!",
     "q": [
+     "pb:33255",
      "spaghetti",
      "pasta"
     ]
@@ -84,10 +89,15 @@
   "end_ko": "재료는 셋, 만족도는 만점이에요.",
   "end_en": "Three ingredients, five-star returns.",
   "q_hero": [
+   "pb:250276",
+   "pb:250274",
+   "pb:4667",
    "spaghetti",
    "pasta"
   ],
   "q_ing": [
+   "pb:11592",
+   "pb:11606",
    "garlic",
    "pasta"
   ]
@@ -130,6 +140,7 @@
     "en": "Take steaks out 30 min early. Pat dry, salt and pepper.",
     "say_en": "Take the steaks out thirty minutes early. Pat dry, then salt and pepper.",
     "q": [
+     "pb:14127",
      "steak",
      "meat"
     ]
@@ -142,6 +153,7 @@
     "en": "Smoking-hot pan. 3 minutes a side for medium-rare.",
     "say_en": "Smoking hot pan, three minutes a side for medium rare.",
     "q": [
+     "pb:72000",
      "steak",
      "pan"
     ]
@@ -154,6 +166,7 @@
     "en": "Add butter and garlic. Spoon the butter over and over.",
     "say_en": "Add butter and garlic, and spoon it over the steak.",
     "q": [
+     "pb:72930",
      "steak",
      "butter"
     ]
@@ -166,6 +179,7 @@
     "en": "Rest 5 minutes, then slice.",
     "say_en": "Let it rest five minutes, then slice.",
     "q": [
+     "pb:11654",
      "steak",
      "beef"
     ]
@@ -176,10 +190,15 @@
   "end_ko": "기다림도 투자예요. 5분 버티면 육즙 배당!",
   "end_en": "Patience pays. Rest five minutes, collect the juicy dividend.",
   "q_hero": [
+   "pb:290585",
+   "pb:127250",
+   "pb:16406",
+   "pb:284",
    "steak",
    "beef"
   ],
   "q_ing": [
+   "pb:14241",
    "steak",
    "meat"
   ]
@@ -224,6 +243,8 @@
     "en": "Knead flour, water, yeast and salt 10 min. Rise 1 hour.",
     "say_en": "Knead the dough ten minutes, then let it rise one hour.",
     "q": [
+     "pb:141840",
+     "pb:156878",
      "dough",
      "pizza"
     ]
@@ -236,6 +257,8 @@
     "en": "Stretch into a circle. Spread the sauce thin.",
     "say_en": "Stretch it into a circle and spread the sauce thin.",
     "q": [
+     "pb:79907",
+     "pb:11991",
      "pizza",
      "dough"
     ]
@@ -248,6 +271,8 @@
     "en": "Lots of cheese, then pepperoni.",
     "say_en": "Lots of cheese, then pepperoni!",
     "q": [
+     "pb:6079",
+     "pb:365720",
      "pizza",
      "cheese"
     ]
@@ -260,6 +285,8 @@
     "en": "Hottest oven, 500°F, for 10 to 12 minutes.",
     "say_en": "Bake in your hottest oven, ten to twelve minutes.",
     "q": [
+     "pb:86799",
+     "pb:203351",
      "pizza",
      "oven"
     ],
@@ -271,10 +298,15 @@
   "end_ko": "한 판으로 여덟 조각, 완벽한 분산 투자!",
   "end_en": "One pie, eight slices. Perfectly diversified.",
   "q_hero": [
+   "pb:149678",
+   "pb:72945",
+   "pb:143100",
+   "pb:80139",
    "pizza",
    "cheese"
   ],
   "q_ing": [
+   "pb:84899",
    "dough",
    "pizza"
   ]
@@ -422,6 +454,7 @@
     "en": "Soak the chicken in buttermilk and salt, 30 minutes.",
     "say_en": "Soak the chicken in buttermilk and salt for thirty minutes.",
     "q": [
+     "pb:11703",
      "fried chicken",
      "chicken"
     ]
@@ -434,6 +467,8 @@
     "en": "Mix the dry stuff. Press it onto the chicken.",
     "say_en": "Mix the dry stuff and press it on.",
     "q": [
+     "pb:140931",
+     "pb:140932",
      "fried chicken",
      "flour"
     ]
@@ -446,6 +481,7 @@
     "en": "Fry at 340°F for 10 to 12 minutes.",
     "say_en": "Fry ten to twelve minutes.",
     "q": [
+     "pb:132936",
      "fried chicken",
      "frying"
     ],
@@ -459,6 +495,8 @@
     "en": "Rest 5 minutes, fry 1 to 2 more. Extra crunch!",
     "say_en": "Rest five minutes, then fry once more. Extra crunch!",
     "q": [
+     "pb:59785",
+     "pb:227131",
      "fried chicken",
      "chicken"
     ]
@@ -469,380 +507,16 @@
   "end_ko": "두 번 튀기면 바삭함도 복리예요.",
   "end_en": "Fry twice. The crunch compounds.",
   "q_hero": [
+   "pb:178935",
+   "pb:181892",
+   "pb:200129",
    "fried chicken",
    "chicken"
   ],
   "q_ing": [
+   "pb:11674",
    "fried chicken",
    "chicken"
-  ]
- },
- "salmon": {
-  "ko": "갈릭 버터 연어",
-  "en": "Garlic Butter Salmon",
-  "regions": [
-   "kr",
-   "us"
-  ],
-  "info_ko": "쉬움 · 15분 · 2인분",
-  "info_en": "Easy · 15 min · serves 2",
-  "why_ko": "팬 하나로 15분, 겉은 바삭 속은 촉촉!",
-  "why_en": "One pan, 15 minutes, crispy outside and tender inside.",
-  "ing_ko": [
-   "연어 2조각 (껍질째)",
-   "소금, 후추",
-   "식용유 1큰술",
-   "버터 2큰술",
-   "다진 마늘 1큰술",
-   "레몬 1/2개"
-  ],
-  "ing_en": [
-   "2 salmon fillets",
-   "Salt and pepper",
-   "1 Tbsp oil",
-   "2 Tbsp butter",
-   "3 garlic cloves, minced",
-   "1/2 lemon"
-  ],
-  "ing_say_ko": "연어, 버터, 마늘, 레몬. 간단하죠?",
-  "ing_say_en": "Salmon, butter, garlic and lemon. Simple!",
-  "steps": [
-   {
-    "lab_ko": "1  준비",
-    "ko": "연어 물기 닦고 소금, 후추.",
-    "say_ko": "연어 물기를 닦고 소금 후추!",
-    "lab_en": "1  PREP",
-    "en": "Pat the salmon dry. Salt and pepper.",
-    "say_en": "Pat the salmon dry, then salt and pepper.",
-    "q": [
-     "salmon",
-     "fish"
-    ]
-   },
-   {
-    "lab_ko": "2  껍질부터",
-    "ko": "껍질 쪽부터 중불에 4~5분, 바삭하게.",
-    "say_ko": "껍질 쪽부터 중불에 4분에서 5분!",
-    "lab_en": "2  SKIN DOWN",
-    "en": "Skin side down, medium heat, 4 to 5 minutes.",
-    "say_en": "Skin side down on medium heat, four to five minutes.",
-    "q": [
-     "salmon",
-     "pan"
-    ]
-   },
-   {
-    "lab_ko": "3  버터",
-    "ko": "뒤집고 버터, 마늘 넣어 끼얹으며 2~3분.",
-    "say_ko": "뒤집고 버터랑 마늘 넣어서, 끼얹으며 2분에서 3분.",
-    "lab_en": "3  BUTTER",
-    "en": "Flip. Add butter and garlic, spoon it over, 2 to 3 minutes.",
-    "say_en": "Flip, add butter and garlic, and spoon it over for two to three minutes.",
-    "q": [
-     "salmon",
-     "butter"
-    ]
-   },
-   {
-    "lab_ko": "4  레몬",
-    "ko": "레몬 즙 쭉 짜서 마무리.",
-    "say_ko": "레몬 즙 쭉 짜서 완성!",
-    "lab_en": "4  LEMON",
-    "en": "Squeeze lemon on top. Done!",
-    "say_en": "Squeeze some lemon on top. Done!",
-    "q": [
-     "salmon",
-     "lemon"
-    ]
-   }
-  ],
-  "tip_ko": "꿀팁: 껍질 쪽은 건드리지 말고 기다려야 바삭해요.",
-  "tip_en": "Tip: don't move it while the skin crisps.",
-  "end_ko": "참고 기다리면 바삭함이 수익으로 돌아와요.",
-  "end_en": "Hold steady and the crispy skin pays off.",
-  "q_hero": [
-   "salmon",
-   "fish"
-  ],
-  "q_ing": [
-   "salmon",
-   "lemon"
-  ]
- },
- "gambas": {
-  "ko": "감바스 알 아히요",
-  "en": "Spanish Garlic Shrimp",
-  "regions": [
-   "kr",
-   "us"
-  ],
-  "info_ko": "쉬움 · 15분 · 2인분",
-  "info_en": "Easy · 15 min · serves 2",
-  "why_ko": "마늘 기름에 새우! 빵 찍어 먹는 게 진짜예요.",
-  "why_en": "Shrimp sizzling in garlic oil. Bread for dipping is a must.",
-  "ing_ko": [
-   "새우 15마리 (손질)",
-   "마늘 10쪽 (편 썰기)",
-   "올리브유 1/2컵",
-   "페페론치노 3개",
-   "소금",
-   "바게트"
-  ],
-  "ing_en": [
-   "1 lb shrimp, peeled",
-   "10 garlic cloves, sliced",
-   "1/2 cup olive oil",
-   "Red pepper flakes",
-   "Salt",
-   "Crusty bread"
-  ],
-  "ing_say_ko": "새우, 마늘, 올리브유, 그리고 빵!",
-  "ing_say_en": "Shrimp, garlic, olive oil and bread!",
-  "steps": [
-   {
-    "lab_ko": "1  손질",
-    "ko": "새우 물기 닦고 소금 살짝.",
-    "say_ko": "새우 물기를 닦고 소금 살짝!",
-    "lab_en": "1  PREP",
-    "en": "Pat the shrimp dry. A pinch of salt.",
-    "say_en": "Pat the shrimp dry and add a pinch of salt.",
-    "q": [
-     "shrimp",
-     "seafood"
-    ]
-   },
-   {
-    "lab_ko": "2  마늘 기름",
-    "ko": "약불에 올리브유와 마늘을 천천히.",
-    "say_ko": "약한 불에 올리브유랑 마늘을 천천히 익혀요.",
-    "lab_en": "2  GARLIC OIL",
-    "en": "Warm oil and garlic slowly on low.",
-    "say_en": "Warm the oil and garlic slowly on low.",
-    "q": [
-     "garlic",
-     "olive oil"
-    ]
-   },
-   {
-    "lab_ko": "3  새우",
-    "ko": "페페론치노와 새우 넣고 2~3분, 분홍색이면 끝.",
-    "say_ko": "새우 넣고 2분에서 3분, 분홍색이 되면 끝!",
-    "lab_en": "3  SHRIMP",
-    "en": "Add pepper flakes and shrimp. 2 to 3 minutes, until pink.",
-    "say_en": "Add the shrimp, two to three minutes, until pink!",
-    "q": [
-     "shrimp",
-     "pan"
-    ]
-   },
-   {
-    "lab_ko": "4  곁들이기",
-    "ko": "파슬리 솔솔, 바게트 곁들이기.",
-    "say_ko": "파슬리 솔솔, 빵이랑 같이!",
-    "lab_en": "4  SERVE",
-    "en": "Parsley on top, bread on the side.",
-    "say_en": "Parsley on top, bread on the side!",
-    "q": [
-     "shrimp",
-     "seafood"
-    ]
-   }
-  ],
-  "tip_ko": "꿀팁: 남은 기름에 파스타를 비비면 한 끼 더!",
-  "tip_en": "Tip: toss leftover oil with pasta. Second meal unlocked!",
-  "end_ko": "남은 기름까지 알뜰하게, 수익 극대화!",
-  "end_en": "Even the leftover oil gets reinvested.",
-  "q_hero": [
-   "shrimp",
-   "seafood"
-  ],
-  "q_ing": [
-   "shrimp",
-   "garlic"
-  ]
- },
- "curry": {
-  "ko": "치킨 카레",
-  "en": "Coconut Chicken Curry",
-  "regions": [
-   "kr",
-   "us"
-  ],
-  "info_ko": "쉬움 · 35분 · 4인분",
-  "info_en": "Easy · 35 min · serves 4",
-  "why_ko": "고형 카레 하나면 실패 없는 집밥이에요.",
-  "why_en": "Cozy, creamy and ready in 35 minutes.",
-  "ing_ko": [
-   "닭다리살 400g",
-   "양파 2개",
-   "감자 2개",
-   "당근 1개",
-   "고형 카레 100g",
-   "물 700ml"
-  ],
-  "ing_en": [
-   "1 lb chicken thighs",
-   "1 onion",
-   "3 garlic cloves",
-   "2 Tbsp curry powder",
-   "1 can coconut milk",
-   "1 cup tomatoes, crushed"
-  ],
-  "ing_say_ko": "닭고기, 양파, 감자, 당근, 그리고 카레!",
-  "ing_say_en": "Chicken, onion, garlic, curry powder and coconut milk!",
-  "steps": [
-   {
-    "lab_ko": "1  썰기",
-    "ko": "재료를 모두 한입 크기로 썰기.",
-    "say_ko": "재료를 모두 한입 크기로 썰어요.",
-    "lab_en": "1  CHOP",
-    "en": "Cut chicken and onion into bite-size pieces.",
-    "say_en": "Cut the chicken and onion into bite size pieces.",
-    "q": [
-     "onion",
-     "chopping"
-    ]
-   },
-   {
-    "lab_ko": "2  볶기",
-    "ko": "닭고기와 양파를 노릇하게 볶기.",
-    "say_ko": "닭고기랑 양파를 노릇하게 볶아요.",
-    "lab_en": "2  BROWN",
-    "en": "Brown chicken and onion. Stir in garlic and curry powder.",
-    "say_en": "Brown the chicken and onion, then stir in garlic and curry powder.",
-    "q": [
-     "chicken",
-     "cooking"
-    ]
-   },
-   {
-    "lab_ko": "3  끓이기",
-    "ko": "물 붓고 감자, 당근 넣어 15분.",
-    "say_ko": "물을 붓고 감자, 당근 넣어서 15분!",
-    "lab_en": "3  SIMMER",
-    "en": "Pour in coconut milk and tomatoes. Simmer 15 minutes.",
-    "say_en": "Pour in the coconut milk and tomatoes, and simmer fifteen minutes.",
-    "q": [
-     "curry",
-     "stew"
-    ]
-   },
-   {
-    "lab_ko": "4  카레",
-    "ko": "불 끄고 카레를 녹인 뒤, 5분 더 저어 끓이기.",
-    "say_ko": "불을 끄고 카레를 녹인 다음, 5분 더 저어 끓여요.",
-    "lab_en": "4  SERVE",
-    "en": "Salt to taste. Serve over rice.",
-    "say_en": "Salt to taste, and serve over rice!",
-    "q": [
-     "curry",
-     "rice"
-    ]
-   }
-  ],
-  "tip_ko": "꿀팁: 카레는 불을 끄고 넣어야 덩어리가 안 져요.",
-  "tip_en": "Tip: a squeeze of lime at the end makes it pop.",
-  "end_ko": "하루 지나면 더 맛있어요. 카레도 장기 투자!",
-  "end_en": "Even better tomorrow. Curry is a long-term hold.",
-  "q_hero": [
-   "curry",
-   "rice"
-  ],
-  "q_ing": [
-   "curry",
-   "chicken"
-  ]
- },
- "ramen": {
-  "ko": "업그레이드 라면",
-  "en": "Upgraded Instant Ramen",
-  "regions": [
-   "kr",
-   "us"
-  ],
-  "info_ko": "쉬움 · 10분 · 1인분",
-  "info_en": "Easy · 10 min · serves 1",
-  "why_ko": "늘 먹던 라면에 몇 가지만 더하면 맛집 라면!",
-  "why_en": "A few add-ins turn instant ramen into a restaurant bowl.",
-  "ing_ko": [
-   "라면 1봉지",
-   "물 550ml",
-   "달걀 1개",
-   "대파 1/2대",
-   "치즈 1장 (선택)",
-   "김 조금"
-  ],
-  "ing_en": [
-   "1 pack instant ramen",
-   "2 cups water",
-   "1 egg",
-   "1 Tbsp butter",
-   "1 garlic clove, minced",
-   "Green onion, sesame"
-  ],
-  "ing_say_ko": "라면, 달걀, 대파, 치즈 한 장!",
-  "ing_say_en": "Ramen, an egg, butter and garlic!",
-  "steps": [
-   {
-    "lab_ko": "1  물",
-    "ko": "물 550ml를 끓이고 스프 먼저.",
-    "say_ko": "물 550을 끓이고, 스프를 먼저 넣어요.",
-    "lab_en": "1  BOIL",
-    "en": "Boil 2 cups water. Add noodles and seasoning.",
-    "say_en": "Boil two cups of water, then add the noodles and seasoning.",
-    "q": [
-     "ramen",
-     "noodle"
-    ]
-   },
-   {
-    "lab_ko": "2  면",
-    "ko": "면 넣고 2분, 대파 송송.",
-    "say_ko": "면 넣고 2분, 대파 송송!",
-    "lab_en": "2  BUTTER",
-    "en": "Stir in butter and garlic.",
-    "say_en": "Stir in the butter and garlic.",
-    "q": [
-     "noodle",
-     "cooking"
-    ]
-   },
-   {
-    "lab_ko": "3  달걀",
-    "ko": "달걀은 가운데 톡, 건드리지 말고 1분.",
-    "say_ko": "달걀은 가운데 톡! 건드리지 말고 1분.",
-    "lab_en": "3  EGG",
-    "en": "Crack an egg on top. Cover 1 minute.",
-    "say_en": "Crack an egg on top and cover for one minute.",
-    "q": [
-     "egg",
-     "noodle"
-    ]
-   },
-   {
-    "lab_ko": "4  마무리",
-    "ko": "불 끄고 치즈 한 장, 김 솔솔.",
-    "say_ko": "불 끄고 치즈 한 장, 김 솔솔!",
-    "lab_en": "4  TOP",
-    "en": "Green onion and sesame seeds. Done!",
-    "say_en": "Green onion and sesame seeds. Done!",
-    "q": [
-     "ramen",
-     "noodle"
-    ]
-   }
-  ],
-  "tip_ko": "꿀팁: 물은 계량컵으로! 물 맞추기가 맛의 반이에요.",
-  "tip_en": "Tip: use less water than the pack says for a richer broth.",
-  "end_ko": "작은 추가로 큰 만족, 라면 리밸런싱 완료!",
-  "end_en": "Small add-ons, big returns. Ramen, rebalanced.",
-  "q_hero": [
-   "ramen",
-   "noodle"
-  ],
-  "q_ing": [
-   "noodle",
-   "egg"
   ]
  },
  "kimchifriedrice": {
@@ -883,6 +557,7 @@
     "en": "Sizzle green onion in oil, then the Spam.",
     "say_en": "Sizzle the green onion in oil, then add the Spam.",
     "q": [
+     "pb:227137",
      "frying pan",
      "cooking"
     ]
@@ -895,6 +570,7 @@
     "en": "Add kimchi. Fry 3 minutes.",
     "say_en": "Add the kimchi and fry three minutes.",
     "q": [
+     "pb:153727",
      "kimchi",
      "cooking"
     ]
@@ -907,6 +583,7 @@
     "en": "Add rice. Press and fry. Drizzle sesame oil.",
     "say_en": "Add the rice, press and fry, then a drizzle of sesame oil.",
     "q": [
+     "pb:174220",
      "fried rice",
      "rice"
     ]
@@ -919,6 +596,7 @@
     "en": "Top with a fried egg. Done!",
     "say_en": "Top it with a fried egg. Done!",
     "q": [
+     "pb:290890",
      "fried egg",
      "egg"
     ]
@@ -929,10 +607,15 @@
   "end_ko": "찬밥도 김치 만나면 가치 재평가!",
   "end_en": "Leftover rice, revalued.",
   "q_hero": [
+   "pb:226638",
+   "pb:11695",
+   "pb:322357",
+   "pb:207514",
    "fried rice",
    "kimchi"
   ],
   "q_ing": [
+   "pb:224220",
    "kimchi",
    "rice"
   ]
@@ -1075,6 +758,7 @@
     "en": "Fry the pork, then the kimchi, 5 minutes.",
     "say_en": "Fry the pork, then the kimchi, for five minutes.",
     "q": [
+     "pb:227137",
      "pork",
      "cooking"
     ]
@@ -1087,6 +771,7 @@
     "en": "Add water and chili flakes. Simmer 15 minutes.",
     "say_en": "Add water and chili flakes, and simmer fifteen minutes.",
     "q": [
+     "pb:223079",
      "stew",
      "korean food"
     ]
@@ -1099,6 +784,7 @@
     "en": "Add tofu. 5 more minutes.",
     "say_en": "Add the tofu, five more minutes.",
     "q": [
+     "pb:11636",
      "tofu",
      "stew"
     ]
@@ -1111,6 +797,7 @@
     "en": "Green onion on top. Serve with rice!",
     "say_en": "Green onion on top, and serve with rice!",
     "q": [
+     "pb:95440",
      "stew",
      "rice"
     ]
@@ -1121,10 +808,14 @@
   "end_ko": "오래 묵힐수록 깊어지는 맛, 김치는 가치주예요.",
   "end_en": "Like a good investment, kimchi gets better with time.",
   "q_hero": [
+   "pb:24473",
+   "pb:142758",
+   "pb:91002",
    "stew",
    "korean food"
   ],
   "q_ing": [
+   "pb:224220",
    "kimchi",
    "pork"
   ]
