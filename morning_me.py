@@ -208,7 +208,8 @@ def main():
          "chips": ({"title": w.get("chips_title") or "반도체 현물가", "note": w.get("chips_note", ""), "dram": dram, "gpu": gpus} if dram or gpus else None),
          "us_news": us_news, "kr_news": kr_news, "wx": wx,
          "local": {"news": lx(w.get("local_news"))[:2], "events_title": w.get("events_title"), "events": lx(w.get("events"))[:5], "biz_title": w.get("biz_title"), "biz": lx(w.get("biz"))[:3]},
-         "cal": safe(calendar, now) or [], "made": f"{now:%-m/%-d %H:%M} LA"}
+         "cal": safe(calendar, now) or [], "made": f"{now:%-m/%-d %H:%M} LA",
+         "check": json.load(open("out/me/check.json", encoding="utf-8")) if os.path.exists("out/me/check.json") else None}  # daily_check.py --report (어제 게시 점검)
     for k in ("dram",):
         if D["chips"] and D["chips"].get(k): D["chips"][k] = {x: D["chips"][k].get(x) for x in ("last", "pct", "w1", "m1", "spark")}
     if D["chips"]: D["chips"]["gpu"] = [{x: g.get(x) for x in ("name", "last", "pct", "w1", "m1", "spark")} for g in gpus]

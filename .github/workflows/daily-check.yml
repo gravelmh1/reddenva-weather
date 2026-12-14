@@ -1,0 +1,38 @@
+name: daily-check
+# 매일 게시 점검 (형 12/14): 오늘 올라가야 할 시리즈 ↔ 실제 게시(기록 + 인스타·Threads 계정) 비교, 누락은 그 워크플로를 한 번 다시 깨움(당일분만).
+# 결과 state/check/{region}-{날짜}.json → 형 아침 경제 페이지(morning-me) 맨 위 "어제 게시 점검" 칸. 공개 저장소라 실행 시간 무료.
+on:
+  schedule:
+    - cron: "20 * * * *"   # 매시 20분 (GitHub 예약은 늦을 때가 많아 자주 돌림, 1분 남짓)
+  workflow_dispatch:
+    inputs:
+      redo: { description: "누락이면 다시 올리기", type: boolean, default: true }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: daily-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: 점검 (+ 누락 재게시)
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+          GH_TOKEN: ${{ github.token }}
+        run: python daily_check.py ${{ (github.event_name == 'workflow_dispatch' && !inputs.redo) && '--no-redo' || '' }}
+      - name: 기록 저장
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add state/check
+          git diff --cached --quiet || (git commit -q -m "daily check" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)

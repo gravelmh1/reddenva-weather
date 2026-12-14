@@ -30,6 +30,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: 어제 게시 점검 요약 (페이지 맨 위 칸, 형 12/14)
+        continue-on-error: true
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+          CHECK_FIRST: "1"
+        run: python daily_check.py --report
       - name: 아침 경제 페이지 만들기
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
