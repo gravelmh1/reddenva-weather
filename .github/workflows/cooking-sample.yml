@@ -45,7 +45,7 @@ jobs:
       - run: bash tools/cute_setup.sh kr
       - env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PICKS: ${{ inputs.dish || 'porkbelly-kr smashburger-us aglio-kr steak-us' }}
+          PICKS: ${{ inputs.dish || 'porkbelly-kr smashburger-us' }}
         run: |
           mkdir -p sv
           for p in $PICKS; do

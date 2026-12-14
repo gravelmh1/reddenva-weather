@@ -837,7 +837,8 @@ DISH_BAN = {"ai", "generated", "anime", "lofi", "cartoon", "animation", "illustr
             "smoking", "cigarette", "beer", "wine", "alcohol", "cocktail", "whiskey", "martial", "kickboxing", "boxing", "muay", "forest", "fog", "mist", "mountain",
             "landscape", "sky", "drone", "aerial", "dubai", "skyline", "street", "vendor", "crowd", "festival", "father", "feeding", "baby", "child", "kid", "mukbang",
             "fireplace", "bonfire", "campfire", "wildfire", "axe", "log", "wood", "firewood", "garden", "harvest", "harvesting", "field", "plant", "tree", "flower",
-            "lotus", "lily", "cake", "dessert", "cookie", "cookies", "candy", "ice", "iphone", "phone", "laptop", "computer", "tablet", "dj", "music"}
+            "lotus", "lily", "cake", "dessert", "cookie", "cookies", "candy", "ice", "iphone", "phone", "laptop", "computer", "tablet", "dj", "music",
+            "woman", "girl", "dress", "model", "fashion", "portrait", "blender", "smoothie", "package", "packaging", "packaged", "supermarket", "grocery", "shop", "store"}
 
 
 def dish(d, ko):

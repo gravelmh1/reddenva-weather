@@ -317,6 +317,7 @@
     "en": "Split the beef into 4 loose balls. Don't overwork it.",
     "say_en": "Split the beef into four loose balls. Go easy!",
     "q": [
+     "pb:321027",
      "burger",
      "beef"
     ]
@@ -329,6 +330,7 @@
     "en": "Very hot pan. Smash flat with a spatula. Salt and pepper.",
     "say_en": "Very hot pan. Smash it flat with a spatula!",
     "q": [
+     "pb:14151",
      "hamburger",
      "grill"
     ]
@@ -341,6 +343,7 @@
     "en": "Flip after 2 minutes. Cheese on, 1 more minute.",
     "say_en": "Flip after two minutes, add cheese, one more minute.",
     "q": [
+     "pb:381240",
      "cheeseburger",
      "burger"
     ]
@@ -353,6 +356,8 @@
     "en": "Toasted bun, patty, onion, pickles, sauce.",
     "say_en": "Toasted bun, patty, onion, pickles and sauce!",
     "q": [
+     "pb:36007",
+     "pb:36006",
      "hamburger",
      "burger"
     ]
@@ -363,10 +368,16 @@
   "end_ko": "꾹 눌러도 맛은 반등해요.",
   "end_en": "Smashed flat, but the flavor only goes up.",
   "q_hero": [
+   "pb:381237",
+   "pb:381241",
+   "pb:381236",
+   "pb:383258",
+   "pb:381247",
    "burger",
    "hamburger"
   ],
   "q_ing": [
+   "pb:219126",
    "burger",
    "beef"
   ]
@@ -964,6 +975,7 @@
     "en": "Lay pork belly on a hot pan or grill.",
     "say_en": "Lay the pork belly on a hot pan or grill.",
     "q": [
+     "pb:7702",
      "pork belly",
      "grill"
     ]
@@ -976,6 +988,7 @@
     "en": "Flip once, until golden on both sides.",
     "say_en": "Flip once, until golden on both sides.",
     "q": [
+     "pb:319445",
      "pork belly",
      "barbecue"
     ]
@@ -988,6 +1001,7 @@
     "en": "Snip into bites. Grill kimchi and garlic too.",
     "say_en": "Snip into bites, and grill some kimchi and garlic too.",
     "q": [
+     "pb:180295",
      "barbecue",
      "grill"
     ]
@@ -1000,6 +1014,7 @@
     "en": "Lettuce, pork, ssamjang, garlic. One big bite!",
     "say_en": "Lettuce, pork, ssamjang and garlic. One big bite!",
     "q": [
+     "pb:128829",
      "korean food",
      "barbecue"
     ]
@@ -1010,10 +1025,15 @@
   "end_ko": "뒤집기는 딱 한 번, 장기 보유가 정석!",
   "end_en": "Flip once and hold. Classic strategy.",
   "q_hero": [
+   "pb:227108",
+   "pb:73196",
+   "pb:319444",
+   "pb:319445",
    "pork belly",
    "barbecue"
   ],
   "q_ing": [
+   "pb:319443",
    "pork belly",
    "pork"
   ]
