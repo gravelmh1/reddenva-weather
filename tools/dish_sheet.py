@@ -4,7 +4,7 @@ import io, os, sys, time, requests
 from PIL import Image, ImageDraw, ImageFont
 key = os.environ["PIXABAY_API_KEY"]; os.makedirs("sheets", exist_ok=True)
 BAN = {"ai", "generated", "anime", "cartoon", "animation", "aquarium", "woman", "man", "girl", "boy", "dress", "model", "fashion", "portrait", "package", "packaging"}
-try: font = ImageFont.truetype("fonts/Pretendard-Bold.otf", 22)
+try: font = ImageFont.truetype("fonts/Montserrat.ttf", 22)
 except Exception: font = ImageFont.load_default()
 for q in sys.argv[1:]:
     time.sleep(0.7)
