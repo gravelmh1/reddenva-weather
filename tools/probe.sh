@@ -4,7 +4,7 @@ sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
 pip install -q -r requirements.txt playwright
 export CHROME_PATH="$(command -v google-chrome || true)"
 mkdir -p /tmp/p
-for r in us; do
+for r in kr us; do
   python brief.py --region $r --kind close --dry-run --force --out /tmp/p/close-$r.jpg 2>&1 | tee /tmp/p/log-$r.txt || true
 done
 cp /tmp/p/close-*.json /tmp/p/ 2>/dev/null || true

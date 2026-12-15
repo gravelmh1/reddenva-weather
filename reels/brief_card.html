@@ -265,7 +265,8 @@ function gpuPanel(gp, wide) {
 }
 const YC2 = "#d9822b", YC10 = "#1d3f8f";
 function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사이는 연하게 칠함 = 장단기 차이)
-  const a = y.s2.hist, b = y.s10.hist, all = a.concat(b);
+  const th = v => { const n = 260; if (v.length <= n) return v; return [...Array(n)].map((_, i) => v[Math.round(i * (v.length - 1) / (n - 1))]); };
+  const a = th(y.s2.hist), b = th(y.s10.hist), all = a.concat(b);
   let lo = Math.min(...all), hi = Math.max(...all); const m = (hi - lo) * .08 || .05; lo -= m; hi += m;
   const pad = 8, X = i => pad + (W - 2 * pad) * i / (a.length - 1), Y = v => pad + (H - 2 * pad) * (hi - v) / (hi - lo);
   const P = v => v.map((t, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(t).toFixed(1)).join("");
@@ -278,8 +279,9 @@ function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사�
   const bp = v => `<span class="${cls(v)}">${arrow(v)} ${Math.abs(v).toFixed(1)}bp</span>`;
   const one = (q, c) => `<div class="yv"><div class="n"><i style="background:${c}"></i>${esc(q.name)}</div><div class="v num">${q.last.toFixed(KO ? 3 : 2)}%</div><div class="c num">${bp(q.bp)}</div></div>`;
   const sv = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(KO ? 1 : 0)}bp`;
-  const sp = `<div class="sp"><div class="n">${KO ? "10년 − 2년" : "10-yr − 2-yr"}</div><div class="v num">${sv(y.spread)}</div><div class="w">${KO ? "3개월 전" : wide ? "3 mo ago" : "3 months ago"} ${sv(y.spread0)}</div></div>`;
-  const ax = `<div class="ax"><span>${shortDate(y.since)}</span><span>${KO ? "3개월 · 일별 종가" : "3 months · daily close"}</span><span>${shortDate(y.date)}</span></div>`;
+  const sp = `<div class="sp"><div class="n">${KO ? "10년 − 2년" : "10-yr − 2-yr"}</div><div class="v num">${sv(y.spread)}</div><div class="w">${KO ? "3년 전" : wide ? "3 yrs ago" : "3 years ago"} ${sv(y.spread0)}</div></div>`;
+  const ym = iso => `${iso.slice(0, 4)}.${+iso.slice(5, 7)}`;
+  const ax = `<div class="ax"><span>${ym(y.since)}</span><span>${KO ? "3년 · 일별 종가" : "3 years · daily close"}</span><span>${ym(y.date)}</span></div>`;
   return wide ? `<div class="p yc row2"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div><div>${svg}${ax}</div></div>`
               : `<div class="p yc"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div>${svg}${ax}</div>`;
 }
