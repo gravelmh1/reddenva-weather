@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-15T21:19:01Z",
+ "updated": "2026-12-15T21:21:15Z",
  "categories": [
   {
    "series": "books",
@@ -114,6 +114,17 @@
   },
   {
    "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-15",
+   "date_label": "Tue, Dec 15, 2026",
+   "title": "Energy dropped 2.30%. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-15.jpg"
+   ]
+  },
+  {
+   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-15",
    "date_label": "Tue, Dec 15, 2026",
@@ -183,7 +194,7 @@
    "label": "Closing Brief",
    "date": "2026-12-14",
    "date_label": "Mon, Dec 14, 2026",
-   "title": "A bit lower. Staying under the blanket.",
+   "title": "Nasdaq up 1.09% while I nap.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-14.jpg"
