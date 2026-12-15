@@ -32,6 +32,28 @@ SUBJECTS = [("golden retriever puppy", "Golden retriever puppy", "아기 골든 
             ("tiger cub", "Tiger cub", "아기 호랑이")]
 
 
+# 같은 종류로 묶기: 견종은 전부 "강아지"(Pixabay에선 어차피 "아기 강아지"로 나감), 고양이·소·닭 등도 한 묶음.
+# 12/15 형: "강아지가 여러 번 중복" → 최근 기록을 검색어가 아니라 이 묶음으로 남겨, 같은 동물이 며칠 안에 다시 안 나오게.
+GROUP = {"kitten": "cat", "calf highland cattle": "cow", "calf": "cow", "chick baby chicken": "chick", "chick": "chick",
+         "baby rabbit": "rabbit", "bunny": "rabbit", "baby goat kid": "goat", "baby goat": "goat", "penguin chick": "penguin"}
+RECENT_STRICT, RECENT_LOOSE = 14, 5  # 14일 안에 나온 묶음은 먼저 피하고, 영상이 정 없으면 최근 5번만 피함
+
+
+def group(q):
+    q = (q or "").lower().strip()
+    if q.endswith("puppy") or q == "puppy": return "dog"
+    return GROUP.get(q, q)
+
+
+def name_group(ko):
+    """게시된 이름(name_ko)으로도 묶음을 남긴다(예: 펭귄 검색인데 실제로는 아기 오리 영상)."""
+    ko = (ko or "").strip()
+    if ko in ("아기 강아지",) or any(ko == k for q, _, k in SUBJECTS if group(q) == "dog"): return "dog"
+    for q, _, k in SUBJECTS + SAFE_VIDEO:
+        if k == ko: return group(q)
+    return "ko:" + ko if ko else ""
+
+
 def order(year):
     """해마다 순서를 섞는다(연도가 씨앗이라 한국판·미국판이 같은 주에 같은 동물을 고름)."""
     import random
@@ -181,16 +203,23 @@ SAFE_VIDEO = [("puppy", "Puppy", "아기 강아지"), ("kitten", "Kitten", "아�
               ("foal", "Foal", "아기 말"), ("calf", "Calf", "아기 소")]
 
 
-def choose(year, week_no, used, video=False, avoid=()):
+def choose(year, week_no, used, video=False, avoid=(), loose=None):
     """이번 주 차례의 동물부터 순서대로 후보를 받아 고른다. video=True면 영상 후보(Pixabay 우선),
-    차례 동물에서 못 찾으면 SAFE_VIDEO(영상 많은 동물)에서 날마다 다른 순서로 더 찾는다 → 사진으로 떨어지는 일이 없게."""
+    차례 동물에서 못 찾으면 SAFE_VIDEO(영상 많은 동물)에서 날마다 다른 순서로 더 찾는다 → 사진으로 떨어지는 일이 없게.
+    avoid = 최근 14일 동물 묶음(먼저 피함), loose = 최근 5번 묶음(영상이 정 없을 때도 이것만은 피함)."""
     key = os.environ.get("PEXELS_API_KEY", "").strip(); pkey = os.environ.get("PIXABAY_API_KEY", "").strip(); t0 = time.time(); idx = order(year)
-    subs = [(SUBJECTS[idx[(week_no + k) % len(idx)]], False) for k in range(8)]
-    if video: subs += [(SAFE_VIDEO[(week_no + k) % len(SAFE_VIDEO)], True) for k in range(len(SAFE_VIDEO))]
+    avoid = set(avoid); loose = avoid if loose is None else set(loose)
+    rot = [SUBJECTS[idx[(week_no + k) % len(idx)]] for k in range(len(idx))]
+    safe = [SAFE_VIDEO[(week_no + k) % len(SAFE_VIDEO)] for k in range(len(SAFE_VIDEO))] if video else []
+    seen = set(); subs = []
+    for lst, is_safe, bad in ((rot, False, avoid), (safe, True, avoid), (safe, True, loose)):  # 같은 묶음은 하루에 한 번만 시도
+        for s_ in lst:
+            g = group(s_[0])
+            if g in bad or (g, is_safe) in seen: continue
+            seen.add((g, is_safe)); subs.append((s_, is_safe))
     for (q, en, ko), safe in subs:
         if not safe and time.time() - t0 > 80: continue  # 차례 동물은 80초까지만, 그다음은 예비 목록
         if time.time() - t0 > 300: break
-        if q in avoid: continue  # 최근 며칠 안에 나온 동물은 건너뜀
         if video:  # 영상: Pixabay → (키 있으면) Pexels → 위키미디어 공용
             src = (pixabay_videos(q, pkey) if pkey else []) or (pexels_videos(q, key) if key else []) or commons_videos(q)
         else: src = pexels(q, key) if key else commons(q)
@@ -277,18 +306,24 @@ def main():
         print("이번 주 사진 재사용:", pick["id"])
     else:
         c = j = None
+        rg = [g for g in hist.get("recent_groups", []) if g] or [group(q) for q in hist.get("recent", [])]  # 예전 기록은 검색어로 묶음 추정
+        strict, loose = set(rg[-RECENT_STRICT:]), set(rg[-RECENT_LOOSE:])
+        print("최근 동물 묶음(피함):", rg[-RECENT_STRICT:])
         if a.video:
             if not (os.environ.get("PIXABAY_API_KEY", "").strip() or os.environ.get("PEXELS_API_KEY", "").strip()): print("PIXABAY·PEXELS 키 없음 → 위키미디어 공용 영상에서 찾음")
-            try: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, video=True, avoid=set(hist.get("recent", [])))
+            try: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, video=True, avoid=strict, loose=loose)
             except Exception as e: print("영상 못 찾음 → 사진으로:", e)
-        if not c: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, avoid=set(hist.get("recent", [])))
+        if not c: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, avoid=strict, loose=loose)
         c["im"].save(photo, quality=92)
         pick = {"week": week, "id": c["id"], "artist": c["artist"], "license": c["license"], "src": c["src"], **{k: j[k] for k in ("focus_x", "focus_y", "name_ko", "name_en", "lines_ko", "lines_en", "aside_ko", "aside_en")}}
         if c.get("video"): pick.update(video=c["video"], vw=c["vw"], vh=c["vh"], dur=c["dur"])
-        hist = {"used": (hist.get("used", []) + [c["id"]])[-300:], "recent": (hist.get("recent", []) + [c.get("q", "")])[-5:], "pick": pick}
         if a.daily and c.get("src") == "Pixabay" and re.search(r"(puppy|kitten)$", pick["name_en"], re.I) and pick["name_en"].lower() not in ("puppy", "kitten"):
             # Pixabay는 태그 검색이라 견종이 자주 틀림 → 견종 이름 대신 그냥 강아지·고양이
             cat = "kitten" in pick["name_en"].lower(); pick.update(name_ko="아기 고양이" if cat else "아기 강아지", name_en="Kitten" if cat else "Puppy")
+        new_g = [group(c.get("q", ""))]; ng = name_group(pick.get("name_ko"))
+        if ng and ng not in new_g: new_g.append(ng)  # 검색과 실제 동물이 다르면 둘 다 피함
+        hist = {"used": (hist.get("used", []) + [c["id"]])[-300:], "recent": (hist.get("recent", []) + [c.get("q", "")])[-5:],
+                "recent_groups": (rg + new_g)[-30:], "pick": pick}
         print("선택:", c["id"], "|", j.get("score"), j.get("why", "")); print(json.dumps(pick, ensure_ascii=False))
     vpath = None
     if pick.get("video"):
