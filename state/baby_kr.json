@@ -17,40 +17,16 @@
   "pbv:20791",
   "pbv:124097",
   "pbv:132645",
-  "pbv:37477"
+  "pbv:37477",
+  "pbv:139969"
  ],
  "recent": [
-  "labrador retriever puppy",
   "gosling",
   "pomeranian puppy",
   "french bulldog puppy",
-  "welsh corgi puppy"
+  "welsh corgi puppy",
+  "chick baby chicken"
  ],
- "pick": {
-  "week": "kr-2026-12-15",
-  "id": "pbv:37477",
-  "artist": "ElfinFox",
-  "license": "",
-  "src": "Pixabay",
-  "focus_x": 0.52,
-  "focus_y": 0.45,
-  "name_ko": "아기 강아지",
-  "name_en": "Puppy",
-  "lines_ko": [
-   "나란히 모여 깊은 잠에 빠짐.",
-   "꿈속에서 달리는 중."
-  ],
-  "lines_en": [
-   "Sleeping together in a cozy pile.",
-   "Running fast in a sweet dream."
-  ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2020/04/28/37477-414024732_large.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 24
- },
  "recent_groups": [
   "dog",
   "dog",
@@ -69,6 +45,32 @@
   "gosling",
   "dog",
   "dog",
-  "dog"
- ]
+  "dog",
+  "chick"
+ ],
+ "pick": {
+  "week": "kr-2026-12-16",
+  "id": "pbv:139969",
+  "artist": "Yonnyinn",
+  "license": "",
+  "src": "Pixabay",
+  "focus_x": 0.35,
+  "focus_y": 0.62,
+  "name_ko": "병아리",
+  "name_en": "Chick",
+  "lines_ko": [
+   "엄마 뒤를 조르르 쫓아가는 중.",
+   "세상 구경이 제일 재미있음."
+  ],
+  "lines_en": [
+   "Following right behind mom.",
+   "Enjoying the big wide world."
+  ],
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2022/11/22/139969-774032930_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 25
+ }
 }
