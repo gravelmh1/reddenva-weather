@@ -3,7 +3,9 @@ import re
 import requests
 
 H = {"User-Agent": "reddenva-reels/1.0 (https://github.com/gravelmh1/reddenva-weather)"}
-BAD = re.compile(r"shoot|gun|police|crime|candidate|election|voices of|protest|riot|fire|accident|crash|funeral|war|military|attack|storm damage|flood|map|animation|diagram|timelapse of a map|logo|slideshow|interview|speech|lecture|press conference|trailer|news|broadcast|tv|\bmusic\b|concert", re.I)
+BAD = re.compile(r"shoot|gun|police|crime|candidate|election|voices of|protest|riot|fire|accident|crash|funeral|war|military|attack|storm damage|flood|map|animation|diagram|timelapse of a map|logo|slideshow|interview|speech|lecture|press conference|trailer|news|broadcast|tv|\bmusic\b|concert"
+                 # 형 12/15: 정치 영상 절대 금지 (좋은 뉴스에 'U S President Visits South Korea' 영상이 걸림)
+                 r"|president|prime minister|\bministers?\b|senator|congress|parliament|governor|\bmayor\b|ambassador|diplomat|delegation|summit meeting|\bg7\b|\bg20\b|state visit|\bvisits\b|official visit|white house|blue house|\bcabinet\b|secretary|government|politic|campaign|\brally\b|inaugurat|republican|democrat|\btrump\b|\bbiden\b|\bobama\b|kamala|\bclinton\b|lee jae|yoon suk|moon jae|park geun|대통령|국회|장관|총리|정당|선거|트럼프|이재명|윤석열", re.I)
 
 
 def _clean(html):
