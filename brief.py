@@ -158,23 +158,35 @@ def kr_yields(now):
 
 
 def us_yields(now, day):
-    """미 국채 2년·10년: 3개월 이력 = FRED(DGS2·DGS10, 하루 늦게 올라옴), 오늘 마감값 = CNBC 시세(US2Y·US10Y)."""
-    t = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": "DGS2,DGS10", "cosd": (day - dt.timedelta(days=110)).isoformat()}).text
+    """미 국채 2년·10년: 3개월 이력 = 미 재무부 일별 금리(CSV, 실패 시 FRED DGS2·DGS10), 오늘 마감값 = CNBC 시세(US2Y·US10Y)."""
     h2, h10 = {}, {}
-    for ln in t.strip().splitlines()[1:]:
-        a = ln.split(",")
-        try: d = dt.date.fromisoformat(a[0]); h2[d] = float(a[1]); h10[d] = float(a[2])
-        except (ValueError, IndexError): pass
+    try:
+        for yr in sorted({day.year, (day - dt.timedelta(days=110)).year}):
+            t = get(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yr}/all",
+                    params={"type": "daily_treasury_yield_curve", "field_tdr_date_value": yr, "page": "", "_format": "csv"}).text
+            rows = [ln.split(",") for ln in t.strip().splitlines()]; hd = [c.strip('"') for c in rows[0]]; i2, i10 = hd.index("2 Yr"), hd.index("10 Yr")
+            for a in rows[1:]:
+                try: d = dt.datetime.strptime(a[0].strip('"'), "%m/%d/%Y").date(); h2[d] = float(a[i2]); h10[d] = float(a[i10])
+                except (ValueError, IndexError): pass
+        print("재무부 금리", len(h2), max(h2) if h2 else None)
+    except Exception as e: print("재무부 금리 실패 → FRED", e)
+    if len(h2) < 20:
+        t = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": "DGS2,DGS10", "cosd": (day - dt.timedelta(days=110)).isoformat()}).text
+        for ln in t.strip().splitlines()[1:]:
+            a = ln.split(",")
+            try: d = dt.date.fromisoformat(a[0]); h2[d] = float(a[1]); h10[d] = float(a[2])
+            except (ValueError, IndexError): pass
+    h2 = {d: v for d, v in h2.items() if d <= day}; h10 = {d: v for d, v in h10.items() if d <= day}
     try:
         j = get("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol",
                 params={"symbols": "US2Y|US10Y", "requestMethod": "itv", "noform": "1", "partnerId": "2", "fund": "1", "exthrs": "1", "output": "json", "events": "1"}).json()
         qs = {q["symbol"]: q for q in j["FormattedQuoteResult"]["FormattedQuote"]}
         num = lambda q: float(re.sub(r"[^0-9.\-]", "", q["last"]))
-        lt = dt.datetime.fromisoformat(qs["US10Y"]["last_time"].replace("Z", "+00:00")).astimezone(ET_).date()
         print("CNBC 금리", {k: (v.get("last"), v.get("last_time")) for k, v in qs.items()})
+        lt = dt.date.fromisoformat(qs["US10Y"]["last_time"][:10])
         if lt == day: h2[day], h10[day] = num(qs["US2Y"]), num(qs["US10Y"])
-    except Exception as e: print("CNBC 금리 실패 (FRED만 씀)", e)
-    return yield_pair("Treasury 2-yr vs 10-yr", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "FRED, CNBC")
+    except Exception as e: print("CNBC 금리 실패 (재무부 값만 씀)", e)
+    return yield_pair("Treasury 2-yr vs 10-yr", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "U.S. Treasury, CNBC")
 
 
 def naver_fut_intraday(day, last):
@@ -604,7 +616,7 @@ def us_close(now):
                          {"type": "heat", "title": "Sectors", "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"])}]
                         + ([{"type": "yield", "title": "Treasury yields", "small": "2-yr vs 10-yr · 3 months", "item": yc}] if yc else []), "sectors": sec, "mag": mag, "yc": yc,
             "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"Nasdaq {pct_rich(ndx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
-            "foot": "Source: Yahoo Finance" + (", FRED, CNBC" if yc else "")}
+            "foot": "Source: Yahoo Finance" + (", U.S. Treasury, CNBC" if yc else "")}
 
 
 def pct_rich(p, us=False):
