@@ -191,7 +191,7 @@ def us_yields(now, day):
         lt = dt.date.fromisoformat(qs["US10Y"]["last_time"][:10])
         if lt == day: h2[day], h10[day] = num(qs["US2Y"]), num(qs["US10Y"])
     except Exception as e: print("CNBC 금리 실패 (재무부 값만 씀)", e)
-    return yield_pair("Treasury 2-yr vs 10-yr", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "U.S. Treasury, CNBC")
+    return yield_pair("U.S. Treasury", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "U.S. Treasury, CNBC")
 
 
 def naver_fut_intraday(day, last):
@@ -618,8 +618,8 @@ def us_close(now):
             **({"closed": {"big": "Half day · closed at 1 p.m.", "small": f"{HOL_NAME.get(day, ('',))[1]} · light trading"}} if half else {}),
             "mood": mood, "pose": POSE[mood], "facts": facts, "hero": ndx,
             "sections": [{"type": "charts", "title": "Indexes today", "items": [ndx] + [q for q in idx if q["name"] in ("Dow", "Semis (SOX)")], "hero": ndx},
-                         {"type": "heat", "title": "Sectors", "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"])}]
-                        + ([{"type": "yield", "title": "Treasury yields", "small": "2-yr vs 10-yr · 3 years", "item": yc}] if yc else []), "sectors": sec, "mag": mag, "yc": yc,
+                         {"type": "heat", "title": "Sectors" + (" · Treasury yields" if yc else ""), "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"]),
+                          **({"side": yc} if yc else {})}], "sectors": sec, "mag": mag, "yc": yc,  # 국채 칸은 섹터 옆 (4:3)
             "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"Nasdaq {pct_rich(ndx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
             "foot": "Source: Yahoo Finance" + (", U.S. Treasury, CNBC" if yc else "")}
 
