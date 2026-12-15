@@ -19,6 +19,14 @@ if step == "prep":  # animals.py가 '이번 주 사진 재사용'으로 같은 �
     from PIL import Image
     Image.new("RGB", (8, 8)).save(f"reel_in/baby-photo-{region}-{day}.jpg")
     print("같은 동물:", pk["name_ko"], pk["id"])
+elif step == "caption":  # 12/15: 다시 고른 동물이 달라졌으면(카피바라→알파카) 인스타 캡션·유튜브 제목도 새 동물로
+    import animals
+    np_ = json.load(open("/tmp/baby_newpick.json", encoding="utf-8"))["pick"]
+    lp = f"out/baby-{region}-latest.json"; meta = json.load(open(lp, encoding="utf-8"))
+    cap = animals.build(region, np_, day, "", daily=True)[1]
+    if cap != meta.get("caption"):
+        meta["caption"] = cap; json.dump(meta, open(lp, "w", encoding="utf-8"), ensure_ascii=False)
+        print("캡션 바꿈:", cap.splitlines()[0])
 elif step == "yt":
     import requests, yt_post
     L = json.load(open(f"state/links-{region}.json", encoding="utf-8")).get(f"baby-{day}", {})
