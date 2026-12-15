@@ -1,0 +1,10 @@
+  건너뜀: 2026-12-15 ReadTimeout HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25)
+시세 85초
+날씨 {'city': 'LA', 'sky': 'Some clouds', 'icon': 'part', 'hi': 78, 'lo': 52, 'rain': 0, 'unit': 'F', 'pose': 'w01', 'when': 'Tomorrow'}
+구글 뉴스 1차 100
+뉴스 후보 60
+카드: /tmp/p/close-us.jpg
+🐾 Energy dropped 2.26%. Wake me up when it stops.
+
+#stockmarket #Nasdaq #investing #reddenva
+(dry-run) 게시용 정보 안 씀
