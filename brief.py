@@ -194,6 +194,23 @@ def us_yields(now, day):
     return yield_pair("U.S. Treasury", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "U.S. Treasury, CNBC")
 
 
+def k200_dual(day):
+    """형 12/15: 코스피200 선물 칸에 코스피200(현물)도 같이. 08:45~15:45 5분 칸에 맞춘 두 줄 (없는 칸은 None)."""
+    k = day.strftime("%Y%m%d"); out = {}
+    for key, url in (("fut", "https://api.stock.naver.com/chart/domestic/futures/FUT/minute"), ("spot", "https://api.stock.naver.com/chart/domestic/index/KPI200/minute")):
+        try:
+            j = get(url, headers={"Referer": "https://m.stock.naver.com/"}).json()
+            pts = {}
+            for r in j:
+                t = str(r.get("localDateTime", ""))
+                if t.startswith(k) and r.get("currentPrice"):
+                    m = int(t[8:10]) * 60 + int(t[10:12]); pts[(m - 525) // 5] = float(r["currentPrice"])  # 08:45 = 0번 칸
+            print("K200 분봉", key, len(j), "→", len(pts)); out[key] = pts
+        except Exception as e: print("K200 분봉 실패", key, e)
+    if len(out.get("spot") or {}) < 20 or len(out.get("fut") or {}) < 20: return None
+    return {key: [round(out[key][i], 2) if i in out[key] else None for i in range(85)] for key in ("fut", "spot")}
+
+
 def naver_fut_intraday(day, last):
     """코스피200 선물 그날 분봉 (네이버 차트 API, 08:45~15:45)."""
     j = get("https://api.stock.naver.com/chart/domestic/futures/FUT/minute", headers={"Referer": "https://m.stock.naver.com/"}).json()
@@ -544,6 +561,9 @@ def kr_close(now):
         fd = [(a[0][:8], float(a[4])) for a in fchart("FUT", n=5)]; fd = [x for x in fd if x[0] <= day.strftime("%Y%m%d")]
         fut = mk("코스피200 선물", fd[-1][1], fd[-2][1], day, safe(naver_fut_intraday, day, fd[-1][1]) or [], "", 2)
     except Exception as e: print("선물 실패", e)
+    dual = safe(k200_dual, day) if fut and bs else None
+    if dual:  # 선물 칸 = 선물·현물 두 줄 + 베이시스
+        fut.update(dual=dual, basis=bs)
     side = []
     if ktb: side.append(ktb)
     if bs: side.append({"name": "K200 베이시스", "last": bs["basis"], "dp": 2, "unit": "pt", "kind": "text", "text": f"선물 {bs['fut']:.2f} · 현물 {bs['spot']:.2f}", "sign": True})
@@ -560,7 +580,7 @@ def kr_close(now):
     if fl.get("fut"): rows.append(["코스피200 선물", fl["fut"]])
     if prg: rows.append(["프로그램 매매", prg])
     if rows: secs.append({"type": "flows", "title": "수급", "small": "순매수 · 억원", "rows": rows,
-                          **({"pill": {"n": "K200 베이시스", "v": f"{bs['basis']:+.2f}", "s": f"선물 {bs['fut']:.2f} · 현물 {bs['spot']:.2f}"}} if yc and bs else {})})
+                          **({"pill": {"n": "K200 베이시스", "v": f"{bs['basis']:+.2f}", "s": f"선물 {bs['fut']:.2f} · 현물 {bs['spot']:.2f}"}} if yc and bs and not dual else {})})
     if fl.get("fut"):
         f = fl["fut"]; b = "frn"  # 형: 선물은 외국인만 중요 → 항상 외국인
         hl = [f"코스피 {pct_rich(kospi['pct'])}", f"선물 외인 [[{'up' if f[b] > 0 else 'dn'}:{f[b]:+,}억]]"]

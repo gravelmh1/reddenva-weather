@@ -171,6 +171,11 @@
   .yc.row2 .yv { flex: 1; } .yc.row2 .yv .l2 { flex-direction: column; align-items: flex-start; gap: 0; } .yc.row2 .yv .v { font-size: 50px; }
   .yc.row2 .sp { flex: 1; display: flex; flex-direction: column; justify-content: center; } .yc.row2 .sp .v { font-size: 40px; }
   .cg .yc { grid-column: span 2; }
+  .ct.du .n { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; } .ct.du .lg { display: flex; align-items: center; gap: 5px; font-size: 20px; }
+  .ct.du .lg i { width: 16px; height: 6px; border-radius: 3px; } .ct.du .lg i + i, .ct.du .lg i:nth-of-type(2) { margin-left: 6px; }
+  .ct.du .bs { font-size: 18px; font-weight: 800; color: var(--ink); background: #fff4e8; border: 1.5px solid #f3a35c; border-radius: 10px; padding: 0 8px; }
+  .ct.du .bs b { font-size: 22px; font-weight: 900; }
+  .ct.du .gw { margin-top: 4px; }
   .hsplit { display: grid; grid-template-columns: 1fr 384px; gap: 12px; } .hsplit .heat { grid-auto-rows: 1fr; }
   .yc.col { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 16px 6px; }
   .yc.col .yt { font-size: 22px; font-weight: 900; } .yc.col .yt span { font-size: 18px; color: var(--sub); font-weight: 600; }
@@ -268,6 +273,22 @@ function gpuPanel(gp, wide) {
     <div class="c43"><svg width="${W}" height="${H}" style="display:block;margin-top:10px;overflow:visible">${lines}</svg></div>
     <div class="ax"><span>${shortDate(q0.since)}</span><span>${KO ? "3개월 등락률 (점선 = 3개월 전)" : "3-month % change (dashed = start)"}</span><span>${shortDate(q0.date)}</span></div></div>`;
 }
+function dualTile(q, W, H) {  // 형 12/15: 코스피200 선물 + 현물 한 그래프, 베이시스
+  const f = q.dual.fut, sp = q.dual.spot, all = f.concat(sp).filter(v => v != null).concat([q.prev]);
+  let lo = Math.min(...all), hi = Math.max(...all); if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = 6, X = i => pad + (W - 2 * pad) * i / (f.length - 1), Y = v => pad + (H - 2 * pad) * (hi - v) / (hi - lo);
+  const P = v => { let d = "", on = false; v.forEach((y, i) => { if (y == null) { on = false; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1); on = true; }); return d; };
+  const lastI = v => { for (let i = v.length - 1; i >= 0; i--) if (v[i] != null) return i; return 0; };
+  const c = `var(--${cls(q.pct) === "fl" ? "flat" : cls(q.pct)})`, fi = lastI(f), si = lastI(sp);
+  const svg = `<svg width="${W}" height="${H}" style="overflow:visible"><line x1="${pad}" x2="${W - pad}" y1="${Y(q.prev)}" y2="${Y(q.prev)}" stroke="#b9c0cf" stroke-width="1.4" stroke-dasharray="5 6"/>
+    <path d="${P(sp)}" fill="none" stroke="#9aa3b5" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${P(f)}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="${X(si)}" cy="${Y(sp[si])}" r="6" fill="#9aa3b5" stroke="#fff" stroke-width="2.5"/><circle cx="${X(fi)}" cy="${Y(f[fi])}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/></svg>`;
+  const b = q.basis;
+  return `<div class="p ct du"><div class="n"><span class="lg"><i style="background:${c}"></i>K200 선물 <i style="background:#9aa3b5"></i>현물</span><span class="bs">베이시스 <b class="num">${fmt(b.basis, 2, true)}</b></span></div>
+    <div class="l2"><span class="v num">${val(q)}</span><span class="c num">${chg(q, true)}</span></div>
+    <div class="gw">${svg}</div></div>`;
+}
 const YC2 = "#d9822b", YC10 = "#1d3f8f";
 function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사이는 연하게 칠함 = 장단기 차이)
   const th = v => { const n = 260; if (v.length <= n) return v; return [...Array(n)].map((_, i) => v[Math.round(i * (v.length - 1) / (n - 1))]); };
@@ -323,7 +344,7 @@ const S = {
   },
   charts(s) {
     const n = 3, W = Math.floor((968 - 12 * (n - 1)) / n) - 50, H = Math.round(W * 3 / 4);
-    let h = `<div class="cg">` + s.items.map(q => `<div class="p ct"><div class="n">${esc(q.name)}</div>
+    let h = `<div class="cg">` + s.items.map(q => q.dual ? dualTile(q, W, H) : `<div class="p ct"><div class="n">${esc(q.name)}</div>
       <div class="l2"><span class="v num">${val(q)}</span><span class="c num">${chg(q, true)}</span></div>
       ${spark(q, W, H, { sw: 3.5, dot: true, bw: 1.4 })}</div>`).join("");
     if (s.wide) h += yieldPanel(s.wide, 288, 216, false);  // 4:3
