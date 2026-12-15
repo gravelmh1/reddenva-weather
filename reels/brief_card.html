@@ -104,7 +104,7 @@
   .axis { display: flex; justify-content: space-between; font-size: 18px; color: var(--sub); }
   /* flows */
   .flows { padding: 4px 24px; }
-  .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .ct { padding: 10px 15px 8px; } .ct .n { font-size: 22px; font-weight: 700; color: var(--sub); }
   .ct .l2 { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; } .ct .v { font-size: 34px; font-weight: 900; } .ct .c { font-size: 21px; font-weight: 900; }
   .ct svg { display: block; margin: 4px auto 0; }
@@ -171,10 +171,10 @@
   .yc.row2 .yv { flex: 1; } .yc.row2 .yv .l2 { flex-direction: column; align-items: flex-start; gap: 0; } .yc.row2 .yv .v { font-size: 50px; }
   .yc.row2 .sp { flex: 1; display: flex; flex-direction: column; justify-content: center; } .yc.row2 .sp .v { font-size: 40px; }
   .cg .yc { grid-column: span 2; }
-  .ct.du .n { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; } .ct.du .lg { display: flex; align-items: center; gap: 5px; font-size: 20px; }
+  .ct.du .n { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; } .ct.du .lg { display: flex; align-items: center; gap: 4px; font-size: 18px; }
   .ct.du .lg i { width: 16px; height: 6px; border-radius: 3px; } .ct.du .lg i + i, .ct.du .lg i:nth-of-type(2) { margin-left: 6px; }
-  .ct.du .bs { font-size: 18px; font-weight: 800; color: var(--ink); background: #fff4e8; border: 1.5px solid #f3a35c; border-radius: 10px; padding: 0 8px; }
-  .ct.du .bs b { font-size: 22px; font-weight: 900; }
+  .ct.du .bs { font-size: 16px; font-weight: 800; color: var(--ink); background: #fff4e8; border: 1.5px solid #f3a35c; border-radius: 10px; padding: 0 8px; }
+  .ct.du .bs b { font-size: 20px; font-weight: 900; }
   .ct.du .gw { margin-top: 4px; }
   .hsplit { display: grid; grid-template-columns: 1fr 384px; gap: 12px; } .hsplit .heat { grid-auto-rows: 1fr; }
   .yc.col { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 16px 6px; }
