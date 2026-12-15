@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-15T04:11:57Z",
+ "updated": "2026-12-15T06:35:37Z",
  "categories": [
   {
    "series": "books",
@@ -110,6 +110,17 @@
    "text": "냉장고 속 김치와 찬밥이면 충분해요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-15.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "오늘의 도시",
+   "date": "2026-12-15",
+   "date_label": "2026.12.15 (화)",
+   "title": "오늘의 도시: 부다페스트 ✈️",
+   "text": "다뉴브의 진주라고 불려요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-15.jpg"
    ]
   },
   {
