@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-15T04:03:15Z",
+ "updated": "2026-12-15T04:09:34Z",
  "categories": [
   {
    "series": "books",
@@ -88,6 +88,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-15.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-15",
+   "date_label": "2026.12.15 (화)",
+   "title": "오늘의 디저트: 바스크 치즈케이크 🍰",
+   "text": "일부러 태우는, 실패할 수 없는 치즈케이크예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-15.jpg"
    ]
   },
   {
