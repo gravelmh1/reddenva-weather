@@ -143,7 +143,7 @@ MUST: genuinely heartwarming AND concrete — a real, specific episode (who did 
 MUST: desc states the concrete facts (who, what, outcome) in plain, calm words; no exaggeration, no 'touching'/'moving' adjectives, no tear-jerking tone. Skip any candidate whose text does not make the story clear. {place}; three DIFFERENT kinds of stories (never two rescues, never two of the same theme such as firefighters/donations/reunions); prefer everyday relatable moments over dramatic emergencies; avoid near-death rescue and fire/drowning/accident stories altogether.
 STRICTLY AVOID as dry/neutral news: sports results and championships, awards and prizes, restorations, openings, product/tech/industry announcements, economy/export figures, government programs, institutional press releases. If fewer than 3 truly heartwarming stories exist, still pick the 3 warmest.
 MUST: the story happens in the same country as the card (KR card = Korea only, US card = United States only; foreign stories are not allowed even if the outlet is local).
-MUST NOT: ANY story involving a celebrity, entertainer, TV/film/music personality, pro athlete, influencer, or famous rich person, even if it is a good deed or donation (only ordinary people); animals/pets/wildlife; deaths, crime, disasters, wars, tragedy-with-silver-lining; politics, elections, parties, policy fights or anything disputed; shops/products/ads/promotions; celebrity gossip; investing/stock tips; anything not clearly stated in the candidate text.
+MUST NOT: ANY story involving a celebrity, entertainer, TV/film/music personality, pro athlete, influencer, or famous rich person, even if it is a good deed or donation (only ordinary people); animals/pets/wildlife; deaths, crime, disasters, wars, tragedy-with-silver-lining; politics of any kind: politicians, presidents, ministers, lawmakers, governors, parties, elections, government officials named or pictured (e.g. Trump, 이재명), policy fights or anything disputed; shops/products/ads/promotions; celebrity gossip; investing/stock tips; anything not clearly stated in the candidate text.
 Use ONLY facts in the candidate text. Never invent numbers, names or places. If a story is thin, write a shorter desc.
 Return ONLY JSON: {spec}
 
@@ -208,7 +208,10 @@ def build(region, j, items, day):
     return c, cap
 
 
-COMMONS_BAD = re.compile(r"map|seal|logo|flag|coat of arms|emblem|locator|diagram|chart|signature|icon|svg|sign|notice|board|plaque|poster|banner|document|text|interior|portrait", re.I)
+COMMONS_BAD = re.compile(r"map|seal|logo|flag|coat of arms|emblem|locator|diagram|chart|signature|icon|svg|sign|notice|board|plaque|poster|banner|document|text|interior|portrait"
+                        r"|president|prime minister|\bministers?\b|senator|congress|parliament|governor|\bmayor\b|ambassador|state visit|\bvisits?\b|white house|\bcabinet\b|government|politic|campaign|\brally\b|inaugurat|\btrump\b|\bbiden\b|\bobama\b|lee jae|yoon suk|moon jae|대통령|국회|장관|선거|트럼프|이재명|윤석열", re.I)
+# 나라 이름만으로는 검색하지 않음 ('South Korea' → 대통령 방문 영상이 걸렸음, 12/15)
+COUNTRY_ONLY = re.compile(r"^\s*(south korea|republic of korea|korea|united states|united states of america|usa|u\.s\.a?\.?|america)\s*$", re.I)
 
 
 def commons_photo(term):
@@ -256,6 +259,7 @@ def real_photos(items, region):
             except Exception: places = None
         import commons
         for i, pl in enumerate(places or []):
+            if not pl or COUNTRY_ONLY.match(pl): print("실제 사진: 나라 이름뿐 →", pl, "건너뜀"); continue
             vp = os.path.abspath(f"reel_in/news-{region}-n{i}v.webm"); os.makedirs("reel_in", exist_ok=True)
             vc = commons.video([pl], vp, min_words=2)  # 주(州)·도 이름만이면 영상 X (엉뚱한 영상 방지)
             if vc: cr[f"n{i}v"] = f"{pl} · {vc}"; cr[f"n{i}v_path"] = vp
@@ -277,21 +281,32 @@ def main():
     sf = f"state/news_{region}.txt"; posted = open(sf, encoding="utf-8").read().splitlines() if os.path.exists(sf) else []
     if posted and posted[-1].split("|")[0] == day and not a.force:
         print("오늘 이미 만들었음. 건너뜀"); return
-    done = {re.sub(r"\W+", "", t.lower())[:40] for l in posted for t in l.split("|")[1:]}
+    nk = lambda t: re.sub(r"\W+", "", t.lower())[:40]
+    redo = [nk(t) for t in posted[-1].split("|")[1:]] if a.force and posted and posted[-1].split("|")[0] == day else []
+    done = {nk(t) for l in (posted[:-1] if redo else posted) for t in l.split("|")[1:]}
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=8)
-    items = [it for it in gather(region, since) if re.sub(r"\W+", "", it["title"].lower())[:40] not in done]
+    items = [it for it in gather(region, since) if nk(it["title"]) not in done]
+    if redo:   # 다시 만들기(--force): 오늘 이미 게시한 세 소식 그대로 (Threads·블로그 카드와 같게)
+        same = [next((it for it in items if nk(it["title"]) == k), None) for k in redo]
+        if all(same):
+            print("오늘 게시한 세 소식으로 다시 만듦")
+            for it in same:
+                if len(it["text"]) < 400: enrich(it)
+            items = same
     print(f"후보 {len(items)}건")
-    if len(items) < 8: raise RuntimeError("후보 기사가 너무 적음 → 이번 주는 올리지 않음")
+    same_day = redo and len(items) == 3 and [nk(it["title"]) for it in items] == redo
+    if len(items) < 8 and not same_day: raise RuntimeError("후보 기사가 너무 적음 → 이번 주는 올리지 않음")
     allc = items
-    sl = shortlist(items, region); items = [items[i] for i in sl]; print("1차 후보", len(items))
-    t0 = time.time(); items.sort(key=lambda it: "news.google.com" in it["link"])  # 원문 주소가 바로 있는 기사부터
-    for it in items:   # Make가 3분 20초 뒤에 결과를 읽으므로 본문 수집은 70초 안에서만
+    if not same_day: sl = shortlist(items, region); items = [items[i] for i in sl]; print("1차 후보", len(items))
+    t0 = time.time()
+    if not same_day: items.sort(key=lambda it: "news.google.com" in it["link"])  # 원문 주소가 바로 있는 기사부터
+    for it in ([] if same_day else items):   # Make가 3분 20초 뒤에 결과를 읽으므로 본문 수집은 70초 안에서만
         if time.time() - t0 > 70 or sum(len(x["text"]) >= 400 for x in items) >= 8: break
         if len(it["text"]) < 400: enrich(it)   # RSS에 본문이 충분히 실려 온 기사는 다시 받지 않음
     # 본문까지 본 뒤 다시 거르기: 동물, 연예·유명인 (제목만으로는 안 걸리는 경우가 있음)
-    DROP = {"kr": r"동물|강아지|반려|고양이|댕댕|멍멍|펫|새끼|야생|배우|가수|아이돌|연예|개그맨|개그우먼|방송인|예능|드라마|출연|소속사|팬미팅|팬클럽|유튜버|인플루언서|셀럽|스타|모델|MC|아나운서|트로트|래퍼|걸그룹|보이그룹|선수|감독|구단|프로야구|프로축구|재벌|회장님",
-            "us": r"\b(dog|dogs|cat|cats|puppy|pup|kitten|pet|pets|animal|animals|horse|wildlife|actor|actress|singer|rapper|celebrity|celebrities|celeb|star|stars|hollywood|nfl|nba|mlb|nhl|quarterback|athlete|billionaire|influencer|youtuber|tiktoker|pop star|band|grammy|oscar)\b"}[region]
-    items = [it for it in items if len(it["text"]) > 150 and not re.search(DROP, it["title"] + " " + it["text"][:600], re.I)
+    DROP = {"kr": r"동물|강아지|반려|고양이|댕댕|멍멍|펫|새끼|야생|배우|가수|아이돌|연예|개그맨|개그우먼|방송인|예능|드라마|출연|소속사|팬미팅|팬클럽|유튜버|인플루언서|셀럽|스타|모델|MC|아나운서|트로트|래퍼|걸그룹|보이그룹|선수|감독|구단|프로야구|프로축구|재벌|회장님|대통령|국회|국회의원|장관|총리|정당|선거|여당|야당|트럼프|이재명|윤석열|민주당|국민의힘|정치",
+            "us": r"\b(dog|dogs|cat|cats|puppy|pup|kitten|pet|pets|animal|animals|horse|wildlife|actor|actress|singer|rapper|celebrity|celebrities|celeb|star|stars|hollywood|nfl|nba|mlb|nhl|quarterback|athlete|billionaire|influencer|youtuber|tiktoker|pop star|band|grammy|oscar|trump|biden|obama|harris|vance|president|senator|congressman|congresswoman|congress|governor|republican|democrat|gop|election|white house|politician)\b"}[region]
+    if not same_day: items = [it for it in items if len(it["text"]) > 150 and not re.search(DROP, it["title"] + " " + it["text"][:600], re.I)
              and not re.search(r"entertain|/star/|/ent/|sports", it["link"], re.I)]; print("본문 확보", len(items))
     if len(items) < 3:
         # 구글뉴스가 429로 막히는 날: 원문 주소가 바로 있는 언론사 RSS 후보로 보충
