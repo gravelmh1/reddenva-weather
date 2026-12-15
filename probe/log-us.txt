@@ -1,11 +1,11 @@
-재무부 금리 239 2026-12-15
-CNBC 금리 {'US2Y': ('4.677%', '2026-12-15T16:51:04.000-0500'), 'US10Y': ('4.835%', '2026-12-15T16:51:01.000-0500')}
-시세 8초
+재무부 금리 988 2026-12-15
+CNBC 금리 {'US2Y': ('4.679%', '2026-12-15T16:59:56.000-0500'), 'US10Y': ('4.837%', '2026-12-15T17:00:02.000-0500')}
+시세 6초
 날씨 {'city': 'LA', 'sky': 'Some clouds', 'icon': 'part', 'hi': 78, 'lo': 52, 'rain': 0, 'unit': 'F', 'pose': 'w01', 'when': 'Tomorrow'}
 구글 뉴스 1차 100
 뉴스 후보 60
 카드: /tmp/p/close-us.jpg
-🐾 Energy dropped 2.26%. I need another nap.
+🐾 Dow fell 1.62%. Energy was worse.
 
 #stockmarket #Nasdaq #investing #reddenva
 (dry-run) 게시용 정보 안 씀
