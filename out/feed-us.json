@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-15T21:21:15Z",
+ "updated": "2026-12-15T22:16:44Z",
  "categories": [
   {
    "series": "books",
@@ -110,6 +110,17 @@
    "text": "Korean BBQ at home: grill it, wrap it in lettuce. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-15.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-15",
+   "date_label": "Tue, Dec 15, 2026",
+   "title": "City of the day: Honolulu ✈️",
+   "text": "Waikiki waves and island time.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-15.jpg"
    ]
   },
   {
