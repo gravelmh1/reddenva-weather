@@ -104,7 +104,7 @@
   .axis { display: flex; justify-content: space-between; font-size: 18px; color: var(--sub); }
   /* flows */
   .flows { padding: 4px 24px; }
-  .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .cg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .ct { padding: 10px 15px 8px; } .ct .n { font-size: 22px; font-weight: 700; color: var(--sub); }
   .ct .l2 { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; } .ct .v { font-size: 34px; font-weight: 900; } .ct .c { font-size: 21px; font-weight: 900; }
   .ct svg { display: block; margin: 4px auto 0; }
@@ -152,6 +152,38 @@
   .ni .h { font-size: 42px; font-weight: 900; line-height: 1.25; letter-spacing: -0.04em; }
   .ni .l { word-break: keep-all; font-size: 31px; line-height: 1.5; color: #2a3550; margin-top: 10px; font-weight: 500; }
   .ni .s { font-size: 22px; color: var(--sub); margin-top: 10px; font-weight: 700; }
+  /* 국채 2년·10년 (형 12/15): 한 그래프에 두 선(4:3, 3년) + 두 수치 + 장단기 차이 */
+  .yc { display: flex; align-items: center; gap: 16px; padding: 12px 20px 8px; }
+  .yc .yh { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .yc .yv .n { font-size: 21px; font-weight: 900; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .yc .yv .n i { width: 24px; height: 7px; border-radius: 4px; }
+  .yc .yv .l2 { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .yc .yv .v { font-size: 40px; font-weight: 900; line-height: 1.05; }
+  .yc .yv .c { font-size: 20px; font-weight: 900; }
+  .yc .sp { background: #fff4e8; border: 2px solid #f3a35c; border-radius: 16px; padding: 4px 12px; white-space: nowrap; }
+  .yc .sp .n { font-size: 18px; font-weight: 900; color: #b4571a; }
+  .yc .sp .v { font-size: 32px; font-weight: 900; line-height: 1.05; }
+  .yc .sp .w { font-size: 17px; font-weight: 700; color: var(--sub); }
+  .yc .gr { flex: none; }
+  .yc svg { display: block; overflow: visible; }
+  .yc .ax { display: flex; justify-content: space-between; font-size: 17px; color: var(--sub); margin-top: 2px; padding-right: 40px; }
+  .yc.row2 .yh { flex-direction: row; gap: 14px; align-items: stretch; }
+  .yc.row2 .yv { flex: 1; } .yc.row2 .yv .l2 { flex-direction: column; align-items: flex-start; gap: 0; } .yc.row2 .yv .v { font-size: 50px; }
+  .yc.row2 .sp { flex: 1; display: flex; flex-direction: column; justify-content: center; } .yc.row2 .sp .v { font-size: 40px; }
+  .cg .yc { grid-column: span 2; }
+  .ct.du .n { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; } .ct.du .lg { display: flex; align-items: center; gap: 4px; font-size: 18px; }
+  .ct.du .lg i { width: 16px; height: 6px; border-radius: 3px; } .ct.du .lg i + i, .ct.du .lg i:nth-of-type(2) { margin-left: 6px; }
+  .ct.du .bs { font-size: 16px; font-weight: 800; color: var(--ink); background: #fff4e8; border: 1.5px solid #f3a35c; border-radius: 10px; padding: 0 8px; }
+  .ct.du .bs b { font-size: 20px; font-weight: 900; }
+  .ct.du .gw { margin-top: 4px; }
+  .hsplit { display: grid; grid-template-columns: 1fr 384px; gap: 12px; } .hsplit .heat { grid-auto-rows: 1fr; }
+  .yc.col { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 16px 6px; }
+  .yc.col .yt { font-size: 22px; font-weight: 900; } .yc.col .yt span { font-size: 18px; color: var(--sub); font-weight: 600; }
+  .yc.col .yh { flex-direction: row; gap: 10px; } .yc.col .yv { flex: 1; } .yc.col .yv .l2 { flex-direction: column; align-items: flex-start; gap: 0; } .yc.col .yv .v { font-size: 38px; }
+  .yc.col .sp { display: flex; align-items: baseline; gap: 10px; } .yc.col .sp .v { font-size: 28px; } .yc.col .sp .w { margin-left: auto; }
+  .yc.col .gr { align-self: center; }
+  h2 .pill { margin-left: auto; align-self: center; font-size: 21px; font-weight: 900; background: #fff; border: 1.5px solid var(--edge); border-radius: 999px; padding: 4px 16px; white-space: nowrap; }
+  h2 .pill span { color: var(--sub); font-weight: 600; font-size: 18px; margin-left: 8px; }
   footer { position: absolute; left: 48px; right: 48px; bottom: 18px; display: flex; justify-content: space-between; font-size: 19px; color: var(--sub); }
   footer b { color: var(--acc); }
   .nc .nw { padding: 2px 0; }
@@ -241,6 +273,44 @@ function gpuPanel(gp, wide) {
     <div class="c43"><svg width="${W}" height="${H}" style="display:block;margin-top:10px;overflow:visible">${lines}</svg></div>
     <div class="ax"><span>${shortDate(q0.since)}</span><span>${KO ? "3개월 등락률 (점선 = 3개월 전)" : "3-month % change (dashed = start)"}</span><span>${shortDate(q0.date)}</span></div></div>`;
 }
+function dualTile(q, W, H) {  // 형 12/15: 코스피200 선물 + 현물 한 그래프, 베이시스
+  const f = q.dual.fut, sp = q.dual.spot, all = f.concat(sp).filter(v => v != null).concat([q.prev]);
+  let lo = Math.min(...all), hi = Math.max(...all); if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const pad = 6, X = i => pad + (W - 2 * pad) * i / (f.length - 1), Y = v => pad + (H - 2 * pad) * (hi - v) / (hi - lo);
+  const P = v => { let d = "", on = false; v.forEach((y, i) => { if (y == null) { on = false; return; } d += (on ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1); on = true; }); return d; };
+  const lastI = v => { for (let i = v.length - 1; i >= 0; i--) if (v[i] != null) return i; return 0; };
+  const c = `var(--${cls(q.pct) === "fl" ? "flat" : cls(q.pct)})`, fi = lastI(f), si = lastI(sp);
+  const svg = `<svg width="${W}" height="${H}" style="overflow:visible"><line x1="${pad}" x2="${W - pad}" y1="${Y(q.prev)}" y2="${Y(q.prev)}" stroke="#b9c0cf" stroke-width="1.4" stroke-dasharray="5 6"/>
+    <path d="${P(sp)}" fill="none" stroke="#9aa3b5" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${P(f)}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="${X(si)}" cy="${Y(sp[si])}" r="6" fill="#9aa3b5" stroke="#fff" stroke-width="2.5"/><circle cx="${X(fi)}" cy="${Y(f[fi])}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/></svg>`;
+  const b = q.basis;
+  return `<div class="p ct du"><div class="n"><span class="lg"><i style="background:${c}"></i>K200 선물 <i style="background:#9aa3b5"></i>현물</span><span class="bs">베이시스 <b class="num">${fmt(b.basis, 2, true)}</b></span></div>
+    <div class="l2"><span class="v num">${val(q)}</span><span class="c num">${chg(q, true)}</span></div>
+    <div class="gw">${svg}</div></div>`;
+}
+const YC2 = "#d9822b", YC10 = "#1d3f8f";
+function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사이는 연하게 칠함 = 장단기 차이)
+  const th = v => { const n = 260; if (v.length <= n) return v; return [...Array(n)].map((_, i) => v[Math.round(i * (v.length - 1) / (n - 1))]); };
+  const a = th(y.s2.hist), b = th(y.s10.hist), all = a.concat(b);
+  let lo = Math.min(...all), hi = Math.max(...all); const m = (hi - lo) * .08 || .05; lo -= m; hi += m;
+  const pad = 8, X = i => pad + (W - 2 * pad) * i / (a.length - 1), Y = v => pad + (H - 2 * pad) * (hi - v) / (hi - lo);
+  const P = v => v.map((t, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(t).toFixed(1)).join("");
+  const band = P(b) + a.map((t, i) => "L" + X(a.length - 1 - i).toFixed(1) + " " + Y(a[a.length - 1 - i]).toFixed(1)).join("") + "Z";
+  const grid = [0, .5, 1].map(f => { const v = hi - (hi - lo) * f; return `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9f0" stroke-width="1.2"/><text x="${W + 6}" y="${Y(v) + 6}" font-size="17" fill="#8a93a6">${v.toFixed(2)}</text>`; }).join("");
+  const n = a.length - 1, dot = (v, c) => `<circle cx="${X(n)}" cy="${Y(v[n])}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+  const svg = `<svg width="${W}" height="${H}">${grid}<path d="${band}" fill="#f3a35c" opacity=".13"/>
+    <path d="${P(b)}" fill="none" stroke="${YC10}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${P(a)}" fill="none" stroke="${YC2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${dot(b, YC10)}${dot(a, YC2)}</svg>`;
+  const bp = v => `<span class="${cls(v)}">${arrow(v)} ${Math.abs(v).toFixed(1)}bp</span>`;
+  const one = (q, c) => `<div class="yv"><div class="n"><i style="background:${c}"></i>${esc(q.name)}</div><div class="l2"><span class="v num">${q.last.toFixed(KO ? 3 : 2)}%</span><span class="c num">${bp(q.bp)}</span></div></div>`;
+  const sv = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(KO ? 1 : 0)}bp`;
+  const sp = `<div class="sp"><div class="n">${KO ? "10년 − 2년" : "10-yr − 2-yr"}</div><div class="v num">${sv(y.spread)}</div><div class="w">${KO ? "3년 전" : "3 yrs ago"} ${sv(y.spread0)}</div></div>`;
+  const ym = iso => `${iso.slice(0, 4)}.${+iso.slice(5, 7)}`;
+  const ax = `<div class="ax"><span>${ym(y.since)}</span><span>${KO ? "3년" : "3 years"}</span><span>${ym(y.date)}</span></div>`;
+  if (wide === "col") return `<div class="p yc col"><div class="yt">${esc(y.name)} <span>· 3 years</span></div><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}</div>${sp}<div class="gr">${svg}${ax}</div></div>`;
+  return `<div class="p yc${wide ? " row2" : ""}"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div><div class="gr">${svg}${ax}</div></div>`;
+}
 const S = {
   chips(s) {
     const dr = s.dram || [], gp = s.gpu || [];
@@ -274,10 +344,11 @@ const S = {
   },
   charts(s) {
     const n = 3, W = Math.floor((968 - 12 * (n - 1)) / n) - 50, H = Math.round(W * 3 / 4);
-    let h = `<div class="cg">` + s.items.map(q => `<div class="p ct"><div class="n">${esc(q.name)}</div>
+    let h = `<div class="cg">` + s.items.map(q => q.dual ? dualTile(q, W, H) : `<div class="p ct"><div class="n">${esc(q.name)}</div>
       <div class="l2"><span class="v num">${val(q)}</span><span class="c num">${chg(q, true)}</span></div>
       ${spark(q, W, H, { sw: 3.5, dot: true, bw: 1.4 })}</div>`).join("");
-    if (s.stack && s.stack.length) h += `<div class="cs">` + s.stack.map(x => `<div class="p"><div class="n">${esc(x.name)}</div><div class="v num">${val(x)}</div><div class="c num">${chg(x, true)}</div></div>`).join("") + "</div>";
+    if (s.wide) h += yieldPanel(s.wide, 288, 216, false);  // 4:3
+    else if (s.stack && s.stack.length) h += `<div class="cs">` + s.stack.map(x => `<div class="p"><div class="n">${esc(x.name)}</div><div class="v num">${val(x)}</div><div class="c num">${chg(x, true)}</div></div>`).join("") + "</div>";
     return h + "</div>";
   },
   flows(s) {
@@ -290,9 +361,10 @@ const S = {
     }).join("") + "</div>";
   },
   heat(s) {
-    const c = s.cols || Math.min(6, s.items.length);
-    return `<div class="heat" style="grid-template-columns:repeat(${c},1fr)">` + s.items.map(q => `<div class="cell" style="background:${heatColor(q.pct)}">
+    const c = s.side ? 4 : s.cols || Math.min(6, s.items.length);
+    const hm = `<div class="heat" style="grid-template-columns:repeat(${c},1fr)">` + s.items.map(q => `<div class="cell" style="background:${heatColor(q.pct)}">
       <div class="n">${esc(q.name)}</div><div class="c num">${fmt(q.pct, 2, true)}%</div></div>`).join("") + "</div>";
+    return s.side ? `<div class="hsplit">${hm}${yieldPanel(s.side, 270, 202, "col")}</div>` : hm;  // 미국: 섹터 옆에 국채 칸 (4:3)
   },
   week(s) {  // 다음 주 일정: 요일 · 날씨 · 일정 3개까지
     const WDK = KO ? "일월화수목금토" : null, WDE = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -303,6 +375,7 @@ const S = {
         <div class="ww">${w ? `${wxIcon(w.icon)}<div class="tt num">${w.hi}°<span>/${w.lo}°</span></div>` : ""}</div>
         <div class="ee">${d.ev.length ? d.ev.map(e => `<div class="e ${tag[e.k] || ""}"><span class="t num">${esc(e.t || "")}</span><span class="n">${esc(e.n)}</span></div>`).join("") : `<div class="rest"><img src="../assets/poses/${REST[(ri++) % REST.length]}.png"></div>`}</div></div>`; }).join("") + "</div>";
   },
+  yield(s) { return yieldPanel(s.item, 264, 198, true); },  // 4:3
   news(s) {
     return `<div class="p news">` + s.items.map((n, i) => `<div class="nw"><i>${i + 1}</i><div><div class="h">${esc(n.head)}</div><div class="l">${esc(n.line)}</div></div></div>`).join("") + "</div>";
   },
@@ -310,7 +383,7 @@ const S = {
 if (D.page === "news") {
   const ns = D.sections.find(x => x.type === "news");
   h += `<section class="np"><h2>${esc(ns.title)}</h2>` + ns.items.map((n, i) => `<div class="ni"><i>${i + 1}</i><div><div class="h">${esc(n.head)}</div><div class="l">${esc(n.line)}</div><div class="s">${esc(n.src)}</div></div></div>`).join("") + "</section>";
-} else for (const s0 of D.sections.filter(x => x.card !== false)) { const s = s0.card_n ? Object.assign({}, s0, { items: s0.items.slice(0, s0.card_n) }) : s0; h += `<section data-t="${s.type}"><h2>${esc(s.title)}${s.small ? `<small>${esc(s.small)}</small>` : ""}</h2>${S[s.type](s)}</section>`; }
+} else for (const s0 of D.sections.filter(x => x.card !== false)) { const s = s0.card_n ? Object.assign({}, s0, { items: s0.items.slice(0, s0.card_n) }) : s0; h += `<section data-t="${s.type}"><h2>${esc(s.title)}${s.small ? `<small>${esc(s.small)}</small>` : ""}${s.pill ? `<span class="pill">${esc(s.pill.n)} <b class="num">${esc(s.pill.v)}</b><span>${esc(s.pill.s)}</span></span>` : ""}</h2>${S[s.type](s)}</section>`; }
 h += `<footer><span>${esc(D.foot)}</span><b>${esc(D.handle)}</b></footer>`;
 const card = document.getElementById("card"); card.innerHTML = h;
 const over = () => { const last = card.querySelector("section:last-of-type"); return last && last.getBoundingClientRect().bottom > 1350 - 56; };

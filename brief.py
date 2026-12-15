@@ -129,6 +129,88 @@ def naver_ktb(now):
     return mk("국고채 10년", rows[-1][1], rows[-2][1], rows[-1][0], [r[1] for r in rows[-20:]], "%", 3, "bp")
 
 
+def naver_bond_hist(code, now, since):
+    """네이버 채권 금리 일별: since까지 거슬러 쪽 넘기며 모음 (형 12/15: 3년 스케일)."""
+    rows = {}
+    for pg in range(1, 31):  # 한 쪽 최대 30개 (100은 400 오류)
+        r = get("https://m.stock.naver.com/front-api/marketIndex/prices", params={"category": "bond", "reutersCode": code, "page": pg, "pageSize": 30}).json().get("result") or []
+        for x in r: rows[dt.date.fromisoformat(x["localTradedAt"][:10])] = float(x["closePrice"])
+        if not r or min(rows) <= since: break
+    print("국고채", code, len(rows), min(rows) if rows else None)
+    return sorted((d, v) for d, v in rows.items() if since <= d <= now.astimezone(KST).date())
+
+
+YC_DAYS = 365 * 3  # 형 12/15: 국채 칸은 3년 스케일
+
+
+def yield_pair(name, h2, h10, labels, src):
+    """2년물·10년물 3년 추이 (한 그래프에 두 선) + 장단기 스프레드. 형 12/15: 최근 두 금리가 거의 만나서 중요."""
+    d2, d10 = dict(h2), dict(h10)
+    days = sorted(set(d2) & set(d10))
+    if len(days) < 20: raise ValueError(f"금리 이력 부족 {len(days)}")
+    days = [d for d in days if d >= days[-1] - dt.timedelta(days=YC_DAYS)]
+    ser = lambda dd, lab: {"name": lab, "last": round(dd[days[-1]], 3), "prev": round(dd[days[-2]], 3), "bp": round((dd[days[-1]] - dd[days[-2]]) * 100, 1),
+                           "hist": [round(dd[d], 3) for d in days]}
+    s2, s10 = ser(d2, labels[0]), ser(d10, labels[1])
+    sp = lambda i: round((d10[days[i]] - d2[days[i]]) * 100, 1)
+    return {"name": name, "date": days[-1].isoformat(), "since": days[0].isoformat(), "dates": [d.isoformat() for d in days], "s2": s2, "s10": s10,
+            "spread": sp(-1), "spread_prev": sp(-2), "spread0": sp(0), "src": src}
+
+
+def kr_yields(now):
+    since = now.astimezone(KST).date() - dt.timedelta(days=YC_DAYS + 7)
+    return yield_pair("국고채 2년·10년", naver_bond_hist("KR2YT=RR", now, since), naver_bond_hist("KR10YT=RR", now, since), ("2년", "10년"), "네이버 증권")
+
+
+def us_yields(now, day):
+    """미 국채 2년·10년: 3년 이력 = 미 재무부 일별 금리(CSV, 실패 시 FRED DGS2·DGS10), 오늘 마감값 = CNBC 시세(US2Y·US10Y)."""
+    h2, h10 = {}, {}
+    try:
+        for yr in range((day - dt.timedelta(days=YC_DAYS + 7)).year, day.year + 1):
+            t = get(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yr}/all",
+                    params={"type": "daily_treasury_yield_curve", "field_tdr_date_value": yr, "page": "", "_format": "csv"}).text
+            rows = [ln.split(",") for ln in t.strip().splitlines()]; hd = [c.strip('"') for c in rows[0]]; i2, i10 = hd.index("2 Yr"), hd.index("10 Yr")
+            for a in rows[1:]:
+                try: d = dt.datetime.strptime(a[0].strip('"'), "%m/%d/%Y").date(); h2[d] = float(a[i2]); h10[d] = float(a[i10])
+                except (ValueError, IndexError): pass
+        print("재무부 금리", len(h2), max(h2) if h2 else None)
+    except Exception as e: print("재무부 금리 실패 → FRED", e)
+    if len(h2) < 20:
+        t = get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": "DGS2,DGS10", "cosd": (day - dt.timedelta(days=YC_DAYS + 7)).isoformat()}).text
+        for ln in t.strip().splitlines()[1:]:
+            a = ln.split(",")
+            try: d = dt.date.fromisoformat(a[0]); h2[d] = float(a[1]); h10[d] = float(a[2])
+            except (ValueError, IndexError): pass
+    h2 = {d: v for d, v in h2.items() if d <= day}; h10 = {d: v for d, v in h10.items() if d <= day}
+    try:
+        j = get("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol",
+                params={"symbols": "US2Y|US10Y", "requestMethod": "itv", "noform": "1", "partnerId": "2", "fund": "1", "exthrs": "1", "output": "json", "events": "1"}).json()
+        qs = {q["symbol"]: q for q in j["FormattedQuoteResult"]["FormattedQuote"]}
+        num = lambda q: float(re.sub(r"[^0-9.\-]", "", q["last"]))
+        print("CNBC 금리", {k: (v.get("last"), v.get("last_time")) for k, v in qs.items()})
+        lt = dt.date.fromisoformat(qs["US10Y"]["last_time"][:10])
+        if lt == day: h2[day], h10[day] = num(qs["US2Y"]), num(qs["US10Y"])
+    except Exception as e: print("CNBC 금리 실패 (재무부 값만 씀)", e)
+    return yield_pair("U.S. Treasury", sorted(h2.items()), sorted(h10.items()), ("2-yr", "10-yr"), "U.S. Treasury, CNBC")
+
+
+def k200_dual(day):
+    """형 12/15: 코스피200 선물 칸에 코스피200(현물)도 같이. 08:45~15:45 5분 칸에 맞춘 두 줄 (없는 칸은 None)."""
+    k = day.strftime("%Y%m%d"); out = {}
+    for key, url in (("fut", "https://api.stock.naver.com/chart/domestic/futures/FUT/minute"), ("spot", "https://api.stock.naver.com/chart/domestic/index/KPI200/minute")):
+        try:
+            j = get(url, headers={"Referer": "https://m.stock.naver.com/"}).json()
+            pts = {}
+            for r in j:
+                t = str(r.get("localDateTime", ""))
+                if t.startswith(k) and r.get("currentPrice"):
+                    m = int(t[8:10]) * 60 + int(t[10:12]); pts[(m - 525) // 5] = float(r["currentPrice"])  # 08:45 = 0번 칸
+            print("K200 분봉", key, len(j), "→", len(pts)); out[key] = pts
+        except Exception as e: print("K200 분봉 실패", key, e)
+    if len(out.get("spot") or {}) < 20 or len(out.get("fut") or {}) < 20: return None
+    return {key: [round(out[key][i], 2) if i in out[key] else None for i in range(85)] for key in ("fut", "spot")}
+
+
 def naver_fut_intraday(day, last):
     """코스피200 선물 그날 분봉 (네이버 차트 API, 08:45~15:45)."""
     j = get("https://api.stock.naver.com/chart/domestic/futures/FUT/minute", headers={"Referer": "https://m.stock.naver.com/"}).json()
@@ -472,12 +554,16 @@ def kr_close(now):
     kosdaq = safe(naver, "KOSDAQ", now, "코스닥")
     sam = safe(naver, "005930", now, "삼성전자", "원", 0); hyn = safe(naver, "000660", now, "SK하이닉스", "원", 0)
     fl = naver_flows(day); bs = safe(k200_basis, day); prg = safe(naver_program, day); ktb = safe(naver_ktb, now)
+    yc = safe(kr_yields, now)  # 형 12/15: 국고채 2년·10년 3년 한 그래프 (하이닉스 칸 자리)
     usdkrw = safe(yahoo, "KRW=X", now, "원/달러", unit="원", session=False)  # 릴스 지표 한 장용 (카드엔 안 씀)
     fut = None
     try:
         fd = [(a[0][:8], float(a[4])) for a in fchart("FUT", n=5)]; fd = [x for x in fd if x[0] <= day.strftime("%Y%m%d")]
         fut = mk("코스피200 선물", fd[-1][1], fd[-2][1], day, safe(naver_fut_intraday, day, fd[-1][1]) or [], "", 2)
     except Exception as e: print("선물 실패", e)
+    dual = safe(k200_dual, day) if fut and bs else None
+    if dual:  # 선물 칸 = 선물·현물 두 줄 + 베이시스
+        fut.update(dual=dual, basis=bs)
     side = []
     if ktb: side.append(ktb)
     if bs: side.append({"name": "K200 베이시스", "last": bs["basis"], "dp": 2, "unit": "pt", "kind": "text", "text": f"선물 {bs['fut']:.2f} · 현물 {bs['spot']:.2f}", "sign": True})
@@ -487,17 +573,21 @@ def kr_close(now):
              **({"K200 선물 외국인(억원)": fl["fut"]["frn"]} if fl.get("fut") else {}), **({"K200 베이시스": bs["basis"]} if bs else {}),
              **({"프로그램 순매수(억원)": prg["tot"]} if prg else {})}
     secs = [{"type": "charts", "title": "장중 흐름", "small": "지수 · 반도체 대장주", "items": [q for q in (kospi, kosdaq, fut, sam, hyn) if q], "stack": side, "hero": kospi}]
+    if yc:  # 카드에선 하이닉스·국고채 10년·베이시스 칸 → 금리 그래프 (하이닉스는 릴스에 그대로, 베이시스는 수급 제목 옆)
+        secs[0].update(wide=yc, card_n=len([q for q in (kospi, kosdaq, fut, sam) if q]), small="지수 · 삼성전자 · 국고채 금리")
+        facts["국고채 2년·10년"] = f"{yc['s2']['last']:.3f}% · {yc['s10']['last']:.3f}% (차이 {yc['spread']:+.1f}bp, 3년 전 {yc['spread0']:+.1f}bp)"
     rows = []
     if fl.get("fut"): rows.append(["코스피200 선물", fl["fut"]])
     if prg: rows.append(["프로그램 매매", prg])
-    if rows: secs.append({"type": "flows", "title": "수급", "small": "순매수 · 억원", "rows": rows})
+    if rows: secs.append({"type": "flows", "title": "수급", "small": "순매수 · 억원", "rows": rows,
+                          **({"pill": {"n": "K200 베이시스", "v": f"{bs['basis']:+.2f}", "s": f"선물 {bs['fut']:.2f} · 현물 {bs['spot']:.2f}"}} if yc and bs and not dual else {})})
     if fl.get("fut"):
         f = fl["fut"]; b = "frn"  # 형: 선물은 외국인만 중요 → 항상 외국인
         hl = [f"코스피 {pct_rich(kospi['pct'])}", f"선물 외인 [[{'up' if f[b] > 0 else 'dn'}:{f[b]:+,}억]]"]
     else: hl = [f"코스피 {pct_rich(kospi['pct'])}"]
     return {"region": "kr", "kind": "close", "title": "마감 브리프", "kicker": "CLOSING BRIEF", "sub": f"{lab(day)} 한국 장 마감 15:30 기준",
             "mood": mood, "pose": POSE[mood], "facts": facts, "sections": secs, "hero": kospi, "flows": fl, "prog": prg, "ind": [q for q in (usdkrw, ktb) if q],
-            "hook": {"kicker": f"{lab(day)} 마감", "lines": hl}, "foot": "자료: 네이버 증권, Yahoo Finance"}
+            "hook": {"kicker": f"{lab(day)} 마감", "lines": hl}, "foot": "자료: 네이버 증권, Yahoo Finance", "yc": yc}
 
 
 def us_morning(now):
@@ -535,20 +625,23 @@ def us_close(now):
     mag = sorted([x for x in (y(s, n, unit="$") for s, n in MAG7) if x], key=lambda q: -q["pct"])
     macro = [x for x in (y("^TNX", "10-yr Treasury", unit="%", dp=3, kind="bp"), y("^VIX", "VIX", kind="pt"), y("CL=F", "WTI crude", unit="$", session=False),
                          y("GC=F", "Gold", unit="$", dp=1, session=False), y("BTC-USD", "Bitcoin", unit="$", dp=0, session=False), y("DX-Y.NYB", "Dollar index", session=False)) if x]
+    yc = safe(us_yields, now, day)  # 형 12/15: 미 국채 2년·10년 3년 한 그래프
     mood = mood_of(ndx["pct"])
     facts = {"Nasdaq": f"{ndx['last']:,.2f} ({ndx['pct']:+.2f}%)", **{q["name"]: f"{q['pct']:+.2f}%" for q in idx[:2]},
              "best sector": f"{max(sec, key=lambda q: q['pct'])['name']} {max(q['pct'] for q in sec):+.2f}%" if sec else "",
              "worst sector": f"{min(sec, key=lambda q: q['pct'])['name']} {min(q['pct'] for q in sec):+.2f}%" if sec else ""}
     best = max(sec, key=lambda q: q["pct"]) if sec else None
+    if yc: facts["2-yr / 10-yr Treasury"] = f"{yc['s2']['last']:.2f}% / {yc['s10']['last']:.2f}% (10y-2y {yc['spread']:+.0f}bp, 3 years ago {yc['spread0']:+.0f}bp)"
     half = day in NYSE_HALF
     if half: facts["session"] = "half day, closed at 1 p.m. ET (light volume)"
     return {"region": "us", "kind": "close", "title": "Closing Brief", "kicker": "CLOSING BRIEF", "sub": f"{lab(day, False)} · U.S. close, {'1' if half else '4'} p.m. ET",
             **({"closed": {"big": "Half day · closed at 1 p.m.", "small": f"{HOL_NAME.get(day, ('',))[1]} · light trading"}} if half else {}),
             "mood": mood, "pose": POSE[mood], "facts": facts, "hero": ndx,
             "sections": [{"type": "charts", "title": "Indexes today", "items": [ndx] + [q for q in idx if q["name"] in ("Dow", "Semis (SOX)")], "hero": ndx},
-                         {"type": "heat", "title": "Sectors", "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"])}], "sectors": sec, "mag": mag,
+                         {"type": "heat", "title": "Sectors" + (" · Treasury yields" if yc else ""), "small": "SPDR sector ETFs", "items": sorted(sec, key=lambda q: -q["pct"]),
+                          **({"side": yc} if yc else {})}], "sectors": sec, "mag": mag, "yc": yc,  # 국채 칸은 섹터 옆 (4:3)
             "hook": {"kicker": f"{lab(day, False)} close", "lines": [f"Nasdaq {pct_rich(ndx['pct'], us=True)}"] + ([f"{best['name']} led {pct_rich(best['pct'], us=True)}"] if best else [])},
-            "foot": "Source: Yahoo Finance"}
+            "foot": "Source: Yahoo Finance" + (", U.S. Treasury, CNBC" if yc else "")}
 
 
 def pct_rich(p, us=False):
