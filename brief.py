@@ -132,8 +132,8 @@ def naver_ktb(now):
 def naver_bond_hist(code, now, since):
     """네이버 채권 금리 일별: since까지 거슬러 쪽 넘기며 모음 (형 12/15: 3년 스케일)."""
     rows = {}
-    for pg in range(1, 41):
-        r = get("https://m.stock.naver.com/front-api/marketIndex/prices", params={"category": "bond", "reutersCode": code, "page": pg, "pageSize": 100}).json().get("result") or []
+    for pg in range(1, 31):  # 한 쪽 최대 30개 (100은 400 오류)
+        r = get("https://m.stock.naver.com/front-api/marketIndex/prices", params={"category": "bond", "reutersCode": code, "page": pg, "pageSize": 30}).json().get("result") or []
         for x in r: rows[dt.date.fromisoformat(x["localTradedAt"][:10])] = float(x["closePrice"])
         if not r or min(rows) <= since: break
     print("국고채", code, len(rows), min(rows) if rows else None)
@@ -163,7 +163,7 @@ def kr_yields(now):
 
 
 def us_yields(now, day):
-    """미 국채 2년·10년: 3개월 이력 = 미 재무부 일별 금리(CSV, 실패 시 FRED DGS2·DGS10), 오늘 마감값 = CNBC 시세(US2Y·US10Y)."""
+    """미 국채 2년·10년: 3년 이력 = 미 재무부 일별 금리(CSV, 실패 시 FRED DGS2·DGS10), 오늘 마감값 = CNBC 시세(US2Y·US10Y)."""
     h2, h10 = {}, {}
     try:
         for yr in range((day - dt.timedelta(days=YC_DAYS + 7)).year, day.year + 1):
