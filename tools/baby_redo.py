@@ -8,6 +8,13 @@ region, day, step = sys.argv[1], sys.argv[2], sys.argv[3]
 if step == "prep":  # animals.py가 '이번 주 사진 재사용'으로 같은 영상을 쓰게 자리표시 사진을 둔다(영상 장면으로 다시 뽑힘)
     pk = json.load(open(f"state/baby_{region}.json", encoding="utf-8"))["pick"]
     assert pk["week"] == f"{region}-{day}", pk["week"]
+    if not pk.get("video"):  # 12/15: 영상 대신 사진으로 나간 날 → 같은 동물을 영상으로 다시 찾게 오늘 기록(사진·동물 묶음)을 뺀다
+        sf = f"state/baby_{region}.json"; st = json.load(open(sf, encoding="utf-8"))
+        st["used"] = [u for u in st.get("used", []) if u != pk["id"]]
+        if st.get("recent_groups"): st["recent_groups"] = st["recent_groups"][:-1]
+        if st.get("recent"): st["recent"] = st["recent"][:-1]
+        json.dump(st, open(sf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("사진으로 나갔던 날 → 영상으로 다시 찾음")
     os.makedirs("reel_in", exist_ok=True)
     from PIL import Image
     Image.new("RGB", (8, 8)).save(f"reel_in/baby-photo-{region}-{day}.jpg")
