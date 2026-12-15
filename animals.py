@@ -181,8 +181,10 @@ Return ONLY JSON:
 Example of tone — lines_ko: ["코에 눈 묻은 채로 당당함.", "오늘의 패션 완성."], aside_ko: "인정"; lines_en: ["Paws up, waiting for a treat.", "Saying no is not an option."], aside_en: "I lost"."""
     last = None
     for m in (models(key)[:4] * 2):
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
-                          json={"contents": [{"parts": [{"text": prompt}] + parts}], "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}}, timeout=60)
+        try:  # 12/15: Gemini 응답 지연(Read timed out) 하나로 영상 전체를 포기하고 사진으로 나간 일 → 다음 모델로 넘어감
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
+                              json={"contents": [{"parts": [{"text": prompt}] + parts}], "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}}, timeout=90)
+        except requests.RequestException as e: last = f"{m} {type(e).__name__}"; print("  Gemini 연결 실패 → 다음 모델:", last); time.sleep(5); continue
         if not r.ok: last = f"{m} {r.status_code}"; continue
         try:
             j = json.loads(re.sub(r"^```json|```$", "", r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
@@ -231,7 +233,8 @@ def choose(year, week_no, used, video=False, avoid=(), loose=None):
             except Exception as e: print("  사진 받기 실패", str(e)[:60])
         print(f"{en}: 후보 {len(got)}장")
         if got:
-            j = judge(got, en, ko)
+            try: j = judge(got, en, ko)
+            except Exception as e: print(f"  {en} 심사 실패 → 다음 동물:", str(e)[:120]); continue
             if j:
                 c = got[int(j["best"])]
                 if c.get("broad") == "puppy" and j["name_ko"] == ko: j.update(name_ko="아기 강아지", name_en="Puppy")  # 넓혀 찾은 영상은 견종을 모름
@@ -311,8 +314,10 @@ def main():
         print("최근 동물 묶음(피함):", rg[-RECENT_STRICT:])
         if a.video:
             if not (os.environ.get("PIXABAY_API_KEY", "").strip() or os.environ.get("PEXELS_API_KEY", "").strip()): print("PIXABAY·PEXELS 키 없음 → 위키미디어 공용 영상에서 찾음")
-            try: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, video=True, avoid=strict, loose=loose)
-            except Exception as e: print("영상 못 찾음 → 사진으로:", e)
+            for tri in range(2):  # 영상이 기본. 한 번 실패하면 잠깐 쉬고 다시 (사진은 정말 마지막 수단)
+                try: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, video=True, avoid=strict, loose=loose); break
+                except Exception as e: print(f"영상 못 찾음({tri + 1}/2):", e); time.sleep(60 if tri == 0 else 0)
+            if not c: print("영상 끝내 못 찾음 → 사진으로")
         if not c: c, j = choose(iso[0], turn, set(hist.get("used", [])) | other, avoid=strict, loose=loose)
         c["im"].save(photo, quality=92)
         pick = {"week": week, "id": c["id"], "artist": c["artist"], "license": c["license"], "src": c["src"], **{k: j[k] for k in ("focus_x", "focus_y", "name_ko", "name_en", "lines_ko", "lines_en", "aside_ko", "aside_en")}}
