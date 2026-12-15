@@ -152,6 +152,28 @@
   .ni .h { font-size: 42px; font-weight: 900; line-height: 1.25; letter-spacing: -0.04em; }
   .ni .l { word-break: keep-all; font-size: 31px; line-height: 1.5; color: #2a3550; margin-top: 10px; font-weight: 500; }
   .ni .s { font-size: 22px; color: var(--sub); margin-top: 10px; font-weight: 700; }
+  /* 국채 2년·10년 (형 12/15): 한 그래프에 두 선 + 두 수치 + 장단기 차이 */
+  .yc { padding: 12px 20px 8px; }
+  .yc .yh { display: flex; align-items: flex-end; gap: 22px; }
+  .yc .yv .n { font-size: 21px; font-weight: 900; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .yc .yv .n i { width: 24px; height: 7px; border-radius: 4px; }
+  .yc .yv .v { font-size: 40px; font-weight: 900; line-height: 1.05; }
+  .yc .yv .c { font-size: 20px; font-weight: 900; }
+  .yc .sp { margin-left: auto; text-align: right; background: #fff4e8; border: 2px solid #f3a35c; border-radius: 16px; padding: 6px 14px; }
+  .yc .sp .n { font-size: 19px; font-weight: 900; color: #b4571a; }
+  .yc .sp .v { font-size: 34px; font-weight: 900; line-height: 1.05; }
+  .yc .sp .w { font-size: 18px; font-weight: 700; color: var(--sub); }
+  .yc svg { display: block; margin-top: 6px; overflow: visible; }
+  .yc .ax { display: flex; justify-content: space-between; font-size: 18px; color: var(--sub); margin-top: 2px; }
+  .yc.row2 { display: grid; grid-template-columns: 370px 1fr; gap: 22px; align-items: center; padding: 10px 22px 6px; }
+  .yc.row2 .yh { flex-direction: column; align-items: stretch; gap: 0; }
+  .yc.row2 .yv { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .yc.row2 .yv .n { width: 92px; font-size: 22px; } .yc.row2 .yv .v { font-size: 38px; line-height: 1.15; } .yc.row2 .yv .c { margin-left: auto; font-size: 21px; }
+  .yc.row2 .sp { margin: 4px 0 0; text-align: left; padding: 4px 12px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .yc.row2 .sp { flex-wrap: nowrap; white-space: nowrap; } .yc.row2 .sp .n { font-size: 18px; } .yc.row2 .sp .v { font-size: 28px; } .yc.row2 .sp .w { margin-left: auto; font-size: 17px; }
+  .cg .yc { grid-column: span 2; }
+  h2 .pill { margin-left: auto; align-self: center; font-size: 21px; font-weight: 900; background: #fff; border: 1.5px solid var(--edge); border-radius: 999px; padding: 4px 16px; white-space: nowrap; }
+  h2 .pill span { color: var(--sub); font-weight: 600; font-size: 18px; margin-left: 8px; }
   footer { position: absolute; left: 48px; right: 48px; bottom: 18px; display: flex; justify-content: space-between; font-size: 19px; color: var(--sub); }
   footer b { color: var(--acc); }
   .nc .nw { padding: 2px 0; }
@@ -241,6 +263,26 @@ function gpuPanel(gp, wide) {
     <div class="c43"><svg width="${W}" height="${H}" style="display:block;margin-top:10px;overflow:visible">${lines}</svg></div>
     <div class="ax"><span>${shortDate(q0.since)}</span><span>${KO ? "3개월 등락률 (점선 = 3개월 전)" : "3-month % change (dashed = start)"}</span><span>${shortDate(q0.date)}</span></div></div>`;
 }
+const YC2 = "#d9822b", YC10 = "#1d3f8f";
+function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사이는 연하게 칠함 = 장단기 차이)
+  const a = y.s2.hist, b = y.s10.hist, all = a.concat(b);
+  let lo = Math.min(...all), hi = Math.max(...all); const m = (hi - lo) * .08 || .05; lo -= m; hi += m;
+  const pad = 8, X = i => pad + (W - 2 * pad) * i / (a.length - 1), Y = v => pad + (H - 2 * pad) * (hi - v) / (hi - lo);
+  const P = v => v.map((t, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(t).toFixed(1)).join("");
+  const band = P(b) + a.map((t, i) => "L" + X(a.length - 1 - i).toFixed(1) + " " + Y(a[a.length - 1 - i]).toFixed(1)).join("") + "Z";
+  const grid = [0, .5, 1].map(f => { const v = hi - (hi - lo) * f; return `<line x1="${pad}" x2="${W - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9f0" stroke-width="1.2"/><text x="${W + 6}" y="${Y(v) + 6}" font-size="17" fill="#8a93a6">${v.toFixed(2)}</text>`; }).join("");
+  const n = a.length - 1, dot = (v, c) => `<circle cx="${X(n)}" cy="${Y(v[n])}" r="7" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+  const svg = `<svg width="${W}" height="${H}">${grid}<path d="${band}" fill="#f3a35c" opacity=".13"/>
+    <path d="${P(b)}" fill="none" stroke="${YC10}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${P(a)}" fill="none" stroke="${YC2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${dot(b, YC10)}${dot(a, YC2)}</svg>`;
+  const bp = v => `<span class="${cls(v)}">${arrow(v)} ${Math.abs(v).toFixed(1)}bp</span>`;
+  const one = (q, c) => `<div class="yv"><div class="n"><i style="background:${c}"></i>${esc(q.name)}</div><div class="v num">${q.last.toFixed(KO ? 3 : 2)}%</div><div class="c num">${bp(q.bp)}</div></div>`;
+  const sv = v => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(KO ? 1 : 0)}bp`;
+  const sp = `<div class="sp"><div class="n">${KO ? "10년 − 2년" : "10-yr − 2-yr"}</div><div class="v num">${sv(y.spread)}</div><div class="w">${KO ? "3개월 전" : wide ? "3 mo ago" : "3 months ago"} ${sv(y.spread0)}</div></div>`;
+  const ax = `<div class="ax"><span>${shortDate(y.since)}</span><span>${KO ? "3개월 · 일별 종가" : "3 months · daily close"}</span><span>${shortDate(y.date)}</span></div>`;
+  return wide ? `<div class="p yc row2"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div><div>${svg}${ax}</div></div>`
+              : `<div class="p yc"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div>${svg}${ax}</div>`;
+}
 const S = {
   chips(s) {
     const dr = s.dram || [], gp = s.gpu || [];
@@ -277,7 +319,8 @@ const S = {
     let h = `<div class="cg">` + s.items.map(q => `<div class="p ct"><div class="n">${esc(q.name)}</div>
       <div class="l2"><span class="v num">${val(q)}</span><span class="c num">${chg(q, true)}</span></div>
       ${spark(q, W, H, { sw: 3.5, dot: true, bw: 1.4 })}</div>`).join("");
-    if (s.stack && s.stack.length) h += `<div class="cs">` + s.stack.map(x => `<div class="p"><div class="n">${esc(x.name)}</div><div class="v num">${val(x)}</div><div class="c num">${chg(x, true)}</div></div>`).join("") + "</div>";
+    if (s.wide) h += yieldPanel(s.wide, 2 * W + 12 + 50 - 40 - 52, H - 80, false);
+    else if (s.stack && s.stack.length) h += `<div class="cs">` + s.stack.map(x => `<div class="p"><div class="n">${esc(x.name)}</div><div class="v num">${val(x)}</div><div class="c num">${chg(x, true)}</div></div>`).join("") + "</div>";
     return h + "</div>";
   },
   flows(s) {
@@ -303,6 +346,7 @@ const S = {
         <div class="ww">${w ? `${wxIcon(w.icon)}<div class="tt num">${w.hi}°<span>/${w.lo}°</span></div>` : ""}</div>
         <div class="ee">${d.ev.length ? d.ev.map(e => `<div class="e ${tag[e.k] || ""}"><span class="t num">${esc(e.t || "")}</span><span class="n">${esc(e.n)}</span></div>`).join("") : `<div class="rest"><img src="../assets/poses/${REST[(ri++) % REST.length]}.png"></div>`}</div></div>`; }).join("") + "</div>";
   },
+  yield(s) { return yieldPanel(s.item, 500, 118, true); },
   news(s) {
     return `<div class="p news">` + s.items.map((n, i) => `<div class="nw"><i>${i + 1}</i><div><div class="h">${esc(n.head)}</div><div class="l">${esc(n.line)}</div></div></div>`).join("") + "</div>";
   },
@@ -310,7 +354,7 @@ const S = {
 if (D.page === "news") {
   const ns = D.sections.find(x => x.type === "news");
   h += `<section class="np"><h2>${esc(ns.title)}</h2>` + ns.items.map((n, i) => `<div class="ni"><i>${i + 1}</i><div><div class="h">${esc(n.head)}</div><div class="l">${esc(n.line)}</div><div class="s">${esc(n.src)}</div></div></div>`).join("") + "</section>";
-} else for (const s0 of D.sections.filter(x => x.card !== false)) { const s = s0.card_n ? Object.assign({}, s0, { items: s0.items.slice(0, s0.card_n) }) : s0; h += `<section data-t="${s.type}"><h2>${esc(s.title)}${s.small ? `<small>${esc(s.small)}</small>` : ""}</h2>${S[s.type](s)}</section>`; }
+} else for (const s0 of D.sections.filter(x => x.card !== false)) { const s = s0.card_n ? Object.assign({}, s0, { items: s0.items.slice(0, s0.card_n) }) : s0; h += `<section data-t="${s.type}"><h2>${esc(s.title)}${s.small ? `<small>${esc(s.small)}</small>` : ""}${s.pill ? `<span class="pill">${esc(s.pill.n)} <b class="num">${esc(s.pill.v)}</b><span>${esc(s.pill.s)}</span></span>` : ""}</h2>${S[s.type](s)}</section>`; }
 h += `<footer><span>${esc(D.foot)}</span><b>${esc(D.handle)}</b></footer>`;
 const card = document.getElementById("card"); card.innerHTML = h;
 const over = () => { const last = card.querySelector("section:last-of-type"); return last && last.getBoundingClientRect().bottom > 1350 - 56; };
