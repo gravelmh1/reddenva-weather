@@ -13,4 +13,5 @@ jobs:
         with: { python-version: "3.12" }
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: bash tools/probe.sh
