@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-16T21:18:19Z",
+ "updated": "2026-12-16T22:12:15Z",
  "categories": [
   {
    "series": "books",
@@ -110,6 +110,17 @@
    "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "City of the day: San Francisco ✈️",
+   "text": "Hills, fog, and cable cars.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-16.jpg"
    ]
   },
   {
@@ -546,17 +557,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -564,6 +564,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
    ]
   },
   {
@@ -802,17 +813,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Tech gained 1.84% today. I need a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-03",
    "date_label": "Thu, Dec 3, 2026",
@@ -820,6 +820,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-03.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Tech gained 1.84% today. I need a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
    ]
   },
   {
