@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-16T21:10:26Z",
+ "updated": "2026-12-16T21:12:42Z",
  "categories": [
   {
    "series": "books",
@@ -99,6 +99,17 @@
    "text": "The classic that never misses. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "What's for dinner? Smash Burgers 🍳",
+   "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-16.jpg"
    ]
   },
   {
