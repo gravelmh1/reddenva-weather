@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-16T21:12:42Z",
+ "updated": "2026-12-16T21:18:19Z",
  "categories": [
   {
    "series": "books",
@@ -110,6 +110,17 @@
    "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Semis gained 5.99%, my eyes still shut.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
    ]
   },
   {
