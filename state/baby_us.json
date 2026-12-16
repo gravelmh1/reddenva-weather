@@ -18,14 +18,15 @@
   "pbv:67979",
   "pbv:112696",
   "pbv:85106",
-  "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg"
+  "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
+  "pbv:146735"
  ],
  "recent": [
-  "lion cub",
   "kitten",
   "baby elephant calf",
   "baby goat",
-  "baby capybara"
+  "baby capybara",
+  "baby rabbit"
  ],
  "recent_groups": [
   "koala joey",
@@ -47,27 +48,32 @@
   "cat",
   "baby elephant calf",
   "goat",
-  "baby capybara"
+  "baby capybara",
+  "rabbit"
  ],
  "pick": {
-  "week": "us-2026-12-15",
-  "id": "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
-  "artist": "Clodomiro Esteves Junior",
-  "license": "CC BY-SA 4.0",
-  "src": "Wikimedia Commons",
-  "focus_x": 0.55,
-  "focus_y": 0.58,
-  "name_ko": "아기 카피바라",
-  "name_en": "Baby capybara",
+  "week": "us-2026-12-16",
+  "id": "pbv:146735",
+  "artist": "NickyPe",
+  "license": "",
+  "src": "Pixabay",
+  "focus_x": 0.49,
+  "focus_y": 0.45,
+  "name_ko": "아기 토끼",
+  "name_en": "Baby bunny",
   "lines_ko": [
-   "초록 풀 사이에 숨은 얼굴.",
-   "호기심 가득한 눈빛."
+   "바위 사이에 쏙 숨어서",
+   "세상 구경하는 중."
   ],
   "lines_en": [
-   "Peeking through the green leaves.",
-   "Full of quiet curiosity."
+   "Peeking out from the rocks,",
+   "watching the big wide world."
   ],
   "aside_ko": "심쿵",
-  "aside_en": "Adorable"
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2023/01/16/146735-789804441_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 20
  }
 }
