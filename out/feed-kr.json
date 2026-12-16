@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-16T04:03:17Z",
+ "updated": "2026-12-16T04:10:26Z",
  "categories": [
   {
    "series": "books",
@@ -88,6 +88,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-16",
+   "date_label": "2026.12.16 (수)",
+   "title": "오늘의 요리: 바삭 프라이드치킨 🍳",
+   "text": "치킨집처럼 바삭하게, 두 번 튀기는 게 비결이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-16.jpg"
    ]
   },
   {
