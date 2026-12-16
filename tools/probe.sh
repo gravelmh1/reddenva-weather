@@ -1,3 +1,4 @@
+pip install -q requests
 python - <<'PY'
 import os, requests
 key=os.environ["PIXABAY_API_KEY"]
