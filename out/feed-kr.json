@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-16T07:12:40Z",
+ "updated": "2026-12-16T21:06:50Z",
  "categories": [
   {
    "series": "books",
@@ -809,50 +809,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "coin",
-   "label": "동전 던지기",
-   "date": "2026-12-02",
-   "date_label": "2026.12.02 (수)",
-   "title": "다음 주 수요일까지 코스피는… 오른다 📈 (레드덴바가 동전 던져서 정함)",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-kr-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "오늘의 아기 동물",
-   "date": "2026-12-02",
-   "date_label": "2026.12.02 (수)",
-   "title": "오늘의 아기 동물: 아기 양",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-02",
-   "date_label": "2026.12.02 (수)",
-   "title": "마이크론 5.96% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-02",
-   "date_label": "2026.12.02 (수)",
-   "title": "마이크론 5.96% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-02.jpg"
    ]
   },
   {
