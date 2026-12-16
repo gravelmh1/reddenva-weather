@@ -165,6 +165,11 @@
   .yc .sp .v { font-size: 32px; font-weight: 900; line-height: 1.05; }
   .yc .sp .w { font-size: 17px; font-weight: 700; color: var(--sub); }
   .yc .gr { flex: none; }
+  .yc .yt { font-size: 24px; font-weight: 900; } .yc .yt span { font-size: 18px; color: var(--sub); font-weight: 600; }
+  .yc:not(.col):not(.row2) .yh { gap: 4px; }
+  .yc:not(.col):not(.row2) .yv { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .yc:not(.col):not(.row2) .yv .n { width: 62px; flex: none; gap: 5px; } .yc:not(.col):not(.row2) .yv .n i { width: 16px; }
+  .yc:not(.col):not(.row2) .yv .v { font-size: 36px; } .yc:not(.col):not(.row2) .yv .l2 { gap: 6px; }
   .yc svg { display: block; overflow: visible; }
   .yc .ax { display: flex; justify-content: space-between; font-size: 17px; color: var(--sub); margin-top: 2px; padding-right: 40px; }
   .yc.row2 .yh { flex-direction: row; gap: 14px; align-items: stretch; }
@@ -308,8 +313,8 @@ function yieldPanel(y, W, H, wide) {  // 2년·10년 한 그래프 (두 선 사�
   const sp = `<div class="sp"><div class="n">${KO ? "10년 − 2년" : "10-yr − 2-yr"}</div><div class="v num">${sv(y.spread)}</div><div class="w">${KO ? "3년 전" : "3 yrs ago"} ${sv(y.spread0)}</div></div>`;
   const ym = iso => `${iso.slice(0, 4)}.${+iso.slice(5, 7)}`;
   const ax = `<div class="ax"><span>${ym(y.since)}</span><span>${KO ? "3년" : "3 years"}</span><span>${ym(y.date)}</span></div>`;
-  if (wide === "col") return `<div class="p yc col"><div class="yt">${esc(y.name)} <span>· 3 years</span></div><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}</div>${sp}<div class="gr">${svg}${ax}</div></div>`;
-  return `<div class="p yc${wide ? " row2" : ""}"><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div><div class="gr">${svg}${ax}</div></div>`;
+  if (wide === "col") return `<div class="p yc col"><div class="yt">U.S. Treasuries <span>· 3 years</span></div><div class="yh">${one(y.s2, YC2)}${one(y.s10, YC10)}</div>${sp}<div class="gr">${svg}${ax}</div></div>`;
+  return `<div class="p yc${wide ? " row2" : ""}"><div class="yh"><div class="yt">${KO ? "국고채" : "U.S. Treasuries"} <span>· ${KO ? "3년" : "3 years"}</span></div>${one(y.s2, YC2)}${one(y.s10, YC10)}${sp}</div><div class="gr">${svg}${ax}</div></div>`;
 }
 const S = {
   chips(s) {
