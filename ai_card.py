@@ -132,7 +132,7 @@ def recap(c, ko, day, out):
     y += 30; im.alpha_composite(tag("내 생활은?" if ko else "FOR YOU", NAVY, 38), (60, y)); y += 86
     y = _para(im, c["life"], 40 if ko else 36, 70, y, 930, NAVY, 20, 3) + 30
     im.alpha_composite(tag("오늘 써먹기" if ko else "TRY IT TODAY", ORANGE, 38), (60, y)); y += 86
-    y = _para(im, c["try"], 40 if ko else 36, 70, y, 930, NAVY, 20, 3) + 10
+    y = _para(im, c["try"], 40 if ko else 36, 70, y, 780, NAVY, 20, 3) + 10
     src = ("출처: " if ko else "Source: ") + c.get("src", "")
     s = fit_spr(src, 30, 700, fill=SOFT); im.alpha_composite(s, (60, H - 110))
     st = sticker("a16", 220)

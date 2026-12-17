@@ -853,9 +853,10 @@ def dish(d, ko):
 
 AI_NEED = {"technology", "tech", "computer", "laptop", "smartphone", "phone", "mobile", "tablet", "office", "working", "work", "business", "typing", "keyboard", "app",
            "internet", "digital", "online", "screen", "headphones", "earphones", "travel", "airport", "people", "student", "study", "home", "car", "driving", "shopping",
-           "doctor", "school", "communication", "conversation", "meeting", "coffee", "city", "data", "server", "code", "coding", "programming", "camera", "photo", "music"}
+           "doctor", "school", "communication", "conversation", "meeting", "coffee", "data", "server", "code", "coding", "programming", "camera", "glasses", "speaker", "device", "gadget", "watch"}
 AI_BAN = {"robot", "robots", "android", "cyborg", "hacker", "hacking", "virus", "crime", "bitcoin", "crypto", "cryptocurrency", "stock", "trading", "chart", "money",
-          "war", "military", "gun", "horror", "skull", "game", "gaming", "casino", "halloween", "woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine"}
+          "war", "military", "gun", "horror", "skull", "game", "gaming", "casino", "halloween", "woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine",
+          "beach", "sand", "feet", "barefoot", "sunset", "sunrise", "autumn", "leaves", "rain", "nature", "landscape", "sea", "ocean", "futuristic", "hologram"}
 
 
 def ai(d, ko):

@@ -59,14 +59,14 @@ SPEC_KO = """{
  "brand": "회사·서비스 이름 10자 이내 (예: 구글 제미나이)",
  "hook": "표지 큰 제목 14자 이내. 궁금하게, 하지만 사실만 (예: 구글 번역이 통역사로)",
  "hook2": "표지 작은 줄 20자 이내 (무엇이 새로 됐는지)",
- "what": "무슨 일? 2문장 90자 이내, ~어요 체. 누가·무엇을·언제부터를 원문 사실로",
- "points": ["핵심 사실 3개, 각 22자 이내, 숫자·날짜·나라·가격 같은 구체적인 것 우선, ~어요 체 말고 짧은 명사형도 OK"],
- "life": "그래서 내 생활은? 2문장 80자 이내, ~어요 체. 보통 사람에게 무엇이 편해지는지 구체적으로 (과장 X)",
- "try": "오늘 써먹기: 지금 바로 해볼 수 있는 것 한 가지 또는 언제·어디서 쓸 수 있는지, 1~2문장 70자 이내, ~어요 체. 원문에 없는 기능·날짜는 쓰지 말 것",
- "end": "레드덴바 한마디 22자 이내, 긍정적이고 귀여운 말장난 (부정·비꼼 금지)",
+ "what": "무슨 일? 2문장 65자 이내, ~어요 체. 누가·무엇을·언제부터를 원문 사실로",
+ "points": ["핵심 사실 3개, 각 16자 이내, 보통 사람이 궁금한 것(언제부터·어디서·얼마·누가 쓸 수 있나·무엇이 되나) 우선, 짧은 명사형. 모델 번호·벤치마크·순위 지수 같은 전문 용어 금지, hook·what을 반복하지 말 것"],
+ "life": "그래서 내 생활은? 1~2문장 55자 이내, ~어요 체. 보통 사람에게 무엇이 편해지는지 구체적으로 (과장 X)",
+ "try": "오늘 써먹기: 지금 바로 해볼 수 있는 것 한 가지 또는 언제·어디서 쓸 수 있는지, 1문장 45자 이내, ~어요 체. 원문에 없는 기능·날짜는 쓰지 말 것",
+ "end": "레드덴바 한마디 20자 이내, 이 소식과 직접 관련된 긍정적이고 귀여운 말장난 (부정·비꼼 금지)",
  "say_hook": "첫 장면에서 말할 1문장 40자 이내 (예: 오늘의 AI 소식! 구글 번역이 실시간 통역사가 됐어요!)",
  "say_what": "무슨 일 장면에서 말할 1~2문장 60자 이내",
- "say_points": "핵심 장면에서 말할 1문장 40자 이내",
+ "say_points": "핵심 장면에서 말할 1문장 40자 이내, 핵심 중 가장 흥미로운 사실 하나를 말하기 ('핵심 세 가지예요' 같은 빈말 금지)",
  "say_life": "내 생활 장면에서 말할 1~2문장 55자 이내",
  "say_try": "써먹기 장면에서 말할 1문장 45자 이내",
  "q": [["장면 4개(소식·무슨 일·내 생활·써먹기)마다 어울리는 실제 스톡 영상 영어 검색어 2~3개, 각 1~2단어, 사람·물건·장소 위주 (예: smartphone, typing laptop, translator travel). 로봇·홀로그램·추상 그래픽 금지"]]
@@ -77,14 +77,14 @@ SPEC_EN = """{
  "brand": "company/product name, max 18 chars",
  "hook": "cover headline max 26 chars, curiosity but strictly factual (e.g. Google Translate Talks Back)",
  "hook2": "cover small line max 36 chars: what is new",
- "what": "What happened? 2 sentences max 150 chars: who, what, from when — only facts in the article",
- "points": ["3 key facts, each max 34 chars; prefer concrete numbers, dates, countries, prices"],
- "life": "What changes for you? 2 sentences max 130 chars, concrete everyday benefit, no hype",
- "try": "Try it today: one thing you can do now, or when/where it is available, max 110 chars. Nothing that is not in the article",
- "end": "Red Denva's sign-off, max 40 chars, positive cute pun (never negative or sarcastic)",
+ "what": "What happened? 2 sentences max 110 chars: who, what, from when — only facts in the article",
+ "points": ["3 key facts, each max 28 chars, what an ordinary person wants to know (when, where, how much, who can use it, what it does). No model numbers, benchmarks or jargon; do not repeat hook/what"],
+ "life": "What changes for you? 1-2 sentences max 95 chars, concrete everyday benefit, no hype",
+ "try": "Try it today: one thing you can do now, or when/where it is available, max 80 chars. Nothing that is not in the article",
+ "end": "Red Denva's sign-off, max 36 chars, a positive cute pun about THIS story (never negative or sarcastic, no name signature)",
  "say_hook": "line spoken on the first scene, max 70 chars (e.g. Today in AI: Google Translate just became your interpreter!)",
  "say_what": "spoken line for 'what happened', max 110 chars",
- "say_points": "spoken line for the key facts scene, max 70 chars",
+ "say_points": "spoken line for the key facts scene, max 70 chars, says the most interesting fact (no filler like 'here are three facts')",
  "say_life": "spoken line for 'what changes for you', max 100 chars",
  "say_try": "spoken line for 'try it today', max 80 chars",
  "q": [["for each of the 4 scenes (story, what, your life, try it) 2-3 real stock-footage search terms, 1-2 words each, people/objects/places (e.g. smartphone, typing laptop, travel translator). No robots, holograms or abstract graphics"]]
@@ -93,7 +93,7 @@ SPEC_EN = """{
 
 def write(it, ko):
     p = f"""{'한국어로 쓰세요. ' if ko else ''}You write today's AI news card for {'a Korean' if ko else 'a US'} channel run by Red Denva, a cute, sleepy, optimistic red panda.
-Tone: professional and accurate, but light and friendly. ONLY facts stated in the ARTICLE below; never invent features, dates, prices or availability.
+Tone: professional and accurate, but light and friendly. Write so that a 60-year-old who never used AI understands every word: plain everyday words, no jargon (no model version numbers except the product name, no benchmarks, no terms like multimodal/duplex/LLM/agentic). ONLY facts stated in the ARTICLE below; never invent features, dates, prices or availability.
 No investment talk, no stock names as advice, no politics, no hype words like 'revolution', no fear. If the article does not clearly describe a concrete new AI thing, set ok=false.
 Return ONLY JSON exactly in this shape:
 {SPEC_KO if ko else SPEC_EN}
@@ -129,9 +129,12 @@ def choose(region, day):
         except Exception as e: print("  정리 실패:", str(e)[:80]); continue
         if not c.get("ok") or not c.get("hook") or len(c.get("points") or []) < 3: print("  ok=false"); continue
         if re.search(BAD[region], json.dumps(c, ensure_ascii=False), re.I if not ko else 0): print("  금지어 → 건너뜀"); continue
-        c.update(src=it["src"], link=it["link"], title=it["title"], day=day.isoformat())
+        c.update(src=SRC.get(it["src"].lower(), it["src"]), link=it["link"], title=it["title"], day=day.isoformat())
         return c
     raise SystemExit("쓸 만한 AI 소식 없음")
+
+
+SRC = {"techcrunch": "TechCrunch", "theverge": "The Verge", "the verge": "The Verge", "zdnet": "ZDNet", "etnews": "전자신문"}
 
 
 def caption(c, ko):
