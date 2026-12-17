@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T21:13:24Z",
+ "updated": "2026-12-17T21:19:49Z",
  "categories": [
   {
    "series": "books",
@@ -119,6 +119,17 @@
   },
   {
    "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "SOX up 8.65%. Wake me when it hits 9%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-17",
    "date_label": "Thu, Dec 17, 2026",
@@ -188,7 +199,7 @@
    "label": "Closing Brief",
    "date": "2026-12-16",
    "date_label": "Wed, Dec 16, 2026",
-   "title": "Semis gained 5.99%, my eyes still shut.",
+   "title": "Nasdaq 100 futures up 2.48%, somehow.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
@@ -617,17 +628,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -635,6 +635,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
    ]
   },
   {
