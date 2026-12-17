@@ -2,9 +2,6 @@ name: content-stats
 # 시리즈별 조회·반응 (읽기만, 게시 안 함) → samples 브랜치 stats/
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-wciswu]
-    paths: [tools/content_stats.py, .github/workflows/content-stats.yml]
 permissions:
   contents: write
 jobs:

@@ -24,6 +24,8 @@ SERIES = {
                 "us": ("Today's Dessert", False, "One easy dessert every afternoon at 2 PM — full recipe at the end.", "dessert", ["dessert", "home baking", "baking", "dessert recipe", "easy recipe"], "26")},
     "dish": {"kr": ("오늘의 요리", False, "매일 오후 5시, 오늘 저녁 메뉴 고민 끝! 집에서 따라 만드는 요리 한 가지. 레시피는 영상 끝에 있어요.", "오늘의요리", ["요리", "집밥", "레시피", "저녁메뉴", "간단요리"], "26"),
              "us": ("What's for Dinner?", False, "One easy dinner idea every day at 5 PM — full recipe at the end.", "dinnerideas", ["dinner ideas", "easy recipe", "home cooking", "what's for dinner", "quick dinner"], "26")},
+    "ai": {"kr": ("오늘의 AI 지식", True, "매일 밤 9시, 오늘 나온 AI 소식 하나와 그 원리를 쉽게 정리해요.", "AI뉴스", ["AI", "인공지능", "AI뉴스", "AI지식", "IT상식"], "28"),
+           "us": ("Today in AI", True, "Every night at 9 PM: one AI story from today, and how it works, in plain words.", "AInews", ["AI", "AI news", "artificial intelligence", "tech explained", "AI tools"], "28")},
     "city": {"kr": ("오늘의 도시", False, "평일 저녁 7시, 세계 도시 한 곳을 진짜 풍경으로 짧게 여행해요.", "세계여행", ["세계여행", "여행", "여행지추천", "도시여행", "랜선여행"], "19"),
              "us": ("Today's City", False, "Every weekday at 7 PM, a quick real-footage trip to one American city.", "travel", ["travel", "USA travel", "city guide", "travel shorts", "things to do"], "19")},
     "trip": {"kr": ("주말 나들이", False, "이번 주말 서울에서 가볼 만한 곳 한 군데.", "서울나들이", ["서울나들이", "서울가볼만한곳", "주말나들이", "데이트코스"], "19"),

@@ -3,8 +3,8 @@
 무료 RSS(구글 뉴스·IT 매체)에서 지난 36시간 기사를 모아 Gemini가 '보통 사람에게 쓸모 있는' 소식 하나를 고르고,
 원문 본문에 있는 사실만으로 정리한다. 정치·주가·투자·소송·해고·공포 기사는 뺀다 (형 원칙: 정치 X, 리딩질 X, 긍정 톤).
 
-결과: 캐러셀 4장(ai_card.py) + 레드덴바 진행 릴스(shorts_cute, kind "ai"). 지금은 시안(--dry-run)만 — 자동 게시는 형 OK 후 연결.
-  python ai_news.py --region kr --dry-run
+결과: 캐러셀 4장(ai_card.py) + 레드덴바 진행 릴스(shorts_cute, kind "ai"). 매일 21시(현지) ai-daily.yml이 게시 (형 12/17 OK).
+  python ai_news.py --region kr [--dry-run] [--json 내용.json]
 """
 import argparse, datetime as dt, json, os, re, sys, time
 from zoneinfo import ZoneInfo
@@ -26,8 +26,13 @@ BAD = {"kr": r"주가|주식|증시|코스피|코스닥|투자|상장|시총|실
        "us": r"stock|shares|investor|invest|funding|raises|valuation|IPO|earnings|revenue|acquire|acquisition|lawsuit|sues|sued|court|judge|layoff|lays off|fired|Trump|Biden|Congress|Senate|election|government|regulation|bill\b|policy|war\b|military|Pentagon|dies|death|suicide|crime|hack|deepfake|porn|gambling|crypto|bitcoin|podcast|newsletter|deal\b|deals\b|sale\b|discount|Black Friday"}
 
 
+def used(region):
+    p = os.path.join(ROOT, "state", f"ai_{region}.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+
+
 def gather(region, since):
-    seen, items = set(), []
+    seen, items = {re.sub(r"\W+", "", (x.get("title") or "").lower())[:40] for x in used(region)[-30:]}, []   # 지난 소식 다시 X
     for u in FEEDS[region]:
         for it in news.fetch_feed(u, since):
             k = re.sub(r"\W+", "", it["title"].lower())[:40]
@@ -185,7 +190,14 @@ def main():
         sys.exit("AI 소식 영상을 못 만듦")
     print("캡션:\n" + caption(c, ko))
     if a.dry_run: print("(시안) 게시 안 함:", stem + ".mp4"); return
-    sys.exit("자동 게시는 형 확인 후 연결")
+    # 형 12/17 "그래 진행해": 매일 21시(현지) 자동 게시. 인스타 = 릴스(실패 시 캐러셀), Threads = 캐러셀 3장, 쇼츠 = 같은 영상
+    vu, cu, u1, u2, u3 = reel.upload([stem + ".mp4", stem + ".jpg"] + cards[:3])
+    meta = {"date": day.isoformat(), "image_url": u1, "image_url2": u2, "image_url3": u3, "caption": caption(c, ko), "title": c["hook"], "link": c.get("link")}
+    json.dump(meta, open(f"out/ai-{a.region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"date": meta["date"], "image_url": u1, "video_url": vu, "cover_url": cu}, open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8"))
+    st = [x for x in used(a.region) if x.get("date") != meta["date"]] + [{"date": meta["date"], "link": c.get("link"), "title": c.get("title")}]
+    os.makedirs("state", exist_ok=True); json.dump(st[-60:], open(f"state/ai_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("오늘의 AI 지식 준비 완료:", vu)
 
 
 if __name__ == "__main__":
