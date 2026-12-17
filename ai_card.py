@@ -107,37 +107,40 @@ def what(c, ko, day, out):
 
 def life(c, ko, day, out):
     im, dr = _base(ko, day, 3)
-    y = 230; im.alpha_composite(spr("어떻게 되는 걸까?" if ko else "HOW DOES IT WORK?", 72 if ko else 64, NAVY, big=not ko), (46, y)); y += 115
+    st = sticker("a19", 210)
+    if st: im.alpha_composite(st, (W - st.width - 30, 140))
+    y = 330; im.alpha_composite(spr("어떻게 되는 걸까?" if ko else "HOW DOES IT WORK?", 72 if ko else 64, ORANGE, big=not ko), (46, y)); y += 115
     y = _para(im, c["know"], 52 if ko else 46, 60, y, 940, NAVY, 22 if ko else 20) + 50
     # 알아둘 점 (영향·한계, 중립)
-    ls = wrap(ko_clean(c["note"]), 50 if ko else 44, 820)[:4]; bh = 150 + len(ls) * (68 if ko else 60) + 30
+    ls = wrap(ko_clean(c["note"]), 46 if ko else 40, 880)[:5]; bh = 150 + len(ls) * (68 if ko else 60) + 30
     dr.rounded_rectangle([50, y, W - 50, y + bh], 44, fill=(255, 237, 222, 255), outline=ORANGE + (255,), width=7)
     im.alpha_composite(tag("알아둘 점" if ko else "GOOD TO KNOW", ORANGE, 44), (90, y + 40)); yy = y + 140
     for l in ls:
-        s = spr(l, 50 if ko else 44, NAVY); im.alpha_composite(s, (96, yy)); yy += 68 if ko else 60
-    st = sticker("a19", 260)
-    if st: im.alpha_composite(st, (W - st.width - 30, H - st.height - 40))
-    sv = spr("저장해 두고 다시 보기" if ko else "Save it for later", 38, SOFT, "Bold"); im.alpha_composite(sv, (60, H - 130))
+        s = spr(l, 46 if ko else 40, NAVY); im.alpha_composite(s, (96, yy)); yy += 64 if ko else 56
+
+    if y + bh < H - 150:
+        sv = spr("저장해 두고 다시 보기" if ko else "Save it for later", 38, SOFT, "Bold"); im.alpha_composite(sv, (60, H - 130))
     im.convert("RGB").save(out, quality=92); return out
 
 
-def recap(c, ko, day, out):
-    """한 장 정리 (릴스 마지막 장면 + Threads 한 장)."""
-    im, dr = _base(ko, day, 4)
+def recap(c, ko, day, out, k=1.0):
+    """한 장 정리 (릴스 마지막 장면 + Threads 한 장). 글이 길면 글자를 줄여 다시 (스티커·출처와 안 겹치게)."""
+    im, dr = _base(ko, day, 4); f = lambda n: int(n * k)
     y = 220; h1 = fit_spr(c["hook"] if ko else c["hook"].upper(), 92 if ko else 84, 940, fill=NAVY, big=not ko); im.alpha_composite(h1, (44, y)); y += h1.height - 20
     if c.get("hook2"): s = fit_spr(c["hook2"], 44, 940, fill=ORANGE); im.alpha_composite(s, (48, y)); y += s.height
     y += 20; im.alpha_composite(tag("알아두기" if ko else "KEY FACTS", NAVY, 38), (60, y)); y += 86
     for p in c["points"][:3]:
-        dr.ellipse([66, y + 26, 84, y + 44], fill=ORANGE + (255,)); y = _para(im, p, 42 if ko else 38, 92, y, 900, NAVY, 20, 2) + 4
+        dr.ellipse([66, y + 26, 84, y + 44], fill=ORANGE + (255,)); y = _para(im, p, f(42 if ko else 38), 92, y, 900, NAVY, 20, 2) + 4
     y += 30; im.alpha_composite(tag("어떻게?" if ko else "HOW IT WORKS", NAVY, 38), (60, y)); y += 86
-    y = _para(im, c["know"], 40 if ko else 36, 70, y, 930, NAVY, 20, 3) + 30
+    y = _para(im, c["know"], f(40 if ko else 36), 70, y, 930, NAVY, 20, 4) + 30
     im.alpha_composite(tag("알아둘 점" if ko else "GOOD TO KNOW", ORANGE, 38), (60, y)); y += 86
-    y = _para(im, c["note"], 40 if ko else 36, 70, y, 780, NAVY, 20, 3) + 10
+    y = _para(im, c["note"], f(40 if ko else 36), 70, y, 760, NAVY, 20, 4) + 10
+    if y > H - 120 and k > 0.7: return recap(c, ko, day, out, k - 0.06)
     src = ("출처: " if ko else "Source: ") + c.get("src", "")
     s = fit_spr(src, 30, 700, fill=SOFT); im.alpha_composite(s, (60, H - 110))
-    st = sticker("a16", 220)
+    st = sticker("a16", 200)
     if st: im.alpha_composite(st, (W - st.width - 30, H - st.height - 34))
-    print("  정리 카드 글 끝 y", y)
+    print("  정리 카드 글 끝 y", y, "글자 배율", round(k, 2))
     im.convert("RGB").save(out, quality=92); return out
 
 

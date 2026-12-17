@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-wciswu]
-    paths: [ai_news.py, ai_card.py, cute_scenes.py, shorts_cute.py, .github/workflows/ai-sample.yml]
+    paths: [ai_news.py, ai_card.py, tools/ai_fixed/**, cute_scenes.py, shorts_cute.py, .github/workflows/ai-sample.yml]
 concurrency:
   group: ai-sample
   cancel-in-progress: true
@@ -31,7 +31,8 @@ jobs:
           mkdir -p sv
           for r in kr us; do
             rm -rf reel_in reel_out
-            python ai_news.py --region $r --dry-run || echo "실패 $r"
+            if [ -f tools/ai_fixed/$r.json ]; then J="--json tools/ai_fixed/$r.json"; else J=""; fi
+            python ai_news.py --region $r --dry-run $J || echo "실패 $r"
             cp out/ai-$r-*.json out/ai-$r-*-[1-4].jpg sv/ 2>/dev/null || true
             for f in reel_out/ai-$r-*.mp4 reel_out/ai-$r-*.jpg; do [ -f "$f" ] && cp "$f" sv/; done
           done
