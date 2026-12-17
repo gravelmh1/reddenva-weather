@@ -42,8 +42,8 @@ def gather(region, since):
 def shortlist(items, ko):
     lst = "\n".join(f"[{i}] ({it['src']}) {it['title']}" + (f" — {it['text'][:200]}" if it["text"] else "") for i, it in enumerate(items))
     p = f"""You pick the AI news story of the day for a {'Korean' if ko else 'US'} Instagram channel for ORDINARY people (not engineers, not investors).
-Rank the 6 best candidates. BEST = a concrete, new AI product/feature/tool or a real use of AI that changes something in everyday life
-(phone, search, shopping, translation, health, school, work apps, cars, home), something a normal person can try or will notice soon, and that makes people say "oh, useful!" or "wow".
+Rank the 6 best candidates. BEST = a concrete AI development that ordinary people will notice in everyday life (phone, search, translation, health, school, work, cars, home)
+AND that comes with an interesting "how does that work?" idea worth learning (so the card can teach one piece of knowledge, neutrally).
 REJECT: stock/investment/funding/earnings/valuation, politics/government/regulation, lawsuits, layoffs, scary or negative AI stories, research papers without a product,
 enterprise-only B2B deals, events/conferences/MOUs, opinion columns, rumors, vague trend pieces, listicles, ads.
 Return ONLY JSON: {{"ids":[6 numbers, best first]}}
@@ -56,45 +56,45 @@ Return ONLY JSON: {{"ids":[6 numbers, best first]}}
 
 SPEC_KO = """{
  "ok": 원문에 이 소식이 분명히 있으면 true, 아니면 false,
- "brand": "회사·서비스 이름 10자 이내 (예: 구글 제미나이)",
- "hook": "표지 큰 제목 14자 이내. 궁금하게, 하지만 사실만 (예: 구글 번역이 통역사로)",
- "hook2": "표지 작은 줄 20자 이내 (무엇이 새로 됐는지)",
- "what": "무슨 일? 2문장 65자 이내, ~어요 체. 누가·무엇을·언제부터를 원문 사실로",
- "points": ["핵심 사실 3개, 각 16자 이내, 보통 사람이 궁금한 것(언제부터·어디서·얼마·누가 쓸 수 있나·무엇이 되나) 우선, 짧은 명사형. 모델 번호·벤치마크·순위 지수 같은 전문 용어 금지, hook·what을 반복하지 말 것"],
- "life": "그래서 내 생활은? 1~2문장 55자 이내, ~어요 체. 보통 사람에게 무엇이 편해지는지 구체적으로 (과장 X)",
- "try": "오늘 써먹기: 지금 바로 해볼 수 있는 것 한 가지 또는 언제·어디서 쓸 수 있는지, 1문장 45자 이내, ~어요 체. 원문에 없는 기능·날짜는 쓰지 말 것",
- "end": "레드덴바 한마디 20자 이내, 이 소식과 직접 관련된 긍정적이고 귀여운 말장난 (부정·비꼼 금지)",
- "say_hook": "첫 장면에서 말할 1문장 40자 이내 (예: 오늘의 AI 소식! 구글 번역이 실시간 통역사가 됐어요!)",
- "say_what": "무슨 일 장면에서 말할 1~2문장 60자 이내",
- "say_points": "핵심 장면에서 말할 1문장 40자 이내, 핵심 중 가장 흥미로운 사실 하나를 말하기 ('핵심 세 가지예요' 같은 빈말 금지)",
- "say_life": "내 생활 장면에서 말할 1~2문장 55자 이내",
- "say_try": "써먹기 장면에서 말할 1문장 45자 이내",
- "q": [["장면 4개(소식·무슨 일·내 생활·써먹기)마다 어울리는 실제 스톡 영상 영어 검색어 2~3개, 각 1~2단어, 사람·물건·장소 위주 (예: smartphone, typing laptop, translator travel). 로봇·홀로그램·추상 그래픽 금지"]]
+ "topic": "주제 키워드 10자 이내, 회사·제품 이름 말고 기술·개념 (예: 실시간 통역 AI, 음성 대화 AI)",
+ "hook": "표지 큰 제목 14자 이내. 지식형·궁금증형, 회사·제품 이름 넣지 말 것 (예: AI는 어떻게 끼어들까, 끊김 없는 AI 대화)",
+ "hook2": "표지 작은 줄 20자 이내, 오늘 소식을 중립적으로 한 줄",
+ "what": "오늘의 소식: 2문장 65자 이내, ~어요 체, 기자처럼 중립적으로 사실만. '공개했어요' 정도는 OK, 감탄·홍보 표현 금지",
+ "points": ["알아두면 좋은 사실 3개, 각 16자 이내, 짧은 명사형. 원문 사실. 모델 번호·벤치마크·순위 금지, what 반복 금지"],
+ "know": "어떻게 되는 걸까?: 이 기술이 작동하는 원리나 배경 지식을 중학생도 알게 쉬운 비유로 2문장 75자 이내, ~어요 체. 원문 설명이 바탕, 일반 상식 수준을 넘는 새 사실은 지어내지 말 것",
+ "note": "알아둘 점: 생활에 주는 영향과 아직의 한계·조건(베타, 지역, 대상 등)을 균형 있게 1~2문장 60자 이내, ~어요 체. '써 보세요' 같은 권유 금지",
+ "end": "레드덴바 한마디 20자 이내, 이 지식과 관련된 긍정적이고 귀여운 말장난 (제품 칭찬·광고 금지, 부정·비꼼 금지)",
+ "say_hook": "첫 장면에서 말할 1문장 40자 이내 (예: 오늘의 AI 지식! AI는 어떻게 말을 끊지 않고 들을까요?)",
+ "say_what": "소식 장면에서 말할 1~2문장 60자 이내, 중립적으로",
+ "say_points": "알아두기 장면에서 말할 1문장 40자 이내, 가장 흥미로운 사실 하나",
+ "say_know": "원리 장면에서 말할 1~2문장 60자 이내, 비유로 쉽게",
+ "say_note": "알아둘 점 장면에서 말할 1문장 45자 이내",
+ "q": [["장면 4개(주제·소식·원리·알아둘 점)마다 어울리는 실제 스톡 영상 영어 검색어 2~3개, 각 1~2단어, 사람·물건·장소 위주 (예: smartphone, typing laptop, conversation). 로봇·홀로그램·추상 그래픽 금지"]]
 }
-말하는 문장(say_*)은 영어 이름을 한글 발음으로 쓰세요 (예: 챗지피티, 제미나이, 오픈에이아이). 화면 글(hook·what 등)은 원래 표기 그대로."""
+말하는 문장(say_*)은 영어 이름을 한글 발음으로 쓰세요 (예: 챗지피티, 제미나이, 오픈에이아이). 화면 글은 원래 표기 그대로."""
 SPEC_EN = """{
  "ok": true if the article clearly supports this story, else false,
- "brand": "company/product name, max 18 chars",
- "hook": "cover headline max 26 chars, curiosity but strictly factual (e.g. Google Translate Talks Back)",
- "hook2": "cover small line max 36 chars: what is new",
- "what": "What happened? 2 sentences max 110 chars: who, what, from when — only facts in the article",
- "points": ["3 key facts, each max 28 chars, what an ordinary person wants to know (when, where, how much, who can use it, what it does). No model numbers, benchmarks or jargon; do not repeat hook/what"],
- "life": "What changes for you? 1-2 sentences max 95 chars, concrete everyday benefit, no hype",
- "try": "Try it today: one thing you can do now, or when/where it is available, max 80 chars. Nothing that is not in the article",
- "end": "Red Denva's sign-off, max 36 chars, a positive cute pun about THIS story (never negative or sarcastic, no name signature)",
- "say_hook": "line spoken on the first scene, max 70 chars (e.g. Today in AI: Google Translate just became your interpreter!)",
- "say_what": "spoken line for 'what happened', max 110 chars",
- "say_points": "spoken line for the key facts scene, max 70 chars, says the most interesting fact (no filler like 'here are three facts')",
- "say_life": "spoken line for 'what changes for you', max 100 chars",
- "say_try": "spoken line for 'try it today', max 80 chars",
- "q": [["for each of the 4 scenes (story, what, your life, try it) 2-3 real stock-footage search terms, 1-2 words each, people/objects/places (e.g. smartphone, typing laptop, travel translator). No robots, holograms or abstract graphics"]]
+ "topic": "topic keyword max 20 chars: the technology or idea, NOT a company/product name (e.g. Live translation AI)",
+ "hook": "cover headline max 26 chars, a knowledge/curiosity angle, no company or product name (e.g. How AI Learns to Listen)",
+ "hook2": "cover small line max 36 chars: today's news in neutral words",
+ "what": "Today's news: 2 sentences max 110 chars, neutral like a reporter, facts only, no hype or praise",
+ "points": ["3 good-to-know facts, each max 28 chars, facts from the article, no model numbers/benchmarks, do not repeat what"],
+ "know": "How does it work?: the idea or background behind this technology, explained with an easy everyday analogy a 13-year-old gets, 2 sentences max 125 chars. Based on the article; no new facts beyond common knowledge",
+ "note": "Good to know: balanced effect on daily life plus current limits/conditions (beta, region, who gets it), max 100 chars. No 'try it' calls to action",
+ "end": "Red Denva's sign-off, max 36 chars, a positive cute pun about this idea (no product praise, never negative or sarcastic)",
+ "say_hook": "line spoken on the first scene, max 70 chars (e.g. Today in AI: how does AI listen while it talks?)",
+ "say_what": "spoken line for today's news, max 110 chars, neutral",
+ "say_points": "spoken line for the facts scene, max 70 chars, the most interesting fact",
+ "say_know": "spoken line for 'how it works', max 110 chars, with the analogy",
+ "say_note": "spoken line for 'good to know', max 80 chars",
+ "q": [["for each of the 4 scenes (topic, news, how it works, good to know) 2-3 real stock-footage search terms, 1-2 words each, people/objects/places. No robots, holograms or abstract graphics"]]
 }"""
 
 
 def write(it, ko):
-    p = f"""{'한국어로 쓰세요. ' if ko else ''}You write today's AI news card for {'a Korean' if ko else 'a US'} channel run by Red Denva, a cute, sleepy, optimistic red panda.
+    p = f"""{'한국어로 쓰세요. ' if ko else ''}You write today's AI KNOWLEDGE card (neutral and educational, NOT an advertisement) for {'a Korean' if ko else 'a US'} channel run by Red Denva, a cute, sleepy, optimistic red panda.
 Tone: professional and accurate, but light and friendly. Write so that a 60-year-old who never used AI understands every word: plain everyday words, no jargon (no model version numbers except the product name, no benchmarks, no terms like multimodal/duplex/LLM/agentic). ONLY facts stated in the ARTICLE below; never invent features, dates, prices or availability.
-No investment talk, no stock names as advice, no politics, no hype words like 'revolution', no fear. If the article does not clearly describe a concrete new AI thing, set ok=false.
+Do not promote or praise any company or product; mention names only as neutral facts in 'what'. No investment talk, no stock names as advice, no politics, no hype words like 'revolution', no fear. If the article does not clearly describe a concrete new AI thing, set ok=false.
 Return ONLY JSON exactly in this shape:
 {SPEC_KO if ko else SPEC_EN}
 
@@ -108,7 +108,7 @@ def verify(c, it, ko):
     p = f"""You are a strict fact-checker{' and Korean copy editor' if ko else ''}. Below is a JSON card and the ARTICLE it must be based on.
 Check EVERY field against the ARTICLE. Fix anything not exactly supported: availability (beta, preview, waitlist, gradual rollout, which country, which app, which plan),
 which product/model a claim belongs to (do not mix two products), dates, numbers, and anything the article does not say. Keep the same length limits and the same plain friendly style.
-If the article says beta/preview/gradual rollout, the card must say so. 'try' must only suggest something the article says is available to people now; otherwise say when/where it is coming.
+If the article says beta/preview/gradual rollout, the card must say so. 'note' must state real limits/conditions from the article. Remove any promotional, praising or 'try it' wording anywhere; keep the tone neutral and educational. 'know' must not add specific facts that are not in the article or common knowledge.
 {'Also fix any Korean typo or awkward grammar (e.g. 됐대다 → 됐대요), keep ~어요 체.' if ko else ''}
 Return ONLY the corrected JSON with exactly the same keys, plus "fixes": [short list of what you changed].
 
@@ -148,7 +148,7 @@ def choose(region, day):
         if len(it["text"]) < 500: print("  본문이 짧아 건너뜀"); continue
         try: c = write(it, ko)
         except Exception as e: print("  정리 실패:", str(e)[:80]); continue
-        if not c.get("ok") or not c.get("hook") or len(c.get("points") or []) < 3: print("  ok=false"); continue
+        if not c.get("ok") or not c.get("hook") or len(c.get("points") or []) < 3 or not c.get("know"): print("  ok=false"); continue
         c = verify(c, it, ko)
         if re.search(BAD[region], json.dumps(c, ensure_ascii=False), re.I if not ko else 0): print("  금지어 → 건너뜀"); continue
         c.update(src=SRC.get(it["src"].lower(), it["src"]), link=it["link"], title=it["title"], day=day.isoformat())
@@ -160,8 +160,8 @@ SRC = {"techcrunch": "TechCrunch", "theverge": "The Verge", "the verge": "The Ve
 
 
 def caption(c, ko):
-    if ko: return f"오늘의 AI 지식: {c['hook']} 🤖\n{c['life']}\n\n#오늘의AI #AI뉴스 #인공지능 #AI활용 #레드덴바"
-    return f"Today in AI: {c['hook']} 🤖\n{c['life']}\n\n#AInews #artificialintelligence #AItools #techtips #reddenva"
+    if ko: return f"오늘의 AI 지식: {c['hook']} 🤖\n{c['know']}\n\n#오늘의AI #AI뉴스 #인공지능 #AI활용 #레드덴바"
+    return f"Today in AI: {c['hook']} 🤖\n{c['know']}\n\n#AInews #artificialintelligence #AItools #techtips #reddenva"
 
 
 def main():

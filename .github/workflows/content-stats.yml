@@ -1,0 +1,36 @@
+name: content-stats
+# 시리즈별 조회·반응 (읽기만, 게시 안 함) → samples 브랜치 stats/
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-wciswu]
+    paths: [tools/content_stats.py, .github/workflows/content-stats.yml]
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          python tools/content_stats.py kr || true
+          python tools/content_stats.py us || true
+      - run: |
+          mkdir /tmp/s && cp stats/*.json /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            rm -rf stats; mkdir -p stats && cp /tmp/s/* stats/ && git add -A stats && git commit -qm "stats" && git push -q origin samples && break
+            sleep 8
+          done

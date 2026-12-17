@@ -860,33 +860,27 @@ AI_BAN = {"robot", "robots", "android", "cyborg", "hacker", "hacking", "virus", 
 
 
 def ai(d, ko):
-    """오늘의 AI 지식 / TODAY IN AI (형 12/17): 오늘 나온 AI 소식 하나 → 무슨 일 → 핵심 3 → 내 생활은 → 오늘 써먹기 → 레드덴바 한마디 → 한 장 정리.
+    """오늘의 AI 지식 / TODAY IN AI (형 12/17, 광고 X 중립적 지식): 주제 → 오늘의 소식 → 알아두기 3 → 어떻게 되는 걸까(원리) → 알아둘 점 → 레드덴바 한마디 → 한 장 정리.
     d = ai_news.py가 원문 사실로 정리한 내용 + day. 배경 = 장면에 맞는 실제 스톡 영상(사람·폰·노트북 등, 로봇·홀로그램 X)."""
     day = _day(d, "day"); q = [list(x) if isinstance(x, list) else [x] for x in (d.get("q") or [])] + [[]] * 4
-    fb = [["smartphone"], ["typing laptop", "laptop"], ["people city", "coffee laptop"], ["smartphone hand", "phone"]]
+    fb = [["smartphone"], ["typing laptop", "laptop"], ["conversation", "coffee laptop"], ["smartphone hand", "phone"]]
     q = [(q[i] or []) + fb[i] for i in range(4)]
     nums = ("①", "②", "③") if ko else ("1.", "2.", "3.")
     pts = "\n".join(f"{n} {p}" for n, p in zip(nums, d["points"][:3]))
     if ko:
         meta = _m(True, "ai", day, "오늘의 AI 지식", ("오늘의", "AI 지식"), d["hook"], pose="a03", mood="light")
-        S = [dict(type="title", say="", q=q[0], min=1.0),
-             dict(type="spot", badge=d.get("brand") or "오늘의 AI 소식", name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
-             dict(type="text", label="무슨 일?", body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
-             dict(type="text", label="핵심 3가지", body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
-             dict(type="text", label="그래서 내 생활은?", body=d["life"], pose="a02", q=q[2], say=d["say_life"], min=4.0),
-             dict(type="text", label="오늘 써먹기", body=d["try"], pose="a05", q=q[3], say=d["say_try"], min=4.0, label_bg=ORANGE_T),
-             dict(type="bare", say=_end(d["end"], True), q=q[3], pose="a16", end=True, min=2.6),
-             dict(type="outro", say="", q=q[0], min=4.5)]
+        L = ("오늘의 소식", "알아두기", "어떻게 되는 걸까?", "알아둘 점")
     else:
         meta = _m(False, "ai", day, "TODAY IN AI", ("TODAY", "IN AI"), d["hook"].upper(), pose="a03", mood="light")
-        S = [dict(type="title", say="", q=q[0], min=1.0),
-             dict(type="spot", badge=d.get("brand") or "AI NEWS", name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
-             dict(type="text", label="WHAT HAPPENED", body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
-             dict(type="text", label="KEY FACTS", body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
-             dict(type="text", label="WHAT CHANGES FOR YOU", body=d["life"], pose="a02", q=q[2], say=d["say_life"], min=4.0),
-             dict(type="text", label="TRY IT TODAY", body=d["try"], pose="a05", q=q[3], say=d["say_try"], min=4.0, label_bg=ORANGE_T),
-             dict(type="bare", say=_end(d["end"], False), q=q[3], pose="a16", end=True, min=2.6),
-             dict(type="outro", say="", q=q[0], min=4.5)]
+        L = ("TODAY'S NEWS", "KEY FACTS", "HOW DOES IT WORK?", "GOOD TO KNOW")
+    S = [dict(type="title", say="", q=q[0], min=1.0),
+         dict(type="spot", badge=d.get("topic") or ("오늘의 AI 지식" if ko else "TODAY IN AI"), name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
+         dict(type="text", label=L[0], body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
+         dict(type="text", label=L[1], body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
+         dict(type="text", label=L[2], body=d["know"], pose="a08", q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
+         dict(type="text", label=L[3], body=d["note"], pose="a19", q=q[3], say=d["say_note"], min=4.0),
+         dict(type="bare", say=_end(d["end"], ko), q=q[3], pose="a16", end=True, min=2.6),
+         dict(type="outro", say="", q=q[0], min=4.5)]
     meta.update(allow={"phone", "screen", "laptop", "computer", "smartphone", "tablet"}, ban=AI_BAN, need=AI_NEED)
     return meta, S
 
