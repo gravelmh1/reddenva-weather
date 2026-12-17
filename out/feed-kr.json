@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-17T21:08:42Z",
+ "updated": "2026-12-17T22:05:58Z",
  "categories": [
   {
    "series": "books",
@@ -95,6 +95,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-18",
+   "date_label": "2026.12.18 (금)",
+   "title": "엔비디아 11.75% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-18.jpg"
+   ]
+  },
+  {
    "series": "animal",
    "label": "오늘의 아기 동물",
    "date": "2026-12-17",
@@ -155,7 +166,7 @@
    "label": "모닝 브리프",
    "date": "2026-12-17",
    "date_label": "2026.12.17 (목)",
-   "title": "마이크론 7.87% 올랐네요. 자야겠어요.",
+   "title": "SK하이닉스 3.82% 올랐네요.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-17.jpg"
