@@ -18,14 +18,16 @@
   "pbv:67979",
   "pbv:112696",
   "pbv:85106",
-  "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg"
+  "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
+  "pbv:146735",
+  "pbv:116025"
  ],
  "recent": [
-  "lion cub",
-  "kitten",
   "baby elephant calf",
   "baby goat",
-  "baby capybara"
+  "baby capybara",
+  "baby rabbit",
+  "alpaca cria"
  ],
  "recent_groups": [
   "koala joey",
@@ -47,27 +49,33 @@
   "cat",
   "baby elephant calf",
   "goat",
-  "baby capybara"
+  "baby capybara",
+  "rabbit",
+  "alpaca cria"
  ],
  "pick": {
-  "week": "us-2026-12-15",
-  "id": "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
-  "artist": "Clodomiro Esteves Junior",
-  "license": "CC BY-SA 4.0",
-  "src": "Wikimedia Commons",
-  "focus_x": 0.55,
-  "focus_y": 0.58,
-  "name_ko": "아기 카피바라",
-  "name_en": "Baby capybara",
+  "week": "us-2026-12-17",
+  "id": "pbv:116025",
+  "artist": "Eaktas06",
+  "license": "",
+  "src": "Pixabay",
+  "focus_x": 0.53,
+  "focus_y": 0.45,
+  "name_ko": "아기 알파카",
+  "name_en": "Baby alpaca",
   "lines_ko": [
-   "초록 풀 사이에 숨은 얼굴.",
-   "호기심 가득한 눈빛."
+   "초록 풀밭 위에 서서",
+   "세상 구경하는 중."
   ],
   "lines_en": [
-   "Peeking through the green leaves.",
-   "Full of quiet curiosity."
+   "Standing on the green grass",
+   "and watching the whole world."
   ],
   "aside_ko": "심쿵",
-  "aside_en": "Adorable"
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2022/05/04/116025-707531315_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 14
  }
 }

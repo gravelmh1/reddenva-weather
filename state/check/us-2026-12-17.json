@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-17",
+ "redo": {},
+ "checked": "08:36",
+ "items": [
+  {
+   "s": "weather",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weather",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
+ "stray": {},
+ "manual": {}
+}
