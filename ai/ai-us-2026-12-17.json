@@ -1,41 +1,41 @@
 {
  "ok": true,
- "brand": "Meta AI glasses",
- "hook": "Muse Arrives on Meta Glasses",
- "hook2": "Voice AI rolls out in US beta",
- "what": "Meta's AI agent Muse is rolling out in US beta for Meta glasses. It enables natural voice conversations using a custom wake word.",
+ "brand": "Meta AI Muse",
+ "hook": "Meta Glasses Get Muse AI",
+ "hook2": "Voice help right in your frames",
+ "what": "Meta is bringing its Muse assistant to its smart glasses in the U.S. It uses voice to help with tasks.",
  "points": [
-  "Available in beta for US users",
-  "Activated by custom wake word",
-  "Accesses conversation history"
+  "Available now in the U.S.",
+  "Works via voice commands",
+  "Connects to your other devices"
  ],
- "life": "Talk to your glasses without pulling out your phone. It handles tasks in the background using the camera and microphone.",
- "try": "Try it on your Meta glasses in the US if you have the beta update, using your chosen wake word.",
- "end": "Time for a bamboo nap! Red Denva",
- "say_hook": "Today in AI: Muse is now rolling out to Meta glasses in the US!",
- "say_what": "Meta's AI agent Muse is now rolling out in US beta for smart glasses users.",
- "say_points": "Here are three key facts about the new update.",
- "say_life": "You can now chat with your glasses naturally without using your phone.",
- "say_try": "Try using your custom wake word on your glasses today!",
+ "life": "You can get help with workouts or appointments without needing to take your phone out of your pocket.",
+ "try": "Try it by using your chosen wake word while wearing your Meta smart glasses.",
+ "end": "I'm paws-itively excited for you!",
+ "say_hook": "Today in AI: Meta's Muse assistant is coming to your smart glasses!",
+ "say_what": "Meta is rolling out its Muse voice assistant to its smart glasses for users in the United States.",
+ "say_points": "You can now chat with your assistant using just your voice.",
+ "say_life": "It makes daily tasks like tracking meals or booking appointments much easier while on the go.",
+ "say_try": "Just say your wake word to start chatting with Muse through your glasses.",
  "q": [
   [
    "smart glasses",
    "person walking"
   ],
   [
-   "talking microphone",
-   "glasses user"
+   "voice recording",
+   "person talking"
   ],
   [
-   "person smiling",
-   "glasses closeup"
+   "calendar",
+   "healthy food"
   ],
   [
-   "person walking",
-   "using glasses"
+   "wearing glasses",
+   "smiling person"
   ]
  ],
- "src": "techcrunch",
+ "src": "TechCrunch",
  "link": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
  "title": "Muse arrives on Meta AI glasses in the US",
  "day": "2026-12-17"
