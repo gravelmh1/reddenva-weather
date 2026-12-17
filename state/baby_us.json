@@ -19,14 +19,15 @@
   "pbv:112696",
   "pbv:85106",
   "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
-  "pbv:146735"
+  "pbv:146735",
+  "pbv:116025"
  ],
  "recent": [
-  "kitten",
   "baby elephant calf",
   "baby goat",
   "baby capybara",
-  "baby rabbit"
+  "baby rabbit",
+  "alpaca cria"
  ],
  "recent_groups": [
   "koala joey",
@@ -49,31 +50,32 @@
   "baby elephant calf",
   "goat",
   "baby capybara",
-  "rabbit"
+  "rabbit",
+  "alpaca cria"
  ],
  "pick": {
-  "week": "us-2026-12-16",
-  "id": "pbv:146735",
-  "artist": "NickyPe",
+  "week": "us-2026-12-17",
+  "id": "pbv:116025",
+  "artist": "Eaktas06",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.49,
+  "focus_x": 0.53,
   "focus_y": 0.45,
-  "name_ko": "아기 토끼",
-  "name_en": "Baby bunny",
+  "name_ko": "아기 알파카",
+  "name_en": "Baby alpaca",
   "lines_ko": [
-   "바위 사이에 쏙 숨어서",
+   "초록 풀밭 위에 서서",
    "세상 구경하는 중."
   ],
   "lines_en": [
-   "Peeking out from the rocks,",
-   "watching the big wide world."
+   "Standing on the green grass",
+   "and watching the whole world."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/01/16/146735-789804441_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/05/04/116025-707531315_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 20
+  "dur": 14
  }
 }
