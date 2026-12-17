@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T14:43:20Z",
+ "updated": "2026-12-17T21:05:05Z",
  "categories": [
   {
    "series": "books",
@@ -33,6 +33,10 @@
   {
    "series": "city",
    "label": "City of the day"
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI"
   },
   {
    "series": "deriv",
@@ -77,6 +81,18 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "deriv",
+   "label": "Derivatives brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "Thursday Derivatives Briefing · S&P 500 futures, basis, VIX, CFTC positioning, margin debt · as of Dec 16 (Wed)",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-17-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-17-2.jpg"
    ]
   },
   {
@@ -579,17 +595,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -597,6 +602,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
    ]
   },
   {
@@ -811,17 +827,6 @@
    ]
   },
   {
-   "series": "animal",
-   "label": "Today's baby animal",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Today's baby animal: Fawn",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-03.jpg"
-   ]
-  },
-  {
    "series": "deriv",
    "label": "Derivatives brief",
    "date": "2026-12-03",
@@ -831,28 +836,6 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-03-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-03-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Tech gained 1.84% today. I need a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Tech gained 1.84% today. I need a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
    ]
   },
   {
