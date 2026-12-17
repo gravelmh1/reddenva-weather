@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T21:10:08Z",
+ "updated": "2026-12-17T21:13:24Z",
  "categories": [
   {
    "series": "books",
@@ -92,6 +92,17 @@
    "text": "Simple, buttery, impossible to eat just one. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "What's for dinner? Crispy Fried Chicken 🍳",
+   "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-17.jpg"
    ]
   },
   {
