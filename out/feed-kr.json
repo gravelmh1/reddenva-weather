@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-17T16:13:23Z",
+ "updated": "2026-12-17T16:14:57Z",
  "categories": [
   {
    "series": "books",
@@ -68,6 +68,17 @@
   }
  ],
  "items": [
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-18",
+   "date_label": "2026.12.18 (금)",
+   "title": "오늘의 디저트: 사과 크럼블 🍰",
+   "text": "파이보다 쉽고, 맛은 파이 못지않아요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-18.jpg"
+   ]
+  },
   {
    "series": "dish",
    "label": "오늘의 요리",
