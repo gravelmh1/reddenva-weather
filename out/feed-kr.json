@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-17T04:11:37Z",
+ "updated": "2026-12-17T06:19:30Z",
  "categories": [
   {
    "series": "books",
@@ -99,6 +99,17 @@
    "text": "버터 끼얹기 하나로 집에서도 스테이크 하우스처럼! 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "오늘의 도시",
+   "date": "2026-12-17",
+   "date_label": "2026.12.17 (목)",
+   "title": "오늘의 도시: 도쿄 ✈️",
+   "text": "옛 골목과 미래 도시가 한 동네에 있어요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-17.jpg"
    ]
   },
   {
