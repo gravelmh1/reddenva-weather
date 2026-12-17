@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-17T16:14:57Z",
+ "updated": "2026-12-17T21:08:42Z",
  "categories": [
   {
    "series": "books",
@@ -33,6 +33,10 @@
   {
    "series": "city",
    "label": "오늘의 도시"
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식"
   },
   {
    "series": "deriv",
@@ -876,39 +880,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-04.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "오늘의 아기 동물",
-   "date": "2026-12-03",
-   "date_label": "2026.12.03 (목)",
-   "title": "오늘의 아기 동물: 아기 오리",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-03",
-   "date_label": "2026.12.03 (목)",
-   "title": "하이닉스 5.69% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-03",
-   "date_label": "2026.12.03 (목)",
-   "title": "하이닉스 5.69% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-03.jpg"
    ]
   },
   {
