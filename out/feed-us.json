@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T21:05:05Z",
+ "updated": "2026-12-17T21:10:08Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "Today's dessert: Butter Cookies 🍰",
+   "text": "Simple, buttery, impossible to eat just one. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-17.jpg"
    ]
   },
   {
