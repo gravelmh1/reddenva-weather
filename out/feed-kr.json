@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-17T04:06:12Z",
+ "updated": "2026-12-17T04:08:53Z",
  "categories": [
   {
    "series": "books",
@@ -77,6 +77,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-17",
+   "date_label": "2026.12.17 (목)",
+   "title": "오늘의 요리: 팬 스테이크 🍳",
+   "text": "버터 끼얹기 하나로 집에서도 스테이크 하우스처럼! 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-17.jpg"
    ]
   },
   {
