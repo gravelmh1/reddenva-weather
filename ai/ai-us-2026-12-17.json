@@ -1,42 +1,42 @@
 {
  "ok": true,
- "brand": "Meta AI glasses",
- "hook": "Muse on Meta Glasses",
- "hook2": "Talk to your glasses in the US",
- "what": "Meta is rolling out its AI agent Muse to Meta glasses in the U.S. in beta for voice chats.",
+ "topic": "Voice text and tasks",
+ "hook": "Talking to Get Things Done",
+ "hook2": "New voice features in daily tools",
+ "what": "Anthropic gives voice mode new powers in Claude, letting users trigger tasks, write emails, and translate in 60 languages.",
  "points": [
-  "Available now in beta in the U.S.",
-  "Works with your voice using a wake word",
-  "Uses glasses camera and mic"
+  "Dictate text in 60 languages",
+  "Use Live Translate back and forth in beta for Pro, Max, and Ultra users on Android and iOS",
+  "Ask for help with email drafts using Quick Write"
  ],
- "life": "You can talk to your glasses hands-free to get help without pulling out your phone.",
- "try": "Try it on your Meta glasses if you are in the U.S. and in the beta.",
- "end": "Eye love seeing these new updates!",
- "say_hook": "Today in AI: Muse is now rolling out to Meta glasses in the U.S.!",
- "say_what": "Meta is rolling out its AI agent Muse to smart glasses in the U.S. in beta for voice chats.",
- "say_points": "It is available now in beta in the U.S. and works using your voice through the glasses.",
- "say_life": "You can talk to your glasses hands-free to get help without needing to pull out your phone.",
- "say_try": "Try it on your Meta glasses today if you are in the U.S. and in the beta program.",
+ "know": "Claude can handle tasks like making a presentation, writing a document, or updating a spreadsheet while users keep talking.",
+ "note": "Dictation works on Free, Pro, Max, and Ultra plans; task triggers work on Pro, Max, Ultra, and Team plans. Live Translate is in beta on Android and iOS for Pro, Max, and Ultra users. It asks for permission to view text on the screen and no audio is stored.",
+ "end": "Anthropic updates Claude voice mode.",
+ "say_hook": "Today in AI: how can we use our voice to write and get tasks done?",
+ "say_what": "Claude now lets users trigger tasks and write emails by voice.",
+ "say_points": "Users can dictate text in 60 languages.",
+ "say_know": "Users can keep talking while Claude works on requests like making presentations or updating spreadsheets.",
+ "say_note": "It asks for screen permission and no audio is stored.",
  "q": [
   [
-   "smart glasses",
-   "person smiling"
+   "person",
+   "talking"
   ],
   [
-   "person talking",
-   "glasses accessory"
+   "computer",
+   "keyboard"
   ],
   [
-   "people walking",
-   "person outdoor"
+   "person",
+   "phone"
   ],
   [
-   "person glasses",
-   "using glasses"
+   "office",
+   "desk"
   ]
  ],
  "src": "TechCrunch",
- "link": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
- "title": "Muse arrives on Meta AI glasses in the US",
+ "link": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+ "title": "Claude will now let you trigger tasks and write emails by voice",
  "day": "2026-12-17"
 }
