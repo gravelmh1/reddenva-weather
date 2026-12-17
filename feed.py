@@ -22,7 +22,8 @@ SERIES = {
     "baby": ("animal", "오늘의 아기 동물", "Today's baby animal"),
     "dessert": ("dessert", "오늘의 디저트", "Today's dessert"),  # 매일 14시 영상 (dessert-daily.yml, 형 12/6)
     "dish": ("dish", "오늘의 요리", "What's for dinner"),  # 매일 17시 영상 (dish-daily.yml, 형 12/14)
-    "city": ("city", "오늘의 도시", "City of the day"),  # 평일 19시 영상 (city-daily.yml, 형 12/6)
+    "city": ("city", "오늘의 도시", "City of the day"),
+    "ai": ("ai", "오늘의 AI 지식", "Today in AI"),  # 매일 21시 (ai-daily.yml, 형 12/17)  # 평일 19시 영상 (city-daily.yml, 형 12/6)
     "deriv": ("deriv", "파생 브리핑", "Derivatives brief"),
     "trip": ("trip", "주말 여행", "Weekend trip"),
     "facts": ("facts", "동물 상식", "Animal facts"),

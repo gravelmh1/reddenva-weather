@@ -16,12 +16,12 @@ import requests
 TZ = {"kr": ZoneInfo("Asia/Seoul"), "us": ZoneInfo("America/Los_Angeles")}
 WEEKLY = ["books", "news", "dart", "deriv", "trip", "facts", "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름)
 NAME = {"weather": "날씨", "morning": "모닝 브리프", "close": "마감 브리프", "wrap": "주간 정리", "ahead": "다음 주 일정", "baby": "아기 동물",
-        "weekly": "13시 요일 시리즈", "dessert": "디저트", "dish": "오늘의 요리", "city": "오늘의 도시", "mood": "주말 감성", "yesno": "YES or NO",
+        "weekly": "13시 요일 시리즈", "dessert": "디저트", "dish": "오늘의 요리", "city": "오늘의 도시", "ai": "AI 지식", "mood": "주말 감성", "yesno": "YES or NO",
         "books": "책", "news": "좋은 뉴스", "dart": "동전 던지기", "deriv": "파생 브리핑", "trip": "주말 여행", "facts": "동물 상식", "netflix": "넷플릭스"}
 PF = {"instagram": "인스타", "threads": "Threads", "youtube": "유튜브"}
 GRACE = 50          # 예정 시각 + 50분 지나도 없으면 누락
 REDO_UNTIL = 23     # 현지 23시까지만 재게시 (당일분만)
-START = {"city": "2026-12-07", "dessert-kr": "2026-12-07", "dessert-us": "2026-12-06", "dish-us": "2026-12-14", "dish-kr": "2026-12-15"}  # 시작일 전엔 기대하지 않음
+START = {"ai-kr": "2026-12-18", "ai-us": "2026-12-17", "city": "2026-12-07", "dessert-kr": "2026-12-07", "dessert-us": "2026-12-06", "dish-us": "2026-12-14", "dish-kr": "2026-12-15"}  # 시작일 전엔 기대하지 않음
 
 
 def holidays(region):
@@ -54,6 +54,7 @@ def expected(region, day):
     if wd >= 5: L.append(("mood", "mood", close_t, A, own("mood-weekend.yml")))
     if D >= START[f"dish-{region}"]: L.append(("dish", "dish", "17:00", A, own("dish-daily.yml")))
     if wd < 5 and D >= START["city"]: L.append(("city", "city", "19:00", A, own("city-daily.yml")))
+    if D >= START[f"ai-{region}"]: L.append(("ai", "ai", "21:00", A, own("ai-daily.yml")))  # 형 12/17 오늘의 AI 지식
     if region == "us" and wd in (0, 4): L.append(("yesno", "yesno", "06:05" if wd == 0 else "13:15", A, own("yesno.yml")))
     return L
 

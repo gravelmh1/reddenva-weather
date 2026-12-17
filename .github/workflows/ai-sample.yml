@@ -1,0 +1,45 @@
+name: ai-sample
+# 오늘의 AI 지식 / TODAY IN AI 시안 (형 12/17) — 게시 안 함. 오늘 실제 AI 소식으로 캐러셀 4장 + 릴스 → samples 브랜치 ai/
+on:
+  workflow_dispatch:
+concurrency:
+  group: ai-sample
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - run: bash tools/cute_setup.sh kr
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          mkdir -p sv
+          for r in kr us; do
+            rm -rf reel_in reel_out
+            if [ -f tools/ai_fixed/$r.json ]; then J="--json tools/ai_fixed/$r.json"; else J=""; fi
+            python ai_news.py --region $r --dry-run $J || echo "실패 $r"
+            cp out/ai-$r-*.json out/ai-$r-*-[1-4].jpg sv/ 2>/dev/null || true
+            for f in reel_out/ai-$r-*.mp4 reel_out/ai-$r-*.jpg; do [ -f "$f" ] && cp "$f" sv/; done
+          done
+          ls -la sv
+      - name: samples 브랜치에 저장
+        run: |
+          mkdir /tmp/s && cp -r sv /tmp/s/
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            rm -rf ai; mkdir -p ai && cp /tmp/s/sv/* ai/ && git add -A ai && git commit -qm "ai samples" && git push -q origin samples && break
+            sleep 8
+          done
