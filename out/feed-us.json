@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-15T22:16:44Z",
+ "updated": "2026-12-17T14:43:20Z",
  "categories": [
   {
    "series": "books",
@@ -68,6 +68,105 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "Today's baby animal: Baby alpaca",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "Nasdaq up 1.48%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "coin",
+   "label": "Coin flip",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "By next Wednesday the Nasdaq will go… DOWN 📉 (Red Denva flipped a coin)",
+   "text": "Last week's coin: miss (Nasdaq -2.6%) · record 1-1",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Today's baby animal: Baby bunny",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Today's dessert: Chocolate Chip Cookies 🍰",
+   "text": "The classic that never misses. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "What's for dinner? Smash Burgers 🍳",
+   "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "City of the day: San Francisco ✈️",
+   "text": "Hills, fog, and cable cars.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Semis gained 5.99%, my eyes still shut.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Nasdaq 100 futures up 2.48%, somehow.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
+   ]
+  },
   {
    "series": "news",
    "label": "Good news",
@@ -139,7 +238,7 @@
    "label": "Morning Brief",
    "date": "2026-12-15",
    "date_label": "Tue, Dec 15, 2026",
-   "title": "Futures up +1.94%, cash down. Make it make sense.",
+   "title": "Energy dropped 2.30%. I am going back to sleep.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-15.jpg"
@@ -480,17 +579,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -498,6 +586,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
    ]
   },
   {
@@ -736,17 +835,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-03",
-   "date_label": "Thu, Dec 3, 2026",
-   "title": "Tech gained 1.84% today. I need a nap.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-03",
    "date_label": "Thu, Dec 3, 2026",
@@ -757,47 +845,14 @@
    ]
   },
   {
-   "series": "coin",
-   "label": "Coin flip",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "By next Wednesday the Nasdaq will go… DOWN 📉 (Red Denva flipped a coin)",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "Today's baby animal",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Today's baby animal: Puppy",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-02.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-02.jpg"
-   ]
-  },
-  {
    "series": "brief",
    "label": "Morning Brief",
-   "date": "2026-12-02",
-   "date_label": "Wed, Dec 2, 2026",
-   "title": "Nasdaq up 1.31%, still too tired to care.",
+   "date": "2026-12-03",
+   "date_label": "Thu, Dec 3, 2026",
+   "title": "Tech gained 1.84% today. I need a nap.",
    "text": "",
    "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-02.jpg"
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-03.jpg"
    ]
   },
   {
