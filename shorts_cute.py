@@ -585,7 +585,7 @@ class Painter:
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
         def mk():
-            f = 54 if len(sc["body"]) < 70 else 46; ls = wrap(ko_clean(sc["body"]), f, 780)[:7 if self.m.get("see") else 5]
+            f = 54 if len(sc["body"]) < 70 else 46; ls = [l for para in str(sc["body"]).split("\n") for l in wrap(ko_clean(para), f, 780)][:7 if self.m.get("see") else 5]  # 줄바꿈(\n) = 항목 나누기 (AI 핵심 3가지)
             sp = [spr(l, f, NAVY) for l in ls]; h = 170 + sum(x.height - 26 for x in sp) + 40
             if sc.get("by"): h += 60
             C = card(920, h); C.alpha_composite(tag(ko_clean(sc["label"]), sc.get("label_bg", NAVY), 38), (100, 70)); y = 160

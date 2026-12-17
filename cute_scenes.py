@@ -365,7 +365,7 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"dessert", "dish", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+SEE = {"ai", "dessert", "dish", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
 
 # 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
 Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
@@ -851,6 +851,45 @@ def dish(d, ko):
 
 
 
+AI_NEED = {"technology", "tech", "computer", "laptop", "smartphone", "phone", "mobile", "tablet", "office", "working", "work", "business", "typing", "keyboard", "app",
+           "internet", "digital", "online", "screen", "headphones", "earphones", "travel", "airport", "people", "student", "study", "home", "car", "driving", "shopping",
+           "doctor", "school", "communication", "conversation", "meeting", "coffee", "city", "data", "server", "code", "coding", "programming", "camera", "photo", "music"}
+AI_BAN = {"robot", "robots", "android", "cyborg", "hacker", "hacking", "virus", "crime", "bitcoin", "crypto", "cryptocurrency", "stock", "trading", "chart", "money",
+          "war", "military", "gun", "horror", "skull", "game", "gaming", "casino", "halloween", "woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine"}
+
+
+def ai(d, ko):
+    """오늘의 AI 지식 / TODAY IN AI (형 12/17): 오늘 나온 AI 소식 하나 → 무슨 일 → 핵심 3 → 내 생활은 → 오늘 써먹기 → 레드덴바 한마디 → 한 장 정리.
+    d = ai_news.py가 원문 사실로 정리한 내용 + day. 배경 = 장면에 맞는 실제 스톡 영상(사람·폰·노트북 등, 로봇·홀로그램 X)."""
+    day = _day(d, "day"); q = [list(x) if isinstance(x, list) else [x] for x in (d.get("q") or [])] + [[]] * 4
+    fb = [["smartphone"], ["typing laptop", "laptop"], ["people city", "coffee laptop"], ["smartphone hand", "phone"]]
+    q = [(q[i] or []) + fb[i] for i in range(4)]
+    nums = ("①", "②", "③") if ko else ("1.", "2.", "3.")
+    pts = "\n".join(f"{n} {p}" for n, p in zip(nums, d["points"][:3]))
+    if ko:
+        meta = _m(True, "ai", day, "오늘의 AI 지식", ("오늘의", "AI 지식"), d["hook"], pose="a03", mood="light")
+        S = [dict(type="title", say="", q=q[0], min=1.0),
+             dict(type="spot", badge=d.get("brand") or "오늘의 AI 소식", name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
+             dict(type="text", label="무슨 일?", body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
+             dict(type="text", label="핵심 3가지", body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
+             dict(type="text", label="그래서 내 생활은?", body=d["life"], pose="a02", q=q[2], say=d["say_life"], min=4.0),
+             dict(type="text", label="오늘 써먹기", body=d["try"], pose="a05", q=q[3], say=d["say_try"], min=4.0, label_bg=ORANGE_T),
+             dict(type="bare", say=_end(d["end"], True), q=q[3], pose="a16", end=True, min=2.6),
+             dict(type="outro", say="", q=q[0], min=4.5)]
+    else:
+        meta = _m(False, "ai", day, "TODAY IN AI", ("TODAY", "IN AI"), d["hook"].upper(), pose="a03", mood="light")
+        S = [dict(type="title", say="", q=q[0], min=1.0),
+             dict(type="spot", badge=d.get("brand") or "AI NEWS", name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
+             dict(type="text", label="WHAT HAPPENED", body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
+             dict(type="text", label="KEY FACTS", body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
+             dict(type="text", label="WHAT CHANGES FOR YOU", body=d["life"], pose="a02", q=q[2], say=d["say_life"], min=4.0),
+             dict(type="text", label="TRY IT TODAY", body=d["try"], pose="a05", q=q[3], say=d["say_try"], min=4.0, label_bg=ORANGE_T),
+             dict(type="bare", say=_end(d["end"], False), q=q[3], pose="a16", end=True, min=2.6),
+             dict(type="outro", say="", q=q[0], min=4.5)]
+    meta.update(allow={"phone", "screen", "laptop", "computer", "smartphone", "tablet"}, ban=AI_BAN, need=AI_NEED)
+    return meta, S
+
+
 CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "barcelona", "prague", "lisbon", "dubai", "singapore", "bangkok", "sydney",
               "istanbul", "amsterdam", "budapest", "taipei", "seoul", "busan", "shanghai", "beijing", "toronto", "vancouver", "chicago", "seattle", "miami",
               "boston", "denver", "portland", "austin", "nashville", "vegas", "honolulu", "hawaii", "york", "francisco", "diego", "angeles", "washington", "hong", "kong"}
@@ -1020,7 +1059,7 @@ NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai}
 KINDS |= set(HOBBY)
 
 
