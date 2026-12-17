@@ -1,38 +1,38 @@
 {
  "ok": true,
- "brand": "Meta AI Muse",
- "hook": "Meta Glasses Get Muse AI",
- "hook2": "Voice help right in your frames",
- "what": "Meta is bringing its Muse assistant to its smart glasses in the U.S. It uses voice to help with tasks.",
+ "brand": "Meta AI glasses",
+ "hook": "Muse on Meta Glasses",
+ "hook2": "Talk to your glasses in the US",
+ "what": "Meta is rolling out its AI agent Muse to Meta glasses in the U.S. in beta for voice chats.",
  "points": [
-  "Available now in the U.S.",
-  "Works via voice commands",
-  "Connects to your other devices"
+  "Available now in beta in the U.S.",
+  "Works with your voice using a wake word",
+  "Uses glasses camera and mic"
  ],
- "life": "You can get help with workouts or appointments without needing to take your phone out of your pocket.",
- "try": "Try it by using your chosen wake word while wearing your Meta smart glasses.",
- "end": "I'm paws-itively excited for you!",
- "say_hook": "Today in AI: Meta's Muse assistant is coming to your smart glasses!",
- "say_what": "Meta is rolling out its Muse voice assistant to its smart glasses for users in the United States.",
- "say_points": "You can now chat with your assistant using just your voice.",
- "say_life": "It makes daily tasks like tracking meals or booking appointments much easier while on the go.",
- "say_try": "Just say your wake word to start chatting with Muse through your glasses.",
+ "life": "You can talk to your glasses hands-free to get help without pulling out your phone.",
+ "try": "Try it on your Meta glasses if you are in the U.S. and in the beta.",
+ "end": "Eye love seeing these new updates!",
+ "say_hook": "Today in AI: Muse is now rolling out to Meta glasses in the U.S.!",
+ "say_what": "Meta is rolling out its AI agent Muse to smart glasses in the U.S. in beta for voice chats.",
+ "say_points": "It is available now in beta in the U.S. and works using your voice through the glasses.",
+ "say_life": "You can talk to your glasses hands-free to get help without needing to pull out your phone.",
+ "say_try": "Try it on your Meta glasses today if you are in the U.S. and in the beta program.",
  "q": [
   [
    "smart glasses",
-   "person walking"
+   "person smiling"
   ],
   [
-   "voice recording",
-   "person talking"
+   "person talking",
+   "glasses accessory"
   ],
   [
-   "calendar",
-   "healthy food"
+   "people walking",
+   "person outdoor"
   ],
   [
-   "wearing glasses",
-   "smiling person"
+   "person glasses",
+   "using glasses"
   ]
  ],
  "src": "TechCrunch",
