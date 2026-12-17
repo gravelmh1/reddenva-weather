@@ -42,7 +42,7 @@ def gather(region, since):
 def shortlist(items, ko):
     lst = "\n".join(f"[{i}] ({it['src']}) {it['title']}" + (f" — {it['text'][:200]}" if it["text"] else "") for i, it in enumerate(items))
     p = f"""You pick the AI news story of the day for a {'Korean' if ko else 'US'} Instagram channel for ORDINARY people (not engineers, not investors).
-Rank the 6 best candidates. BEST = a concrete AI development that ordinary people will notice in everyday life (phone, search, translation, health, school, work, cars, home)
+Rank the 6 best candidates. Never pick news about Anthropic or Claude (this channel's own tools; it would look like an ad). BEST = a concrete AI development that ordinary people will notice in everyday life (phone, search, translation, health, school, work, cars, home)
 AND that comes with an interesting "how does that work?" idea worth learning (so the card can teach one piece of knowledge, neutrally).
 REJECT: stock/investment/funding/earnings/valuation, politics/government/regulation, lawsuits, layoffs, scary or negative AI stories, research papers without a product,
 enterprise-only B2B deals, events/conferences/MOUs, opinion columns, rumors, vague trend pieces, listicles, ads.
@@ -61,7 +61,7 @@ SPEC_KO = """{
  "hook2": "표지 작은 줄 20자 이내, 오늘 소식을 중립적으로 한 줄",
  "what": "오늘의 소식: 2문장 65자 이내, ~어요 체, 기자처럼 중립적으로 사실만. '공개했어요' 정도는 OK, 감탄·홍보 표현 금지",
  "points": ["알아두면 좋은 사실 3개, 각 16자 이내, 짧은 명사형. 원문 사실. 모델 번호·벤치마크·순위 금지, what 반복 금지"],
- "know": "어떻게 되는 걸까?: 이 기술이 작동하는 원리나 배경 지식을 중학생도 알게 쉬운 비유로 2문장 75자 이내, ~어요 체. 원문 설명이 바탕, 일반 상식 수준을 넘는 새 사실은 지어내지 말 것",
+ "know": "어떻게 되는 걸까?: 이 기술이 작동하는 원리나 배경 지식을 중학생도 알게 일상 비유(예: 무전기 vs 전화)로 꼭 설명, 2문장 75자 이내, ~어요 체. 원문 설명이 바탕, 일반 상식 수준을 넘는 새 사실은 지어내지 말 것",
  "note": "알아둘 점: 생활에 주는 영향과 아직의 한계·조건(베타, 지역, 대상 등)을 균형 있게 1~2문장 60자 이내, ~어요 체. '써 보세요' 같은 권유 금지",
  "end": "레드덴바 한마디 20자 이내, 이 지식과 관련된 긍정적이고 귀여운 말장난 (제품 칭찬·광고 금지, 부정·비꼼 금지)",
  "say_hook": "첫 장면에서 말할 1문장 40자 이내 (예: 오늘의 AI 지식! AI는 어떻게 말을 끊지 않고 들을까요?)",
@@ -78,9 +78,9 @@ SPEC_EN = """{
  "hook": "cover headline max 26 chars, a knowledge/curiosity angle, no company or product name (e.g. How AI Learns to Listen)",
  "hook2": "cover small line max 36 chars: today's news in neutral words",
  "what": "Today's news: 2 sentences max 110 chars, neutral like a reporter, facts only, no hype or praise",
- "points": ["3 good-to-know facts, each max 28 chars, facts from the article, no model numbers/benchmarks, do not repeat what"],
+ "points": ["3 good-to-know facts, each max 28 chars (hard limit), facts from the article, no model numbers/benchmarks, do not repeat what"],
  "know": "How does it work?: the idea or background behind this technology, explained with an easy everyday analogy a 13-year-old gets, 2 sentences max 125 chars. Based on the article; no new facts beyond common knowledge",
- "note": "Good to know: balanced effect on daily life plus current limits/conditions (beta, region, who gets it), max 100 chars. No 'try it' calls to action",
+ "note": "Good to know: balanced effect on daily life plus the single most important limit/condition (beta, region, who gets it), max 100 chars (hard limit). No 'try it' calls to action",
  "end": "Red Denva's sign-off, max 36 chars, a positive cute pun about this idea (no product praise, never negative or sarcastic)",
  "say_hook": "line spoken on the first scene, max 70 chars (e.g. Today in AI: how does AI listen while it talks?)",
  "say_what": "spoken line for today's news, max 110 chars, neutral",
@@ -110,6 +110,8 @@ Check EVERY field against the ARTICLE. Fix anything not exactly supported: avail
 which product/model a claim belongs to (do not mix two products), dates, numbers, and anything the article does not say. Keep the same length limits and the same plain friendly style.
 If the article says beta/preview/gradual rollout, the card must say so. 'note' must state real limits/conditions from the article. Remove any promotional, praising or 'try it' wording anywhere; keep the tone neutral and educational. 'know' must not add specific facts that are not in the article or common knowledge.
 {'Also fix any Korean typo or awkward grammar (e.g. 됐대다 → 됐대요), keep ~어요 체.' if ko else ''}
+Change ONLY what is factually wrong or a typo; leave everything else word for word. Keep every field within its original length (never longer).
+Analogies in 'know' (e.g. 'like a walkie-talkie vs a phone call') are explanations, not facts: KEEP them. 'end' is a cute pun sign-off: keep it a pun, never replace it with a summary.
 Return ONLY the corrected JSON with exactly the same keys, plus "fixes": [short list of what you changed].
 
 CARD: {json.dumps({k: v for k, v in c.items() if k != 'q'}, ensure_ascii=False)}
@@ -119,7 +121,8 @@ ARTICLE ({it['src']}): {it['title']}
     try:
         v = news.gem(p, 0.1); print("  사실 검사 고침:", v.pop("fixes", []))
         for k in c:
-            if k in v and k != "q" and type(v[k]) == type(c[k]): c[k] = v[k]
+            if k in v and k not in ("q", "end") and type(v[k]) == type(c[k]) and len(json.dumps(v[k], ensure_ascii=False)) <= len(json.dumps(c[k], ensure_ascii=False)) * 1.3 + 10:
+                c[k] = v[k]  # 너무 길어진 고침은 버림 (12/17 시안: 검사가 글을 늘리고 비유를 지움)
     except Exception as e: print("  사실 검사 실패(그대로):", str(e)[:80])
     return c
 
