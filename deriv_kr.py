@@ -71,7 +71,7 @@ def fetch(base):
                          "tmpV46": base.strftime("%Y%m%d"), "OBJ_NM": "STATSCU0100000070BO"}}
     d["credit"] = credit(body, base)
     d["credit_news"] = CREDIT_NEWS[0]
-    print("선물", max(d["fut"]), "· 국고채", d["ktb"][0], "· VIX", d["vix"][-1], "· 신용", d["credit"][-1], len(d["credit"]))
+    print("선물", max(d["fut"]), "· 국고채", d["ktb"][0], "· VIX", d["vix"][-1], "· 신용", d["credit"][-1] if d["credit"] else "보류(금투협·기사 모두 없음)", len(d["credit"]))  # 12/17: 신용 없을 때 여기서 죽어 목요일 파생이 통째로 빠졌음
     return d
 
 
