@@ -1,42 +1,42 @@
 {
  "ok": true,
- "topic": "Voice text and tasks",
- "hook": "Talking to Get Things Done",
- "hook2": "New voice features in daily tools",
- "what": "Anthropic gives voice mode new powers in Claude, letting users trigger tasks, write emails, and translate in 60 languages.",
+ "topic": "Phone app creation",
+ "hook": "Make Phone Apps by Typing",
+ "hook2": "New tools let people make apps.",
+ "what": "Lovable now lets users build native iOS and Android apps using written prompts. The feature is included across all subscription plans.",
  "points": [
-  "Dictate text in 60 languages",
-  "Use Live Translate back and forth in beta for Pro, Max, and Ultra users on Android and iOS",
-  "Ask for help with email drafts using Quick Write"
+  "Builds native apps by text",
+  "Works for iOS and Android",
+  "First mobile app is free"
  ],
- "know": "Claude can handle tasks like making a presentation, writing a document, or updating a spreadsheet while users keep talking.",
- "note": "Dictation works on Free, Pro, Max, and Ultra plans; task triggers work on Pro, Max, Ultra, and Team plans. Live Translate is in beta on Android and iOS for Pro, Max, and Ultra users. It asks for permission to view text on the screen and no audio is stored.",
- "end": "Anthropic updates Claude voice mode.",
- "say_hook": "Today in AI: how can we use our voice to write and get tasks done?",
- "say_what": "Claude now lets users trigger tasks and write emails by voice.",
- "say_points": "Users can dictate text in 60 languages.",
- "say_know": "Users can keep talking while Claude works on requests like making presentations or updating spreadsheets.",
- "say_note": "It asks for screen permission and no audio is stored.",
+ "know": "Like explaining a recipe to a helpful kitchen helper who does the cooking, you type what you want and the tool builds it.",
+ "note": "Available on all plans, with the first mobile app free through the end of the year (up to 20 credits, once per account).",
+ "end": "Time for a nap after all that app building, I'm Red Denva!",
+ "say_hook": "Today in AI: how can you build phone apps just by typing words?",
+ "say_what": "Lovable now lets users create native iOS and Android apps using text prompts.",
+ "say_points": "You can now build mobile apps simply by typing what you want.",
+ "say_know": "It is like telling a kitchen helper your recipe, and they cook it for you.",
+ "say_note": "It is included on all plans, and first mobile app is free this year.",
  "q": [
   [
-   "person",
-   "talking"
+   "smartphone",
+   "typing"
   ],
   [
-   "computer",
-   "keyboard"
+   "phone screen",
+   "person"
   ],
   [
-   "person",
-   "phone"
+   "mobile phone",
+   "hands"
   ],
   [
-   "office",
+   "phone",
    "desk"
   ]
  ],
  "src": "TechCrunch",
- "link": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
- "title": "Claude will now let you trigger tasks and write emails by voice",
+ "link": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+ "title": "Lovable now lets you vibe-code native iOS and Android apps",
  "day": "2026-12-17"
 }
