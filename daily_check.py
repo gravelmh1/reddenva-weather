@@ -101,7 +101,7 @@ def check(region, now, redo=True):
         for m in arr:
             s = known.get(m.get("permalink"))
             if s and m["day"] != D: sig.setdefault((pf, s), []).append(tags(m.get("caption")))
-    found, stray = {}, {}
+    found, stray, strays = {}, {}, []
     for pf, arr in acct.items():
         for m in arr:
             if m["day"] != D: continue
@@ -113,7 +113,7 @@ def check(region, now, redo=True):
                     sc = max(len(tg & t) / max(1, len(tg | t)) for t in lst)
                     if sc > best[0]: best = (sc, s2)
                 s = best[1] if best[0] >= 0.5 else None
-                if not s: stray.setdefault(pf, []).append(m.get("permalink")); continue
+                if not s: stray.setdefault(pf, []).append(m.get("permalink")); strays.append((pf, m)); continue
             found.setdefault((pf, s), []).append(m)
     items = []
     for s, lab, t, pfs, act in expected(region, day):
@@ -127,12 +127,13 @@ def check(region, now, redo=True):
             elif u or seen: st_ = "ok"
             else: st_ = "missing"
             pic = pf == "instagram" and st_ == "ok" and ("/p/" in (u or "") or any(m.get("media_product_type") == "FEED" for m in (seen or [])))
-            items.append({"s": s, "pf": pf, "st": "pic" if pic else st_, "act": act})
+            items.append({"s": s, "pf": pf, "st": "pic" if pic else st_, "act": act, "lab": lab, "due": due})
     # 재게시: 같은 워크플로 한 번만, 그 워크플로가 지금 돌고 있으면 기다림, 인스타 누락인데 계정에 모르는 게시물이 있으면(중복 위험) 인스타는 안 건드림
     acts = {}
     for it in items:
         if it["st"] != "missing": continue
-        if it["pf"] in ("instagram", "threads") and stray.get(it["pf"]): it["note"] = "계정에 확인 안 된 게시물이 있어 재게시 보류"; continue
+        if it["pf"] in ("instagram", "threads") and any(maybe_ours(m, it, sig) for p2, m in strays if p2 == it["pf"]):
+            it["note"] = "계정에 확인 안 된 게시물이 있어 재게시 보류"; continue
         wf, inp = it["act"]
         base = "weekly" if it["s"] in WEEKLY else it["s"]  # 요일 시리즈 Threads 기록은 books 등, 인스타는 weekly
         ig_miss = any(x["s"] == base and x["pf"] == "instagram" and x["st"] == "missing" for x in items)
@@ -155,12 +156,31 @@ def check(region, now, redo=True):
         ok = dispatch(wf, json.loads(inp))
         st["redo"][key] = {"at": now.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
         for it in its: it["note"] = "재게시 실행함" if ok else "재게시 실행 실패"
-    st.update(checked=now.strftime("%H:%M"), items=[{k: v for k, v in it.items() if k != "act"} for it in items], stray=stray)
+    # 형이 직접 올린 게시물(12/17 산타 영상 등)은 점검·재게시 판단에서 뺌 — 보고에도 '중복 확인'이 아니라 '형 게시물'로만
+    manual = {}
+    for pf, m in strays:
+        if not any(maybe_ours(m, it, sig) for it in items if it["pf"] == pf and it["st"] == "missing"): manual.setdefault(pf, []).append(m.get("permalink"))
+    stray = {pf: [u for u in lst if u not in manual.get(pf, [])] for pf, lst in stray.items()}
+    stray = {pf: lst for pf, lst in stray.items() if lst}
+    st.update(checked=now.strftime("%H:%M"), items=[{k: v for k, v in it.items() if k not in ("act", "lab", "due")} for it in items], stray=stray, manual=manual)
     os.makedirs("state/check", exist_ok=True)
     json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     bad = [i for i in items if i["st"] != "ok"]
     print(region, D, now.strftime("%H:%M"), f"점검 {len(items)}개, 문제 {len(bad)}개", *[f"\n  {i['s']} {i['pf']} {i['st']} {i.get('note', '')}" for i in bad], "\n  모르는 게시물:" if stray else "", stray or "")
     return st
+
+
+def maybe_ours(m, it, sig):
+    """기록 없는 계정 게시물 m이 빠진 시리즈 it를 우리가 올리고 기록만 못 한 것일 수 있나? (그렇다면 재게시 = 중복이라 보류)
+    형 12/17: "중간에 내가 직접 올릴 수도 있지, 그때마다 정지되면 어떡해" → 형이 직접 올린 게시물 때문에 자동 재게시를 멈추지 않는다.
+    - 그 시리즈 예전 게시물과 해시태그가 1/4 이상 겹치면 → 우리 것일 수 있음 (보류)
+    - 그 시리즈 예전 기록이 없으면 → 예정 시각 10분 전 ~ 1시간 뒤(게시 실행 시간)에 올라온 것만 의심
+    - 그 밖은 형 게시물 → 무시"""
+    tg = tags(m.get("caption")); lst = sig.get((it["pf"], it["lab"]))
+    if lst:
+        return bool(tg) and max(len(tg & t) / max(1, len(tg | t)) for t in lst) >= 0.25
+    ts = dt.datetime.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
+    return it["due"] - dt.timedelta(minutes=10) <= ts <= it["due"] + dt.timedelta(hours=1)
 
 
 def running(wf):
