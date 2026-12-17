@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "redo": {},
- "checked": "12:16",
+ "checked": "18:54",
  "items": [
   {
    "s": "weather",
@@ -42,7 +42,71 @@
    "s": "baby",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+  },
+  {
+   "s": "deriv",
+   "pf": "threads",
+   "st": "missing",
+   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
- "stray": {}
+ "stray": {
+  "instagram": [
+   "https://www.instagram.com/reel/DhCbtcohtFb/"
+  ],
+  "threads": [
+   "https://www.threads.com/@reddenva.kr/post/DhCeqspuK_G"
+  ]
+ }
 }
