@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
  "redo": {},
- "checked": "08:36",
+ "checked": "13:14",
  "items": [
   {
    "s": "weather",
@@ -25,6 +25,21 @@
   },
   {
    "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
    "pf": "youtube",
    "st": "ok"
   }
