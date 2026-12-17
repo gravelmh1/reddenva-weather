@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T21:19:49Z",
+ "updated": "2026-12-17T22:14:25Z",
  "categories": [
   {
    "series": "books",
@@ -103,6 +103,17 @@
    "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "City of the day: Las Vegas ✈️",
+   "text": "Bright lights in the middle of the desert.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-17.jpg"
    ]
   },
   {
