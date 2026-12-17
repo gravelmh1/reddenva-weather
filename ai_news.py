@@ -99,8 +99,29 @@ Return ONLY JSON exactly in this shape:
 {SPEC_KO if ko else SPEC_EN}
 
 ARTICLE ({it['src']}): {it['title']}
-{it['text'][:3500]}"""
+{it['text'][:5000]}"""
     return news.gem(p, 0.3)
+
+
+def verify(c, it, ko):
+    """2차 검사 (12/17 시안에서 'beta'를 'Available now'로, 다른 모델의 앱 적용을 섞어 씀) — 글자 하나하나 원문과 대조해 고친다."""
+    p = f"""You are a strict fact-checker{' and Korean copy editor' if ko else ''}. Below is a JSON card and the ARTICLE it must be based on.
+Check EVERY field against the ARTICLE. Fix anything not exactly supported: availability (beta, preview, waitlist, gradual rollout, which country, which app, which plan),
+which product/model a claim belongs to (do not mix two products), dates, numbers, and anything the article does not say. Keep the same length limits and the same plain friendly style.
+If the article says beta/preview/gradual rollout, the card must say so. 'try' must only suggest something the article says is available to people now; otherwise say when/where it is coming.
+{'Also fix any Korean typo or awkward grammar (e.g. 됐대다 → 됐대요), keep ~어요 체.' if ko else ''}
+Return ONLY the corrected JSON with exactly the same keys, plus "fixes": [short list of what you changed].
+
+CARD: {json.dumps({k: v for k, v in c.items() if k != 'q'}, ensure_ascii=False)}
+
+ARTICLE ({it['src']}): {it['title']}
+{it['text'][:5000]}"""
+    try:
+        v = news.gem(p, 0.1); print("  사실 검사 고침:", v.pop("fixes", []))
+        for k in c:
+            if k in v and k != "q" and type(v[k]) == type(c[k]): c[k] = v[k]
+    except Exception as e: print("  사실 검사 실패(그대로):", str(e)[:80])
+    return c
 
 
 def enrich_long(it):
@@ -128,6 +149,7 @@ def choose(region, day):
         try: c = write(it, ko)
         except Exception as e: print("  정리 실패:", str(e)[:80]); continue
         if not c.get("ok") or not c.get("hook") or len(c.get("points") or []) < 3: print("  ok=false"); continue
+        c = verify(c, it, ko)
         if re.search(BAD[region], json.dumps(c, ensure_ascii=False), re.I if not ko else 0): print("  금지어 → 건너뜀"); continue
         c.update(src=SRC.get(it["src"].lower(), it["src"]), link=it["link"], title=it["title"], day=day.isoformat())
         return c
