@@ -16,7 +16,7 @@ import news  # gnews·fetch_feed·enrich·gem 재사용
 FEEDS = {
     "kr": [news.gnews("AI 출시 OR AI 기능 OR AI 서비스 OR 인공지능 공개", True).replace("when%3A7d", "when%3A1d"),
            news.gnews("챗GPT OR 제미나이 OR 클로드 OR 갤럭시 AI OR 애플 인텔리전스 OR 네이버 AI OR 카카오 AI", True).replace("when%3A7d", "when%3A1d"),
-           "https://zdnet.co.kr/rss/newsall.xml", "https://rss.etnews.com/Section901.xml"],
+           "https://rss.etnews.com/Section901.xml"],  # zdnet RSS 주소 404 (12/17) → 뺌
     "us": ["https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "https://techcrunch.com/category/artificial-intelligence/feed/",
            news.gnews("AI new feature OR launches AI OR AI app OR AI update", False).replace("when%3A7d", "when%3A1d")],
 }
