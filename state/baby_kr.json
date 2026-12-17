@@ -19,14 +19,15 @@
   "pbv:132645",
   "pbv:37477",
   "pbv:139969",
-  "pbv:109720"
+  "pbv:109720",
+  "pbv:72323"
  ],
  "recent": [
-  "pomeranian puppy",
   "french bulldog puppy",
   "welsh corgi puppy",
   "chick baby chicken",
-  "koala joey"
+  "koala joey",
+  "piglet"
  ],
  "recent_groups": [
   "dog",
@@ -48,31 +49,32 @@
   "dog",
   "dog",
   "chick",
-  "koala joey"
+  "koala joey",
+  "piglet"
  ],
  "pick": {
-  "week": "kr-2026-12-17",
-  "id": "pbv:109720",
-  "artist": "azharkhandeena",
+  "week": "kr-2026-12-18",
+  "id": "pbv:72323",
+  "artist": "RoyBuri",
   "license": "",
   "src": "Pixabay",
   "focus_x": 0.45,
-  "focus_y": 0.58,
-  "name_ko": "아기 코알라",
-  "name_en": "Koala joey",
+  "focus_y": 0.55,
+  "name_ko": "아기 돼지",
+  "name_en": "Piglet",
   "lines_ko": [
-   "나무에 기대어 잠시 쉬는 중.",
-   "포근한 품이 제일 좋아."
+   "코끝으로 온 세상 탐구 중.",
+   "발걸음마다 귀여움 가득."
   ],
   "lines_en": [
-   "Resting softly against the tree.",
-   "Finding the coziest spot."
+   "Exploring the world nose first.",
+   "Every little step is pure charm."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/03/05/109720-685086317_large.mp4",
+  "aside_ko": "인정",
+  "aside_en": "Respect",
+  "video": "https://cdn.pixabay.com/video/2021/04/26/72323-541904817_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 15
+  "dur": 12
  }
 }
