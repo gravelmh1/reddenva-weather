@@ -1,8 +1,23 @@
 {
  "date": "2026-12-19",
  "redo": {},
- "checked": "03:55",
- "items": [],
+ "checked": "07:48",
+ "items": [
+  {
+   "s": "weather",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weather",
+   "pf": "threads",
+   "st": "ok"
+  }
+ ],
  "stray": {},
- "manual": {}
+ "manual": {
+  "threads": [
+   "https://www.threads.com/@reddenva.kr/post/DhGwIcCkkK1"
+  ]
+ }
 }
