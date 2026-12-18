@@ -20,14 +20,15 @@
   "pbv:85106",
   "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
   "pbv:146735",
-  "pbv:116025"
+  "pbv:116025",
+  "pbv:145708"
  ],
  "recent": [
-  "baby elephant calf",
   "baby goat",
   "baby capybara",
   "baby rabbit",
-  "alpaca cria"
+  "alpaca cria",
+  "calf highland cattle"
  ],
  "recent_groups": [
   "koala joey",
@@ -51,31 +52,32 @@
   "goat",
   "baby capybara",
   "rabbit",
-  "alpaca cria"
+  "alpaca cria",
+  "cow"
  ],
  "pick": {
-  "week": "us-2026-12-17",
-  "id": "pbv:116025",
-  "artist": "Eaktas06",
+  "week": "us-2026-12-18",
+  "id": "pbv:145708",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.53,
+  "focus_x": 0.35,
   "focus_y": 0.45,
-  "name_ko": "아기 알파카",
-  "name_en": "Baby alpaca",
+  "name_ko": "아기 소",
+  "name_en": "Highland calf",
   "lines_ko": [
-   "초록 풀밭 위에 서서",
-   "세상 구경하는 중."
+   "앞머리 사이로 호기심 가득한 눈빛.",
+   "바람을 즐기는 귀여운 털모자."
   ],
   "lines_en": [
-   "Standing on the green grass",
-   "and watching the whole world."
+   "Peeking through the fluffy bangs.",
+   "Ready to take on the whole world."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/05/04/116025-707531315_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2023/01/08/145708-787427462_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 14
+  "dur": 17
  }
 }
