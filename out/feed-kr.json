@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-18T10:06:08Z",
+ "updated": "2026-12-18T10:38:12Z",
  "categories": [
   {
    "series": "books",
@@ -114,6 +114,20 @@
    "text": "사막 위에 세운 신기록 도시예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-18.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-18",
+   "date_label": "2026.12.18 (금)",
+   "title": "오늘의 AI 지식: 끊김 없는 AI 대화 🤖",
+   "text": "사람이 대화할 때 상대방 말이 끝나기를 기다리지 않고 중간에 끼어들어도 알아듣는 것과 같아요. 음성과 화면을 짧은 지연 시간으로 함께 살펴보기 때문에 가능한 일이에요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-4.jpg"
    ]
   },
   {
