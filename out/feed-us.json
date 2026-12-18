@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-18T14:08:36Z",
+ "updated": "2026-12-18T14:35:03Z",
  "categories": [
   {
    "series": "books",
@@ -72,6 +72,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Nasdaq up 4.14%. Yawn. Wake me at five.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
