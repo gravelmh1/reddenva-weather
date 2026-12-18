@@ -1,8 +1,49 @@
 {
  "date": "2026-12-18",
  "redo": {},
- "checked": "05:54",
- "items": [],
+ "checked": "10:55",
+ "items": [
+  {
+   "s": "weather",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weather",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
