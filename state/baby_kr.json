@@ -20,14 +20,15 @@
   "pbv:37477",
   "pbv:139969",
   "pbv:109720",
-  "pbv:72323"
+  "pbv:72323",
+  "pbv:212540"
  ],
  "recent": [
-  "french bulldog puppy",
   "welsh corgi puppy",
   "chick baby chicken",
   "koala joey",
-  "piglet"
+  "piglet",
+  "fox kit cub"
  ],
  "recent_groups": [
   "dog",
@@ -50,31 +51,32 @@
   "dog",
   "chick",
   "koala joey",
-  "piglet"
+  "piglet",
+  "fox kit cub"
  ],
  "pick": {
-  "week": "kr-2026-12-18",
-  "id": "pbv:72323",
-  "artist": "RoyBuri",
+  "week": "kr-2026-12-19",
+  "id": "pbv:212540",
+  "artist": "VideoAnimals",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.55,
-  "name_ko": "아기 돼지",
-  "name_en": "Piglet",
+  "focus_x": 0.65,
+  "focus_y": 0.48,
+  "name_ko": "아기 여우",
+  "name_en": "Fox kit",
   "lines_ko": [
-   "코끝으로 온 세상 탐구 중.",
-   "발걸음마다 귀여움 가득."
+   "하늘 보며 콧잔등 올리는 중.",
+   "세상에서 제일 도도한 표정."
   ],
   "lines_en": [
-   "Exploring the world nose first.",
-   "Every little step is pure charm."
+   "Looking up with a proud nose.",
+   "Mastering the art of grace."
   ],
-  "aside_ko": "인정",
-  "aside_en": "Respect",
-  "video": "https://cdn.pixabay.com/video/2021/04/26/72323-541904817_small.mp4",
-  "vw": 1920,
-  "vh": 1080,
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2024/05/19/212540_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
   "dur": 12
  }
 }
