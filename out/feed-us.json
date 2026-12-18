@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-18T21:19:15Z",
+ "updated": "2026-12-18T22:14:25Z",
  "categories": [
   {
    "series": "books",
@@ -103,6 +103,17 @@
    "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-18.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "City of the day: Nashville ✈️",
+   "text": "Welcome to Music City.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-18.jpg"
    ]
   },
   {
