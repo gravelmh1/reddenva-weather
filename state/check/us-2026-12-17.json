@@ -1,7 +1,17 @@
 {
  "date": "2026-12-17",
- "redo": {},
- "checked": "16:36",
+ "redo": {
+  "ai-daily.yml:{\"dry_run\": \"false\", \"region\": \"us\"}": {
+   "at": "22:36",
+   "ok": true,
+   "what": [
+    "AI 지식 Threads",
+    "AI 지식 유튜브",
+    "AI 지식 인스타"
+   ]
+  }
+ },
+ "checked": "22:36",
  "items": [
   {
    "s": "weather",
@@ -82,6 +92,54 @@
    "s": "close",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
   }
  ],
  "stray": {},
