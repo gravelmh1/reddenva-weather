@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-18T21:12:57Z",
+ "updated": "2026-12-18T21:19:15Z",
  "categories": [
   {
    "series": "books",
@@ -116,6 +116,17 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-3.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-18.jpg"
    ]
   },
   {
