@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "topic": "Phone app creation AI",
+ "hook": "Build Phone Apps by Typing",
+ "hook2": "New tool makes phone apps via chat",
+ "what": "Lovable lets people build native iOS and Android apps for store distribution using text prompts.",
+ "points": [
+  "Builds phone apps by text",
+  "Works for iOS and Android",
+  "First mobile app is free now"
+ ],
+ "know": "It is like having a builder construct a house just by listening to your instructions, instead of blueprints.",
+ "note": "Available on all subscription plans, but might cause more wait times at digital stores.",
+ "end": "Ready to text an app into reality? Paws up!",
+ "say_hook": "Today in AI: how can you build phone apps just by typing?",
+ "say_what": "Lovable now lets people build native iOS and Android apps for stores using text prompts.",
+ "say_points": "You can now build apps for both major phone types just by typing instructions.",
+ "say_know": "It is like having a builder construct a house by listening to your instructions instead of blueprints.",
+ "say_note": "This is included in plans, but high numbers of new apps may slow down store reviews.",
+ "q": [
+  [
+   "smartphone",
+   "typing",
+   "person"
+  ],
+  [
+   "computer screen",
+   "office",
+   "desk"
+  ],
+  [
+   "mobile phone",
+   "hands",
+   "using"
+  ],
+  [
+   "app store",
+   "digital",
+   "shopping"
+  ]
+ ],
+ "src": "TechCrunch",
+ "link": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+ "title": "Lovable now lets you vibe-code native iOS and Android apps",
+ "day": "2026-12-17"
+}

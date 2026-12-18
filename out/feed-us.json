@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-17T22:14:25Z",
+ "updated": "2026-12-18T06:40:29Z",
  "categories": [
   {
    "series": "books",
@@ -114,6 +114,20 @@
    "text": "Bright lights in the middle of the desert.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "Today in AI: Build Phone Apps by Typing 🤖",
+   "text": "It is like having a builder construct a house just by listening to your instructions, instead of blueprints.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-4.jpg"
    ]
   },
   {
