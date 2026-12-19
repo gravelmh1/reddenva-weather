@@ -21,14 +21,15 @@
   "pbv:139969",
   "pbv:109720",
   "pbv:72323",
-  "pbv:212540"
+  "pbv:212540",
+  "pbv:136325"
  ],
  "recent": [
-  "welsh corgi puppy",
   "chick baby chicken",
   "koala joey",
   "piglet",
-  "fox kit cub"
+  "fox kit cub",
+  "penguin chick"
  ],
  "recent_groups": [
   "dog",
@@ -52,31 +53,32 @@
   "chick",
   "koala joey",
   "piglet",
-  "fox kit cub"
+  "fox kit cub",
+  "penguin"
  ],
  "pick": {
-  "week": "kr-2026-12-19",
-  "id": "pbv:212540",
-  "artist": "VideoAnimals",
+  "week": "kr-2026-12-20",
+  "id": "pbv:136325",
+  "artist": "u_zwlh4zbli2",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.65,
-  "focus_y": 0.48,
-  "name_ko": "아기 여우",
-  "name_en": "Fox kit",
+  "focus_x": 0.58,
+  "focus_y": 0.22,
+  "name_ko": "아기 펭귄",
+  "name_en": "Penguin chick",
   "lines_ko": [
-   "하늘 보며 콧잔등 올리는 중.",
-   "세상에서 제일 도도한 표정."
+   "갸우뚱하며 호기심 갖는 중.",
+   "세상 구경이 제일 재미있음."
   ],
   "lines_en": [
-   "Looking up with a proud nose.",
-   "Mastering the art of grace."
+   "Tilting head with full curiosity.",
+   "Enjoying the view of the world."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2024/05/19/212540_large.mp4",
+  "aside_ko": "인정",
+  "aside_en": "Respect",
+  "video": "https://cdn.pixabay.com/video/2022/10/24/136325-764387833_large.mp4",
   "vw": 1080,
   "vh": 1920,
-  "dur": 12
+  "dur": 37
  }
 }
