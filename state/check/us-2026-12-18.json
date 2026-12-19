@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "redo": {},
- "checked": "18:11",
+ "checked": "23:55",
  "items": [
   {
    "s": "weather",
@@ -102,6 +102,36 @@
    "s": "dish",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "missing"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "missing"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "missing"
   },
   {
    "s": "yesno",

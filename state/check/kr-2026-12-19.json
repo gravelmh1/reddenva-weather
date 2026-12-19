@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "redo": {},
- "checked": "11:11",
+ "checked": "16:55",
  "items": [
   {
    "s": "weather",
@@ -40,6 +40,51 @@
   },
   {
    "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "facts",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "mood",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "mood",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "mood",
    "pf": "youtube",
    "st": "ok"
   }
