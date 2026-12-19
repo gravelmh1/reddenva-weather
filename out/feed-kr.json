@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-19T10:09:33Z",
+ "updated": "2026-12-19T21:07:25Z",
  "categories": [
   {
    "series": "books",
@@ -929,39 +929,6 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-12-06.jpg"
-   ]
-  },
-  {
-   "series": "animal",
-   "label": "오늘의 아기 동물",
-   "date": "2026-12-05",
-   "date_label": "2026.12.05 (토)",
-   "title": "오늘의 아기 동물: 아기 소",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-05.jpg"
-   ]
-  },
-  {
-   "series": "facts",
-   "label": "동물 상식",
-   "date": "2026-12-05",
-   "date_label": "2026.12.05 (토)",
-   "title": "박쥐: 진짜로 나는 유일한 포유류다.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-12-05.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "주간 정리",
-   "date": "2026-12-05",
-   "date_label": "2026.12.05 (토)",
-   "title": "하이닉스 주간 +14.13%네요. 눈 감고 잤어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-12-05.jpg"
    ]
   },
   {
