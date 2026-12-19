@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-19T04:11:59Z",
+ "updated": "2026-12-19T10:09:33Z",
  "categories": [
   {
    "series": "books",
@@ -103,6 +103,20 @@
    "text": "꾹 눌러 굽는 게 전부! 바삭한 테두리가 매력이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-19.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-19",
+   "date_label": "2026.12.19 (토)",
+   "title": "오늘의 AI 지식: 보면서 대화하는 AI 🤖",
+   "text": "사람이 옆에서 화면을 보며 설명해 주듯, 인공지능이 카메라로 본 내용을 바로 이해하고 말로 알려주는 원리예요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-4.jpg"
    ]
   },
   {
