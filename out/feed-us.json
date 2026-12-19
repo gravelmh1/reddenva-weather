@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-19T14:35:17Z",
+ "updated": "2026-12-19T14:45:45Z",
  "categories": [
   {
    "series": "books",
@@ -72,6 +72,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-19",
+   "date_label": "Sat, Dec 19, 2026",
+   "title": "Today's baby animal: Red Panda",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-19.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "Weekly Recap",
