@@ -21,14 +21,15 @@
   "wm:File:Capivara(Hydrochoerus hydrochaeris).jpg",
   "pbv:146735",
   "pbv:116025",
-  "pbv:145708"
+  "pbv:145708",
+  "pbv:85698"
  ],
  "recent": [
-  "baby goat",
   "baby capybara",
   "baby rabbit",
   "alpaca cria",
-  "calf highland cattle"
+  "calf highland cattle",
+  "giant panda cub"
  ],
  "recent_groups": [
   "koala joey",
@@ -53,31 +54,33 @@
   "baby capybara",
   "rabbit",
   "alpaca cria",
-  "cow"
+  "cow",
+  "giant panda cub",
+  "ko:레서판다"
  ],
  "pick": {
-  "week": "us-2026-12-18",
-  "id": "pbv:145708",
-  "artist": "NickyPe",
+  "week": "us-2026-12-19",
+  "id": "pbv:85698",
+  "artist": "RoyBuri",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.35,
-  "focus_y": 0.45,
-  "name_ko": "아기 소",
-  "name_en": "Highland calf",
+  "focus_x": 0.62,
+  "focus_y": 0.44,
+  "name_ko": "레서판다",
+  "name_en": "Red Panda",
   "lines_ko": [
-   "앞머리 사이로 호기심 가득한 눈빛.",
-   "바람을 즐기는 귀여운 털모자."
+   "나뭇가지 위에서 세수하는 중.",
+   "양손 모으고 귀여움 발산."
   ],
   "lines_en": [
-   "Peeking through the fluffy bangs.",
-   "Ready to take on the whole world."
+   "Cleaning paws on the tree branch.",
+   "Posing with ultimate cuteness."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/01/08/145708-787427462_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/08/19/85698-591865318_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 17
+  "dur": 24
  }
 }
