@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "redo": {},
- "checked": "07:48",
+ "checked": "11:11",
  "items": [
   {
    "s": "weather",
@@ -12,12 +12,38 @@
    "s": "weather",
    "pf": "threads",
    "st": "ok"
+  },
+  {
+   "s": "wrap",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "wrap",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "wrap",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
- "manual": {
-  "threads": [
-   "https://www.threads.com/@reddenva.kr/post/DhGwIcCkkK1"
-  ]
- }
+ "manual": {}
 }
