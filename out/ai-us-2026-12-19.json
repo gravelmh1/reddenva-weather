@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "topic": "In-vehicle AI",
+ "hook": "Smart Cars Get Smart Help",
+ "hook2": "New voice helper for drivers",
+ "what": "General Motors is adding the OnStar AI Assistant to cars, starting with the 2027 Cadillac Lyriq. It can answer questions and adjust vehicle features by voice.",
+ "points": [
+  "Updates wirelessly soon",
+  "Adjusts car settings",
+  "Explains warning lights"
+ ],
+ "know": "It acts like a knowledgeable passenger who reads the car manual for you and controls buttons when you ask out loud.",
+ "note": "Part of the standard OnStar Basics subscription service, coming soon via an over-the-air software update.",
+ "end": "Red Denva paws for a quick chat!",
+ "say_hook": "Today in AI: how are cars learning to talk and listen to drivers?",
+ "say_what": "General Motors is adding the OnStar AI Assistant to cars to answer questions.",
+ "say_points": "The system can update wirelessly and adjust car settings by voice.",
+ "say_know": "It acts like a passenger who reads the manual and turns knobs for you.",
+ "say_note": "It is included with standard OnStar service on upcoming models.",
+ "q": [
+  [
+   "steering wheel",
+   "dashboard"
+  ],
+  [
+   "electric car",
+   "highway"
+  ],
+  [
+   "driver",
+   "gps map"
+  ],
+  [
+   "car keys",
+   "garage"
+  ]
+ ],
+ "src": "InsideEVs",
+ "link": "https://insideevs.com/news/812764/gm-onstar-ai-assistant-cadillac-lyriq/",
+ "title": "GM's OnStar AI Assistant Debuts In The 2027 Cadillac Lyriq",
+ "day": "2026-12-19"
+}

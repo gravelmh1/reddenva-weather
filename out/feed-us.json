@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-19T03:08:02Z",
+ "updated": "2026-12-20T05:24:41Z",
  "categories": [
   {
    "series": "books",
@@ -13,6 +13,14 @@
   {
    "series": "coin",
    "label": "Coin flip"
+  },
+  {
+   "series": "law",
+   "label": "New rules"
+  },
+  {
+   "series": "skin",
+   "label": "Skin smarts"
   },
   {
    "series": "animal",
@@ -103,6 +111,20 @@
    "text": "Steakhouse steak at home. The butter baste is the secret. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-19.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-19",
+   "date_label": "Sat, Dec 19, 2026",
+   "title": "Today in AI: Smart Cars Get Smart Help 🤖",
+   "text": "It acts like a knowledgeable passenger who reads the car manual for you and controls buttons when you ask out loud.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-4.jpg"
    ]
   },
   {
