@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-20T21:02:19Z",
+ "updated": "2026-12-20T21:05:29Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-20.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-20",
+   "date_label": "Sun, Dec 20, 2026",
+   "title": "What's for dinner? Spaghetti Aglio e Olio 🍳",
+   "text": "Garlic, olive oil and pasta. Three ingredients, done. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-20.jpg"
    ]
   },
   {
