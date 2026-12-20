@@ -22,14 +22,15 @@
   "pbv:109720",
   "pbv:72323",
   "pbv:212540",
-  "pbv:136325"
+  "pbv:136325",
+  "pbv:263733"
  ],
  "recent": [
-  "chick baby chicken",
   "koala joey",
   "piglet",
   "fox kit cub",
-  "penguin chick"
+  "penguin chick",
+  "lion cub"
  ],
  "recent_groups": [
   "dog",
@@ -54,31 +55,32 @@
   "koala joey",
   "piglet",
   "fox kit cub",
-  "penguin"
+  "penguin",
+  "lion cub"
  ],
  "pick": {
-  "week": "kr-2026-12-20",
-  "id": "pbv:136325",
-  "artist": "u_zwlh4zbli2",
+  "week": "kr-2026-12-21",
+  "id": "pbv:263733",
+  "artist": "MikoEP",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.22,
-  "name_ko": "아기 펭귄",
-  "name_en": "Penguin chick",
+  "focus_x": 0.52,
+  "focus_y": 0.42,
+  "name_ko": "아기 사자",
+  "name_en": "Lion cub",
   "lines_ko": [
-   "갸우뚱하며 호기심 갖는 중.",
-   "세상 구경이 제일 재미있음."
+   "엄마 곁에서 의젓하게 서 있음.",
+   "눈웃음 치는 작은 백수왕."
   ],
   "lines_en": [
-   "Tilting head with full curiosity.",
-   "Enjoying the view of the world."
+   "Standing proudly by mother's side.",
+   "The smallest king of beasts."
   ],
-  "aside_ko": "인정",
-  "aside_en": "Respect",
-  "video": "https://cdn.pixabay.com/video/2022/10/24/136325-764387833_large.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2025/03/10/263733_large.mp4",
   "vw": 1080,
   "vh": 1920,
-  "dur": 37
+  "dur": 20
  }
 }
