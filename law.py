@@ -67,11 +67,11 @@ Return ONLY JSON: {{"ids":[up to 6 numbers, best first]}}
 
 RULES = {
     True: ("이 시리즈는 '바뀌는 법과 세금'이에요. 딱 하나의 바뀌는 규칙만 자세히. 무엇이 바뀌나요 칸 = 무엇이 언제부터 어떻게 바뀌는지(시행일은 규칙의 날짜라 써도 돼요), "
-           "핵심 3가지 = 누가·얼마나·언제 같은 구체적인 사실, 쉽게 말하면 칸 = 법률 용어 없이 생활 비유로, 나한테 해당될까 칸 = 누가 해당되는지 + '일반 정보라 내 상황은 세무사·전문가나 공식 안내 확인' 한 마디. "
+           "핵심 3가지 = 누가·얼마나·언제 같은 구체적인 사실, 쉽게 말하면 칸 = 법률 용어 없이 생활 비유로, 나한테 해당될까 칸 = 누가 해당되는지 + '일반 정보라 내 상황은 공식 안내나 전문가에게 확인' 한 마디 (세금이면 세무사, 다른 분야면 그 분야 기관). "
            "정부가 확정·발표했거나 시행이 정해진 내용만. 발의·검토 중이면 ok=false. 좋다/나쁘다 평가·정치 의견·정당·정치인 이름 금지. 법 조항 번호·어려운 법률 용어 금지(꼭 필요하면 쉬운 말로 풀어서). "
            "자료에 없는 금액·조건·날짜는 절대 쓰지 마세요."),
     False: ("This series is 'New Rules': exactly ONE changing law or tax rule, explained in detail. WHAT = what changes, how, and from when (the rule's own effective date is fine), "
-            "KEY POINTS = concrete facts like who, how much, when, IN PLAIN WORDS = no legal jargon, an everyday analogy, DOES IT APPLY TO ME = who it applies to plus a short 'general info, check with a tax pro or the official site' line. "
+            "KEY POINTS = concrete facts like who, how much, when, IN PLAIN WORDS = no legal jargon, an everyday analogy, DOES IT APPLY TO ME = who it applies to plus a short 'general info, check the official site or a pro' line (a tax pro only if it is about taxes). "
             "Only officially decided or announced changes with an effective date; if it is a proposal or under review, set ok=false. Say whether it is federal or California. "
             "No judgment of good/bad, no political opinions, no politician or party names, no section numbers or legal jargon. Never write amounts, conditions or dates not in the SOURCE."),
 }
@@ -99,7 +99,7 @@ def main():
         break
     if not c: raise SystemExit("쓸 만한 바뀌는 법 소식 없음 → 이번 주는 올리지 않음")
     src = it["src"]; src = SRC.get(src.lower(), src)
-    c.update(src=src, link=it["link"], title_src=it["title"])
+    c.update(src=src, link=it["link"], title_src=it["title"], q=explainer.clean_q("law", c.get("q")))
     print(json.dumps(c, ensure_ascii=False, indent=1)); print("  원문:", it["link"])
     cards = explainer.render("law", region, c, day)
     explainer.save_reel("law", region, c, cards, day)

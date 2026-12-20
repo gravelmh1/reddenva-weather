@@ -28,6 +28,23 @@ LABELS = {
 }
 
 
+# 12/20 시안: 영상·표지 사진에 레드판다·불상·마사지·병원 장면이 걸림 → 검색어와 태그에서 뺌
+BAN = {"panda", "pandas", "animal", "animals", "wildlife", "zoo", "bamboo", "raccoon", "statue", "buddha", "sculpture", "temple", "massage", "spa",
+       "hospital", "doctor", "patient", "nurse", "surgery", "medical", "injection", "needle", "clinic", "pill", "pills", "medicine", "sick", "blood"}
+SAFE_Q = {"skin": [["washing face", "water splash"], ["towel", "bathroom sink"], ["water drops", "water"], ["hand cream", "lotion"]],
+          "law": [["paperwork", "documents"], ["calculator", "office desk"], ["family home", "coffee"], ["laptop", "notebook writing"]]}
+
+
+def clean_q(kind, q):
+    """Gemini 검색어에서 금지 단어 뺀 뒤, 시리즈 안전 검색어를 뒤에 붙임 (피부는 안전 검색어 먼저)."""
+    out = []
+    for i in range(4):
+        g = [x for x in ((q or [])[i] if i < len(q or []) and isinstance((q or [])[i], list) else []) if isinstance(x, str) and not set(x.lower().split()) & BAN]
+        s = SAFE_Q[kind][i]
+        out.append(s + [x for x in g if x not in s] if kind == "skin" else g + [x for x in s if x not in g])
+    return out
+
+
 def labels(kind, ko):
     L = dict(LABELS[kind]["ko" if ko else "en"]); L["sticker"] = LABELS[kind]["sticker"]; L["fallback_q"] = LABELS[kind]["fallback_q"]; return L
 
@@ -105,7 +122,7 @@ SPEC = {
  "say_points": "핵심 장면 대사 1문장 40자 이내, 가장 흥미로운 것 하나",
  "say_know": "KNOW 장면 대사 1~2문장 60자 이내, 비유로 쉽게",
  "say_note": "NOTE 장면 대사 1문장 45자 이내",
- "q": [["장면 4개(주제·WHAT·KNOW·NOTE)마다 어울리는 실제 스톡 영상 영어 검색어 2~3개, 각 1~2단어 (예: water drops, towel, calculator)"]]
+ "q": [["장면 4개(주제·WHAT·KNOW·NOTE)마다 어울리는 실제 스톡 영상 영어 검색어 2~3개, 각 1~2단어, 사람·물건·장소 (예: water drops, towel, calculator). 동물(레드판다 포함)·조각상·병원·의사·마사지 금지"]]
 }
 말하는 문장(say_*)의 영어 단어·숫자는 한글 발음으로 쓰세요 (예: 에스피에프 30, 아이알에스). 화면 글은 원래 표기 그대로.""",
     "en": """{
@@ -123,7 +140,7 @@ SPEC = {
  "say_points": "spoken line for the key points, max 70 chars, the most interesting one",
  "say_know": "spoken line for KNOW, max 110 chars, with the analogy",
  "say_note": "spoken line for NOTE, max 80 chars",
- "q": [["for each of the 4 scenes (topic, WHAT, KNOW, NOTE) 2-3 real stock-footage search terms, 1-2 words each (e.g. water drops, towel, calculator)"]]
+ "q": [["for each of the 4 scenes (topic, WHAT, KNOW, NOTE) 2-3 real stock-footage search terms, 1-2 words each, people/objects/places (e.g. water drops, towel, calculator). Never animals (no red panda), statues, hospitals, doctors or massage"]]
 }""",
 }
 
@@ -137,6 +154,8 @@ def write(kind, ko, rules, source_name, source_text):
 Make it fun and easy to watch: plain everyday words a 60-year-old and a teenager both understand, no jargon, short sentences, warm and a little playful.
 Use ONLY facts stated in the SOURCE below; never invent numbers, dates, amounts, conditions or names. Never show today's date or weekday (an effective date that is part of the rule itself is fine).
 No ads, no product or brand names, no praise of any company, no politics or opinions about politicians/parties, no fear-mongering.
+The analogy must clearly explain THIS topic in everyday terms (e.g. a deduction is like a coupon that lowers the bill; moisturizer is like a lid that keeps water in). Never use red panda, bamboo or animal analogies.
+{'외래어 대신 쉬운 우리말을 쓰세요 (예: 타올 → 수건, 스킨케어 → 피부 관리).' if ko else ''}
 {rules}
 If the SOURCE does not clearly support a useful card, set ok=false.
 Return ONLY JSON exactly in this shape:
@@ -153,7 +172,7 @@ def verify(c, ko, rules, source_name, source_text):
     p = f"""You are a strict fact-checker{' and Korean copy editor' if ko else ''}. Below is a JSON card and the SOURCE it must be based on.
 Check EVERY field against the SOURCE. Fix anything not exactly supported: numbers, amounts, dates, who it applies to, conditions, exceptions.
 Rules for this series: {rules}
-Remove any date or weekday that is not part of the rule itself. Remove any brand/product name or promotional wording.
+Remove any date or weekday that is not part of the rule itself. Remove any brand/product name or promotional wording. "Red Denva"/"레드덴바" is the channel host, not a brand: keep it.
 {'Fix Korean typos or awkward grammar, keep ~어요 체.' if ko else ''}
 Change ONLY what is wrong; leave everything else word for word. Keep every field within its original length (never longer).
 Analogies in the explanation are explanations, not facts: KEEP them. 'end' is a cute pun sign-off: keep it a pun.

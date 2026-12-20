@@ -906,6 +906,7 @@ def explainer(d, ko, kind):
          dict(type="text", label=L.get("note"), body=d["note"], by=f"{L.get('src', '')}: {d.get('src', '')}".strip(": "), pose=st[3], q=q[3], say=d["say_note"], min=4.0),
          dict(type="bare", say=_end(d["end"], ko) + " " + L.get("bye", ""), q=q[3], pose="a16", end=True, min=3.0),
          dict(type="outro", say="", q=q[0], min=4.5)]
+    import explainer as _ex; meta.update(ban=_ex.BAN)  # 레드판다·불상·병원 장면 X (12/20 시안)
     return meta, S
 
 

@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 import explainer
 
-SRC = {"kr": "미국피부과학회(AAD) 피부 관리 팁", "us": "American Academy of Dermatology (AAD) skin care tips"}
+SRC = {"kr": "미국피부과학회(AAD) 피부 관리 팁", "us": "AAD skin care tips"}
 
 # (키, 사실 정리) — 사람이 확인한 일반 상식만. 숫자는 AAD 안내에 있는 것만.
 TIPS = [
@@ -94,7 +94,7 @@ def main():
         except Exception as e: print("  정리 실패:", str(e)[:100])
     if not c: raise SystemExit("피부 상식 카드를 못 만듦 → 이번 주는 올리지 않음")
     c = explainer.verify(c, ko, RULES[ko], SRC[region], fact)
-    c.update(src=SRC[region], key=key)
+    c.update(src=SRC[region], key=key, q=explainer.clean_q("skin", c.get("q")))
     print(json.dumps(c, ensure_ascii=False, indent=1))
     cards = explainer.render("skin", region, c, day)
     explainer.save_reel("skin", region, c, cards, day)
