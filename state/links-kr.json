@@ -1,8 +1,4 @@
 {
- "weather-2026-12-14": {
-  "instagram": "https://www.instagram.com/reel/Dg5zvtFBCzs/",
-  "threads": "https://www.threads.com/@reddenva.kr/post/Dg5z02lmyzq"
- },
  "morning-2026-12-14": {
   "instagram": "https://www.instagram.com/reel/Dg56dZhAIlL/",
   "threads": "https://www.threads.com/@reddenva.kr/post/Dg56iSvmku6",
@@ -269,5 +265,8 @@
   "instagram": "https://www.instagram.com/reel/DhKGmg5zr29/",
   "threads": "https://www.threads.com/@reddenva.kr/post/DhKGrz5kShN",
   "youtube": "https://youtube.com/shorts/puzN_Zbp8u8"
+ },
+ "mood-2026-12-20": {
+  "instagram": "https://www.instagram.com/reel/DhKUuvHuyAA/"
  }
 }
