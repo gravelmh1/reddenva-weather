@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-20T04:10:53Z",
+ "updated": "2026-12-20T04:13:36Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-20.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-20",
+   "date_label": "2026.12.20 (일)",
+   "title": "오늘의 디저트: 딸기 생크림 케이크 🍰",
+   "text": "딸기 철엔 이걸 꼭 한 번 만들어야죠. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-20.jpg"
    ]
   },
   {
