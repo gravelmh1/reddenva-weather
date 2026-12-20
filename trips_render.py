@@ -74,8 +74,8 @@ def _photo_slide(ph, head, handle, n):
 
 def carousel(region, today, spot, w, ph, j, outs):
     ko = region == "kr"
-    _DAY.update(day=today, ko=ko)
-    head = f"WEEKEND PICK · {today.month}.{today.day} ({'월화수목금토일'[today.weekday()]})" if ko else f"WEEKEND PICK · {today.strftime('%a').upper()}, {today.strftime('%b').upper()} {today.day}"
+    _DAY.update(day=None, ko=ko)  # 형 12/20: 날짜 없이 (릴스는 아무 때나 뜸)
+    head = "WEEKEND PICK"
     handle = "@reddenva.kr" if ko else "@reddenva.us"; M = 56
     # 1장: 표지
     p = ph[0]

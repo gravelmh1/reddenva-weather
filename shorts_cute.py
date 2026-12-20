@@ -154,6 +154,15 @@ def multi_chart(series, w, h, prog=1.0):
     return im
 
 
+# 형 12/20: 릴스·쇼츠는 날짜순이 아니라 아무 때나 뜸 → 날짜가 꼭 필요한 시리즈만 날짜 아이콘.
+# 날씨·모닝·마감·주간 정리·다음 주 일정·파생 + YES OR NO(이번 주 질문/금요일 정답). 나머지는 날짜 없이.
+DATED = {"weather", "morning", "close", "wrap", "ahead", "deriv", "yesno"}
+
+
+def dated(kind):
+    return kind in DATED
+
+
 def date_tile(day, size, ko):
     im = Image.new("RGBA", (size + 40, size + 40), (0, 0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 30, 20 + size, 30 + size], int(size * .16), fill=(0, 0, 0, 140))
@@ -380,6 +389,7 @@ class Bubble:
 class Painter:
     def __init__(self, meta, S, card_path):
         self.m, self.S, self.card_path = meta, S, card_path; self.cache = {}; self.ko = meta["ko"]; self.day = meta["day"]
+        self.dated = dated(meta.get("kind"))
         self.shade = self.mk_shade()
 
     def c(self, k, fn):
@@ -395,10 +405,12 @@ class Painter:
         return im
 
     def header(self, cv):
-        tile = self.c("mtile", lambda: date_tile(self.day, 112, self.ko)); cv.alpha_composite(tile, (44, 92))
-        t1 = self.c("h1", lambda: tag(self.m["series"], ORANGE, 40)); cv.alpha_composite(t1, (190, 108))
+        x = 190
+        if self.dated: tile = self.c("mtile", lambda: date_tile(self.day, 112, self.ko)); cv.alpha_composite(tile, (44, 92))
+        else: x = 60
+        t1 = self.c("h1", lambda: tag(self.m["series"], ORANGE, 40)); cv.alpha_composite(t1, (x, 108))
         t2 = self.c("h2", lambda: spr(self.m["handle"], 32, (255, 255, 255)))
-        cv.alpha_composite(t2, (190 - 16 + 6, 108 + t1.height + 2))
+        cv.alpha_composite(t2, (x - 16 + 6, 108 + t1.height + 2))
 
     def host(self, cv, sc, ts):
         lt = self.m.get("see") and not sc.get("end")  # 끝인사는 크게. 형 12/5: 영상이 주인공인 시리즈는 레드덴바·글을 작게, 아래로 (영상 가리지 않게)
@@ -452,12 +464,13 @@ class Painter:
 
     def _title_box(self):
         key = self.m.get("key"); Wb, Hb = 920, 520 + (110 if key else 0); C = card(Wb, Hb, 54, title_fill(self.day))
-        tile = date_tile(self.day, 210, self.ko); x0 = 40 + 36 + tile.width + 10; mw = Wb - (x0 - 40) - 40
+        tile = date_tile(self.day, 210, self.ko) if self.dated else None  # 형 12/20: 날짜 필요 없는 시리즈는 아이콘 없이 제목 크게
+        x0 = 40 + 36 + tile.width + 10 if tile else 40 + 70; mw = Wb - (x0 - 40) - 40 - (0 if tile else 30)
         l1, l2 = self.m["title"]
         a = fit_spr(l1, 150, mw, fill=NAVY, big=True); b = fit_spr(l2, 200, mw, fill=ORANGE, big=True)
         sub = fit_spr(self.m["sub"], 46, mw, fill=SOFT)
         hh = a.height - 30 + b.height - 30 + sub.height - 8; y = 40 + (520 - hh) // 2 - 6
-        C.alpha_composite(tile, (40 + 36, 40 + (520 - tile.height) // 2 - 30))
+        if tile: C.alpha_composite(tile, (40 + 36, 40 + (520 - tile.height) // 2 - 30))
         C.alpha_composite(a, (x0, y)); y += a.height - 30; C.alpha_composite(b, (x0, y)); y += b.height - 30; C.alpha_composite(sub, (x0 + 4, y + 12))
         if key:  # 그날 핵심 숫자 (코스피 +1.2% 등) — 박스 아래 줄 가운데
             lab = spr(key[0], 66, NAVY, "Black"); pp = pct_pill(key[1], 66)
@@ -530,9 +543,11 @@ class Painter:
         if a <= 0: return
         def mk():
             L = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
-            tile = date_tile(self.day, 100, self.ko); L.alpha_composite(tile, (44, 96))
-            t1 = tag(self.m["series"], ORANGE, 40); L.alpha_composite(t1, (168, 104))
-            t2 = spr(self.m["sub"], 32, (255, 255, 255)); L.alpha_composite(t2, (168 - 16 + 8, 104 + t1.height + 2))
+            x = 168
+            if self.dated: tile = date_tile(self.day, 100, self.ko); L.alpha_composite(tile, (44, 96))
+            else: x = 60
+            t1 = tag(self.m["series"], ORANGE, 40); L.alpha_composite(t1, (x, 104))
+            t2 = spr(self.m["sub"], 32, (255, 255, 255)); L.alpha_composite(t2, (x - 16 + 8, 104 + t1.height + 2))
             return L
         L = self.c("hookL", mk); cv.alpha_composite(L if a >= 1 else with_alpha(L, a), (0, 0))
 

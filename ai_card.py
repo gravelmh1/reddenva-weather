@@ -17,9 +17,8 @@ SERIES = ("오늘의 AI 지식", "TODAY IN AI")
 
 def _base(ko, day, page, n=4):
     im = Image.new("RGBA", (W, H), CREAM + (255,)); dr = ImageDraw.Draw(im)
-    im.alpha_composite(date_tile(day, 120, ko), (44, 44))
-    t = tag(SERIES[0 if ko else 1], ORANGE, 38); im.alpha_composite(t, (196, 62))
-    im.alpha_composite(spr("@reddenva.kr" if ko else "@reddenva.us", 28, SOFT), (188, 62 + t.height - 4))
+    t = tag(SERIES[0 if ko else 1], ORANGE, 38); im.alpha_composite(t, (60, 62))  # 형 12/20: 날짜 아이콘 없이
+    im.alpha_composite(spr("@reddenva.kr" if ko else "@reddenva.us", 28, SOFT), (52, 62 + t.height - 4))
     pg = spr(f"{page}/{n}", 30, SOFT, "Bold"); im.alpha_composite(pg, (W - pg.width - 50, 70))
     dr.rounded_rectangle([26, 26, W - 26, H - 26], 40, outline=LINE, width=6)
     return im, dr
@@ -75,8 +74,7 @@ def cover(c, ko, day, out):
     ImageDraw.Draw(bs).rounded_rectangle([30, 44, 30 + bw, 44 + bh], 50, fill=(0, 0, 0, 130)); box.alpha_composite(bs.filter(ImageFilter.GaussianBlur(16)))
     ImageDraw.Draw(box).rounded_rectangle([30, 30, 30 + bw, 30 + bh], 50, fill=title_fill(day) + (252,), outline=(255, 255, 255, 255), width=5)
     im.alpha_composite(box, (bx - 30, by - 30))
-    tile = date_tile(day, 170, ko); im.alpha_composite(tile, (bx + 26, by + 34))
-    t = tag(SERIES[0 if ko else 1], ORANGE, 42); im.alpha_composite(t, (bx + 230, by + 52))
+    t = tag(SERIES[0 if ko else 1], ORANGE, 42); im.alpha_composite(t, (bx + 30, by + 110))  # 형 12/20: 날짜 아이콘 없이
     mw = bw - 80
     h1 = fit_spr(c["hook"] if ko else c["hook"].upper(), 112 if ko else 104, mw, fill=NAVY, big=not ko)
     y = by + 230; im.alpha_composite(h1, (bx + 24, y - 10)); y += h1.height - 30

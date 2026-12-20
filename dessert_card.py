@@ -22,9 +22,8 @@ def load(key, kind="dessert"):
 def render(key, region, out, day=None, kind="dessert"):
     d = load(key, kind); ko = region == "kr"; day = day or dt.date.today(); L = "ko" if ko else "en"
     im = Image.new("RGBA", (W, H), CREAM + (255,)); dr = ImageDraw.Draw(im)
-    im.alpha_composite(date_tile(day, 150, ko), (50, 50))
-    im.alpha_composite(tag(TAGS[kind][0 if ko else 1], ORANGE, 40), (230, 70))
-    im.alpha_composite(spr("@reddenva.kr" if ko else "@reddenva.us", 30, SOFT), (222, 132))
+    im.alpha_composite(tag(TAGS[kind][0 if ko else 1], ORANGE, 40), (60, 70))  # 형 12/20: 날짜 아이콘 없이
+    im.alpha_composite(spr("@reddenva.kr" if ko else "@reddenva.us", 30, SOFT), (52, 132))
     nm = fit_spr(d[L] if ko else d[L].upper(), 104, 960, fill=NAVY, big=not ko); im.alpha_composite(nm, (44, 220))
     y = 220 + nm.height - 10
     info = fit_spr(d["info_" + L], 40, 960, fill=SOFT); im.alpha_composite(info, (46, y)); y += info.height + 16
