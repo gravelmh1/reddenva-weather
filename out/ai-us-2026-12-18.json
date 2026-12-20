@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "topic": "Continuous AI tasks",
+ "hook": "Your AI Can Run Errands",
+ "hook2": "New software handles background tasks",
+ "what": "A new agent handles everyday tasks across apps and the web in one continuous conversation. It can organize schedules, compare prices, and call businesses.",
+ "points": [
+  "Launches first in four countries",
+  "Works across mobile, web and more",
+  "Requires approval to complete actions"
+ ],
+ "know": "Like a helpful helper who listens to a whole list of chores at once and quietly does them in the other room while you rest.",
+ "note": "Free in select areas starting today, but calling and pay tools are US only.",
+ "end": "Time for a nap while my tasks run!",
+ "say_hook": "Today in AI: how software can handle errands in the background.",
+ "say_what": "A new tool handles daily tasks across apps and the web in one conversation.",
+ "say_points": "It launches first in four countries across multiple devices.",
+ "say_know": "It works like a helper doing your chores in the other room while you rest.",
+ "say_note": "It is free in select areas, but calling and pay tools are US only.",
+ "q": [
+  [
+   "person",
+   "laptop"
+  ],
+  [
+   "calendar",
+   "phone"
+  ],
+  [
+   "office",
+   "desk"
+  ],
+  [
+   "red panda",
+   "coffee"
+  ]
+ ],
+ "src": "blog.google",
+ "link": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+ "title": "Meet the new Gemini agent, built to stay steps ahead",
+ "day": "2026-12-18"
+}

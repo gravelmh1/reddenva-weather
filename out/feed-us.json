@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-19T21:11:31Z",
+ "updated": "2026-12-19T03:08:02Z",
  "categories": [
   {
    "series": "books",
@@ -169,6 +169,20 @@
    "text": "Welcome to Music City.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-18.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Today in AI: Your AI Can Run Errands 🤖",
+   "text": "Like a helpful helper who listens to a whole list of chores at once and quietly does them in the other room while you rest.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-4.jpg"
    ]
   },
   {
