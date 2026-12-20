@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-20T07:05:02Z",
+ "updated": "2026-12-20T10:13:30Z",
  "categories": [
   {
    "series": "books",
@@ -118,8 +118,8 @@
    "label": "오늘의 AI 지식",
    "date": "2026-12-20",
    "date_label": "2026.12.20 (일)",
-   "title": "오늘의 AI 지식: 더 빨라진 AI 🤖",
-   "text": "어떻게 되는 걸까?: 마치 똑똑한 비서가 일 처리를 할 때 불필요한 단계를 줄여서 예전보다 훨씬 빠르게 일을 끝내는 것과 같아요. 복잡한 일을 맡겨도 척척 알아서 순서대로 빠르게 해결해 준답니다.",
+   "title": "오늘의 AI 지식: 까다로운 옷 세탁 🤖",
+   "text": "어떻게 되는 걸까?: 마치 요리할 때 재료에 따라 불 조절을 다르게 하듯, 옷감의 종류에 맞춰 통의 회전과 온도를 알맞게 조절해요. 그래서 집에서 다루기 힘든 옷도 손상 없이 안전하게 관리할 수 있어요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-20-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-20-2.jpg",
