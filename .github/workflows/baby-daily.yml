@@ -45,6 +45,10 @@ jobs:
       - name: 지금 올릴 차례인지 (현지 9~11시, 오늘 아직 안 올렸을 때만)
         id: go
         run: |
+          # 예약 실행은 앞 실행 뒤에서 줄 서 있다 몇 시간 늦게 시작해서, 받아 둔 기록이 옛것일 수 있음 → 최신 state를 먼저 받아서 판단
+          # (12/18 PT: 한국 12/19분을 이미 올린 뒤 예비 실행이 옛 기록으로 다시 돌다 카드 충돌로 실패. 디저트 12/11과 같은 원인)
+          #  state만이 아니라 저장소 전체를 최신 main으로 맞춰서, 뒤 단계의 out/ 카드 충돌도 막음
+          git fetch -q --depth=1 origin main && git reset -q --hard FETCH_HEAD || echo "최신 기록 못 받음 → 받아 둔 기록으로 판단"
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import datetime as dt, os
           from zoneinfo import ZoneInfo
@@ -103,8 +107,7 @@ jobs:
           git pull --rebase -q || true
           python post_slot.py $REGION --write baby
           python feed.py $REGION || true   # 블로그 목록에도 올림
-          git add out
-          git diff --cached --quiet || (git commit -q -m "$REGION baby post.json" && git pull --rebase -q && git push -q)
+          bash tools/git_sync.sh $REGION "$REGION baby post.json" out
       - name: (새 컨셉 릴스) 한국 목소리 모델 캐시
         if: steps.go.outputs.run == 'true' && env.DRY != '1' && env.REGION == 'kr'
         continue-on-error: true
@@ -149,8 +152,7 @@ jobs:
         run: |
           git pull --rebase -q || true
           python ig_post.py --region $REGION --slot baby
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION baby instagram posted" && git pull --rebase -q && git push -q)
+          bash tools/git_sync.sh $REGION "$REGION baby instagram posted" state
       - name: Threads 게시
         if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
         env:
@@ -159,8 +161,8 @@ jobs:
         run: |
           git pull --rebase -q || true
           python threads_post.py --region $REGION --kind baby-
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION baby threads posted" && git pull --rebase -q && git push -q)
+          # 12/18 PT: 게시는 됐는데 같은 시각 다른 시리즈가 먼저 올려서 기록 push가 한 번에 거절 → 단계 실패. 이제 재시도하고, 실패해도 게시 단계를 실패로 만들지 않음
+          bash tools/git_sync.sh $REGION "$REGION baby threads posted" state
       - name: YouTube Shorts 게시 (릴스 영상 그대로, 연결 전엔 건너뜀)
         if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         continue-on-error: true
@@ -173,5 +175,4 @@ jobs:
         run: |
           git pull --rebase -q || true
           python yt_post.py --region $REGION --slot baby
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION youtube posted" && git pull --rebase -q && git push -q)
+          bash tools/git_sync.sh $REGION "$REGION youtube posted" state
