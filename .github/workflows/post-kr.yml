@@ -237,6 +237,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
+        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$([ "${{ steps.slot.outputs.slot }}" = "weekly" ] && echo us || echo kr)
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/ai-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 17시 오늘의 요리 깨우기 (형 12/14) 한국 = 13시 요일 시리즈·마감 때, 미국 = 한국 아침(LA 오후) 때. 이미 올렸거나 줄 서 있으면 건너뜀
         if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
         env:
