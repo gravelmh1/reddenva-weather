@@ -41,7 +41,7 @@ def expected(region, day):
     A = ("instagram", "threads", "youtube")
     brief_t = "07:00" if region == "kr" else "06:30"
     close_t = "16:00" if region == "kr" else "13:15"
-    L = [("weather", "weather", "06:05", ("instagram", "threads"), P("weather"))]
+    L = []  # 형 12/20: 아침 날씨 게시 없앰 → 점검·재게시 대상에서도 뺌
     if wd == 5: L.append(("wrap", "wrap", brief_t, A, P("wrap")))
     elif wd == 6: L.append(("ahead", "ahead", brief_t, A, P("ahead")))
     elif not hol: L.append(("morning", "morning", brief_t, A, P("morning")))

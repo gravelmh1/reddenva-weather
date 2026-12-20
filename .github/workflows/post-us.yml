@@ -50,8 +50,10 @@ jobs:
           git add out
           git diff --cached --quiet || (git commit -q -m "us post cleared" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: 폰트 설치
+        if: ${{ steps.slot.outputs.slot != '' }}   # 12/20 아침 날씨를 없앤 뒤 그 시각 실행은 아무것도 안 함 → 설치도 건너뜀 (Actions 시간 절약)
         run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
       - run: pip install -r requirements.txt
+        if: ${{ steps.slot.outputs.slot != '' }}
       - name: (날씨) 카드 만들기
         if: ${{ steps.slot.outputs.slot == 'weather' }}
         env:
@@ -144,7 +146,7 @@ jobs:
           case "${{ steps.slot.outputs.slot }}" in close) SUB=closing/ ;; wrap|ahead) SUB=weekend/ ;; *) SUB= ;; esac
           [ -f out/${{ steps.slot.outputs.slot }}-us-latest.json ] && grep -q "\"$D\"" out/${{ steps.slot.outputs.slot }}-us-latest.json || { echo "오늘 카드 없음 → 안 기다림"; exit 0; }
           URL="https://red-denva-market-brief.vercel.app/us/briefs/$D/$SUB"
-          for i in $(seq 1 32); do
+          for i in $(seq 1 8); do   # 12/20: 최대 8분 → 2분 (Actions 시간 절약. 안 뜨면 그냥 게시)
             if curl -fsSL "$URL?t=$(date +%s)" 2>/dev/null | grep -q 'reddenva-weather brief'; then echo "블로그 확인: $URL"; exit 0; fi
             sleep 15
           done
@@ -199,17 +201,6 @@ jobs:
         with:
           name: post-card-us
           path: out/*.jpg
-      - name: (날씨) 아침 날씨가 빠졌으면 다시 깨우기 (날씨 서버가 잠깐 죽어 06:05 카드가 안 만들어졌을 때 대비)
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git pull --rebase -q || true
-          today=$(TZ=America/Los_Angeles date +%F)
-          if [ "$(cat state/us_ig_weather.txt 2>/dev/null)" != "$today" ]; then
-            echo "오늘 날씨가 아직 안 올라감 → 다시 깨움"
-            gh api -X POST repos/${{ github.repository }}/actions/workflows/post-us.yml/dispatches -f ref=main -f 'inputs[slot]=weather' -F 'inputs[ig]=true' -F 'inputs[dry_run]=false' || true
-          else echo "오늘 날씨 이미 게시됨"; fi
       - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
         if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
         env:
