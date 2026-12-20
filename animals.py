@@ -261,7 +261,7 @@ def build(region, pick, day, photo, daily=False):
     ko = region == "kr"; d = dt.date.fromisoformat(day); L = "ko" if ko else "en"
     credit = " · ".join(x for x in (pick["artist"], pick["license"], pick["src"]) if x)
     if daily:
-        c = dict(top=(f"TODAY'S BABY · {d:%Y.%m.%d} ({'월화수목금토일'[d.weekday()]})" if ko else f"TODAY'S BABY · {d:%b %d, %Y} ({d:%a})".upper()),
+        c = dict(top=("오늘의 아기 동물" if ko else "TODAY'S BABY ANIMAL"),  # 형 12/20: 날짜·요일 넣지 않기
                  handle=f"@reddenva.{region}", photo=photo, focus=(pick["focus_x"], pick["focus_y"]), star="오늘의 주인공" if ko else "Today's star",
                  badge="오늘의 아기 동물" if ko else "Today's baby animal", name=pick[f"name_{L}"], lines=pick[f"lines_{L}"], aside=pick[f"aside_{L}"],
                  foot=[("사진: " if ko else "Photo: ") + credit, "레드덴바 · 매일 아침 10시, 귀여운 것만 봅니다" if ko else "Red Denva · Every day at 10 AM, cute things only"])

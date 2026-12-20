@@ -18,7 +18,7 @@ SERIES = {
     "books": ("books", "이번 주 책", "Book of the week"),
     "news": ("news", "좋은 뉴스", "Good news"),
     "dart": ("coin", "동전 던지기", "Coin flip"),
-    "law": ("law", "바뀌는 법·세금", "New rules"),  # 화요일 (형 12/20, 좋은 뉴스 대신)
+    "law": ("law", "바뀌는 법과 세금", "New rules"),  # 화요일 (형 12/20, 좋은 뉴스 대신)
     "skin": ("skin", "피부 상식", "Skin smarts"),  # 수요일 (형 12/20, 동전 던지기 대신)
     "puppy": ("animal", "아기 동물", "Baby animal"),
     "baby": ("animal", "오늘의 아기 동물", "Today's baby animal"),

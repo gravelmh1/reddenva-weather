@@ -115,13 +115,13 @@ def build(region, pick, day, photo):
     _, en, kname, lk, le = FACTS[pick["n"]]
     artist = re.sub(r"\s*[\(<].*$|\S+@\S+", "", pick["artist"]).strip()
     credit = " · ".join(x for x in (artist, pick["license"], pick["src"]) if x)
-    c = dict(top=(f"SATURDAY FACT · {d:%Y.%m.%d}" if ko else f"SATURDAY FACT · {d:%b %d, %Y}".upper()), date=day,
+    c = dict(top=("ANIMAL FACT · 신기한 동물 사실" if ko else "WEIRD ANIMAL FACT"), date=day,  # 형 12/20: 날짜·요일 넣지 않기
              handle=f"@reddenva.{region}", photo=photo, focus=(pick["focus_x"], pick["focus_y"]), pose="a11.png", fact=True,
              badge="신기한 동물 사실" if ko else "Weird animal fact", name=kname if ko else en, lines=lk if ko else le, aside=pick[f"aside_{L}"],
-             foot=[("사진: " if ko else "Photo: ") + credit, "레드덴바 · 매주 토요일, 아는 척 동물 상식" if ko else "Red Denva · Every Saturday, one weird animal fact"])
+             foot=[("사진: " if ko else "Photo: ") + credit, "레드덴바 · 아는 척 동물 상식" if ko else "Red Denva · One weird animal fact"])
     tag = re.sub(r"[^0-9A-Za-z가-힣]", "", kname if ko else en)
-    cap = (f"🦦 {kname}: {lk[0]}\n\n#{tag} #동물상식 #신기한사실 #토요일 #아는척 #레드덴바" if ko else
-           f"🦦 {en}: {le[0]}\n\n#{tag} #animalfacts #funfacts #saturday #didyouknow #reddenva")
+    cap = (f"🦦 {kname}: {lk[0]}\n\n#{tag} #동물상식 #신기한사실 #잡학상식 #아는척 #레드덴바" if ko else
+           f"🦦 {en}: {le[0]}\n\n#{tag} #animalfacts #funfacts #animals #didyouknow #reddenva")
     return c, cap
 
 

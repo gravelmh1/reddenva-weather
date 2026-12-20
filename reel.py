@@ -241,7 +241,7 @@ def puppy(d, region, acc="#ff8a4c", pose="a00"):
 
 
 def explain_fallback(d, region):
-    """화요일 법·세금 / 수요일 피부 상식: 새 컨셉 영상이 실패했을 때만 쓰는 간단한 릴스 (표지 → 핵심 → 쉽게 → 카드)."""
+    """화요일 법과 세금 / 수요일 피부 상식: 새 컨셉 영상이 실패했을 때만 쓰는 간단한 릴스 (표지 → 핵심 → 쉽게 → 카드)."""
     ko = region == "kr"; L = d.get("_labels") or {}
     hook = dict(type="hook", kicker=L.get("series", ""), lines=[d["hook"]], sub=d.get("hook2"), pose="a12", poseh=300, dur=2.0 + rd(d["hook"], ko=ko))
     items = [dict(num=i + 1, h=p) for i, p in enumerate(d["points"][:3])]
@@ -387,7 +387,7 @@ def ahead(d, region):
 ADAPT = dict(law=lambda d, r: explain_fallback(d, r), skin=lambda d, r: explain_fallback(d, r), wrap=brief, ahead=ahead, dart=dart, weather=weather, morning=brief, close=brief, deriv=deriv, books=books, news=news, puppy=puppy, baby=puppy, facts=facts, trip=trip, netflix=netflix)
 
 
-SERIES = {"kr": {"weather": "[[acc:서울]] 날씨", "books": "이번 주 [[acc:책]]", "news": "[[acc:좋은 뉴스]]", "puppy": "[[acc:아기 동물]]", "baby": "[[acc:아기 동물]]", "dart": "[[acc:동전]] 던지기", "law": "바뀌는 [[acc:법·세금]]", "skin": "[[acc:피부]] 상식",
+SERIES = {"kr": {"weather": "[[acc:서울]] 날씨", "books": "이번 주 [[acc:책]]", "news": "[[acc:좋은 뉴스]]", "puppy": "[[acc:아기 동물]]", "baby": "[[acc:아기 동물]]", "dart": "[[acc:동전]] 던지기", "law": "바뀌는 [[acc:법과 세금]]", "skin": "[[acc:피부]] 상식",
                  "deriv": "[[acc:파생]] 브리핑", "trip": "[[acc:주말 여행]]", "facts": "[[acc:동물 상식]]", "netflix": "[[acc:넷플릭스]]",
                  "morning": "[[acc:모닝]] 브리프", "close": "[[acc:마감]] 브리프", "wrap": "[[acc:주간]] 정리", "ahead": "다음 주 [[acc:일정]]"},
           "us": {"weather": "[[acc:LA]] weather", "books": "[[acc:Book]] of the week", "news": "[[acc:Good news]]", "puppy": "[[acc:Baby animal]]", "baby": "[[acc:Baby animal]]", "dart": "[[acc:Coin]] flip", "law": "New [[acc:rules]]", "skin": "[[acc:Skin]] smarts",

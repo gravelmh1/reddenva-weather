@@ -13,7 +13,7 @@ from shorts_video import sticker
 W, H = 1080, 1350
 LINE = (240, 200, 160)
 SERIES = ("오늘의 AI 지식", "TODAY IN AI")
-# 형 12/20: 화요일 바뀌는 법·세금, 수요일 피부 상식도 같은 틀 → c["_labels"](explainer.labels)가 있으면 그 이름표를 씀
+# 형 12/20: 화요일 바뀌는 법과 세금, 수요일 피부 상식도 같은 틀 → c["_labels"](explainer.labels)가 있으면 그 이름표를 씀
 AI_L = {True: dict(series=SERIES[0], what="오늘의 소식", points="알아두기", know="어떻게 되는 걸까?", know_short="어떻게?", note="알아둘 점", src="출처", save="저장해 두고 다시 보기",
                   sticker=("a03", "a14", "a19", "a16"), fallback_q=["smartphone", "laptop"], topic="AI"),
         False: dict(series=SERIES[1], what="TODAY'S NEWS", points="KEY FACTS", know="HOW DOES IT WORK?", know_short="HOW IT WORKS", note="GOOD TO KNOW", src="Source", save="Save it for later",

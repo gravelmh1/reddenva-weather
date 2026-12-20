@@ -1,6 +1,6 @@
-"""화요일 시리즈 "바뀌는 법·세금" / "NEW RULES" (형 12/20: 좋은 뉴스 대신. 한 주에 하나를 자세히, 재밌고 쉽게).
+"""화요일 시리즈 "바뀌는 법과 세금" / "NEW RULES" (형 12/20: 좋은 뉴스 대신. 한 주에 하나를 자세히, 재밌고 쉽게).
 
-- 한국판 = 한국에서 바뀌는 법·세금·제도 하나, 미국판 = 미국 연방(또는 LA가 있는 캘리포니아) 규칙 하나.
+- 한국판 = 한국에서 바뀌는 법과 세금·제도 하나, 미국판 = 미국 연방(또는 LA가 있는 캘리포니아) 규칙 하나.
 - 정부 발표·통과·시행이 확정된 것만 (발의·검토·논쟁 중인 안 X). 정치 공방·의견·정당 X, 중립적으로 '무엇이 언제 누구에게 바뀌나'만.
 - 무료 RSS(정책브리핑·구글 뉴스)에서 지난 2주 기사를 모아 Gemini가 '보통 사람에게 쓸모 있는' 하나를 고르고,
   원문 본문에 있는 사실만으로 정리 → 사실 검사(explainer.verify) 한 번 더. 날짜는 '시행일'처럼 규칙 자체의 날짜만 (오늘 날짜·요일 X).
@@ -15,11 +15,11 @@ import explainer, news
 
 g = lambda q, ko: news.gnews(q, ko).replace("when%3A7d", "when%3A14d")
 FEEDS = {
-    "kr": ["https://www.korea.kr/rss/policy.xml", "https://www.korea.kr/rss/dept_moef.xml", "https://www.korea.kr/rss/dept_nts.xml",
+    "kr": [g("site:korea.kr 달라지는 OR 시행 OR 개정 OR 세제", True),   # 정책브리핑 RSS 주소는 404 (12/20) → 구글 뉴스로 정책브리핑 글
            g("달라지는 세법 OR 세금 바뀐다 OR 공제 확대 OR 비과세", True),
            g("1월부터 달라지는 OR 내년부터 달라지는 OR 이렇게 달라집니다 OR 새해 달라지는", True),
            g("시행령 개정 시행 OR 법 개정안 시행 OR 개정법 시행", True)],
-    "us": ["https://www.irs.gov/newsroom/rss.xml",
+    "us": [g("site:irs.gov", False), g("site:ca.gov new law OR takes effect OR minimum wage", False),   # IRS RSS 주소 404 (12/20)
            g("IRS announces 2027 OR \"tax year 2027\" OR \"for 2027\" IRS", False),
            g("\"new law\" \"takes effect\" OR \"new laws\" January 1 2027", False),
            g("California new laws 2027 OR \"California law\" takes effect", False)],
@@ -43,7 +43,7 @@ def gather(region, since):
             txt = it["title"] + " " + it["text"][:400]
             if not re.search(WORD[region], txt, re.I): continue
             if re.search(BAD[region], it["title"], re.I): continue
-            if "korea.kr" in u or "irs.gov" in u: it["official"] = True
+            if re.search(r"site%3A(korea\.kr|irs\.gov|ca\.gov)", u) or re.search(r"정책브리핑|국세청|기획재정부|\bIRS\b|Internal Revenue|\.gov\b", it["src"]): it["official"] = True
             seen.add(k); items.append(it)
     print(f"후보 {len(items)}건 (정부 발표 {sum(1 for i in items if i.get('official'))}건)"); return items
 
@@ -54,7 +54,7 @@ def shortlist(items, ko):
     p = f"""You pick ONE law, tax or official rule change for a weekly explainer for ordinary people in {where}.
 Rank the 6 best candidates. BEST = an OFFICIALLY decided change (passed, announced by the government/agency, or already published with an effective date) that many ordinary people,
 families, workers, renters, drivers or small shop owners will actually feel (tax brackets, deductions, refunds, credits, minimum wage, benefits, fees, fines, consumer rules), with concrete details (who, how much, from when).
-Prefer official government sources (marked OFFICIAL).
+Prefer official government sources (marked OFFICIAL), then major news outlets; avoid blogs, finance-app or shopping content, and promotional pages.
 REJECT: proposals, bills not yet passed, plans 'under review', political fights or opinions, anything about a politician or party, court cases, crime, corporate-only or industry-only rules,
 investment/stock tips, vague trend pieces, listicles of many changes without details, anything sad or scary.
 Return ONLY JSON: {{"ids":[up to 6 numbers, best first]}}
@@ -66,7 +66,7 @@ Return ONLY JSON: {{"ids":[up to 6 numbers, best first]}}
 
 
 RULES = {
-    True: ("이 시리즈는 '바뀌는 법·세금'이에요. 딱 하나의 바뀌는 규칙만 자세히. 무엇이 바뀌나요 칸 = 무엇이 언제부터 어떻게 바뀌는지(시행일은 규칙의 날짜라 써도 돼요), "
+    True: ("이 시리즈는 '바뀌는 법과 세금'이에요. 딱 하나의 바뀌는 규칙만 자세히. 무엇이 바뀌나요 칸 = 무엇이 언제부터 어떻게 바뀌는지(시행일은 규칙의 날짜라 써도 돼요), "
            "핵심 3가지 = 누가·얼마나·언제 같은 구체적인 사실, 쉽게 말하면 칸 = 법률 용어 없이 생활 비유로, 나한테 해당될까 칸 = 누가 해당되는지 + '일반 정보라 내 상황은 세무사·전문가나 공식 안내 확인' 한 마디. "
            "정부가 확정·발표했거나 시행이 정해진 내용만. 발의·검토 중이면 ok=false. 좋다/나쁘다 평가·정치 의견·정당·정치인 이름 금지. 법 조항 번호·어려운 법률 용어 금지(꼭 필요하면 쉬운 말로 풀어서). "
            "자료에 없는 금액·조건·날짜는 절대 쓰지 마세요."),

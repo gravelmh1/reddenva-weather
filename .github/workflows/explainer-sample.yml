@@ -51,10 +51,10 @@ jobs:
           MATRIX_JOB: ${{ matrix.job }}
         run: |
           K=${MATRIX_JOB%-*}; R=${MATRIX_JOB#*-}; mkdir -p reel_out
-          python -c "import reel, sys; sys.exit(0 if reel.cute('$K', '$R', 'reel_out/draft-$K-$R') else 1)"
+          python -c "import reel, sys; sys.exit(0 if reel.cute('$K', '$R', 'reel_out/draft-$K-$R') else 1)" || echo "::warning::릴스 실패 — 카드만 올림"
           cp out/$K-$R-*.jpg reel_out/ 2>/dev/null || true
           cd reel_out && for f in $K-$R-*.jpg; do [ -f "$f" ] && mv "$f" "draft-$f"; done; cd ..
-          python -c "import reel, glob; print('\n'.join(reel.upload(sorted(glob.glob('reel_out/draft-*')))))"
+          python -c "import reel, glob; print('\n'.join(reel.upload(sorted(p for p in glob.glob('reel_out/draft-*') if not p.endswith('-yt.jpg')))))"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

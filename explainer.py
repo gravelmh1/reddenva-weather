@@ -1,5 +1,5 @@
 """'하나를 자세히' 설명하는 주간 시리즈 공통 부분 (형 12/20):
-  화요일 = 바뀌는 법·세금 하나 (law.py)   /   수요일 = 피부 좋아지는 상식 하나 (skin.py)
+  화요일 = 바뀌는 법과 세금 하나 (law.py)   /   수요일 = 피부 좋아지는 상식 하나 (skin.py)
 
 오늘의 AI 지식(ai_news.py)과 같은 틀: 표지 → 무엇 + 핵심 3 → 쉽게 말하면(비유) → 알아둘 점 → 한 장 정리,
 레드덴바가 진행하는 릴스(cute_scenes.explainer). 카드 4장은 ai_card.py를 라벨만 바꿔 그대로 쓴다.
@@ -11,7 +11,7 @@ import json, os, subprocess, time
 import requests
 
 LABELS = {
-    "law": {"ko": dict(series="바뀌는 법·세금", title=("바뀌는", "법·세금"), what="무엇이 바뀌나요?", points="핵심 3가지", know="쉽게 말하면",
+    "law": {"ko": dict(series="바뀌는 법과 세금", title=("바뀌는", "법과 세금"), what="무엇이 바뀌나요?", points="핵심 3가지", know="쉽게 말하면",
                        know_short="쉽게 말하면", note="나한테 해당될까?", src="출처", save="저장해 두고 필요할 때 보기",
                        hello="안녕하세요, 레드덴바예요! 바뀌는 법, 쉽게 풀어 드릴게요!", bye="일반 정보예요. 내 상황은 전문가에게 꼭 물어봐요!"),
             "en": dict(series="NEW RULES", title=("NEW", "RULES"), what="WHAT'S CHANGING", points="KEY POINTS", know="IN PLAIN WORDS",

@@ -886,7 +886,7 @@ def ai(d, ko):
 
 
 def explainer(d, ko, kind):
-    """형 12/20: 화요일 '바뀌는 법·세금' / 수요일 '피부 좋아지는 상식' — 오늘의 AI 지식과 같은 순서, 날짜·요일 없이.
+    """형 12/20: 화요일 '바뀌는 법과 세금' / 수요일 '피부 좋아지는 상식' — 오늘의 AI 지식과 같은 순서, 날짜·요일 없이.
     표지 → 주제 → 무엇 → 핵심 3 → 쉽게(비유) → 알아둘 점 → 레드덴바 한마디 → 한 장 정리. d = law.py/skin.py가 만든 내용 + _labels."""
     L = d.get("_labels") or {}; day = _day(d, "day")
     q = [list(x) if isinstance(x, list) else [x] for x in (d.get("q") or [])] + [[]] * 4

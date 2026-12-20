@@ -117,19 +117,19 @@ def build(region, week, tv, film, day):
     ft = label(f, region, wiki(f["show_title"], "film", yr) if ko else None)[0] if f else ""
     weeks = int(top.get("cumulative_weeks_in_top_10") or 1)
     rng = f"{start.month}/{start.day}–{end.month}/{end.day}"
-    c = dict(top="SUNDAY NETFLIX", date=day, handle=f"@reddenva.{region}",
-             kicker=(f"지난주 한국 넷플릭스 시리즈 1위 · {rng}" if ko else f"Last week's #1 series on Netflix US · {rng}"),
+    c = dict(top="NETFLIX TOP 10", date=day,  # 형 12/20: 날짜·요일 넣지 않기 handle=f"@reddenva.{region}",
+             kicker=("지난주 한국 넷플릭스 시리즈 1위" if ko else "Last week's #1 series on Netflix US"),
              title=title, season=seas, genre=(p or {}).get("genre_ko" if ko else "genre_en", ""),
              line=(p or {}).get("line_ko" if ko else "line_en", "") or ("지난주 한국에서 가장 많이 본 넷플릭스 시리즈." if ko else "The most-watched Netflix series in the US last week."), who=(p or {}).get("who_ko" if ko else "who_en", ""), who_label="추천: " if ko else "For: ",
              weeks=(f"{weeks}주째 Top 10" if ko else f"{weeks} week{'s' if weeks > 1 else ''} in Top 10"),
              list_title="시리즈 2~5위" if ko else "Series #2–5", rest=rest,
              film_label="영화 1위" if ko else "#1 film", film=ft,
              foot=["출처: 넷플릭스 공식 Top 10 (주간 시청 순위)" if ko else "Source: Netflix official Top 10 (weekly)",
-                   "레드덴바 · 매주 일요일, 이번 주 뭐 볼까" if ko else "Red Denva · Every Sunday, what to watch"])
+                   "레드덴바 · 이번 주 뭐 볼까" if ko else "Red Denva · What to watch"])
     s_txt = f" {seas}" if seas else ""
     tag = re.sub(r"[^0-9A-Za-z가-힣]", "", title)[:24]
     cap = (f"🍿 지난주 한국 넷플릭스 시리즈 1위: 《{title}》{s_txt}\n\n#{tag} #넷플릭스 #넷플릭스추천 #드라마추천 #주말뭐보지 #레드덴바" if ko else
-           f"🍿 Last week's #1 series on Netflix US: {title}{s_txt}\n\n#{tag} #Netflix #WhatToWatch #NetflixTop10 #weekend #reddenva")
+           f"🍿 Last week's #1 series on Netflix US: {title}{s_txt}\n\n#{tag} #Netflix #WhatToWatch #NetflixTop10 #bingewatch #reddenva")
     return c, cap
 
 
