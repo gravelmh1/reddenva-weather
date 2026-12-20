@@ -1,0 +1,118 @@
+{
+ "region": "us",
+ "kind": "ahead",
+ "title": "Week Ahead",
+ "kicker": "WEEK AHEAD",
+ "sub": "Dec 21 – Dec 27 · New York time",
+ "mood": "flat",
+ "pose": "a05",
+ "facts": {
+  "Fri": "NYSE closed (Christmas)"
+ },
+ "sections": [
+  {
+   "type": "week",
+   "title": "Day by day · LA weather",
+   "days": [
+    {
+     "date": "2026-12-21",
+     "wx": {
+      "sky": "Rain",
+      "icon": "rain",
+      "hi": 60,
+      "lo": 45,
+      "rain": 66
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-22",
+     "wx": {
+      "sky": "Some clouds",
+      "icon": "part",
+      "hi": 60,
+      "lo": 46,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-23",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 62,
+      "lo": 50,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-24",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 62,
+      "lo": 53,
+      "rain": 0
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-25",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 62,
+      "lo": 54,
+      "rain": 2
+     },
+     "ev": [
+      {
+       "t": "",
+       "n": "NYSE closed (Christmas)",
+       "k": "hol",
+       "r": 11
+      }
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 67,
+      "lo": 57,
+      "rain": 13
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-27",
+     "wx": {
+      "sky": "Sunny",
+      "icon": "sun",
+      "hi": 68,
+      "lo": 56,
+      "rain": 13
+     },
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "hook": {
+  "kicker": "Week ahead",
+  "lines": [
+   "Fri [[acc:NYSE closed (Christmas)]]"
+  ]
+ },
+ "foot": "Source: Nasdaq economic & earnings calendars, Open-Meteo · times ET",
+ "wx": null,
+ "comment": "Fri NYSE closed Christmas",
+ "news": [],
+ "day": "2026-12-20",
+ "handle": "@reddenva.us",
+ "made": "2026-12-20T06:31:44.107723-08:00",
+ "hot": []
+}
