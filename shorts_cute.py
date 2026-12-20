@@ -964,7 +964,9 @@ def cover_problem(path):
     try:
         im = Image.open(path).convert("RGB")
         if im.size != (W, H): return f"크기 {im.size}"
-        for box in ((100, 1520, 300, 1565), (100, 1450, 300, 1480), (700, 1568, 880, 1576)):  # 12/11 아래쪽 박스 안 빈 곳(글씨·날짜·핵심 숫자 피함)
+        # 12/11 아래쪽 박스 안 빈 곳(글씨·날짜·핵심 숫자 피함). 12/20: 날짜 아이콘을 빼면서 제목이 커져 (100,1450) 자리에 글씨가 오는 날이 생김
+        #   (회색 박스 날 미국 AI 지식 표지 검사 실패) → 가운데 검사 자리를 글씨가 안 오는 박스 왼쪽 여백(x 52~72)으로 옮김
+        for box in ((100, 1520, 300, 1565), (52, 1150, 72, 1500), (700, 1568, 880, 1576)):
             px = list(im.crop(box).resize((12, 12)).getdata())
             r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
             if min(r, g, b) < 195 or max(r, g, b) - min(r, g, b) > 45:

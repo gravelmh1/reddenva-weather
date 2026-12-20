@@ -224,6 +224,9 @@ def topic(kind, region, ident="", day=None):
     if kind == "trip" and ident:
         return ({"thumb": ("주말에 가기 좋은", ident), "title": f"주말에 가기 좋은 서울 {ident}"} if ko else
                 {"thumb": ("WEEKEND TRIP FROM LA", ident.upper()), "title": f"{ident}: An Easy Weekend Trip from LA"})
+    if kind in ("law", "skin", "ai") and ident:   # 형 12/20 화요일 법·세금 / 수요일 피부 상식 / AI 지식: 표지 제목 그대로 (날짜·요일 없이)
+        top = {("law", True): "바뀌는 법과 세금", ("law", False): "NEW RULES", ("skin", True): "피부 좋아지는 상식", ("skin", False): "SKIN SMARTS", ("ai", True): "오늘의 AI 지식", ("ai", False): "TODAY IN AI"}[(kind, ko)]
+        return {"thumb": (top, ident if ko else ident.upper()), "title": f"{ident} | {top}" if ko else f"{_title_case(ident)} | {top.title()}"}
     if kind == "news":
         return ({"thumb": ("이번 주", "좋은 뉴스 3가지"), "title": "마음 따뜻해지는 이번 주 좋은 뉴스 3가지"} if ko else
                 {"thumb": ("3 GOOD NEWS", "STORIES"), "title": "3 Good News Stories to Brighten Your Week"})
@@ -239,6 +242,7 @@ def ident_from_data(kind, d):
     if kind == "facts": return _fact_en(c.get("name") or "")
     if kind in ("netflix", "books"): return c.get("title") or ""
     if kind == "trip": return (d.get("spot") or {}).get("name") or ""
+    if kind in ("law", "skin", "ai"): return d.get("hook") or ""
     return ""
 
 
@@ -262,6 +266,8 @@ def ident_from_post(kind, meta):
             t = first.split(":", 1)[1].strip()
             return re.split(r"\s+by\s+", t)[0].strip() if kind == "books" else t
         return ""
+    if kind in ("law", "skin", "ai"):   # 캡션 첫 줄 = "시리즈: 제목 이모지"
+        return re.sub(r"\s*[^\w\s)?!.,%]+$", "", first.split(":", 1)[1]).strip() if ":" in first else ""
     if kind == "trip":
         if ":" in first: return re.sub(r"\s*\(.*$", "", first.split(":", 1)[1]).strip()
     return ""

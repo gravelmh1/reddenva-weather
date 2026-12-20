@@ -16,7 +16,7 @@ import yt_meta
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 # 쇼츠에 올리는 시리즈 (형 12/6: 주말 감성 mood 포함. 12/5: 날씨 단독 영상은 빼기. 파생은 옛 카드 슬라이드라 제외)
-YT_KINDS = {"ai", "dessert", "dish", "city", "yesno", "baby", "mood", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart"}
+YT_KINDS = {"ai", "dessert", "dish", "city", "yesno", "baby", "mood", "puppy", "morning", "close", "wrap", "ahead", "netflix", "books", "trip", "facts", "news", "dart", "law", "skin"}
 
 
 def access_token(region: str) -> str:

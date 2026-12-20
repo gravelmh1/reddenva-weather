@@ -885,6 +885,31 @@ def ai(d, ko):
     return meta, S
 
 
+def explainer(d, ko, kind):
+    """형 12/20: 화요일 '바뀌는 법과 세금' / 수요일 '피부 좋아지는 상식' — 오늘의 AI 지식과 같은 순서, 날짜·요일 없이.
+    표지 → 주제 → 무엇 → 핵심 3 → 쉽게(비유) → 알아둘 점 → 레드덴바 한마디 → 한 장 정리. d = law.py/skin.py가 만든 내용 + _labels."""
+    L = d.get("_labels") or {}; day = _day(d, "day")
+    q = [list(x) if isinstance(x, list) else [x] for x in (d.get("q") or [])] + [[]] * 4
+    fb0 = L.get("fallback_q") or ["coffee", "window light"]
+    fb = [[fb0[0]], [fb0[1 % len(fb0)]], [fb0[2 % len(fb0)]], [fb0[0]]]
+    q = [(q[i] or []) + fb[i] for i in range(4)]
+    st = list(L.get("sticker") or ("a11", "a12", "a19", "a08", "a16"))
+    nums = ("①", "②", "③") if ko else ("1.", "2.", "3.")
+    pts = "\n".join(f"{n} {p}" for n, p in zip(nums, d["points"][:3]))
+    t1, t2 = L.get("title") or (("오늘의", "상식") if ko else ("DAILY", "TIP"))
+    meta = _m(ko, kind, day, L.get("series") or kind, (t1, t2), d["hook"] if ko else d["hook"].upper(), pose=st[0], mood="light")
+    S = [dict(type="title", say=L.get("hello", ""), q=q[0], min=2.2),
+         dict(type="spot", badge=d.get("topic") or L.get("series"), name=d["hook"], line=d.get("hook2") or "", pose=st[0], q=q[0], say=d["say_hook"], min=3.4),
+         dict(type="text", label=L.get("what"), body=d["what"], pose=st[1], q=q[1], say=d["say_what"], min=4.0),
+         dict(type="text", label=L.get("points"), body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
+         dict(type="text", label=L.get("know"), body=d["know"], pose=st[2], q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
+         dict(type="text", label=L.get("note"), body=d["note"], by=f"{L.get('src', '')}: {d.get('src', '')}".strip(": "), pose=st[3], q=q[3], say=d["say_note"], min=4.0),
+         dict(type="bare", say=_end(d["end"], ko) + " " + L.get("bye", ""), q=q[3], pose="a16", end=True, min=3.0),
+         dict(type="outro", say="", q=q[0], min=4.5)]
+    import explainer as _ex; meta.update(ban=_ex.BAN)  # 레드판다·불상·병원 장면 X (12/20 시안)
+    return meta, S
+
+
 CITY_WORDS = {"tokyo", "kyoto", "osaka", "paris", "london", "rome", "venice", "barcelona", "prague", "lisbon", "dubai", "singapore", "bangkok", "sydney",
               "istanbul", "amsterdam", "budapest", "taipei", "seoul", "busan", "shanghai", "beijing", "toronto", "vancouver", "chicago", "seattle", "miami",
               "boston", "denver", "portland", "austin", "nashville", "vegas", "honolulu", "hawaii", "york", "francisco", "diego", "angeles", "washington", "hong", "kong"}
@@ -1054,7 +1079,8 @@ NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai}
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai,
+         "law": lambda d, ko: explainer(d, ko, "law"), "skin": lambda d, ko: explainer(d, ko, "skin")}
 KINDS |= set(HOBBY)
 
 

@@ -231,8 +231,8 @@ def build(region, book, j, urls, period):
         cap = re.sub(r"지난주 한국소설 베스트 1위", "이번 주 아는 척 고전", cap); cap = re.sub(r"Last week's #1 on the NYT Hardcover Fiction list", "This week's classic", cap)
         return c, cap
     if ko:
-        c = dict(top=f"WEEKLY BOOK · {period}차", handle="@reddenva.kr", badge="지난주 한국소설 베스트 1위" if book["rank"] == 1 else f"지난주 한국소설 베스트 {book['rank']}위",
-                 src=f"알라딘 {period}", title=book["title"], author=book["author"], tag=j.get("tag", ""),
+        c = dict(top="WEEKLY BOOK · 베스트셀러", handle="@reddenva.kr", badge="지난주 한국소설 베스트 1위" if book["rank"] == 1 else f"지난주 한국소설 베스트 {book['rank']}위",
+                 src="알라딘 한국소설 주간 베스트", title=book["title"], author=book["author"], tag=j.get("tag", ""),
                  l1="줄거리", plot=j["plot"], l2="핵심", keys=j["keys"], head="이렇게 말하면 읽은 척 가능", headsub="(결론)",
                  quote=[f"“{j['quote'][0].strip('“”\"')}", f"{j['quote'][1].strip('“”\"')}”"],
                  foot1="순위: 알라딘 한국소설 주간 / 줄거리: 웹 자료 기반 AI 요약(결말 제외, 오류 가능)", foot2="마음에 들면 책도 읽어보세요")
@@ -240,7 +240,7 @@ def build(region, book, j, urls, period):
                f"#{re.sub(r'[^0-9A-Za-z가-힣]', '', book['title'])} #{re.sub(r'[^0-9A-Za-z가-힣]', '', book['author'])} #베스트셀러 #책추천 #소설추천 #아는척가이드 #레드덴바")
     else:
         d = dt.date.fromisoformat(book["period"]) if re.match(r"\d{4}-\d\d-\d\d", book.get("period", "")) else dt.date.today()
-        c = dict(top=f"WEEKLY BOOK · NYT {d.strftime('%b %d (%a)').upper()}", handle="@reddenva.us", badge=f"Last week's #{book['rank']} fiction",
+        c = dict(top="WEEKLY BOOK · NYT BESTSELLER", handle="@reddenva.us", badge=f"Last week's #{book['rank']} fiction",
                  src="NYT Hardcover Fiction", title=book["title"], author=book["author"], tag=j.get("tag", ""),
                  l1="THE STORY", plot=j["plot"], l2="KEY POINTS", keys=j["keys"], head="Say this to sound like you read it", headsub="",
                  quote=[f"“{j['quote'][0].strip('“”\"')}", f"{j['quote'][1].strip('“”\"')}”"],
