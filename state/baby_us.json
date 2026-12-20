@@ -22,14 +22,15 @@
   "pbv:146735",
   "pbv:116025",
   "pbv:145708",
-  "pbv:85698"
+  "pbv:85698",
+  "pbv:156965"
  ],
  "recent": [
-  "baby capybara",
   "baby rabbit",
   "alpaca cria",
   "calf highland cattle",
-  "giant panda cub"
+  "giant panda cub",
+  "lamb"
  ],
  "recent_groups": [
   "koala joey",
@@ -56,31 +57,32 @@
   "alpaca cria",
   "cow",
   "giant panda cub",
-  "ko:레서판다"
+  "ko:레서판다",
+  "lamb"
  ],
  "pick": {
-  "week": "us-2026-12-19",
-  "id": "pbv:85698",
-  "artist": "RoyBuri",
+  "week": "us-2026-12-20",
+  "id": "pbv:156965",
+  "artist": "Matthias_Groeneveld",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.62,
-  "focus_y": 0.44,
-  "name_ko": "레서판다",
-  "name_en": "Red Panda",
+  "focus_x": 0.5,
+  "focus_y": 0.45,
+  "name_ko": "아기 양",
+  "name_en": "Lamb",
   "lines_ko": [
-   "나뭇가지 위에서 세수하는 중.",
-   "양손 모으고 귀여움 발산."
+   "까만 털 속에 숨겨진 호기심.",
+   "지푸라기 하나도 패션."
   ],
   "lines_en": [
-   "Cleaning paws on the tree branch.",
-   "Posing with ultimate cuteness."
+   "Curiosity hiding in black wool.",
+   "Even a straw is a fashion statement."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/08/19/85698-591865318_small.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 24
+  "video": "https://cdn.pixabay.com/video/2023/03/31/156965-813912951_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 27
  }
 }
