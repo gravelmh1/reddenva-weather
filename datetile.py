@@ -33,16 +33,22 @@ def date_text(day: dt.date, ko: bool) -> str:
     return f"{day.month}월 {day.day}일 {KO_DAYS[day.weekday()]}요일" if ko else day.strftime("%A, %b ") + str(day.day)
 
 
-def cream_header(im, d, c: dict, W: int, M: int, navy, orange):
-    """책·좋은 뉴스·아기 동물 카드 머리: 달력 아이콘 + 시리즈 이름 + 큰 날짜(요일) + 계정. 구분선은 y=140."""
+def cream_header(im, d, c: dict, W: int, M: int, navy, orange, dated: bool = False):
+    """책·좋은 뉴스·아기 동물 카드 머리: 달력 아이콘 + 시리즈 이름 + 큰 날짜(요일) + 계정. 구분선은 y=140.
+    형 12/20: 날짜가 필요한 시리즈(YES OR NO 등)만 dated=True. 나머지는 날짜 없이 시리즈 이름을 크게."""
     ko = region_of(c["handle"]) == "kr"
+    label = c["top"].split(" · ")[0]
+    hf = font("Bold", 26); hw = d.textlength(c["handle"], font=hf)
+    if not dated:
+        d.text((M, 70), label, font=fit(d, label, "Black", 56, W - M - hw - 30 - M, 30), fill=navy, anchor="lm")
+        d.text((W - M - hw, 30), c["handle"], font=hf, fill=orange)
+        d.line([(M, 140), (W - M, 140)], fill=navy, width=3)
+        return
     day = c.get("date") or today(c["handle"])
     if isinstance(day, str):
         day = dt.date.fromisoformat(day)
     tile(d, M, 22, 104, day, ko)
-    label = c["top"].split(" · ")[0]
     x = M + 128
-    hf = font("Bold", 26); hw = d.textlength(c["handle"], font=hf)
     d.text((x, 30), label, font=fit(d, label, "Bold", 26, W - M - hw - 30 - x, 18), fill=orange)
     dtx = date_text(day, ko)
     d.text((x, 66), dtx, font=fit(d, dtx, "Black", 44, W - M - x, 28), fill=navy)

@@ -62,7 +62,7 @@ def card(c: dict, out: str):
     ask = c["mode"] == "ask"; ko = c.get("region") == "kr"; mm = c.get("unit") == "mm"
     im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
     day = dt.date.fromisoformat(c["day"])
-    cream_header(im, d, {"handle": c["handle"], "top": "YES OR NO? · x", "date": c["day"]}, W, M, NAVY, OR)
+    cream_header(im, d, {"handle": c["handle"], "top": "YES OR NO? · x", "date": c["day"]}, W, M, NAVY, OR, dated=True)
     badge = ("이번 주 질문" if ask else "금요일 정답") if ko else ("THIS WEEK'S QUESTION" if ask else "FRIDAY ANSWER")
     bf = font("Black", 30); bw = int(d.textlength(badge, font=bf)) + 64
     d.rounded_rectangle([M, 166, M + bw, 224], radius=29, fill=OR if ask else NAVY); d.text((M + bw / 2, 195), badge, font=bf, fill=WHITE, anchor="mm")
