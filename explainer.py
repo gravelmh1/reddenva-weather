@@ -30,8 +30,9 @@ LABELS = {
 
 # 12/20 시안: 영상·표지 사진에 레드판다·불상·마사지·병원 장면이 걸림 → 검색어와 태그에서 뺌
 BAN = {"panda", "pandas", "animal", "animals", "wildlife", "zoo", "bamboo", "raccoon", "statue", "buddha", "sculpture", "temple", "massage", "spa",
-       "hospital", "doctor", "patient", "nurse", "surgery", "medical", "injection", "needle", "clinic", "pill", "pills", "medicine", "sick", "blood"}
-SAFE_Q = {"skin": [["washing face", "water splash"], ["towel", "bathroom sink"], ["water drops", "water"], ["hand cream", "lotion"]],
+       "hospital", "doctor", "patient", "nurse", "surgery", "medical", "injection", "needle", "clinic", "pill", "pills", "medicine", "sick", "blood",
+       "bikini", "swimsuit", "lingerie", "underwear", "shell", "logo"}
+SAFE_Q = {"skin": [["washing face", "water splash"], ["bathroom sink", "face towel"], ["water drops", "water"], ["hand cream", "lotion"]],
           "law": [["paperwork", "documents"], ["calculator", "office desk"], ["family home", "coffee"], ["laptop", "notebook writing"]]}
 
 

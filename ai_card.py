@@ -48,7 +48,7 @@ def _photo(q):
     if not key: return None
     import requests
     bad = {"robot", "android", "cyborg", "hologram", "3d", "render", "abstract", "brain", "illustration", "vector", "graphic", "text", "logo", "money", "bitcoin", "woman", "girl", "model",
-           "panda", "animal", "wildlife", "zoo", "statue", "buddha", "hospital", "doctor", "massage"}
+           "panda", "animal", "wildlife", "zoo", "statue", "buddha", "hospital", "doctor", "massage", "bikini", "shell"}
     for qq in q:
         try:
             r = requests.get("https://pixabay.com/api/", params={"key": key, "q": qq, "image_type": "photo", "orientation": "horizontal", "per_page": 30, "safesearch": "true", "order": "popular"}, timeout=30)
