@@ -1,7 +1,7 @@
 {
  "date": "2026-12-20",
  "redo": {},
- "checked": "09:50",
+ "checked": "13:37",
  "items": [
   {
    "s": "ahead",
@@ -15,6 +15,21 @@
   },
   {
    "s": "ahead",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
    "pf": "youtube",
    "st": "ok"
   }
