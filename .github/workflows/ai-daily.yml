@@ -1,6 +1,8 @@
 name: ai-daily
 # 매일 21시(서울 KST / LA) "오늘의 AI 지식" / "TODAY IN AI" (형 12/17: 광고 느낌 X, 중립적 지식. 21시 = 지금 비어 있는 저녁 자리).
 # 20시 15분·40분 예약이 깨워 미리 만들고 21시에 게시 (GitHub 예약은 자주 늦거나 빠짐 → 매일 점검(daily-check)이 누락 시 다시 깨움).
+# 12/19: GitHub 예약이 6~12시간씩 늦게 깨어나 미국 12/17·12/18이 빠짐 → Make가 확실히 깨우는 post-kr이 대신 깨움(wait=true):
+#   미국 = 한국 13시 요일 시리즈 때(LA 20시), 한국 = 마감(평일)·주말 감성(주말) 때(KST 16시). 최대 5시간 40분 기다렸다 21시에 게시.
 # Instagram = 릴스(실패 시 캐러셀), Threads = 캐러셀 3장, YouTube Shorts = 같은 영상. 영상이 안 만들어지면 올리지 않음.
 # 같은 날 두 번 올리지 않음(state/{region}_ig_ai.txt).
 on:
@@ -22,15 +24,19 @@ on:
         type: boolean
         default: true
       wait:
-        description: "현지 21시까지 기다렸다 올리기"
+        description: "현지 21시까지 기다렸다 올리기 (post-kr이 깨울 때)"
         type: boolean
         default: false
+      back_hours:
+        description: "(재게시용) 몇 시간 전인 것처럼 — 어제분을 자정 넘기거나 다음 날 다시 올릴 때 (예: 24)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
   ai:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     env:
       REGION_IN: ${{ github.event_name == 'schedule' && 'auto' || inputs.region }}
       DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
@@ -39,6 +45,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: (재게시용) back_hours 시간 전인 것처럼 — 파이썬에만 적용
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.back_hours != '' }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q faketime
+          LIB=$(dpkg -L libfaketime | grep 'libfaketime.so.1$' | head -1)
+          { echo "LD_PRELOAD=$LIB"; echo "FAKETIME=-${{ inputs.back_hours }}h"; echo "FAKETIME_ONLY_CMDS=python,python3,python3.12"; echo "DONT_FAKE_MONOTONIC=1"; } >> "$GITHUB_ENV"
       - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
         id: go
         run: |
@@ -54,7 +66,8 @@ jobs:
           now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
           sf = f"state/{r}_ig_ai.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           sched = "${{ github.event_name }}" == "schedule"
-          ok = bool(os.environ.get("DRY")) or (not done and (not sched or 19 <= now.hour <= 22))
+          kick = "${{ inputs.wait }}" == "true"  # post-kr이 미리 깨운 실행: 21시 전일 때만 (늦게 시작하면 다른 실행·점검에 맡김)
+          ok = bool(os.environ.get("DRY")) or (not done and (19 <= now.hour <= 22 if sched else now.hour <= 20 if kick else True))
           print("run=" + ("true" if ok else "false"))
           print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
           PY
@@ -109,7 +122,7 @@ jobs:
           from zoneinfo import ZoneInfo
           tz = ZoneInfo("Asia/Seoul" if os.environ["REGION"] == "kr" else "America/Los_Angeles"); now = dt.datetime.now(tz)
           wait = (now.replace(hour=21, minute=0, second=0, microsecond=0) - now).total_seconds()
-          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 3900 if os.environ.get("WAIT") == "true" else 0)))
+          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 20400 if os.environ.get("WAIT") == "true" else 0)))
           PY
       - name: Instagram 게시 (릴스)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
