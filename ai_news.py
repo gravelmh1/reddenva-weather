@@ -23,8 +23,11 @@ FEEDS = {
 }
 AI_WORD = {"kr": r"AI|인공지능|챗GPT|챗봇|제미나이|클로드|코파일럿|LLM|생성형|에이전트|오픈AI",
            "us": r"\bAI\b|artificial intelligence|ChatGPT|chatbot|Gemini|Claude|Copilot|LLM|OpenAI|Anthropic|agent"}
-BAD = {"kr": r"주가|주식|증시|코스피|코스닥|투자|상장|시총|실적|매출|영업이익|펀드|코인|비트코인|밸류|투자유치|인수|M&A|소송|고소|판결|재판|해고|감원|구조조정|대통령|국회|정당|선거|장관|정부|규제|법안|트럼프|이재명|전쟁|군사|사망|자살|범죄|해킹|딥페이크|성착취|음란|도박|채용 공고|세미나|컨퍼런스 개최|MOU|협약|수상|세탁기|건조기|세탁건조기|냉장고|에어컨|청소기|공기청정기|식기세척기|오븐|가전|비스포크|오브제|TV|노트북|태블릿|이어폰|자동차|차량|전기차|신차|CES|IFA|전시회|신제품|사전 판매|예약 판매",
-       "us": r"stock|shares|investor|invest|funding|raises|valuation|IPO|earnings|revenue|acquire|acquisition|lawsuit|sues|sued|court|judge|layoff|lays off|fired|Trump|Biden|Congress|Senate|election|government|regulation|bill\b|policy|war\b|military|Pentagon|dies|death|suicide|crime|hack|deepfake|porn|gambling|crypto|bitcoin|podcast|newsletter|deal\b|deals\b|sale\b|discount|Black Friday|washer|dryer|laundry|fridge|refrigerator|vacuum|dishwasher|appliance|\bTV\b|television|laptop|earbuds|headphones|\bcar\b|cars\b|vehicle|\bEV\b|Cadillac|Tesla|CES\b|preorder|pre-order"}
+BAD = {"kr": r"주가|주식|증시|코스피|코스닥|투자|상장|시총|실적|매출|영업이익|펀드|코인|비트코인|밸류|투자유치|인수|M&A|소송|고소|판결|재판|해고|감원|구조조정|대통령|국회|정당|선거|장관|정부|규제|법안|트럼프|이재명|전쟁|군사|사망|자살|범죄|해킹|딥페이크|성착취|음란|도박|채용 공고|세미나|컨퍼런스 개최|MOU|협약|수상",
+       "us": r"stock|shares|investor|invest|funding|raises|valuation|IPO|earnings|revenue|acquire|acquisition|lawsuit|sues|sued|court|judge|layoff|lays off|fired|Trump|Biden|Congress|Senate|election|government|regulation|bill\b|policy|war\b|military|Pentagon|dies|death|suicide|crime|hack|deepfake|porn|gambling|crypto|bitcoin|podcast|newsletter|deal\b|deals\b|sale\b|discount|Black Friday"}
+# 12/20 형: "AI" 붙은 가전·기기·자동차 제품 소개는 빼기 — 후보 기사(제목·요약)에만 적용 (완성 카드에 'TV' 같은 말이 나와도 버리지 않게)
+PRODUCT = {"kr": r"세탁기|건조기|세탁건조기|냉장고|에어컨|청소기|공기청정기|식기세척기|오븐|가전|비스포크|오브제|TV|노트북|태블릿|이어폰|자동차|차량|전기차|신차|CES|IFA|전시회|신제품|사전 판매|예약 판매",
+           "us": r"washer|dryer|laundry|fridge|refrigerator|vacuum|dishwasher|appliance|\bTV\b|television|laptop|earbuds|headphones|\bcar\b|cars\b|vehicle|\bEV\b|Cadillac|Tesla|CES\b|preorder|pre-order"}
 
 
 def used(region):
@@ -40,7 +43,7 @@ def gather(region, since):
             if not k or k in seen: continue
             txt = it["title"] + " " + it["text"][:300]
             if not re.search(AI_WORD[region], txt, re.I if region == "us" else 0): continue
-            if re.search(BAD[region], txt, re.I): continue
+            if re.search(BAD[region], txt, re.I) or re.search(PRODUCT[region], txt, re.I): continue
             seen.add(k); items.append(it)
     print(f"후보 {len(items)}건"); return items
 
