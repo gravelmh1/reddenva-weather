@@ -68,11 +68,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NYT_API_KEY: ${{ secrets.NYT_API_KEY }}
         run: python books.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
-      - name: (주간) 뉴스 카드 만들기
+      - name: (주간) 바뀌는 법·세금 하나 만들기 (화요일에만 실제 실행, 형 12/20 좋은 뉴스 대신)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python news.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}   # 표지 사진
+        run: python law.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
       - name: (주간) 파생 브리핑 카드 만들기 (목요일에만 실제 실행)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
@@ -80,9 +81,12 @@ jobs:
         run: |
           pip install -q matplotlib numpy
           python deriv_kr.py ${{ inputs.dry_run && '--dry-run --force' || '' }}
-      - name: (주간) 레드덴바의 동전 던지기 만들기 (수요일에만 실제 실행)
+      - name: (주간) 피부 좋아지는 상식 만들기 (수요일에만 실제 실행, 형 12/20 동전 던지기 대신)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
-        run: python dart.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}   # 표지 사진
+        run: python skin.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
       - name: (주간) 주말 여행 카드 만들기 (금요일에만 실제 실행)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
@@ -174,7 +178,7 @@ jobs:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
         run: |
           if [ "${{ steps.slot.outputs.slot }}" = "morning" ] || [ "${{ steps.slot.outputs.slot }}" = "close" ] || [ "${{ steps.slot.outputs.slot }}" = "wrap" ] || [ "${{ steps.slot.outputs.slot }}" = "ahead" ]; then python threads_post.py --region kr --kind ${{ steps.slot.outputs.slot }}-;
-          elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region kr; else python threads_post.py --region kr --kind books-; python threads_post.py --region kr --kind news-; python threads_post.py --region kr --kind dart-; python threads_post.py --region kr --kind puppy-; python threads_post.py --region kr --kind deriv-; python threads_post.py --region kr --kind trip-; python threads_post.py --region kr --kind facts-; python threads_post.py --region kr --kind netflix-; fi
+          elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region kr; else python threads_post.py --region kr --kind books-; python threads_post.py --region kr --kind law-; python threads_post.py --region kr --kind skin-; python threads_post.py --region kr --kind puppy-; python threads_post.py --region kr --kind deriv-; python threads_post.py --region kr --kind trip-; python threads_post.py --region kr --kind facts-; python threads_post.py --region kr --kind netflix-; fi
           git add state
           git diff --cached --quiet || (git commit -q -m "kr threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: YouTube Shorts 게시 (어울리는 시리즈만, 연결 전엔 건너뜀)

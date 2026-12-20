@@ -48,6 +48,10 @@ SERIES = {
               "us": ("Week Ahead", True, "Next week's key economic data and earnings dates.", "weekahead", ["week ahead", "economic calendar", "earnings", "stock market"], "25")},
     "yesno": {"kr": ("YES OR NO?", True, "이번 주 질문, 금요일에 공공 데이터로 정답 공개.", "예스오어노", ["YES OR NO", "경제퀴즈"], "27"),
               "us": ("YES OR NO?", True, "One market question each week — answered Friday with public data.", "yesorno", ["yes or no", "prediction", "market quiz", "economy"], "27")},
+    "law": {"kr": ("바뀌는 법·세금", False, "생활에 닿는 바뀌는 법·세금 하나를 쉽게 풀어 드려요. 일반 정보예요.", "바뀌는법", ["바뀌는법", "세금상식", "생활정보", "세법", "알아두면좋은정보"], "27"),
+            "us": ("New Rules, Explained", False, "One new law or tax rule that affects everyday life, explained in plain words. General info only.", "newlaw", ["new law", "tax tips", "IRS", "money tips", "explained"], "27")},
+    "skin": {"kr": ("피부 좋아지는 상식", False, "피부 관리 상식 하나를 쉽게. 광고 없는 기본 팁이에요.", "피부상식", ["피부상식", "피부관리", "스킨케어", "뷰티팁", "보습"], "26"),
+             "us": ("Skin Smarts", False, "One simple, ad-free skin care tip at a time.", "skincaretips", ["skincare tips", "skin care", "skincare routine", "dermatologist tips", "glowing skin"], "26")},
     "dart": {"kr": ("레드덴바의 동전 던지기", True, "코스피는 오를까 내릴까? 동전에게 맡겨 봤어요.", "동전던지기", ["동전던지기", "코스피"], "24"),
              "us": ("Red Denva's Coin Flip", True, "Up or down? We let a coin decide.", "coinflip", ["coin flip", "Nasdaq"], "24")},
 }

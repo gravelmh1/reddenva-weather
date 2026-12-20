@@ -1,0 +1,64 @@
+name: explainer-sample
+# 형 12/20 화요일 '바뀌는 법·세금' / 수요일 '피부 상식' 시안 — 게시 안 함 (dry-run). 카드 4장 + 릴스를 Artifacts와 reels 릴리스(draft- 이름)에 보관.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/tue-law-wed-skin]
+    paths: [law.py, skin.py, explainer.py, ai_card.py, cute_scenes.py, .github/workflows/explainer-sample.yml]
+concurrency:
+  group: explainer-sample-${{ github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [law-kr, law-us, skin-kr, skin-us]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -y -q && sudo apt-get install -y -q fonts-noto-cjk fonts-noto-color-emoji
+          pip install -q -r requirements.txt playwright imageio-ffmpeg
+      - uses: actions/cache@v4
+        if: endsWith(matrix.job, '-kr')
+        continue-on-error: true
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh ${MATRIX_JOB#*-}
+        env:
+          MATRIX_JOB: ${{ matrix.job }}
+      - name: 카드 만들기 (게시 안 함)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MATRIX_JOB: ${{ matrix.job }}
+        run: python ${MATRIX_JOB%-*}.py --region ${MATRIX_JOB#*-} --dry-run --force 2>&1 | tee sample.log
+      - name: 릴스 만들기 (게시 안 함)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHROME_PATH: /usr/bin/google-chrome
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MATRIX_JOB: ${{ matrix.job }}
+        run: |
+          K=${MATRIX_JOB%-*}; R=${MATRIX_JOB#*-}; mkdir -p reel_out
+          python -c "import reel, sys; sys.exit(0 if reel.cute('$K', '$R', 'reel_out/draft-$K-$R') else 1)"
+          cp out/$K-$R-*.jpg reel_out/ 2>/dev/null || true
+          cd reel_out && for f in $K-$R-*.jpg; do [ -f "$f" ] && mv "$f" "draft-$f"; done; cd ..
+          python -c "import reel, glob; print('\n'.join(reel.upload(sorted(glob.glob('reel_out/draft-*')))))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sample-${{ matrix.job }}
+          path: |
+            reel_out/*
+            sample.log

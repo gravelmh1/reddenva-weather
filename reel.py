@@ -15,7 +15,7 @@ import requests
 import bgm, reel_data
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-KINDS = ["baby", "books", "news", "dart", "puppy", "deriv", "trip", "facts", "netflix", "morning", "close", "wrap", "ahead"]
+KINDS = ["baby", "books", "news", "dart", "law", "skin", "puppy", "deriv", "trip", "facts", "netflix", "morning", "close", "wrap", "ahead"]
 CARD_LAST = {"ko": "한 장으로 보기", "en": "The full card"}
 
 
@@ -240,6 +240,16 @@ def puppy(d, region, acc="#ff8a4c", pose="a00"):
     return th, sc + [cards_scene(d["cards"], ko)]
 
 
+def explain_fallback(d, region):
+    """화요일 법·세금 / 수요일 피부 상식: 새 컨셉 영상이 실패했을 때만 쓰는 간단한 릴스 (표지 → 핵심 → 쉽게 → 카드)."""
+    ko = region == "kr"; L = d.get("_labels") or {}
+    hook = dict(type="hook", kicker=L.get("series", ""), lines=[d["hook"]], sub=d.get("hook2"), pose="a12", poseh=300, dur=2.0 + rd(d["hook"], ko=ko))
+    items = [dict(num=i + 1, h=p) for i, p in enumerate(d["points"][:3])]
+    lst = dict(type="list", kicker=L.get("points", ""), title=None, items=items, gap=.45, dur=1.8 + rd(*d["points"][:3], ko=ko))
+    know = dict(type="quote", kicker=L.get("know", ""), text=d["know"], pose="a08", poseh=240, dur=1.6 + rd(d["know"], ko=ko))
+    return theme("cream"), [hook, lst, know, cards_scene(d["cards"], ko)]
+
+
 def facts(d, region):
     return puppy(d, region, acc="#14957f", pose="a11")
 
@@ -374,20 +384,20 @@ def ahead(d, region):
     return th, sc + [dict(type="cards", kicker=CARD_LAST["ko" if ko else "en"], srcs=["file://" + d["cards"][0]], dur=8.0)]
 
 
-ADAPT = dict(wrap=brief, ahead=ahead, dart=dart, weather=weather, morning=brief, close=brief, deriv=deriv, books=books, news=news, puppy=puppy, baby=puppy, facts=facts, trip=trip, netflix=netflix)
+ADAPT = dict(law=lambda d, r: explain_fallback(d, r), skin=lambda d, r: explain_fallback(d, r), wrap=brief, ahead=ahead, dart=dart, weather=weather, morning=brief, close=brief, deriv=deriv, books=books, news=news, puppy=puppy, baby=puppy, facts=facts, trip=trip, netflix=netflix)
 
 
-SERIES = {"kr": {"weather": "[[acc:서울]] 날씨", "books": "이번 주 [[acc:책]]", "news": "[[acc:좋은 뉴스]]", "puppy": "[[acc:아기 동물]]", "baby": "[[acc:아기 동물]]", "dart": "[[acc:동전]] 던지기",
+SERIES = {"kr": {"weather": "[[acc:서울]] 날씨", "books": "이번 주 [[acc:책]]", "news": "[[acc:좋은 뉴스]]", "puppy": "[[acc:아기 동물]]", "baby": "[[acc:아기 동물]]", "dart": "[[acc:동전]] 던지기", "law": "바뀌는 [[acc:법·세금]]", "skin": "[[acc:피부]] 상식",
                  "deriv": "[[acc:파생]] 브리핑", "trip": "[[acc:주말 여행]]", "facts": "[[acc:동물 상식]]", "netflix": "[[acc:넷플릭스]]",
                  "morning": "[[acc:모닝]] 브리프", "close": "[[acc:마감]] 브리프", "wrap": "[[acc:주간]] 정리", "ahead": "다음 주 [[acc:일정]]"},
-          "us": {"weather": "[[acc:LA]] weather", "books": "[[acc:Book]] of the week", "news": "[[acc:Good news]]", "puppy": "[[acc:Baby animal]]", "baby": "[[acc:Baby animal]]", "dart": "[[acc:Coin]] flip",
+          "us": {"weather": "[[acc:LA]] weather", "books": "[[acc:Book]] of the week", "news": "[[acc:Good news]]", "puppy": "[[acc:Baby animal]]", "baby": "[[acc:Baby animal]]", "dart": "[[acc:Coin]] flip", "law": "New [[acc:rules]]", "skin": "[[acc:Skin]] smarts",
                  "deriv": "[[acc:Derivatives]]", "trip": "[[acc:Weekend trip]]", "facts": "[[acc:Animal facts]]", "netflix": "[[acc:Netflix]] top 10",
                  "morning": "[[acc:Morning]] Brief", "close": "[[acc:Closing]] Brief", "wrap": "[[acc:Weekly]] Recap", "ahead": "Week [[acc:Ahead]]"}}
 EN_DAY_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
 # 시리즈마다 단색 배경 (색 계열은 확실히 다르게, 밝기·채도는 비슷하게 눌러서 세련되게)
-SERIES_BG = {"dart": "#3b2f5c", "weather": "#1f4e8c", "books": "#6b4a2e", "news": "#f1e4c8", "puppy": "#93475f", "baby": "#93475f",
+SERIES_BG = {"law": "#2b3a55", "skin": "#7a4a5e", "dart": "#3b2f5c", "weather": "#1f4e8c", "books": "#6b4a2e", "news": "#f1e4c8", "puppy": "#93475f", "baby": "#93475f",
              "deriv": "#2b313c", "trip": "#1d6461", "facts": "#56632c", "netflix": "#6e1d29", "morning": "#2a2550", "close": "#14233d"}
 SERIES_ACC = {"books": "#f3c97a", "netflix": "#ffb0a8", "puppy": "#ffc59e", "baby": "#ffc59e", "facts": "#f6d28a", "trip": "#ffc08a"}  # 배경 위에서 잘 보이게
 
@@ -460,7 +470,7 @@ def _upload(paths):
     return urls
 
 
-CUTE_KINDS = {"deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "weather", "mood", "yesno", "dessert", "dish", "city", "ai"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
+CUTE_KINDS = {"deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "law", "skin", "weather", "mood", "yesno", "dessert", "dish", "city", "ai"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
 
 
 def cute(kind, region, stem, limit=660):
