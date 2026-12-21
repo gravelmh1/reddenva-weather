@@ -1,7 +1,26 @@
 {
  "date": "2026-12-20",
- "redo": {},
- "checked": "13:37",
+ "redo": {
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "17:16",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브",
+    "13시 요일 시리즈 인스타",
+    "넷플릭스 Threads"
+   ]
+  },
+  "mood-weekend.yml:{\"dry_run\": \"false\", \"region\": \"us\"}": {
+   "at": "17:16",
+   "ok": true,
+   "what": [
+    "주말 감성 Threads",
+    "주말 감성 유튜브",
+    "주말 감성 인스타"
+   ]
+  }
+ },
+ "checked": "17:16",
  "items": [
   {
    "s": "ahead",
@@ -32,6 +51,57 @@
    "s": "baby",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "netflix",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "mood",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "mood",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "mood",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
   }
  ],
  "stray": {},
