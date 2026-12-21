@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 TZ = {"kr": ZoneInfo("Asia/Seoul"), "us": ZoneInfo("America/Los_Angeles")}
-WEEKLY = ["books", "law", "skin", "deriv", "trip", "facts", "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름)
+WEEKLY = ["books", "law", "skin", "deriv", "trip", None, "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름). 12/20 토요일 동물 상식 뺌 → None
 NAME = {"weather": "날씨", "morning": "모닝 브리프", "close": "마감 브리프", "wrap": "주간 정리", "ahead": "다음 주 일정", "baby": "아기 동물",
         "weekly": "13시 요일 시리즈", "dessert": "디저트", "dish": "오늘의 요리", "city": "오늘의 도시", "ai": "AI 지식", "mood": "주말 감성", "yesno": "YES or NO",
         "books": "책", "news": "좋은 뉴스", "dart": "동전 던지기", "law": "바뀌는 법과 세금", "skin": "피부 상식", "deriv": "파생 브리핑", "trip": "주말 여행", "facts": "동물 상식", "netflix": "넷플릭스"}
@@ -47,8 +47,9 @@ def expected(region, day):
     elif not hol: L.append(("morning", "morning", brief_t, A, P("morning")))
     L.append(("baby", "baby", "10:00", A, own("baby-daily.yml")))
     k = WEEKLY[wd]
-    L.append(("weekly", "weekly", "13:00", ("instagram", "youtube") if k != "deriv" else ("instagram",), P("weekly")))
-    L.append((k, k, "13:00", ("threads",), P("weekly")))
+    if k:
+        L.append(("weekly", "weekly", "13:00", ("instagram", "youtube") if k != "deriv" else ("instagram",), P("weekly")))
+        L.append((k, k, "13:00", ("threads",), P("weekly")))
     if D >= START[f"dessert-{region}"]: L.append(("dessert", "dessert", "14:00", A, own("dessert-daily.yml")))
     if wd < 5 and not hol: L.append(("close", "close", close_t, A, P("close")))
     if wd >= 5: L.append(("mood", "mood", close_t, A, own("mood-weekend.yml")))

@@ -88,12 +88,7 @@ jobs:
         run: |
           pip install pandas lxml matplotlib numpy
           python deriv_us.py ${{ inputs.dry_run && '--dry-run --force' || '' }}
-      - name: (주간) 동물 상식 카드 만들기 (토요일에만 실제 실행)
-        if: ${{ steps.slot.outputs.slot == 'weekly' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python facts.py --region us ${{ inputs.dry_run && '--dry-run --force' || '' }}
+      # 12/20 형: 토요일 '신기한 동물상식' 시리즈 뺌 (facts.py 안 돌림)
       - name: (주간) 넷플릭스 카드 만들기 (일요일에만 실제 실행)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
@@ -166,7 +161,7 @@ jobs:
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
         run: |
           if [ "${{ steps.slot.outputs.slot }}" = "morning" ] || [ "${{ steps.slot.outputs.slot }}" = "close" ] || [ "${{ steps.slot.outputs.slot }}" = "wrap" ] || [ "${{ steps.slot.outputs.slot }}" = "ahead" ]; then python threads_post.py --region us --kind ${{ steps.slot.outputs.slot }}-;
-          elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region us; else python threads_post.py --region us --kind books-; python threads_post.py --region us --kind law-; python threads_post.py --region us --kind skin-; python threads_post.py --region us --kind puppy-; python threads_post.py --region us --kind deriv-; python threads_post.py --region us --kind trip-; python threads_post.py --region us --kind facts-; python threads_post.py --region us --kind netflix-; fi
+          elif [ "${{ steps.slot.outputs.slot }}" = "weather" ]; then python threads_post.py --region us; else python threads_post.py --region us --kind books-; python threads_post.py --region us --kind law-; python threads_post.py --region us --kind skin-; python threads_post.py --region us --kind puppy-; python threads_post.py --region us --kind deriv-; python threads_post.py --region us --kind trip-; python threads_post.py --region us --kind netflix-; fi
           git add state
           git diff --cached --quiet || (git commit -q -m "us threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
       - name: YouTube Shorts 게시 (어울리는 시리즈만, 연결 전엔 건너뜀)
