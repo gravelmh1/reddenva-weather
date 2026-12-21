@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-21",
+ "redo": {
+  "threads-redo.yml:{\"kind\": \"morning-\", \"region\": \"us\"}": {
+   "at": "08:56",
+   "ok": true,
+   "what": [
+    "모닝 브리프 Threads"
+   ]
+  },
+  "yesno.yml:{\"dry_run\": \"false\", \"region\": \"us\"}": {
+   "at": "08:56",
+   "ok": true,
+   "what": [
+    "YES or NO Threads",
+    "YES or NO 유튜브",
+    "YES or NO 인스타"
+   ]
+  }
+ },
+ "checked": "08:56",
+ "items": [
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "yesno",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "yesno",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "yesno",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  }
+ ],
+ "stray": {},
+ "manual": {}
+}
