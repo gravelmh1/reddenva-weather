@@ -52,7 +52,7 @@ def expected(region, day):
         L.append((k, k, "13:00", ("threads",), P("weekly")))
     if D >= START[f"dessert-{region}"]: L.append(("dessert", "dessert", "14:00", A, own("dessert-daily.yml")))
     if wd < 5 and not hol: L.append(("close", "close", close_t, A, P("close")))
-    if wd >= 5: L.append(("mood", "mood", close_t, A, own("mood-weekend.yml")))
+    # 12/20 형: 주말 풍경(mood) 없앰 → 점검·재게시 안 함
     if D >= START[f"dish-{region}"]: L.append(("dish", "dish", "17:00", A, own("dish-daily.yml")))
     if wd < 5 and D >= START["city"]: L.append(("city", "city", "19:00", A, own("city-daily.yml")))
     if D >= START[f"ai-{region}"]: L.append(("ai", "ai", "21:00", A, own("ai-daily.yml")))  # 형 12/17 오늘의 AI 지식
