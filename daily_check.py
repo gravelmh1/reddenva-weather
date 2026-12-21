@@ -56,7 +56,7 @@ def expected(region, day):
     if D >= START[f"dish-{region}"]: L.append(("dish", "dish", "17:00", A, own("dish-daily.yml")))
     if wd < 5 and D >= START["city"]: L.append(("city", "city", "19:00", A, own("city-daily.yml")))
     if D >= START[f"ai-{region}"]: L.append(("ai", "ai", "21:00", A, own("ai-daily.yml")))  # 형 12/17 오늘의 AI 지식
-    if region == "us" and wd in (0, 4): L.append(("yesno", "yesno", "06:05" if wd == 0 else "13:15", A, own("yesno.yml")))
+    # 12/21 형: YES OR NO 없앰 → 점검·재게시 안 함
     return L
 
 

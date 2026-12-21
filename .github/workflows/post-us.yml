@@ -222,8 +222,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       # 12/20 형: '주말 풍경'(주말 감성 계절 영상) 없앰 → mood-weekend 안 깨움
-      - name: YES OR NO? 깨우기 (월 날씨 자리 = 이번 주 질문, 금 마감 자리 = 정답, 형 12/6)
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weather' || steps.slot.outputs.slot == 'close') }}
+      # 12/21 형: "레드덴바에 예스오어노 컨텐츠 빼자" → YES OR NO 안 깨움 (한·미, 모든 채널)
+      - name: YES OR NO? 깨우기 (꺼짐, 형 12/21)
+        if: ${{ false && always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weather' || steps.slot.outputs.slot == 'close') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
