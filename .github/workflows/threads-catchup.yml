@@ -6,6 +6,7 @@ on:
     inputs:
       check_only: { description: "test the tokens only, post nothing", type: boolean, default: true }
       gap_minutes: { description: "minutes between posts", type: string, default: "4" }
+      skip: { description: "card prefixes never to post here, space separated", type: string, default: "yesno-" }
 permissions:
   contents: write
 concurrency:
@@ -39,22 +40,38 @@ jobs:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
           GAP: ${{ inputs.gap_minutes }}
+          SKIP: ${{ inputs.skip }}
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           todo=$(python3 - <<'PY'
           import json, glob, os, datetime as dt
           from zoneinfo import ZoneInfo
           tz = {"kr": "Asia/Seoul", "us": "America/Los_Angeles"}
+          import urllib.request, urllib.parse
+          skip = set(os.environ.get("SKIP", "").split())
+          recent = {}
+          def posted_texts(reg):   # what this account already put on Threads lately (a cancelled run leaves no state)
+              if reg not in recent:
+                  tok = os.environ[f"THREADS_TOKEN_{reg.upper()}"]
+                  q = urllib.parse.urlencode({"fields": "text,timestamp", "limit": 40, "access_token": tok})
+                  recent[reg] = [x.get("text") or "" for x in json.load(urllib.request.urlopen("https://graph.threads.net/v1.0/me/threads?" + q, timeout=30)).get("data", [])]
+              return recent[reg]
           for f in sorted(glob.glob("out/*-latest.json")):
               b = os.path.basename(f)[:-len("-latest.json")]; reg, kind = b[-2:], b[:-2]
-              if reg not in tz: continue
+              if reg not in tz or kind in skip: continue
               day = dt.datetime.now(ZoneInfo(tz[reg])).date().isoformat()
               sf = f"state/{kind.replace('-', '_')}{reg}_threads.txt"
               done = open(sf).read().strip() if os.path.exists(sf) else ""
-              if json.load(open(f)).get("date") == day and done != day: print(f"{reg}:{kind}")
+              meta = json.load(open(f))
+              if meta.get("date") != day or done == day: continue
+              head = " ".join((meta.get("caption") or "").split())[:60]
+              if head and any(head in " ".join(t.split()) for t in posted_texts(reg)):
+                  open(sf, "w").write(day); continue   # already on Threads: record it, don't post again
+              print(f"{reg}:{kind}")
           PY
           )
           echo "to post: $todo"
+          git add state; git diff --cached --quiet || git commit -q -m "threads catch-up: record posts already on Threads"
           n=0
           for t in $todo; do
             [ $n -gt 0 ] && sleep $(( ${GAP:-4} * 60 ))
