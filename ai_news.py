@@ -14,16 +14,20 @@ import news  # gnews·fetch_feed·enrich·gem 재사용
 
 
 FEEDS = {
-    "kr": [news.gnews("AI 출시 OR AI 기능 OR AI 서비스 OR 인공지능 공개", True).replace("when%3A7d", "when%3A1d"),
+    # 12/20 형: "삼성전자 옷(세탁기) 같은 제품 소개 말고 AI 소식" → 'AI 붙은 가전·기기' 대신 AI 모델·서비스·연구 소식을 찾는 검색어
+    "kr": [news.gnews("생성형 AI OR AI 모델 OR AI 에이전트 OR 인공지능 연구 OR 오픈AI OR 딥마인드", True).replace("when%3A7d", "when%3A1d"),
            news.gnews("챗GPT OR 제미나이 OR 클로드 OR 갤럭시 AI OR 애플 인텔리전스 OR 네이버 AI OR 카카오 AI", True).replace("when%3A7d", "when%3A1d"),
            "https://rss.etnews.com/Section901.xml"],  # zdnet RSS 주소 404 (12/17) → 뺌
     "us": ["https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "https://techcrunch.com/category/artificial-intelligence/feed/",
-           news.gnews("AI new feature OR launches AI OR AI app OR AI update", False).replace("when%3A7d", "when%3A1d")],
+           news.gnews("OpenAI OR Google DeepMind OR AI model OR AI chatbot OR AI research OR AI agent", False).replace("when%3A7d", "when%3A1d")],
 }
 AI_WORD = {"kr": r"AI|인공지능|챗GPT|챗봇|제미나이|클로드|코파일럿|LLM|생성형|에이전트|오픈AI",
            "us": r"\bAI\b|artificial intelligence|ChatGPT|chatbot|Gemini|Claude|Copilot|LLM|OpenAI|Anthropic|agent"}
 BAD = {"kr": r"주가|주식|증시|코스피|코스닥|투자|상장|시총|실적|매출|영업이익|펀드|코인|비트코인|밸류|투자유치|인수|M&A|소송|고소|판결|재판|해고|감원|구조조정|대통령|국회|정당|선거|장관|정부|규제|법안|트럼프|이재명|전쟁|군사|사망|자살|범죄|해킹|딥페이크|성착취|음란|도박|채용 공고|세미나|컨퍼런스 개최|MOU|협약|수상",
        "us": r"stock|shares|investor|invest|funding|raises|valuation|IPO|earnings|revenue|acquire|acquisition|lawsuit|sues|sued|court|judge|layoff|lays off|fired|Trump|Biden|Congress|Senate|election|government|regulation|bill\b|policy|war\b|military|Pentagon|dies|death|suicide|crime|hack|deepfake|porn|gambling|crypto|bitcoin|podcast|newsletter|deal\b|deals\b|sale\b|discount|Black Friday"}
+# 12/20 형: "AI" 붙은 가전·기기·자동차 제품 소개는 빼기 — 후보 기사(제목·요약)에만 적용 (완성 카드에 'TV' 같은 말이 나와도 버리지 않게)
+PRODUCT = {"kr": r"세탁기|건조기|세탁건조기|냉장고|에어컨|청소기|공기청정기|식기세척기|오븐|가전|비스포크|오브제|TV|노트북|태블릿|이어폰|자동차|차량|전기차|신차|CES|IFA|전시회|신제품|사전 판매|예약 판매",
+           "us": r"washer|dryer|laundry|fridge|refrigerator|vacuum|dishwasher|appliance|\bTV\b|television|laptop|earbuds|headphones|\bcar\b|cars\b|vehicle|\bEV\b|Cadillac|Tesla|CES\b|preorder|pre-order"}
 
 
 def used(region):
@@ -39,7 +43,7 @@ def gather(region, since):
             if not k or k in seen: continue
             txt = it["title"] + " " + it["text"][:300]
             if not re.search(AI_WORD[region], txt, re.I if region == "us" else 0): continue
-            if re.search(BAD[region], txt, re.I): continue
+            if re.search(BAD[region], txt, re.I) or re.search(PRODUCT[region], txt, re.I): continue
             seen.add(k); items.append(it)
     print(f"후보 {len(items)}건"); return items
 
@@ -47,9 +51,10 @@ def gather(region, since):
 def shortlist(items, ko):
     lst = "\n".join(f"[{i}] ({it['src']}) {it['title']}" + (f" — {it['text'][:200]}" if it["text"] else "") for i, it in enumerate(items))
     p = f"""You pick the AI news story of the day for a {'Korean' if ko else 'US'} Instagram channel for ORDINARY people (not engineers, not investors).
-Rank the 6 best candidates. Never pick news about Anthropic or Claude (this channel's own tools; it would look like an ad). BEST = a concrete AI development that ordinary people will notice in everyday life (phone, search, translation, health, school, work, cars, home)
-AND that comes with an interesting "how does that work?" idea worth learning (so the card can teach one piece of knowledge, neutrally).
-REJECT: stock/investment/funding/earnings/valuation, politics/government/regulation, lawsuits, layoffs, scary or negative AI stories, research papers without a product,
+Rank the 6 best candidates. Never pick news about Anthropic or Claude (this channel's own tools; it would look like an ad). BEST = real AI NEWS: a new AI model, AI assistant/chatbot ability, AI service or app update from an AI maker, or an AI research/science breakthrough with a real use (medicine, weather, translation, learning),
+that ordinary people can understand AND that comes with an interesting "how does that work?" idea worth learning (so the card can teach one piece of knowledge, neutrally).
+REJECT (most important): product launches of physical goods that merely carry an "AI" label: home appliances (washer, dryer, fridge, vacuum, air conditioner), TVs, phones, laptops, earbuds, cars and car features, gadgets shown at trade shows (CES etc.). The channel owner said: no product introductions like a Samsung washing machine, only AI news.
+Also REJECT: stock/investment/funding/earnings/valuation, politics/government/regulation, lawsuits, layoffs, scary or negative AI stories, research papers without a product,
 enterprise-only B2B deals, events/conferences/MOUs, opinion columns, rumors, vague trend pieces, listicles, ads.
 Return ONLY JSON: {{"ids":[6 numbers, best first]}}
 
@@ -99,7 +104,7 @@ SPEC_EN = """{
 def write(it, ko):
     p = f"""{'한국어로 쓰세요. ' if ko else ''}You write today's AI KNOWLEDGE card (neutral and educational, NOT an advertisement) for {'a Korean' if ko else 'a US'} channel run by Red Denva, a cute, sleepy, optimistic red panda.
 Tone: professional and accurate, but light and friendly. Write so that a 60-year-old who never used AI understands every word: plain everyday words, no jargon (no model version numbers except the product name, no benchmarks, no terms like multimodal/duplex/LLM/agentic). ONLY facts stated in the ARTICLE below; never invent features, dates, prices or availability.
-Do not promote or praise any company or product; mention names only as neutral facts in 'what'. No investment talk, no stock names as advice, no politics, no hype words like 'revolution', no fear. If the article does not clearly describe a concrete new AI thing, set ok=false.
+Do not promote or praise any company or product; mention names only as neutral facts in 'what'. No investment talk, no stock names as advice, no politics, no hype words like 'revolution', no fear. If the article does not clearly describe a concrete new AI thing, set ok=false. Also set ok=false if the story is mainly a product launch of a physical device that carries an AI label (home appliance, TV, phone, laptop, car, gadget): this channel wants AI news, not product introductions.
 Return ONLY JSON exactly in this shape:
 {SPEC_KO if ko else SPEC_EN}
 
