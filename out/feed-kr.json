@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-21T10:47:12Z",
+ "updated": "2026-12-21T22:04:58Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-22",
+   "date_label": "2026.12.22 (화)",
+   "title": "삼성전자 4.72% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-22.jpg"
+   ]
+  },
   {
    "series": "books",
    "label": "이번 주 책",
