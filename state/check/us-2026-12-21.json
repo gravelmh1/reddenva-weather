@@ -16,9 +16,16 @@
     "YES or NO 유튜브",
     "YES or NO 인스타"
    ]
+  },
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "15:35",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브"
+   ]
   }
  },
- "checked": "08:56",
+ "checked": "15:35",
  "items": [
   {
    "s": "morning",
@@ -28,8 +35,7 @@
   {
    "s": "morning",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "morning",
@@ -37,24 +43,80 @@
    "st": "ok"
   },
   {
-   "s": "yesno",
+   "s": "baby",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
-   "s": "yesno",
+   "s": "baby",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
-   "s": "yesno",
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
    "pf": "youtube",
    "st": "missing",
    "note": "재게시 실행함"
+  },
+  {
+   "s": "books",
+   "pf": "threads",
+   "st": "missing",
+   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "게시 실행 중 (기다리는 중)"
   }
  ],
- "stray": {},
- "manual": {}
+ "stray": {
+  "threads": [
+   "https://www.threads.com/@reddenva.us/post/DhOaAWmI5EM"
+  ]
+ },
+ "manual": {
+  "instagram": [
+   "https://www.instagram.com/reel/DhOZ3sRRSwX/"
+  ],
+  "threads": [
+   "https://www.threads.com/@reddenva.us/post/DhOWTqVj0ZW"
+  ]
+ }
 }

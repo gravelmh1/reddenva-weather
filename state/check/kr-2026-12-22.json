@@ -1,8 +1,33 @@
 {
  "date": "2026-12-22",
- "redo": {},
- "checked": "01:56",
- "items": [],
+ "redo": {
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"morning\"}": {
+   "at": "08:35",
+   "ok": true,
+   "what": [
+    "모닝 브리프 유튜브"
+   ]
+  }
+ },
+ "checked": "08:35",
+ "items": [
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
