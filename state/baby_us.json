@@ -23,14 +23,15 @@
   "pbv:116025",
   "pbv:145708",
   "pbv:85698",
-  "pbv:156965"
+  "pbv:156965",
+  "pbv:168573"
  ],
  "recent": [
-  "baby rabbit",
   "alpaca cria",
   "calf highland cattle",
   "giant panda cub",
-  "lamb"
+  "lamb",
+  "duckling"
  ],
  "recent_groups": [
   "koala joey",
@@ -58,31 +59,32 @@
   "cow",
   "giant panda cub",
   "ko:레서판다",
-  "lamb"
+  "lamb",
+  "duckling"
  ],
  "pick": {
-  "week": "us-2026-12-20",
-  "id": "pbv:156965",
-  "artist": "Matthias_Groeneveld",
+  "week": "us-2026-12-21",
+  "id": "pbv:168573",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.5,
-  "focus_y": 0.45,
-  "name_ko": "아기 양",
-  "name_en": "Lamb",
+  "focus_x": 0.55,
+  "focus_y": 0.35,
+  "name_ko": "아기 오리",
+  "name_en": "Duckling",
   "lines_ko": [
-   "까만 털 속에 숨겨진 호기심.",
-   "지푸라기 하나도 패션."
+   "물결 가르며 항해 중.",
+   "세상에서 제일 진지함."
   ],
   "lines_en": [
-   "Curiosity hiding in black wool.",
-   "Even a straw is a fashion statement."
+   "Sailing through the ripples.",
+   "Taking life very seriously."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/03/31/156965-813912951_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 27
+  "video": "https://cdn.pixabay.com/video/2023/06/24/168573-839370258_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 24
  }
 }
