@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-21T21:17:12Z",
+ "updated": "2026-12-21T22:17:14Z",
  "categories": [
   {
    "series": "books",
@@ -122,6 +122,17 @@
    "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-21.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-21",
+   "date_label": "Mon, Dec 21, 2026",
+   "title": "City of the day: Washington, D.C. ✈️",
+   "text": "Monuments and free museums everywhere.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-21.jpg"
    ]
   },
   {
