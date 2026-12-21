@@ -16,6 +16,10 @@ on:
         description: "Instagram도 여기서 직접 올리기 (Make가 true로 깨우면 Make는 게시하지 않음)"
         type: boolean
         default: false
+      back_hours:
+        description: "(놓친 게시물 재게시용) 몇 시간 전인 것처럼 만들기. 예: 16 → 어제 13시분. 비우면 지금 시각"
+        type: string
+        default: ""
 permissions:
   contents: write
   actions: write   # 10시 아기 동물(baby-daily) 깨우기
@@ -31,6 +35,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: (재게시용) back_hours 시간 전인 것처럼 — 파이썬에만 적용 (post-kr과 같음)
+        if: ${{ inputs.back_hours != '' }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q faketime
+          LIB=$(dpkg -L libfaketime | grep 'libfaketime.so.1$' | head -1)
+          { echo "LD_PRELOAD=$LIB"; echo "FAKETIME=-${{ inputs.back_hours }}h"; echo "FAKETIME_ONLY_CMDS=python,python3,python3.12"; echo "DONT_FAKE_MONOTONIC=1"; } >> "$GITHUB_ENV"
       - name: 어떤 카드 차례인지 정하기
         id: slot
         run: |
