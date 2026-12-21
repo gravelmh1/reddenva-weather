@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-21T07:15:38Z",
+ "updated": "2026-12-21T10:47:12Z",
  "categories": [
   {
    "series": "books",
@@ -140,8 +140,8 @@
    "label": "오늘의 AI 지식",
    "date": "2026-12-21",
    "date_label": "2026.12.21 (월)",
-   "title": "오늘의 AI 지식: 함께 만드는 AI 문서 🤖",
-   "text": "어떻게 되는 걸까?: 여러 명이 하나의 화이트보드 앞에 모여 있는 것과 같아요. 한 사람이 글을 쓰면 다른 사람도 바로 볼 수 있고, AI에게 지우개나 펜을 빌려 내용을 바꾸는 방식이에요.",
+   "title": "오늘의 AI 지식: 손동작으로 알아낸 비밀번호 🤖",
+   "text": "어떻게 되는 걸까?: 마치 CCTV 화면만 보고도 사람이 어떤 행동을 하는지 알아채는 것처럼, AI가 사람의 미세한 손동작을 입체적으로 분석해서 비밀번호를 찾아내는 거예요. 시각 능력이 좋아지면서 보이지 않는 정보도 유추할 수 있게 되었어요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-2.jpg",
