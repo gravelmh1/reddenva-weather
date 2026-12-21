@@ -6,6 +6,7 @@ on:
     inputs:
       region: { description: "kr / us", type: string, default: kr }
       kind: { description: "카드 접두어 (books-, dessert-, baby- …, 날씨는 비움)", type: string, default: "" }
+      back_hours: { description: "(어제분 재게시) 몇 시간 전인 것처럼. 비우면 지금", type: string, default: "" }
 permissions:
   contents: write
 concurrency:
@@ -20,6 +21,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements.txt
+      - name: (재게시용) back_hours 시간 전인 것처럼 — 파이썬에만 적용
+        if: ${{ inputs.back_hours != '' }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q faketime
+          LIB=$(dpkg -L libfaketime | grep 'libfaketime.so.1$' | head -1)
+          { echo "LD_PRELOAD=$LIB"; echo "FAKETIME=-${{ inputs.back_hours }}h"; echo "FAKETIME_ONLY_CMDS=python,python3,python3.12"; echo "DONT_FAKE_MONOTONIC=1"; } >> "$GITHUB_ENV"
+      - name: 토큰 확인 (curl, 시간 조작 없이)
+        env:
+          T: ${{ inputs.region == 'us' && secrets.THREADS_TOKEN_US || secrets.THREADS_TOKEN_KR }}
+        run: curl -s -o /dev/null -w "Threads /me HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=id" || true
       - env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
