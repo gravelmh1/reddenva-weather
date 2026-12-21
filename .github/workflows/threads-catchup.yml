@@ -1,0 +1,65 @@
+name: threads-catchup
+# 형 12/21: after the Threads tokens are renewed, post every card of today that didn't reach Threads (both regions),
+# a few minutes apart. Today's cards only, never twice (threads_post.py checks state/). check_only: just test the tokens.
+on:
+  workflow_dispatch:
+    inputs:
+      check_only: { description: "test the tokens only, post nothing", type: boolean, default: true }
+      gap_minutes: { description: "minutes between posts", type: string, default: "4" }
+permissions:
+  contents: write
+concurrency:
+  group: threads-catchup
+  cancel-in-progress: false
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Token check
+        env:
+          KR: ${{ secrets.THREADS_TOKEN_KR }}
+          US: ${{ secrets.THREADS_TOKEN_US }}
+        run: |
+          ok=1
+          for R in KR US; do
+            eval "T=\$$R"
+            code=$(curl -s -o /tmp/me.json -w "%{http_code}" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=username")
+            echo "$R: HTTP $code $(python3 -c 'import json;d=json.load(open("/tmp/me.json"));print(d.get("username") or d.get("error",{}).get("message","")[:120])')"
+            [ "$code" = "200" ] || ok=0
+          done
+          [ $ok = 1 ] || { echo "::error::a Threads token still doesn't work"; exit 1; }
+      - name: Post today's missed cards
+        if: inputs.check_only != true
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+          GAP: ${{ inputs.gap_minutes }}
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          todo=$(python3 - <<'PY'
+          import json, glob, os, datetime as dt
+          from zoneinfo import ZoneInfo
+          tz = {"kr": "Asia/Seoul", "us": "America/Los_Angeles"}
+          for f in sorted(glob.glob("out/*-latest.json")):
+              b = os.path.basename(f)[:-len("-latest.json")]; reg, kind = b[-2:], b[:-2]
+              if reg not in tz: continue
+              day = dt.datetime.now(ZoneInfo(tz[reg])).date().isoformat()
+              sf = f"state/{kind.replace('-', '_')}{reg}_threads.txt"
+              done = open(sf).read().strip() if os.path.exists(sf) else ""
+              if json.load(open(f)).get("date") == day and done != day: print(f"{reg}:{kind}")
+          PY
+          )
+          echo "to post: $todo"
+          n=0
+          for t in $todo; do
+            [ $n -gt 0 ] && sleep $(( ${GAP:-4} * 60 ))
+            python threads_post.py --region "${t%%:*}" --kind "${t#*:}" || echo "::warning::$t failed"
+            n=$((n+1))
+            git add state; git diff --cached --quiet || git commit -q -m "threads catch-up $t"
+          done
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done
