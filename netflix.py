@@ -117,7 +117,7 @@ def build(region, week, tv, film, day):
     ft = label(f, region, wiki(f["show_title"], "film", yr) if ko else None)[0] if f else ""
     weeks = int(top.get("cumulative_weeks_in_top_10") or 1)
     rng = f"{start.month}/{start.day}–{end.month}/{end.day}"
-    c = dict(top="NETFLIX TOP 10", date=day,  # 형 12/20: 날짜·요일 넣지 않기 handle=f"@reddenva.{region}",
+    c = dict(top="NETFLIX TOP 10", date=day, handle=f"@reddenva.{region}",  # 형 12/20: 날짜·요일 넣지 않기
              kicker=("지난주 한국 넷플릭스 시리즈 1위" if ko else "Last week's #1 series on Netflix US"),
              title=title, season=seas, genre=(p or {}).get("genre_ko" if ko else "genre_en", ""),
              line=(p or {}).get("line_ko" if ko else "line_en", "") or ("지난주 한국에서 가장 많이 본 넷플릭스 시리즈." if ko else "The most-watched Netflix series in the US last week."), who=(p or {}).get("who_ko" if ko else "who_en", ""), who_label="추천: " if ko else "For: ",
