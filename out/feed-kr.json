@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-21T07:12:44Z",
+ "updated": "2026-12-21T07:15:38Z",
  "categories": [
   {
    "series": "books",
@@ -133,6 +133,20 @@
    "text": "야시장도 온천도 지하철로 가요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-21.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-21",
+   "date_label": "2026.12.21 (월)",
+   "title": "오늘의 AI 지식: 함께 만드는 AI 문서 🤖",
+   "text": "어떻게 되는 걸까?: 여러 명이 하나의 화이트보드 앞에 모여 있는 것과 같아요. 한 사람이 글을 쓰면 다른 사람도 바로 볼 수 있고, AI에게 지우개나 펜을 빌려 내용을 바꾸는 방식이에요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-4.jpg"
    ]
   },
   {
