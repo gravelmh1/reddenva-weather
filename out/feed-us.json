@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-21T04:08:55Z",
+ "updated": "2026-12-20T21:17:02Z",
  "categories": [
   {
    "series": "books",
@@ -125,6 +125,17 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-4.jpg"
+   ]
+  },
+  {
+   "series": "netflix",
+   "label": "Netflix",
+   "date": "2026-12-20",
+   "date_label": "Sun, Dec 20, 2026",
+   "title": "Last week's #1 series on Netflix US: The Murder of JonBenét Ramsey",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-20.jpg"
    ]
   },
   {
