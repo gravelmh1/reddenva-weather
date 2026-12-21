@@ -30,7 +30,8 @@ jobs:
       - name: 토큰 확인 (curl, 시간 조작 없이)
         env:
           T: ${{ inputs.region == 'us' && secrets.THREADS_TOKEN_US || secrets.THREADS_TOKEN_KR }}
-        run: curl -s -o /dev/null -w "Threads /me HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=id" || true
+        run: |
+          curl -s -o /dev/null -w "Threads /me HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=id" || true
       - env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
