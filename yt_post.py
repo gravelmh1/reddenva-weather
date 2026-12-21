@@ -164,18 +164,25 @@ def main():
     v = json.load(open(vf, encoding="utf-8"))
     if v.get("date") != day or v.get("image_url") != meta.get("image_url") or not v.get("video_url"):
         print("영상이 오늘 카드와 다름 → 쇼츠 건너뜀"); return
-    os.makedirs("reel_out", exist_ok=True)
-    path = f"reel_out/yt-{a.region}.mp4"
-    with requests.get(v["video_url"], stream=True, timeout=120) as r:
-        r.raise_for_status()
-        with open(path, "wb") as f:
-            for c in r.iter_content(1 << 20): f.write(c)
-    cap = meta.get("caption", "")
-    # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
-    pid = yt_meta.playlist_for(token, a.region, kind)
-    import yt_topic
-    m = yt_meta.build(kind, a.region, cap, day, pid, ident=yt_topic.ident_from_post(kind, meta))
-    vid = upload(token, path, m["title"], m["description"], "ko" if a.region == "kr" else "en", m["tags"], m["categoryId"])
+    import claim as _claim   # 형 12/21: only one of two runs that wake together may post (KR AI went up twice)
+    prev = open(sf).read().strip() if os.path.exists(sf) else ""
+    if not _claim.claim(sf, day):
+        print("YouTube: 다른 실행이 오늘 이 카드를 이미 올렸거나 올리는 중. 건너뜀"); return
+    try:
+        os.makedirs("reel_out", exist_ok=True)
+        path = f"reel_out/yt-{a.region}.mp4"
+        with requests.get(v["video_url"], stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open(path, "wb") as f:
+                for c in r.iter_content(1 << 20): f.write(c)
+        cap = meta.get("caption", "")
+        # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
+        pid = yt_meta.playlist_for(token, a.region, kind)
+        import yt_topic
+        m = yt_meta.build(kind, a.region, cap, day, pid, ident=yt_topic.ident_from_post(kind, meta))
+        vid = upload(token, path, m["title"], m["description"], "ko" if a.region == "kr" else "en", m["tags"], m["categoryId"])
+    except BaseException:
+        _claim.release(sf, day, prev); raise
     print(f"YouTube Shorts 게시 완료: https://youtube.com/shorts/{vid}  제목: {m['title']}")
     yt_meta.add_to_playlist(token, pid, vid)
     yt_meta.remember(a.region, vid, kind, day)

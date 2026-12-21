@@ -26,24 +26,31 @@ def main():
     sf = f"state/{a.kind.replace('-','_')}{a.region}_threads.txt"
     if os.path.exists(sf) and open(sf).read().strip() == day:
         print("Threads: 오늘 이미 게시함. 건너뜀"); return
-    r = requests.get("https://graph.threads.net/v1.0/me", params={"fields": "id,username"},
-                     headers={"Authorization": f"Bearer {token}"}, timeout=30)
-    r.raise_for_status()
-    me = r.json()
-    os.environ[f"THREADS_USER_ID_{a.region.upper()}"] = me["id"]
-    pid = None
-    if meta.get("threads_video") and meta.get("video_url"):
-        try:
-            pid = publish.threads_video(a.region, meta["video_url"], meta["caption"])
-        except Exception as e:
-            print("Threads 영상 실패 → 표지 그림으로 대신:", e)
-    if pid:
-        pass
-    elif meta.get("image_url2"):
-        pid = publish.threads_carousel(a.region, [u for u in (meta["image_url"], meta["image_url2"], meta.get("image_url3")) if u], meta["caption"])
-    else:
-        pid = publish.threads(a.region, meta["image_url"], meta["caption"])
-    print(f"Threads 게시 완료: @{me.get('username')} {pid}")
+    import claim as _claim   # 형 12/21: only one of two runs that wake together may post (KR AI went up twice)
+    prev = open(sf).read().strip() if os.path.exists(sf) else ""
+    if not _claim.claim(sf, day):
+        print("Threads: 다른 실행이 오늘 이 카드를 이미 올렸거나 올리는 중. 건너뜀"); return
+    try:
+        r = requests.get("https://graph.threads.net/v1.0/me", params={"fields": "id,username"},
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        r.raise_for_status()
+        me = r.json()
+        os.environ[f"THREADS_USER_ID_{a.region.upper()}"] = me["id"]
+        pid = None
+        if meta.get("threads_video") and meta.get("video_url"):
+            try:
+                pid = publish.threads_video(a.region, meta["video_url"], meta["caption"])
+            except Exception as e:
+                print("Threads 영상 실패 → 표지 그림으로 대신:", e)
+        if pid:
+            pass
+        elif meta.get("image_url2"):
+            pid = publish.threads_carousel(a.region, [u for u in (meta["image_url"], meta["image_url2"], meta.get("image_url3")) if u], meta["caption"])
+        else:
+            pid = publish.threads(a.region, meta["image_url"], meta["caption"])
+        print(f"Threads 게시 완료: @{me.get('username')} {pid}")
+    except BaseException:
+        _claim.release(sf, day, prev); raise
     import links; links.save(a.region, f"{a.kind.rstrip('-') or 'weather'}-{day}", "threads", pid)
     os.makedirs("state", exist_ok=True)
     open(sf, "w").write(day)
