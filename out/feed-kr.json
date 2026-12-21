@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-20T22:10:27Z",
+ "updated": "2026-12-21T04:02:14Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   }
  ],
  "items": [
+  {
+   "series": "books",
+   "label": "이번 주 책",
+   "date": "2026-12-21",
+   "date_label": "2026.12.21 (월)",
+   "title": "지난주 한국소설 베스트 2위 《수족관》 유래혁",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-21.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
