@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-21T07:02:58Z",
+ "updated": "2026-12-21T07:12:44Z",
  "categories": [
   {
    "series": "books",
@@ -122,6 +122,17 @@
    "text": "반죽부터 직접! 생각보다 훨씬 쉬운 피자예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-21.jpg"
+   ]
+  },
+  {
+   "series": "city",
+   "label": "오늘의 도시",
+   "date": "2026-12-21",
+   "date_label": "2026.12.21 (월)",
+   "title": "오늘의 도시: 타이베이 ✈️",
+   "text": "야시장도 온천도 지하철로 가요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-21.jpg"
    ]
   },
   {
