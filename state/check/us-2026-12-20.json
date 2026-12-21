@@ -20,7 +20,7 @@
    ]
   }
  },
- "checked": "17:16",
+ "checked": "23:18",
  "items": [
   {
    "s": "ahead",
@@ -56,19 +56,19 @@
    "s": "weekly",
    "pf": "instagram",
    "st": "missing",
-   "note": "재게시 실행함"
+   "note": "재게시 해봤지만 아직 없음"
   },
   {
    "s": "weekly",
    "pf": "youtube",
    "st": "missing",
-   "note": "재게시 실행함"
+   "note": "재게시 해봤지만 아직 없음"
   },
   {
    "s": "netflix",
    "pf": "threads",
    "st": "missing",
-   "note": "재게시 실행함"
+   "note": "재게시 해봤지만 아직 없음"
   },
   {
    "s": "dessert",
@@ -88,20 +88,47 @@
   {
    "s": "mood",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "mood",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "mood",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
