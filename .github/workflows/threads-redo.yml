@@ -31,7 +31,7 @@ jobs:
         env:
           T: ${{ inputs.region == 'us' && secrets.THREADS_TOKEN_US || secrets.THREADS_TOKEN_KR }}
         run: |
-          curl -s -w " ← Threads /me HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=id" || true
+          curl -s -w " ← Threads /me HTTP %{http_code}\n" -H "Authorization: Bearer $T" "https://graph.threads.net/v1.0/me?fields=id,username" || true
       - env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
