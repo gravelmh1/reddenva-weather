@@ -23,14 +23,15 @@
   "pbv:72323",
   "pbv:212540",
   "pbv:136325",
-  "pbv:263733"
+  "pbv:263733",
+  "pbv:131919"
  ],
  "recent": [
-  "koala joey",
   "piglet",
   "fox kit cub",
   "penguin chick",
-  "lion cub"
+  "lion cub",
+  "kitten"
  ],
  "recent_groups": [
   "dog",
@@ -56,31 +57,32 @@
   "piglet",
   "fox kit cub",
   "penguin",
-  "lion cub"
+  "lion cub",
+  "cat"
  ],
  "pick": {
-  "week": "kr-2026-12-21",
-  "id": "pbv:263733",
-  "artist": "MikoEP",
+  "week": "kr-2026-12-22",
+  "id": "pbv:131919",
+  "artist": "Marsel_beijing",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.52,
+  "focus_x": 0.58,
   "focus_y": 0.42,
-  "name_ko": "아기 사자",
-  "name_en": "Lion cub",
+  "name_ko": "아기 고양이",
+  "name_en": "Kitten",
   "lines_ko": [
-   "엄마 곁에서 의젓하게 서 있음.",
-   "눈웃음 치는 작은 백수왕."
+   "초록 잎사귀 사이로 얼굴 내밀기.",
+   "오늘의 탐험은 여기까지."
   ],
   "lines_en": [
-   "Standing proudly by mother's side.",
-   "The smallest king of beasts."
+   "Peeking through the green leaves.",
+   "Today's exploration stops here."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/03/10/263733_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 20
+  "video": "https://cdn.pixabay.com/video/2022/09/20/131919-751934626_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 12
  }
 }
