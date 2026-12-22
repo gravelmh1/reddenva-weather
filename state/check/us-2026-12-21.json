@@ -25,7 +25,7 @@
    ]
   }
  },
- "checked": "22:45",
+ "checked": "23:59",
  "items": [
   {
    "s": "morning",
@@ -65,14 +65,12 @@
   {
    "s": "weekly",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
   },
   {
    "s": "books",
    "pf": "threads",
-   "st": "missing",
-   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+   "st": "ok"
   },
   {
    "s": "dessert",
@@ -102,8 +100,7 @@
   {
    "s": "close",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "dish",
@@ -113,14 +110,12 @@
   {
    "s": "dish",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "dish",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
   },
   {
    "s": "city",
@@ -135,8 +130,7 @@
   {
    "s": "city",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
   },
   {
    "s": "ai",
@@ -151,21 +145,9 @@
   {
    "s": "ai",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
   }
  ],
- "stray": {
-  "threads": [
-   "https://www.threads.com/@reddenva.us/post/DhOaAWmI5EM"
-  ]
- },
- "manual": {
-  "instagram": [
-   "https://www.instagram.com/reel/DhOZ3sRRSwX/"
-  ],
-  "threads": [
-   "https://www.threads.com/@reddenva.us/post/DhOWTqVj0ZW"
-  ]
- }
+ "stray": {},
+ "manual": {}
 }
