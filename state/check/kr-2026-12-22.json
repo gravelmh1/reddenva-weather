@@ -1,7 +1,7 @@
 {
  "date": "2026-12-22",
  "redo": {},
- "checked": "15:44",
+ "checked": "22:21",
  "items": [
   {
    "s": "morning",
@@ -16,8 +16,7 @@
   {
    "s": "morning",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
   },
   {
    "s": "baby",
@@ -32,26 +31,22 @@
   {
    "s": "baby",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
   },
   {
    "s": "weekly",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "weekly",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "law",
    "pf": "threads",
-   "st": "missing",
-   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+   "st": "ok"
   },
   {
    "s": "dessert",
@@ -66,18 +61,69 @@
   {
    "s": "dessert",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
- "stray": {
-  "threads": [
-   "https://www.threads.com/@reddenva.kr/post/DhPKCU7DRDK"
-  ]
- },
- "manual": {
-  "instagram": [
-   "https://www.instagram.com/reel/DhPJ2HqN2pJ/"
-  ]
- }
+ "stray": {},
+ "manual": {}
 }
