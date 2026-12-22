@@ -77,20 +77,18 @@ jobs:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python ig_post.py --region $REGION --slot mood
-          git add state out/mood-$REGION-latest.json
-          git diff --cached --quiet || (git commit -q -m "$REGION weekend mood posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION weekend mood posted" state out/mood-$REGION-latest.json
       - name: Threads 게시 (같은 영상, 형 12/6)
         if: always() && (steps.go.outputs.run == 'true' || inputs.threads_only) && env.DRY != '1'
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python threads_post.py --region $REGION --kind mood-
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION mood threads posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION mood threads posted" state
       - name: YouTube Shorts (같은 영상, 형 12/6)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         continue-on-error: true
@@ -101,7 +99,6 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python yt_post.py --region $REGION --slot mood
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION mood youtube posted" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION mood youtube posted" state

@@ -104,7 +104,7 @@ jobs:
       - name: 게시할 카드 정하기 (post.json)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python post_slot.py $REGION --write baby
           python feed.py $REGION || true   # 블로그 목록에도 올림
           bash tools/git_sync.sh $REGION "$REGION baby post.json" out
@@ -150,7 +150,7 @@ jobs:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python ig_post.py --region $REGION --slot baby
           bash tools/git_sync.sh $REGION "$REGION baby instagram posted" state
       - name: Threads 게시
@@ -159,7 +159,7 @@ jobs:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python threads_post.py --region $REGION --kind baby-
           # 12/18 PT: 게시는 됐는데 같은 시각 다른 시리즈가 먼저 올려서 기록 push가 한 번에 거절 → 단계 실패. 이제 재시도하고, 실패해도 게시 단계를 실패로 만들지 않음
           bash tools/git_sync.sh $REGION "$REGION baby threads posted" state
@@ -173,6 +173,6 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python yt_post.py --region $REGION --slot baby
           bash tools/git_sync.sh $REGION "$REGION youtube posted" state

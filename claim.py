@@ -42,7 +42,7 @@ def claim(sf, day):
     if r is None:
         print("::warning::couldn't reach the repo to claim; checking the local record only")
         return True
-    if r: open(sf, "w").write(day)
+    if r: open(sf, "w").write(day + "\n")   # same bytes as the claim on main, or the later record commit conflicts with it
     return r
 
 
@@ -50,5 +50,5 @@ def release(sf, day, prev=""):
     """Take a claim back after a failed post (only if it is still ours: the file still says today)."""
     if os.environ.get("NO_CLAIM"): return
     _swap(sf, prev, None, f"release {sf} {day}")
-    if prev: open(sf, "w").write(prev)
+    if prev: open(sf, "w").write(prev + "\n")
     elif os.path.exists(sf): os.remove(sf)

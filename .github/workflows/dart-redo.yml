@@ -46,8 +46,7 @@ jobs:
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
           python ig_redo.py --region $REGION --kind dart --slot weekly --latest out/dart-$REGION-latest.json
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION dart instagram redo" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dart instagram redo" state
       - name: YouTube 쇼츠 다시 게시 (맞춤 섬네일 포함)
         if: inputs.post_yt
         env:
@@ -56,9 +55,8 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
-          git pull --rebase -q || true
+          bash tools/git_sync.sh $REGION
           python tools/dart_redo.py $REGION yt-prep
           python yt_post.py --region $REGION --slot weekly
           git checkout -- out || true
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION dart youtube redo" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION dart youtube redo" state

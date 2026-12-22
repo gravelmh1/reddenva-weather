@@ -53,7 +53,7 @@ def main():
         _claim.release(sf, day, prev); raise
     import links; links.save(a.region, f"{a.kind.rstrip('-') or 'weather'}-{day}", "threads", pid)
     os.makedirs("state", exist_ok=True)
-    open(sf, "w").write(day)
+    open(sf, "w").write(day + "\n")   # same bytes as claim.py
 
 
 if __name__ == "__main__":

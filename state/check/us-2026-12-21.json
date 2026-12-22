@@ -17,20 +17,6 @@
     "YES or NO 인스타"
    ]
   },
-  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
-   "at": "15:35",
-   "ok": true,
-   "what": [
-    "13시 요일 시리즈 유튜브"
-   ]
-  },
-  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"close\"}": {
-   "at": "22:45",
-   "ok": true,
-   "what": [
-    "마감 브리프 유튜브"
-   ]
-  },
   "threads-redo.yml:{\"kind\": \"dish-\", \"region\": \"us\"}": {
    "at": "22:45",
    "ok": true,

@@ -202,7 +202,7 @@ def main():
     except Exception as e:
         print("링크 기록 실패(무시):", e)
     os.makedirs("state", exist_ok=True)
-    open(sf, "w").write(day)
+    open(sf, "w").write(day + "\n")   # same bytes as claim.py
 
 
 if __name__ == "__main__":
