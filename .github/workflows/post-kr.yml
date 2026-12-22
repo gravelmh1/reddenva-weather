@@ -167,7 +167,7 @@ jobs:
           python ig_post.py --region kr --slot ${{ steps.slot.outputs.slot }}
           bash tools/git_sync.sh kr "kr instagram posted" state
       - name: Threads 게시
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && steps.slot.outputs.slot != '' }}
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
         run: |

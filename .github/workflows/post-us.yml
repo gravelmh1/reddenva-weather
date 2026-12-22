@@ -163,7 +163,7 @@ jobs:
           python ig_post.py --region us --slot ${{ steps.slot.outputs.slot }}
           bash tools/git_sync.sh us "us instagram posted" state
       - name: Threads 게시
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && steps.slot.outputs.slot != '' }}
         env:
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
         run: |
