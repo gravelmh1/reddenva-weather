@@ -7,9 +7,17 @@
    "what": [
     "모닝 브리프 유튜브"
    ]
+  },
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "15:44",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브",
+    "13시 요일 시리즈 인스타"
+   ]
   }
  },
- "checked": "08:35",
+ "checked": "15:44",
  "items": [
   {
    "s": "morning",
@@ -25,9 +33,67 @@
    "s": "morning",
    "pf": "youtube",
    "st": "missing",
+   "note": "재게시 해봤지만 아직 없음"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
    "note": "재게시 실행함"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "law",
+   "pf": "threads",
+   "st": "missing",
+   "note": "계정에 확인 안 된 게시물이 있어 재게시 보류"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
   }
  ],
- "stray": {},
- "manual": {}
+ "stray": {
+  "threads": [
+   "https://www.threads.com/@reddenva.kr/post/DhPKCU7DRDK"
+  ]
+ },
+ "manual": {
+  "instagram": [
+   "https://www.instagram.com/reel/DhPJ2HqN2pJ/"
+  ]
+ }
 }

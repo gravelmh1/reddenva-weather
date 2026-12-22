@@ -23,9 +23,23 @@
    "what": [
     "13시 요일 시리즈 유튜브"
    ]
+  },
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"close\"}": {
+   "at": "22:45",
+   "ok": true,
+   "what": [
+    "마감 브리프 유튜브"
+   ]
+  },
+  "threads-redo.yml:{\"kind\": \"dish-\", \"region\": \"us\"}": {
+   "at": "22:45",
+   "ok": true,
+   "what": [
+    "오늘의 요리 Threads"
+   ]
   }
  },
- "checked": "15:35",
+ "checked": "22:45",
  "items": [
   {
    "s": "morning",
@@ -66,7 +80,7 @@
    "s": "weekly",
    "pf": "youtube",
    "st": "missing",
-   "note": "재게시 실행함"
+   "note": "재게시 해봤지만 아직 없음"
   },
   {
    "s": "books",
@@ -103,7 +117,56 @@
    "s": "close",
    "pf": "youtube",
    "st": "missing",
-   "note": "게시 실행 중 (기다리는 중)"
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+  },
+  {
+   "s": "city",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
   }
  ],
  "stray": {
