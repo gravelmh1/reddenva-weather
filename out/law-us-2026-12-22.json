@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "topic": "Minimum Wage",
+ "hook": "Pay raise incoming!",
+ "hook2": "California minimum wage in 2027",
+ "what": "California minimum wage goes up by 50 cents to $17.40 starting Jan 1, 2027. State law requires most workers be paid at least this amount.",
+ "points": [
+  "New rate is $17.40",
+  "Starts Jan 1, 2027",
+  "Up from $16.90"
+ ],
+ "know": "A minimum wage is like a safety net on a trampoline that makes sure pay cannot bounce too low. It keeps earnings at a fair starting line for workers.",
+ "note": "Applies to most California workers. Check official site or a pro for details.",
+ "end": "Time for a nap, stay positive!",
+ "say_hook": "Hey friends, ready for a little peek at what changes soon?",
+ "say_what": "California minimum wage goes up by 50 cents to $17.40 starting Jan 1, 2027.",
+ "say_points": "The new rate goes from $16.90 to $17.40.",
+ "say_know": "It is like a safety net on a trampoline that makes sure pay stays above a baseline.",
+ "say_note": "Does this apply to you? Check the official site or a pro.",
+ "q": [
+  [
+   "calendar",
+   "clock",
+   "paperwork",
+   "documents"
+  ],
+  [
+   "coins",
+   "cash",
+   "calculator",
+   "office desk"
+  ],
+  [
+   "trampoline",
+   "safety net",
+   "family home",
+   "coffee"
+  ],
+  [
+   "person",
+   "desk",
+   "laptop",
+   "notebook writing"
+  ]
+ ],
+ "src": "KCRA",
+ "link": "https://www.kcra.com/article/california-minimum-wage-increase-2027/74682102",
+ "title_src": "California’s minimum wage to increase to $17.40 in 2027"
+}
