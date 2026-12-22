@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-22T21:14:24Z",
+ "updated": "2026-12-22T21:17:22Z",
  "categories": [
   {
    "series": "books",
@@ -103,6 +103,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-22.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-22",
+   "date_label": "Tue, Dec 22, 2026",
+   "title": "Today's dessert: Fluffy Pancakes 🍰",
+   "text": "The easiest way to make breakfast a dessert. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-22.jpg"
    ]
   },
   {
