@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "topic": "Private translation AI",
+ "hook": "Translate privately",
+ "hook2": "New tool keeps text secure",
+ "what": "A new online translator protects user privacy across 75 languages. It processes text, images, and documents securely.",
+ "points": [
+  "Works across 75 languages",
+  "Translates text and files",
+  "Does not train on user data"
+ ],
+ "know": "How does it work?: Like a postal worker who puts your letter in a locked box before sending it, your browser locks the text with a special key so only you can read it when it returns.",
+ "note": "Good to know: Free use handles up to 2,000 characters at a time without an account.",
+ "end": "Red Denva says: translating safely is just plain paws-itive!",
+ "say_hook": "Today in AI: how do online translators keep your private words safe?",
+ "say_what": "A new online translation tool translates text and files across 75 languages while protecting user privacy.",
+ "say_points": "The software translates text, images, and documents without storing your data.",
+ "say_know": "Like a postal worker using a locked box, your browser encrypts your text so it stays secure.",
+ "say_note": "Free use is available on the web with character limits.",
+ "q": [
+  [
+   "computer screen",
+   "typing hands"
+  ],
+  [
+   "written pages",
+   "office desk"
+  ],
+  [
+   "mailbox",
+   "locked diary"
+  ],
+  [
+   "web browser",
+   "reading glasses"
+  ]
+ ],
+ "src": "TechCrunch",
+ "link": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+ "title": "Proton takes on Google Translate with a privacy-focused translation service",
+ "day": "2026-12-21"
+}
