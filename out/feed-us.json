@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-22T14:41:22Z",
+ "updated": "2026-12-22T21:05:17Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,20 @@
   }
  ],
  "items": [
+  {
+   "series": "law",
+   "label": "New rules",
+   "date": "2026-12-22",
+   "date_label": "Tue, Dec 22, 2026",
+   "title": "NEW RULES: Pay raise incoming! 📜",
+   "text": "A minimum wage is like a safety net on a trampoline that makes sure pay cannot bounce too low. It keeps earnings at a fair starting line for workers. Applies to most California workers. Check official site or a pro for details.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-4.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
