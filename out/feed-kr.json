@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-22T10:26:30Z",
+ "updated": "2026-12-22T22:03:01Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   }
  ],
  "items": [
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-23",
+   "date_label": "2026.12.23 (수)",
+   "title": "하이닉스 6.17% 빠졌네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-23.jpg"
+   ]
+  },
   {
    "series": "law",
    "label": "바뀌는 법과 세금",
