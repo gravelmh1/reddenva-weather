@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-22T10:06:03Z",
+ "updated": "2026-12-22T10:26:30Z",
  "categories": [
   {
    "series": "books",
@@ -143,8 +143,8 @@
    "label": "오늘의 AI 지식",
    "date": "2026-12-22",
    "date_label": "2026.12.22 (화)",
-   "title": "오늘의 AI 지식: 물리학 난제 푸는 인공지능 🤖",
-   "text": "마치 여러 과학자가 수십 년간 푼 복잡한 퍼즐을 인공지능이 똑똑한 조수처럼 도와준 셈이에요. 기존에는 자료를 찾는 데 그쳤지만, 이제는 새로운 수학적 증명과 이론 설계까지 함께 해내고 있어요.",
+   "title": "오늘의 AI 지식: 말로 지시하는 컴퓨터 🤖",
+   "text": "컴퓨터 화면을 사진처럼 한 장씩 보던 방식에서, 실시간 영상으로 계속 보는 방식으로 바뀌어 훨씬 빨라졌어요. 마치 옆에서 비서가 화면을 직접 보며 일하는 모습과 같아요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-22-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-22-2.jpg",
