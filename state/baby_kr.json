@@ -24,14 +24,15 @@
   "pbv:212540",
   "pbv:136325",
   "pbv:263733",
-  "pbv:131919"
+  "pbv:131919",
+  "pbv:126212"
  ],
  "recent": [
-  "piglet",
   "fox kit cub",
   "penguin chick",
   "lion cub",
-  "kitten"
+  "kitten",
+  "baby elephant calf"
  ],
  "recent_groups": [
   "dog",
@@ -58,31 +59,32 @@
   "fox kit cub",
   "penguin",
   "lion cub",
-  "cat"
+  "cat",
+  "baby elephant calf"
  ],
  "pick": {
-  "week": "kr-2026-12-22",
-  "id": "pbv:131919",
-  "artist": "Marsel_beijing",
+  "week": "kr-2026-12-23",
+  "id": "pbv:126212",
+  "artist": "gavinllo",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.42,
-  "name_ko": "아기 고양이",
-  "name_en": "Kitten",
+  "focus_x": 0.17,
+  "focus_y": 0.62,
+  "name_ko": "아기 코끼리",
+  "name_en": "Baby elephant",
   "lines_ko": [
-   "초록 잎사귀 사이로 얼굴 내밀기.",
-   "오늘의 탐험은 여기까지."
+   "엄마 뒤를 쪼르르 쫓아가는 중.",
+   "세상에서 제일 작은 발걸음."
   ],
   "lines_en": [
-   "Peeking through the green leaves.",
-   "Today's exploration stops here."
+   "Trekking right behind mom.",
+   "The smallest steps in the world."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/09/20/131919-751934626_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/07/31/126212-735676463_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 12
+  "dur": 14
  }
 }
