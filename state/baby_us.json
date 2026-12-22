@@ -24,14 +24,15 @@
   "pbv:145708",
   "pbv:85698",
   "pbv:156965",
-  "pbv:168573"
+  "pbv:168573",
+  "pbv:73288"
  ],
  "recent": [
-  "alpaca cria",
   "calf highland cattle",
   "giant panda cub",
   "lamb",
-  "duckling"
+  "duckling",
+  "foal"
  ],
  "recent_groups": [
   "koala joey",
@@ -60,31 +61,32 @@
   "giant panda cub",
   "ko:레서판다",
   "lamb",
-  "duckling"
+  "duckling",
+  "foal"
  ],
  "pick": {
-  "week": "us-2026-12-21",
-  "id": "pbv:168573",
-  "artist": "NickyPe",
+  "week": "us-2026-12-22",
+  "id": "pbv:73288",
+  "artist": "cicclaproductora",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.55,
+  "focus_x": 0.58,
   "focus_y": 0.35,
-  "name_ko": "아기 오리",
-  "name_en": "Duckling",
+  "name_ko": "아기 말",
+  "name_en": "Foal",
   "lines_ko": [
-   "물결 가르며 항해 중.",
-   "세상에서 제일 진지함."
+   "카메라를 신기하게 바라봄.",
+   "호기심 가득한 눈빛."
   ],
   "lines_en": [
-   "Sailing through the ripples.",
-   "Taking life very seriously."
+   "Curiously looking at camera.",
+   "Eyes full of wonder."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/06/24/168573-839370258_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/05/06/73288-548173314_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 24
+  "dur": 17
  }
 }
