@@ -65,8 +65,7 @@ jobs:
           IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
           python ig_redo.py --region $REGION --kind baby --slot baby --latest out/baby-$REGION-latest.json
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION baby instagram redo" && for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION baby instagram redo" state
       - name: YouTube 쇼츠 지우고 다시 게시
         if: inputs.post_yt
         env:
@@ -75,8 +74,7 @@ jobs:
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
           YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
         run: |
-          git pull --rebase --autostash -q || true
+          bash tools/git_sync.sh $REGION
           python tools/baby_redo.py $REGION $DAY yt
           python yt_post.py --region $REGION --slot baby
-          git add state
-          git diff --cached --quiet || (git commit -q -m "$REGION baby youtube redo" && for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh $REGION "$REGION baby youtube redo" state

@@ -1,22 +1,6 @@
 {
  "date": "2026-12-22",
- "redo": {
-  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"morning\"}": {
-   "at": "08:35",
-   "ok": true,
-   "what": [
-    "모닝 브리프 유튜브"
-   ]
-  },
-  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
-   "at": "15:44",
-   "ok": true,
-   "what": [
-    "13시 요일 시리즈 유튜브",
-    "13시 요일 시리즈 인스타"
-   ]
-  }
- },
+ "redo": {},
  "checked": "15:44",
  "items": [
   {

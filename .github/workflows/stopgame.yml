@@ -47,5 +47,4 @@ jobs:
       - name: 게시 기록
         if: ${{ !inputs.dry_run }}
         run: |
-          git add state
-          git diff --cached --quiet || (git commit -q -m "${{ inputs.region }} stopgame instagram posted" && git pull --rebase -q && git push -q)
+          bash tools/git_sync.sh "${{ inputs.region }}" "${{ inputs.region }} stopgame instagram posted" state

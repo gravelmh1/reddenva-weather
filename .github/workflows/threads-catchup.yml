@@ -71,12 +71,11 @@ jobs:
           PY
           )
           echo "to post: $todo"
-          git add state; git diff --cached --quiet || git commit -q -m "threads catch-up: record posts already on Threads"
+          bash tools/git_sync.sh all "threads catch-up: record posts already on Threads" state
           n=0
           for t in $todo; do
             [ $n -gt 0 ] && sleep $(( ${GAP:-4} * 60 ))
             python threads_post.py --region "${t%%:*}" --kind "${t#*:}" || echo "::warning::$t failed"
             n=$((n+1))
-            git add state; git diff --cached --quiet || git commit -q -m "threads catch-up $t"
+            bash tools/git_sync.sh all "threads catch-up $t" state   # push after every post: a lost record made the next redo post these again (12/21)
           done
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done

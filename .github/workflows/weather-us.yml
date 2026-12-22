@@ -40,8 +40,7 @@ jobs:
           python threads_post.py --region us
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add state
-          git diff --cached --quiet || (git commit -m "us threads posted" && git pull --rebase -q && git push -q)
+          bash tools/git_sync.sh us "us threads posted" state
       - name: 테스트 카드 보관 (dry-run일 때)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         uses: actions/upload-artifact@v4

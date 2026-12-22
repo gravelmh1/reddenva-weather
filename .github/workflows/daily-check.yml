@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       redo: { description: "누락이면 다시 올리기", type: boolean, default: true }
+      region: { description: "(지난 날 다시 점검) kr / us", type: string, default: "" }
+      day: { description: "(지난 날 다시 점검) YYYY-MM-DD, 재게시 안 함", type: string, default: "" }
 permissions:
   contents: write
   actions: write
@@ -29,10 +31,11 @@ jobs:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
           GH_TOKEN: ${{ github.token }}
-        run: python daily_check.py ${{ (github.event_name == 'workflow_dispatch' && !inputs.redo) && '--no-redo' || '' }}
+          REGION: ${{ inputs.region }}
+          DAY: ${{ inputs.day }}
+        run: python daily_check.py ${{ (github.event_name == 'workflow_dispatch' && !inputs.redo) && '--no-redo' || '' }} ${REGION:+--region "$REGION"} ${DAY:+--day "$DAY"}
       - name: 기록 저장
         if: always()
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git add state/check
-          git diff --cached --quiet || (git commit -q -m "daily check" && for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done)
+          bash tools/git_sync.sh all "daily check" state/check
