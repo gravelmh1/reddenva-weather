@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-22T22:18:14Z",
+ "updated": "2026-12-23T04:34:07Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,20 @@
   }
  ],
  "items": [
+  {
+   "series": "skin",
+   "label": "피부 상식",
+   "date": "2026-12-23",
+   "date_label": "2026.12.23 (수)",
+   "title": "피부 좋아지는 상식: 세수 직후 보습제 🧴",
+   "text": "보습제는 피부에 있는 물기를 가두는 뚜껑 역할을 해요. 촉촉한 상태에서 바르면 물기가 날아가지 않고 더 오래 남아요. 피부를 문지르지 말고 수건으로 가볍게 두드려 닦으세요. 계속 불편하다면 피부과에 물어보세요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-4.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
