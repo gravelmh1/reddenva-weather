@@ -1,7 +1,7 @@
 """매일 게시 점검 (형 12/14: "하루 잘 돌아갔는지 보고하기로 했잖아").
 
 오늘(현지) 올라가야 할 시리즈 목록 ↔ 실제로 올라간 것(state/links-{region}.json 기록 + 인스타·Threads 계정 최근 게시물)을 비교한다.
-- 누락 → 그 시리즈 워크플로를 한 번 다시 깨움(당일분만, 하루 한 번만, 격자 도배 X). 다시 깨운 기록은 state/check/{region}-{날짜}.json
+- 누락 → 그 시리즈 워크플로를 한 번 다시 깨움(하루 한 번만, 격자 도배 X). 밤에 빠진 것은 다음 날 어제분 점검에서 한 번 더. 다시 깨운 기록은 state/check/{region}-{날짜}.json
 - 인스타에 그림(/p/)으로 올라간 릴스 → 보고만 (API로 지울 수 없어서 형이 앱에서 지운 뒤 재게시)
 - 성과(좋아요 등)는 보지 않음 (형이 원치 않음)
 
@@ -20,7 +20,10 @@ NAME = {"weather": "날씨", "morning": "모닝 브리프", "close": "마감 브
         "books": "책", "news": "좋은 뉴스", "dart": "동전 던지기", "law": "바뀌는 법과 세금", "skin": "피부 상식", "deriv": "파생 브리핑", "trip": "주말 여행", "facts": "동물 상식", "netflix": "넷플릭스"}
 PF = {"instagram": "인스타", "threads": "Threads", "youtube": "유튜브"}
 GRACE = 50          # 예정 시각 + 50분 지나도 없으면 누락
-REDO_UNTIL = 23     # 현지 23시까지만 재게시 (당일분만)
+REDO_UNTIL = 23     # 현지 23시까지는 그냥 재게시, 그 뒤와 다음 날은 back_hours(그 날짜인 것처럼)로
+# 21시 AI 지식처럼 밤에 빠진 것은 그날 점검이 못 잡아서 다음 날 어제분도 점검·재게시 (12/23, 미국 12/22 AI 누락).
+# 브리프는 뺌: 그날 시세로 만들어야 해서 하루 지나 다시 만들면 숫자가 틀림. 디저트·아기 동물은 낮이라 당일에 잡힘.
+LATE_WF = {"ai-daily.yml", "city-daily.yml", "dish-daily.yml", "threads-redo.yml"}
 START = {"ai-kr": "2026-12-18", "ai-us": "2026-12-17", "city": "2026-12-07", "dessert-kr": "2026-12-07", "dessert-us": "2026-12-06", "dish-us": "2026-12-14", "dish-kr": "2026-12-15"}  # 시작일 전엔 기대하지 않음
 
 
@@ -95,9 +98,9 @@ def check(region, now, redo=True):
     st = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {"date": D, "redo": {}}
     acct = account_posts(region, day)
     # 기록(links)에 없는데 계정엔 있는 게시물(손으로 다시 올린 것 등)을 해시태그로 시리즈 맞추기: 최근 기록된 같은 시리즈 게시물과 해시태그 절반 이상 겹치면 그 시리즈
-    known = {}
+    known, label_day = {}, {}
     for lab, v in links.items():
-        for pf, u in v.items(): known[u] = lab.rsplit("-", 3)[0]
+        for pf, u in v.items(): known[u] = lab.rsplit("-", 3)[0]; label_day[u] = lab[-10:]
     sig = {}
     for pf, arr in acct.items():
         for m in arr:
@@ -106,7 +109,7 @@ def check(region, now, redo=True):
     found, stray, strays = {}, {}, []
     for pf, arr in acct.items():
         for m in arr:
-            if m["day"] != D: continue
+            if m["day"] != D or label_day.get(m.get("permalink"), D) != D: continue  # 오늘 다시 올린 어제분은 오늘 게시로 세지 않음
             s = known.get(m.get("permalink"))
             if not s:
                 tg = tags(m.get("caption")); best = (0, None)
@@ -146,17 +149,19 @@ def check(region, now, redo=True):
         elif it["pf"] == "youtube" and not wf.startswith("post-") and not ig_miss:
             it["note"] = "유튜브만 빠짐 (인스타·Threads는 정상)"; continue
         acts.setdefault((wf, json.dumps(inp, sort_keys=True)), []).append(it)
+    real = dt.datetime.now(TZ[region]); late = day < real.date() or real.hour >= REDO_UNTIL
     for (wf, inp), its in acts.items():
-        key = f"{wf}:{inp}"
+        key = f"{wf}:{inp}" + (":late" if late else "")
         if key in st["redo"]:
             for it in its: it["note"] = "재게시 해봤지만 아직 없음"
             continue
-        if not redo or now.hour >= REDO_UNTIL: continue
+        if not redo: continue
+        if late and not late_ok(region, real, day, wf, json.loads(inp), its): continue
         if running(wf):
             for it in its: it["note"] = "게시 실행 중 (기다리는 중)"
             continue
-        ok = dispatch(wf, json.loads(inp))
-        st["redo"][key] = {"at": now.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
+        ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late else {})})
+        st["redo"][key] = {"at": ("다음 날 " if day < real.date() else "") + real.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
         for it in its: it["note"] = "재게시 실행함" if ok else "재게시 실행 실패"
     # 형이 직접 올린 게시물(12/17 산타 영상 등)은 점검·재게시 판단에서 뺌 — 보고에도 '중복 확인'이 아니라 '형 게시물'로만
     manual = {}
@@ -170,6 +175,22 @@ def check(region, now, redo=True):
     bad = [i for i in items if i["st"] != "ok"]
     print(region, D, now.strftime("%H:%M"), f"점검 {len(items)}개, 문제 {len(bad)}개", *[f"\n  {i['s']} {i['pf']} {i['st']} {i.get('note', '')}" for i in bad], "\n  모르는 게시물:" if stray else "", stray or "")
     return st
+
+
+def back_hours(real, day):
+    """몇 시간 전인 것처럼 돌리면 그 날짜 밤 21~22시대가 되나"""
+    return 2 if day == real.date() else real.hour + 2
+
+
+def late_ok(region, real, day, wf, inp, its):
+    """지난 시각의 것을 그 날짜인 것처럼 다시 올려도 되나.
+    오늘분 예정 시각이 가까우면 안 함: '오늘 올렸음' 기록은 날짜 하나뿐이라, 오늘분을 올린 뒤 어제분을 올리면 기록이 어제로 돌아가 오늘분이 두 번 올라감."""
+    if wf not in LATE_WF and not (wf.startswith("post-") and inp.get("slot") == "weekly"): return False
+    if day == real.date(): return True
+    if (real.date() - day).days > 1: return False
+    names = {("weekly" if i["s"] in WEEKLY else i["s"]) for i in its}
+    due = [dt.datetime.combine(real.date(), dt.time(*map(int, t.split(":"))), TZ[region]) for s, _, t, _, _ in expected(region, real.date()) if s in names]
+    return all(real < d - dt.timedelta(minutes=90) for d in due)
 
 
 def maybe_ours(m, it, sig):
@@ -243,7 +264,9 @@ def main():
     if a.report: report(); return
     for r in ([a.region] if a.region else ["kr", "us"]):
         if a.day: check(r, dt.datetime.combine(dt.date.fromisoformat(a.day), dt.time(23, 59), TZ[r]), redo=False)
-        else: check(r, dt.datetime.now(TZ[r]), redo=not a.no_redo)
+        else:
+            now = dt.datetime.now(TZ[r]); check(r, now, redo=not a.no_redo)
+            check(r, dt.datetime.combine(now.date() - dt.timedelta(days=1), dt.time(23, 59), TZ[r]), redo=not a.no_redo)  # 어제분: 마지막 점검 뒤에 올라갈 밤 게시물까지
 
 
 if __name__ == "__main__":

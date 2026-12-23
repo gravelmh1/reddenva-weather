@@ -71,7 +71,7 @@ jobs:
         if: steps.go.outputs.run == 'true'
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
-          sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          bash tools/fonts_setup.sh fonts-noto-color-emoji
           pip install -r requirements.txt playwright imageio-ffmpeg
       - name: 오늘의 아기 동물 고르고 카드 만들기 (Pixabay 영상)
         if: steps.go.outputs.run == 'true'

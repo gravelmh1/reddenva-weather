@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T14:32:48Z",
+ "updated": "2026-12-23T14:43:57Z",
  "categories": [
   {
    "series": "books",
@@ -81,20 +81,6 @@
  ],
  "items": [
   {
-   "series": "ai",
-   "label": "Today in AI",
-   "date": "2026-12-23",
-   "date_label": "Wed, Dec 23, 2026",
-   "title": "Today in AI: Can AI Worry About Life? 🤖",
-   "text": "It is like an actor playing a worried character in a movie very well. The computer just uses past text patterns without any inner life.",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-1.jpg",
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-2.jpg",
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-3.jpg",
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-4.jpg"
-   ]
-  },
-  {
    "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-23",
@@ -161,6 +147,20 @@
    "text": "Coffee, mountains, and the sea.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-22.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-22",
+   "date_label": "Tue, Dec 22, 2026",
+   "title": "Today in AI: Can AI Worry About Life? 🤖",
+   "text": "It is like an actor playing a worried character in a movie very well. The computer just uses past text patterns without any inner life.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-4.jpg"
    ]
   },
   {
@@ -1088,17 +1088,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -1106,6 +1095,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
    ]
   },
   {
@@ -1176,17 +1176,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-07",
-   "date_label": "Mon, Dec 7, 2026",
-   "title": "Nasdaq down 2.37% is a snooze.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-07",
    "date_label": "Mon, Dec 7, 2026",
@@ -1194,6 +1183,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-07.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Nasdaq down 2.37% is a snooze.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
    ]
   },
   {
