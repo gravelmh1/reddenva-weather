@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T14:44:26Z",
+ "updated": "2026-12-23T21:02:57Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,20 @@
   }
  ],
  "items": [
+  {
+   "series": "skin",
+   "label": "Skin smarts",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "SKIN SMARTS: Trap the water 🧴",
+   "text": "It works like putting a lid on a pot of steaming water so the steam cannot escape into the air. Do not rub your face hard with the towel. Ask a dermatologist if skin trouble does not go away.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-4.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
