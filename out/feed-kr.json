@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-23T22:03:40Z",
+ "updated": "2026-12-23T22:06:34Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2026-12-24",
+   "date_label": "2026.12.24 (목)",
+   "title": "오늘의 아기 동물: 아기 알파카",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-24.jpg"
+   ]
+  },
   {
    "series": "brief",
    "label": "모닝 브리프",
