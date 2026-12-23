@@ -875,10 +875,10 @@ def ai(d, ko):
         L = ("TODAY'S NEWS", "KEY FACTS", "HOW DOES IT WORK?", "GOOD TO KNOW")
     S = [dict(type="title", say="", q=q[0], min=1.0),
          dict(type="spot", badge=d.get("topic") or ("오늘의 AI 지식" if ko else "TODAY IN AI"), name=d["hook"], line=d.get("hook2") or "", pose="a03", q=q[0], say=d["say_hook"], min=3.4),
-         dict(type="text", label=L[0], body=d["what"], by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
+         dict(type="text", label=L[0], body=d["what"], cap=d.get("cap_what"), by=d.get("src"), pose="a14", q=q[1], say=d["say_what"], min=4.0),
          dict(type="text", label=L[1], body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
-         dict(type="text", label=L[2], body=d["know"], pose="a08", q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
-         dict(type="text", label=L[3], body=d["note"], pose="a19", q=q[3], say=d["say_note"], min=4.0),
+         dict(type="text", label=L[2], body=d["know"], cap=d.get("cap_know"), pose="a08", q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
+         dict(type="text", label=L[3], body=d["note"], cap=d.get("cap_note"), pose="a19", q=q[3], say=d["say_note"], min=4.0),
          dict(type="bare", say=_end(d["end"], ko), q=q[3], pose="a16", end=True, min=2.6),
          dict(type="outro", say="", q=q[0], min=4.5)]
     meta.update(allow={"phone", "screen", "laptop", "computer", "smartphone", "tablet"}, ban=AI_BAN, need=AI_NEED)
@@ -900,10 +900,10 @@ def explainer(d, ko, kind):
     meta = _m(ko, kind, day, L.get("series") or kind, (t1, t2), d["hook"] if ko else d["hook"].upper(), pose=st[0], mood="light")
     S = [dict(type="title", say=L.get("hello", ""), q=q[0], min=2.2),
          dict(type="spot", badge=d.get("topic") or L.get("series"), name=d["hook"], line=d.get("hook2") or "", pose=st[0], q=q[0], say=d["say_hook"], min=3.4),
-         dict(type="text", label=L.get("what"), body=d["what"], pose=st[1], q=q[1], say=d["say_what"], min=4.0),
+         dict(type="text", label=L.get("what"), body=d["what"], cap=d.get("cap_what"), pose=st[1], q=q[1], say=d["say_what"], min=4.0),
          dict(type="text", label=L.get("points"), body=pts, pose="a12", q=q[1], say=d["say_points"], min=4.0),
-         dict(type="text", label=L.get("know"), body=d["know"], pose=st[2], q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
-         dict(type="text", label=L.get("note"), body=d["note"], by=f"{L.get('src', '')}: {d.get('src', '')}".strip(": "), pose=st[3], q=q[3], say=d["say_note"], min=4.0),
+         dict(type="text", label=L.get("know"), body=d["know"], cap=d.get("cap_know"), pose=st[2], q=q[2], say=d["say_know"], min=4.0, label_bg=ORANGE_T),
+         dict(type="text", label=L.get("note"), body=d["note"], cap=d.get("cap_note"), by=f"{L.get('src', '')}: {d.get('src', '')}".strip(": "), pose=st[3], q=q[3], say=d["say_note"], min=4.0),
          dict(type="bare", say=_end(d["end"], ko) + " " + L.get("bye", ""), q=q[3], pose="a16", end=True, min=3.0),
          dict(type="outro", say="", q=q[0], min=4.5)]
     import explainer as _ex; meta.update(ban=_ex.BAN)  # 레드판다·불상·병원 장면 X (12/20 시안)

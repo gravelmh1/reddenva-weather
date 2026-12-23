@@ -599,6 +599,15 @@ class Painter:
 
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
+        if sc.get("cap"):   # 형 12/23 "휙휙 넘기니 그림·영상으로 사로잡고 글 최소화": 라벨 + 큰 글씨 한마디만, 나머지는 목소리로
+            def mk_cap():
+                f = 92 if len(sc["cap"]) <= 10 else 76
+                ls = wrap(ko_clean(sc["cap"]), f, 800)[:2]; sp = [spr(l, f, NAVY, big=not self.ko) for l in ls]
+                C = card(920, 170 + sum(x.height - 26 for x in sp) + 30)
+                C.alpha_composite(tag(ko_clean(sc["label"]), sc.get("label_bg", NAVY), 38), (100, 70)); y = 160
+                for x in sp: C.alpha_composite(x, (84, y)); y += x.height - 26
+                return C
+            C = self.c(("txc", sc["i"]), mk_cap); pop_in(cv, C, 0, 280, t, 0.05); return
         def mk():
             f = 54 if len(sc["body"]) < 70 else 46; ls = [l for para in str(sc["body"]).split("\n") for l in wrap(ko_clean(para), f, 780)][:7 if self.m.get("see") else 5]  # 줄바꿈(\n) = 항목 나누기 (AI 핵심 3가지)
             sp = [spr(l, f, NAVY) for l in ls]; h = 170 + sum(x.height - 26 for x in sp) + 40
