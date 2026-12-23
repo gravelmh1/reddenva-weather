@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "redo": {},
- "checked": "08:38",
+ "checked": "13:56",
  "items": [
   {
    "s": "morning",
@@ -16,6 +16,36 @@
   {
    "s": "morning",
    "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "skin",
+   "pf": "threads",
    "st": "ok"
   }
  ],
