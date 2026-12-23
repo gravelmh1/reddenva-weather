@@ -1,0 +1,33 @@
+name: yt-strip-links
+# 형 12/23: 쇼츠 설명란 링크는 안 눌림 → 이미 올린 쇼츠 설명에서 링크 줄 빼기 (롱폼은 그대로). 다 끝나면 매일 돌아도 바로 끝남.
+on:
+  workflow_dispatch:
+    inputs:
+      region: {description: "kr / us / both", type: choice, options: [both, kr, us], default: both}
+      dry: {description: "바꾸지 않고 출력만", type: boolean, default: false}
+      limit: {description: "채널당 최대 몇 편 (편당 쿼터 50)", type: string, default: "60"}
+  schedule:
+    - cron: "30 9 * * *"   # 쿼터 초기화(자정 PT) 직후 남은 영상 이어서
+permissions:
+  contents: read
+concurrency: {group: yt-backfill, cancel-in-progress: false}
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: 쇼츠 설명 링크 빼기
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          R="${{ inputs.region || 'both' }}"
+          for r in $([ "$R" = both ] && echo "kr us" || echo "$R"); do
+            python yt_strip_links.py --region $r --limit ${{ inputs.limit || '60' }} ${{ inputs.dry && '--dry' || '' }} || echo "::warning::$r 실패"
+          done

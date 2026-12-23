@@ -100,7 +100,7 @@ for i in range(0, len(vids), 50):
         pid = "" if a.dry else yt_meta.playlist_for(token, R, kind)
         if pid and pid not in used_pls:
             used_pls.append(pid)
-        new_fmt = yt_meta.LINKS[R][0][1] in sn.get("description", "")
+        new_fmt = yt_meta.CUE[R] in sn.get("description", "") or yt_meta.LINKS[R][0][1] in sn.get("description", "")
         if not new_fmt or a.force:
             cap = sn.get("description", "")
             if new_fmt:   # 이미 새 형식이면 첫 줄 + 해시태그 줄만 캡션으로

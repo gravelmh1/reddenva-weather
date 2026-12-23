@@ -65,6 +65,7 @@ LINKS = {
            ("🧵 Threads", "https://www.threads.com/@reddenva.us")],
 }
 BRAND_TAG = {"kr": "레드덴바", "us": "reddenva"}
+CUE = {"kr": "🔗 블로그·인스타·스레드 링크는 채널 프로필에 있어요", "us": "🔗 Blog, Instagram and Threads links are in our profile"}
 EN_MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 _EMOJI = re.compile(r"^[\W_]+", re.UNICODE)
 
@@ -115,10 +116,8 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "",
     lines = ([tp["title"], ""] if tp else []) + [hook]
     if about:
         lines += ["", about]
-    lines += [""] + [f"{n}: {u}" for n, u in LINKS[region]]
-    if playlist_id:
-        lines.append(("▶ 시리즈 모아보기: " if region == "kr" else "▶ Watch the series: ")
-                     + f"https://www.youtube.com/playlist?list={playlist_id}")
+    # 형 12/23: 쇼츠 설명란 링크는 눌리지 않음 → 링크 줄 대신 "프로필에 링크" 한 줄 (링크는 채널 프로필·링크 페이지에)
+    lines += ["", CUE[region]]
     lines += ["", " ".join("#" + h.replace(" ", "") for h in hashtags[:8])]
     desc = re.sub(r"[<>]", "", "\n".join(lines))[:4900]
     tags, total = [], 0
