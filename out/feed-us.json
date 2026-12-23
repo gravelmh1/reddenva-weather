@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T21:06:10Z",
+ "updated": "2026-12-23T21:08:48Z",
  "categories": [
   {
    "series": "books",
@@ -114,6 +114,17 @@
    "text": "Bright, buttery, with a lemon glaze. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-23.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "What's for dinner? Korean BBQ Pork Belly 🍳",
+   "text": "Korean BBQ at home: grill it, wrap it in lettuce. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-23.jpg"
    ]
   },
   {
