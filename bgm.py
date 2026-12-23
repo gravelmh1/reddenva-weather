@@ -101,7 +101,8 @@ def compose(seed: str, secs: float, mood: str = "cute"):
     return mid, dict(bpm=bpm, key=key, prog=prog, lead=lead, comp=comp)
 
 
-APT = ("sudo apt-get -o DPkg::Lock::Timeout=240 -o Acquire::Retries=3 -o Acquire::http::Timeout=30 "
+INSTALL_SECS = 90   # 렌더 중에 설치를 기다리는 최대 시간
+APT = (f"sudo timeout -k 5 {INSTALL_SECS} apt-get -o DPkg::Lock::Timeout=60 -o Acquire::Retries=1 -o Acquire::http::Timeout=20 "
        "install -y -q --no-install-recommends fluidsynth fluid-soundfont-gm >/dev/null 2>&1")
 
 
@@ -111,17 +112,16 @@ def _find_sf():
 
 def ensure():
     """러너에 mido·fluidsynth·사운드폰트 준비. (형 12/7: 오리 릴스 무음 사건)
-    apt가 잠겨 있거나(앞 단계 apt가 덜 끝남) 느려도 기다렸다가 다시 시도하고,
-    그래도 안 되면 numpy 내장 신시사이저로 같은 곡을 만든다 → 음악이 빠지는 일은 없음."""
+    설치는 준비 단계(tools/cute_setup.sh)가 맡고, 여기서는 짧게 한 번만 더 해 본다. 안 되면 numpy 내장 신시사이저로
+    같은 곡을 만든다 → 음악이 빠지는 일은 없음. (12/22 미국 마감: 여기서 apt를 최대 21분 기다리다 영상 제작이 시간 초과)"""
     global SF
     try: import mido  # noqa
     except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "mido"], check=True)
     SF = SF or _find_sf()
     if shutil.which("fluidsynth") and SF: return True
-    for i in range(3):
-        cmd = APT if i == 0 else "sudo apt-get -o DPkg::Lock::Timeout=240 update -q >/dev/null 2>&1; " + APT
-        try: subprocess.run(cmd, shell=True, timeout=420)
-        except subprocess.TimeoutExpired: print(f"::warning::fluidsynth 설치 {i + 1}번째 시간 초과")
+    if os.environ.get("BGM_NO_INSTALL") != "1":
+        try: subprocess.run(APT, shell=True, timeout=INSTALL_SECS + 15)
+        except subprocess.TimeoutExpired: print("::warning::fluidsynth 설치 시간 초과")
         SF = _find_sf()
         if shutil.which("fluidsynth") and SF: return True
     print("::warning::fluidsynth 설치 실패 → 내장 신시사이저로 배경음악 만듦")

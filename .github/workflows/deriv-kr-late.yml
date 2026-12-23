@@ -59,10 +59,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          pip install -q playwright imageio-ffmpeg
-          CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
-          if [ -n "$CHROME_PATH" ] && CHROME_PATH="$CHROME_PATH" python reel.py --region kr; then exit 0; fi
-          python -m playwright install --with-deps chromium && python reel.py --region kr
+          pip install -q imageio-ffmpeg && python reel.py --region kr
       - name: Instagram (별도 상태 kr_ig_deriv.txt)
         env:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}

@@ -20,6 +20,10 @@ on:
         description: "(놓친 게시물 재게시용) 몇 시간 전인 것처럼 만들기. 예: 16 → 어제 13시분. 비우면 지금 시각"
         type: string
         default: ""
+      retry:
+        description: "(자동) 릴스를 못 만들어 다시 깨운 실행. 또 실패해도 더 깨우지 않음"
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write   # 10시 아기 동물(baby-daily) 깨우기
@@ -121,12 +125,12 @@ jobs:
           python post_slot.py us --write ${{ steps.slot.outputs.slot }}
           python feed.py us || true
           bash tools/git_sync.sh us "us post.json" out
-      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모든 시리즈). 실패하면 기존 릴스
+      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모든 시리즈)
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
         timeout-minutes: 8
         run: bash tools/cute_setup.sh us
-      - name: (릴스) 영상 만들기 (reels.json에서 켠 지역만. 실패하면 그냥 카드 이미지로 게시)
+      - name: (릴스) 영상 만들기 (reels.json에서 켠 지역만. 못 만들면 인스타·쇼츠는 안 올리고 아래에서 다시 깨움)
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
         timeout-minutes: 20
@@ -136,11 +140,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 취미 시리즈 장면별 영상 검색어 (형 12/6)
         run: |
           if python reel.py --region us --enabled; then
-            pip install -q playwright imageio-ffmpeg
-            # 러너에 이미 깔린 Chrome을 쓰면 브라우저 설치(수 분)를 건너뛴다. 없을 때만 설치
-            CHROME_PATH="$(command -v google-chrome || command -v chromium || true)"
-            if [ -n "$CHROME_PATH" ] && CHROME_PATH="$CHROME_PATH" python reel.py --region us; then exit 0; fi
-            python -m playwright install --with-deps chromium && python reel.py --region us
+            pip install -q imageio-ffmpeg && python reel.py --region us
           else echo "릴스 꺼짐 → 카드 이미지로 게시"; fi
       - name: (브리프) 블로그에 글이 뜰 때까지 기다리기 — 프로필 링크 눌렀을 때 바로 보이게 (최대 8분, 안 뜨면 그냥 게시)
         if: ${{ !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
@@ -182,6 +182,14 @@ jobs:
           bash tools/git_sync.sh us
           python yt_post.py --region us --slot ${{ steps.slot.outputs.slot }}
           bash tools/git_sync.sh us "us youtube posted" state
+      - name: 릴스를 못 만들었으면 한 번만 다시 깨우기 (형 12/23 예전 스타일로 대신 올리지 않음. 이것도 실패하면 매일 게시 점검이 다시 깨움)
+        if: ${{ always() && inputs.ig && !inputs.dry_run && !inputs.retry && steps.slot.outputs.slot != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python reel.py --region us --needs-retry ${{ steps.slot.outputs.slot }} || exit 0
+          echo "::warning::릴스 없음 → ${{ steps.slot.outputs.slot }} 다시 깨움"
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/post-us.yml/dispatches -f ref=main -f 'inputs[slot]=${{ steps.slot.outputs.slot }}' -F 'inputs[ig]=true' -F 'inputs[dry_run]=false' -F 'inputs[retry]=true' -f 'inputs[back_hours]=${{ inputs.back_hours }}'
       - name: (릴스) 테스트 영상 만들기 (dry-run일 때, 게시 안 함)
         if: ${{ inputs.dry_run }}
         continue-on-error: true
