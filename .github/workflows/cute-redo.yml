@@ -17,7 +17,7 @@ concurrency:
 jobs:
   redo:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 35   # 12/23: 53분 돌다 실패 → 짧게 (인스타 예전 글 기다림은 10분)
     env:
       R: ${{ inputs.region || 'kr' }}
     steps:
