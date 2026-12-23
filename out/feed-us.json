@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T08:54:59Z",
+ "updated": "2026-12-23T14:32:48Z",
  "categories": [
   {
    "series": "books",
@@ -92,6 +92,17 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-4.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "DDR5 down to $49.50. I need a nap.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
    ]
   },
   {
