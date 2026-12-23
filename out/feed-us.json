@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T21:08:48Z",
+ "updated": "2026-12-23T21:17:47Z",
  "categories": [
   {
    "series": "books",
@@ -139,6 +139,17 @@
    ]
   },
   {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Semis dropped 2.91%. That is all.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
+   ]
+  },
+  {
    "series": "law",
    "label": "New rules",
    "date": "2026-12-22",
@@ -215,7 +226,7 @@
    "label": "Closing Brief",
    "date": "2026-12-22",
    "date_label": "Tue, Dec 22, 2026",
-   "title": "Semis dropped 4.57%. More coffee, please.",
+   "title": "Nasdaq futures down 1.14%. Yawn.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-22.jpg"
