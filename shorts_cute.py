@@ -603,9 +603,15 @@ class Painter:
             def mk_cap():
                 f = 92 if len(sc["cap"]) <= 10 else 76
                 ls = wrap(ko_clean(sc["cap"]), f, 800)[:2]; sp = [spr(l, f, NAVY, big=not self.ko) for l in ls]
-                C = card(920, 170 + sum(x.height - 26 for x in sp) + 30)
+                # 형 12/23 "설명이 음성에만 있고 볼 게 없어": 큰 한마디 밑에 본문 첫 문장을 한 줄 더 (주황 밑줄로 눈에 띄게)
+                first = re.split(r"(?<=[.!?。])\s+|(?<=요\.)\s*", str(sc.get("body") or "").replace("\n", " ").strip())[0]
+                sub = [spr(l, 44, SOFT) for l in wrap(ko_clean(first), 44, 780)[:2]] if first and first != sc["cap"] else []
+                C = card(920, 170 + sum(x.height - 26 for x in sp) + (24 + sum(x.height - 20 for x in sub) if sub else 0) + 30)
                 C.alpha_composite(tag(ko_clean(sc["label"]), sc.get("label_bg", NAVY), 38), (100, 70)); y = 160
                 for x in sp: C.alpha_composite(x, (84, y)); y += x.height - 26
+                if sub:
+                    ImageDraw.Draw(C).rounded_rectangle([100, y + 2, 100 + min(560, sp[-1].width), y + 12], 5, fill=ORANGE + (255,)); y += 24
+                    for x in sub: C.alpha_composite(x, (84, y)); y += x.height - 20
                 return C
             C = self.c(("txc", sc["i"]), mk_cap); pop_in(cv, C, 0, 280, t, 0.05); return
         def mk():
