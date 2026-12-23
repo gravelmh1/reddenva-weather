@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "topic": "Damp skin cream",
+ "hook": "Trap the water",
+ "hook2": "Your skin will thank you",
+ "what": "Put on your moisturizer right after washing while your skin is still a bit damp. Pat dry gently.",
+ "points": [
+  "Use within a few minutes",
+  "Pat dry with a towel",
+  "Lock in more water"
+ ],
+ "know": "It works like putting a lid on a pot of steaming water so the steam cannot escape into the air.",
+ "note": "Do not rub your face hard with the towel. Ask a dermatologist if skin trouble does not go away.",
+ "end": "Cream-in to win!",
+ "cap_what": "Moisturize damp skin",
+ "cap_know": "Like a pot lid",
+ "cap_note": "Gentle patting only",
+ "say_hook": "Hey sleepyhead, want to lock in extra water for your skin today?",
+ "say_what": "Put on your moisturizer right after washing while skin is still damp.",
+ "say_points": "Always pat dry with a towel instead of rubbing.",
+ "say_know": "It acts like a lid on a warm pot, keeping all that moisture inside.",
+ "say_note": "Be gentle and ask a dermatologist if issues keep up.",
+ "q": [
+  [
+   "washing face",
+   "water splash",
+   "water drops",
+   "face wash"
+  ],
+  [
+   "bathroom sink",
+   "face towel",
+   "towel",
+   "bathroom"
+  ],
+  [
+   "water drops",
+   "water",
+   "pot lid",
+   "steam"
+  ],
+  [
+   "hand cream",
+   "lotion",
+   "soft towel",
+   "hands"
+  ]
+ ],
+ "src": "AAD skin care tips",
+ "key": "moisturize_fast"
+}
