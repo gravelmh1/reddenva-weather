@@ -1,7 +1,26 @@
 {
  "date": "2026-12-23",
- "redo": {},
- "checked": "10:25",
+ "redo": {
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "17:47",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브",
+    "13시 요일 시리즈 인스타",
+    "피부 상식 Threads"
+   ]
+  },
+  "dessert-daily.yml:{\"dry_run\": \"false\", \"region\": \"kr\"}": {
+   "at": "17:47",
+   "ok": true,
+   "what": [
+    "디저트 Threads",
+    "디저트 유튜브",
+    "디저트 인스타"
+   ]
+  }
+ },
+ "checked": "17:47",
  "items": [
   {
    "s": "morning",
@@ -15,6 +34,72 @@
   },
   {
    "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "skin",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
    "pf": "youtube",
    "st": "ok"
   }
