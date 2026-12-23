@@ -115,12 +115,12 @@ jobs:
         with:
           path: ~/.supertonic
           key: supertonic3-aafc6e3
-      - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 실패하면 기존 릴스
+      - name: (새 컨셉 릴스) 목소리·음악 도구 준비
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         continue-on-error: true
         timeout-minutes: 8
         run: bash tools/cute_setup.sh $REGION
-      - name: 릴스 영상 만들기 (실패하면 카드 이미지로 게시)
+      - name: 릴스 영상 만들기 (실패하면 인스타·쇼츠는 안 올리고 매일 게시 점검이 다시 깨움)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         continue-on-error: true
         timeout-minutes: 20

@@ -3,14 +3,16 @@
 - reels.json 에서 지역별로 켜고 끈다. 꺼져 있으면 아무것도 안 함 → 지금처럼 카드 이미지로 게시.
 - 카드 스크립트가 남긴 reel_in/{kind}-{region}.json(같은 실행 안에서 만든 숫자·문장)으로 장면을 짠다.
 - 영상과 표지는 GitHub Release 'reels'에 올리고(저장소 용량 안 늘어남), 주소를 reel_out/{region}-video.json에 적는다.
-- ig_post.py가 video_url이 있으면 릴스로 올리고, 실패하면 원래 카드 이미지로 올린다. Threads는 계속 카드 이미지.
+- 올리는 영상은 새 컨셉(레드덴바 진행, shorts_cute.py)뿐이다. 못 만들면 인스타·쇼츠는 안 올리고 다시 깨워서 재시도한다.
+  예전 카드형 릴스(build/render)는 시안 확인용(--local, --preview)으로만 남아 있다 (형 12/23 "또 옛날 스타일로 나갔어").
+- ig_post.py는 영상이 없으면 게시하지 않는다. Threads는 계속 카드 이미지.
 
   python reel.py --region kr --enabled   → 켜져 있으면 종료코드 0, 꺼져 있으면 1 (워크플로에서 설치 여부 판단)
   python reel.py --region kr             → 영상 만들고 올리고 post.json 갱신
   python reel.py --region kr --kind news --local out.mp4   → 업로드 없이 로컬 확인용
   python reel.py --region kr --preview   → 테스트 실행(dry-run)에서 만든 카드 전부 영상으로
 """
-import argparse, datetime as dt, json, os, re, subprocess, sys, time
+import argparse, datetime as dt, json, os, re, signal, subprocess, sys, time
 import requests
 import bgm, reel_data
 
@@ -463,7 +465,7 @@ def _upload(paths):
         if p.endswith(".mp4"): bgm.require_audio(p)
     urls = []
     for p in paths:
-        ct = "video/mp4" if p.endswith(".mp4") else "image/jpeg"
+        ct = "video/mp4" if p.endswith(".mp4") else "application/gzip" if p.endswith(".tgz") else "image/jpeg"
         up = gh("POST", f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets", params={"name": os.path.basename(p)},
                 headers={"Content-Type": ct}, data=open(p, "rb").read())
         urls.append(up.json()["browser_download_url"])
@@ -473,26 +475,63 @@ def _upload(paths):
 CUTE_KINDS = {"deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "law", "skin", "weather", "mood", "yesno", "dessert", "dish", "city", "ai"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
 
 
-def cute(kind, region, stem, limit=660):
-    """레드덴바 진행 영상(shorts_cute.py)을 별도 프로세스로 만든다. 실패·시간 초과(11분)면 False → 기존 릴스."""
-    if kind not in CUTE_KINDS or os.environ.get("CUTE_REELS", "1") != "1": return False
+def cute(kind, region, stem, limit=480):
+    """레드덴바 진행 영상(shorts_cute.py)을 별도 프로세스로 만든다. 실패·시간 초과면 한 번 더, 그래도 안 되면 False.
+    (보통 3~5분. 두 번 다 시간 초과여도 16분 → 워크플로 단계 제한 20분 안)"""
+    if kind not in CUTE_KINDS: return False
     if not reel_data.load(kind, region): return False
     code = (f"import json, reel_data, shorts_cute; d = reel_data.load({kind!r}, {region!r}); "
             f"shorts_cute.make({kind!r}, {region!r}, d, {stem + '.mp4'!r}, {stem + '.jpg'!r})")
     if not os.environ.get("PIXABAY_API_KEY", "").strip():  # 12/7: 이 키가 빠져 보라색 기존 릴스로 나간 적 있음
-        print("::error::PIXABAY_API_KEY 없음 — 워크플로 이 단계 env에 넣어야 함 (영상 장면을 못 받음)")
-    ok = False
+        print("::error::PIXABAY_API_KEY 없음 — 워크플로 이 단계 env에 넣어야 함 (영상 장면을 못 받음)", flush=True)
     for attempt in (1, 2):  # 형 12/7: 실패(표지 검사 포함)하면 한 번 더 만들어 봄
+        if os.path.exists(stem + ".mp4"): os.remove(stem + ".mp4")  # 앞 시도에서 만들다 만 파일을 성공으로 보지 않게
+        env = {**os.environ, "PYTHONUNBUFFERED": "1", **({"BGM_NO_INSTALL": "1"} if attempt == 2 else {})}
+        p = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env, start_new_session=True)
         try:
-            r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, timeout=min(limit // 2, 300) if attempt == 2 else limit)
-            ok = r.returncode == 0 and os.path.exists(stem + ".mp4") and os.path.getsize(stem + ".mp4") > 100000
+            why = "실패" if p.wait(timeout=limit) else ""
         except subprocess.TimeoutExpired:
-            ok = False; print("::warning::새 컨셉 릴스 시간 초과")
-            break
-        if ok: break
-        print(f"::warning::새 컨셉 릴스 {attempt}번째 실패" + (" → 한 번 더" if attempt == 1 else ""))
-    if not ok: print("::warning::새 컨셉 릴스 실패 → 기존 릴스로 만듦")
-    return ok
+            why = "시간 초과"
+            os.killpg(p.pid, signal.SIGKILL); p.wait()  # ffmpeg 같은 자식 프로세스까지 정리
+        if not why and os.path.exists(stem + ".mp4") and os.path.getsize(stem + ".mp4") > 100000: return True
+        print(f"::warning::새 컨셉 릴스 {attempt}번째 {why or '실패'}" + (" → 한 번 더" if attempt == 1 else ""), flush=True)
+    print("::error::새 컨셉 릴스 실패", flush=True)
+    return False
+
+
+def _inputs_name(kind, region, day): return f"{kind}-{region}-{day}-in.tgz"
+
+
+def keep_inputs(kind, region, day):
+    """영상을 못 만들었을 때 재료(reel_in/)를 Release에 남긴다 → 다시 깨운 실행이 같은 숫자·문장으로 만든다
+    (카드 스크립트는 '오늘 이미 만들었음'이면 재료를 다시 안 만듦)."""
+    import tarfile
+    p = f"reel_out/{_inputs_name(kind, region, day)}"
+    try:
+        with tarfile.open(p, "w:gz") as t: t.add(reel_data.DIR, arcname=reel_data.DIR)
+        upload([p]); print("영상 재료 보관:", p)
+    except Exception as e: print("::warning::영상 재료 보관 실패:", e)
+
+
+def restore_inputs(kind, region, day):
+    import io, tarfile
+    url = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'gravelmh1/reddenva-weather')}/releases/download/reels/{_inputs_name(kind, region, day)}"
+    try:
+        r = requests.get(url, timeout=60)
+        if not r.ok: return False
+        with tarfile.open(fileobj=io.BytesIO(r.content), mode="r:gz") as t: t.extractall(".", filter="data")
+        print("보관해 둔 영상 재료 사용:", url); return True
+    except Exception as e: print("::warning::영상 재료 가져오기 실패:", e); return False
+
+
+def needs_retry(region, slot):
+    """오늘 카드는 있는데 릴스 영상이 없어 인스타에 못 올린 상태인가 (워크플로가 자기를 한 번 더 깨울지 판단)."""
+    from zoneinfo import ZoneInfo
+    day = dt.datetime.now(ZoneInfo("Asia/Seoul" if region == "kr" else "America/Los_Angeles")).date().isoformat()
+    m = json.load(open(f"out/{region}-post.json", encoding="utf-8")); sf = f"state/{region}_ig_{slot}.txt"
+    if not enabled(region) or m.get("date") != day or not m.get("image_url"): return False
+    if os.path.exists(sf) and open(sf).read().strip() == day: return False
+    return not os.path.exists(f"reel_out/{region}-video.json")
 
 
 def enabled(region):
@@ -504,9 +543,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--region", required=True, choices=["kr", "us"])
     ap.add_argument("--enabled", action="store_true"); ap.add_argument("--kind"); ap.add_argument("--local")
     ap.add_argument("--preview", action="store_true", help="이번 실행에서 만든 카드 전부를 reel_out/에 영상으로 (테스트 실행용, 업로드 없음)")
+    ap.add_argument("--needs-retry", metavar="SLOT", help="오늘 영상을 못 만들어 인스타에 못 올렸으면 종료코드 0")
     a = ap.parse_args()
+    if a.needs_retry: sys.exit(0 if needs_retry(a.region, a.needs_retry) else 1)
     if a.enabled: sys.exit(0 if enabled(a.region) else 1)
-    sys.path.insert(0, os.path.join(ROOT, "reels")); from render import render
+    if a.preview or a.local: sys.path.insert(0, os.path.join(ROOT, "reels")); from render import render  # 예전 카드형 (시안 확인용, playwright 필요)
     if a.preview:
         os.makedirs("reel_out", exist_ok=True)
         for k in ["weather"] + KINDS:
@@ -532,14 +573,11 @@ def main():
         if requests.head(base + ".mp4", allow_redirects=True, timeout=30).ok:
             json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": base + ".mp4", "cover_url": base + ".jpg"},
                       open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8")); print("오늘 만든 영상 다시 사용:", base + ".mp4"); return
+        restore_inputs(kind, a.region, meta["date"])
     stem = f"reel_out/{kind}-{a.region}-{meta['date']}"
-    t = time.time()
-    if not cute(kind, a.region, stem):  # 새 컨셉(레드덴바 진행 영상)이 안 되면 기존 릴스로
-        data = build(kind, a.region)
-        dur = render(data, stem + ".mp4", stem + ".jpg", min(2.4, data["scenes"][0]["dur"] - .4))
-        print(f"영상 {dur:.1f}초, 렌더 {time.time() - t:.0f}초")
-        if not bgm.add(stem + ".mp4", kind, f"{meta['date']}-{a.region}"):  # 배경음악. 새 컨셉은 목소리+음악이 이미 들어 있음
-            sys.exit("::error::배경음악 없는 릴스 → 게시 안 함 (형 12/7)")
+    if not cute(kind, a.region, stem):
+        if reel_data.load(kind, a.region): keep_inputs(kind, a.region, meta["date"])
+        sys.exit("::error::릴스 영상을 못 만듦 → 인스타·쇼츠 게시 안 함 (예전 스타일로 대신 올리지 않음)")
     vu, cu = upload([stem + ".mp4", stem + ".jpg"])
     # post.json은 건드리지 않고 저장소에 안 올라가는 파일에 적는다(뒤 단계의 git pull --rebase를 막지 않게)
     json.dump({"date": meta["date"], "image_url": meta["image_url"], "video_url": vu, "cover_url": cu},

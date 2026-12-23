@@ -43,6 +43,12 @@ def main():
                          headers={"Authorization": f"Bearer {token}"}, timeout=30)
         r.raise_for_status(); me = r.json()
     os.environ[f"IG_USER_ID_{R}"] = str(me.get("user_id") or me["id"])
+    import reel
+    vf, v = f"reel_out/{a.region}-video.json", {}  # reel.py가 같은 실행에서 만든 영상 (같은 카드일 때만)
+    if os.path.exists(vf): v = json.load(open(vf, encoding="utf-8"))
+    if v.get("date") == day and v.get("image_url") == meta["image_url"]: meta.update(video_url=v["video_url"], cover_url=v.get("cover_url"))
+    if reel.enabled(a.region) and not meta.get("video_url"):  # 형: 인스타는 반드시 릴스 → 카드 그림으로 대신 올리지 않고 누락으로 남겨 재시도
+        print("::error::릴스 영상이 없어 인스타 게시 안 함 (다시 만들어 올림)"); return
     import claim as _claim   # 형 12/21: only one of two runs that wake together may post (KR AI went up twice)
     prev = open(sf).read().strip() if os.path.exists(sf) else ""
     if not _claim.claim(sf, day):
@@ -50,18 +56,12 @@ def main():
     try:
         urls = [u for u in (meta["image_url"], meta.get("image_url2"), meta.get("image_url3")) if u]
         pid = None
-        vf = f"reel_out/{a.region}-video.json"  # reel.py가 같은 실행에서 만든 영상 (같은 카드일 때만)
-        if os.path.exists(vf):
-            v = json.load(open(vf, encoding="utf-8"))
-            if v.get("date") == day and v.get("image_url") == meta["image_url"]: meta.update(video_url=v["video_url"], cover_url=v.get("cover_url"))
-        if meta.get("video_url"):  # reel.py가 영상을 만들었으면 릴스로. 실패하면 아래 카드 이미지로 대신 올림
+        if meta.get("video_url"):
             try:
                 pid = publish.instagram_reel(a.region, meta["video_url"], meta.get("cover_url"), meta["caption"])
-                print("릴스로 게시")
-            except Exception as e:
-                print("릴스 게시 실패 → 카드 이미지로 올림:", e)
-        if pid:
-            pass
+            except Exception as e:  # 그림으로 대신 올리지 않음 → 매일 게시 점검(daily_check.py)이 계정을 확인하고 다시 올림
+                print("::error::릴스 게시 실패 → 이번엔 안 올림:", e); _claim.release(sf, day, prev); return
+            print("릴스로 게시")
         elif len(urls) > 1:
             pid = publish.instagram_carousel(a.region, urls, meta["caption"])
         else:

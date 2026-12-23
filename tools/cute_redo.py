@@ -1,7 +1,7 @@
 """새 컨셉 릴스(shorts_cute) 다시 만들어 올리기 — 아무 시리즈나 (12/12: 첫 화면 제목 박스 위치 바꾼 뒤 신기한 동물 상식 재게시).
 cute-redo.yml이 먼저 그 시리즈 카드 스크립트를 --dry-run --force로 돌려 reel_in 재료를 만든다.
 1) reel_in 재료로 새 영상 → Release 'reels' 같은 이름으로 교체
-2) 유튜브: 예전 쇼츠 지우고 새로 올림
+2) 유튜브: 새로 올리고 예전 쇼츠 지움
 3) 인스타: 형이 앱에서 예전 게시물을 지울 때까지 기다렸다가(최대 50분) 새 릴스 게시 — 중복 금지. API로는 인스타 삭제가 안 됨."""
 import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -24,17 +24,23 @@ bad = shorts_cute.cover_problem(stem + ".jpg")
 if bad: raise SystemExit("표지 검사 실패 → 안 올림: " + bad)
 vu, cu = reel.upload([stem + ".mp4", stem + ".jpg"]); print("새 영상:", vu)
 
-# 유튜브
+# 유튜브: 새 쇼츠를 먼저 올리고(제목·설명은 yt_post와 같게) 예전 것을 지움
 tok = yt_post.access_token(R)
 if tok:
+    import yt_meta, yt_topic
     oid = (re.search(r"shorts/([\w-]+)", old.get("youtube", "")) or [None, None])[1]
+    pid = yt_meta.playlist_for(tok, R, K)
+    m = yt_meta.build(K, R, meta.get("caption", ""), day, pid, ident=yt_topic.ident_from_post(K, meta))
+    vid = yt_post.upload(tok, stem + ".mp4", m["title"], m["description"], "ko" if R == "kr" else "en", m["tags"], m["categoryId"])
+    print("유튜브 새 쇼츠:", vid, m["title"]); L = json.load(open(lp, encoding="utf-8")); L.setdefault(key, {})["youtube"] = f"https://youtube.com/shorts/{vid}"
+    json.dump(L, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if oid:
         r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": oid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
         print("유튜브 예전 쇼츠 삭제:", oid, r.status_code, r.text[:200])
-    cap = meta.get("caption", ""); tags = [t.lstrip("#") for t in re.findall(r"#\S+", cap)] + ["Shorts", "RedDenva"]
-    vid = yt_post.upload(tok, stem + ".mp4", yt_post.make_title(cap), yt_post.make_description(cap), "ko" if R == "kr" else "en", tags)
-    print("유튜브 새 쇼츠:", vid); L = json.load(open(lp, encoding="utf-8")); L.setdefault(key, {})["youtube"] = f"https://youtube.com/shorts/{vid}"
-    json.dump(L, open(lp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        yt_meta.add_to_playlist(tok, pid, vid); yt_post.wait_processed(tok, vid)
+        yt_post.set_thumb(tok, vid, yt_post.yt_cover(cu) if m.get("topic") else cu, R)
+    except Exception as e: print("::warning::재생목록·섬네일 실패:", e)
 
 # 인스타: 예전 게시물이 지워질 때까지 기다림
 os.environ[f"IG_USER_ID_{R.upper()}"] = IG_IDS[R]; token = os.environ[f"IG_TOKEN_{R.upper()}"]; B = publish.ig_base(token)
