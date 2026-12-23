@@ -10,7 +10,7 @@ import reel_data, shorts_cute, reel, yt_post, publish, links
 from ig_post import IG_IDS
 
 ap = argparse.ArgumentParser(); ap.add_argument("--region", required=True); ap.add_argument("--kind", required=True); ap.add_argument("--slot", default="weekly")
-ap.add_argument("--wait-min", type=int, default=50)
+ap.add_argument("--wait-min", type=int, default=10)   # 12/23: 50분 기다리다 실패 → Actions 시간 낭비. 형이 지운 뒤 다시 실행
 a = ap.parse_args(); R = a.region; K = a.kind
 d = reel_data.load(K, R)
 if not d: raise SystemExit("릴스 재료(reel_in)가 없음 → 다시 올리지 않음")
