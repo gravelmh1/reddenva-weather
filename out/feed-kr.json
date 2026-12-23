@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-23T07:14:38Z",
+ "updated": "2026-12-23T07:16:08Z",
  "categories": [
   {
    "series": "books",
@@ -125,6 +125,20 @@
    "text": "황금 사원과 야시장의 도시예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-23.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-23",
+   "date_label": "2026.12.23 (수)",
+   "title": "오늘의 AI 지식: 말로 스트레스 정확히 재는 법 🤖",
+   "text": "사람이 말할 때 쓰는 단어나 감정 표현을 분석하면 마음의 무게를 가늠할 수 있어요. 마치 의사가 청진기로 소리를 듣고 몸 상태를 살피듯, AI가 대화 속 단어를 살펴 마음의 피로를 진단하는 거예요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-4.jpg"
    ]
   },
   {
