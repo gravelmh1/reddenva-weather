@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-23T21:02:57Z",
+ "updated": "2026-12-23T21:06:10Z",
  "categories": [
   {
    "series": "books",
@@ -103,6 +103,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-23.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Today's dessert: Lemon Pound Cake 🍰",
+   "text": "Bright, buttery, with a lemon glaze. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-23.jpg"
    ]
   },
   {
