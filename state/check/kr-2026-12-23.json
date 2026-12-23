@@ -20,7 +20,7 @@
    ]
   }
  },
- "checked": "17:47",
+ "checked": "23:44",
  "items": [
   {
    "s": "morning",
@@ -55,38 +55,32 @@
   {
    "s": "weekly",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "pic"
   },
   {
    "s": "weekly",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "skin",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "close",
@@ -100,6 +94,51 @@
   },
   {
    "s": "close",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "city",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
    "pf": "youtube",
    "st": "ok"
   }
