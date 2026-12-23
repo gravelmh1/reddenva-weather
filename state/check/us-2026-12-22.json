@@ -1,7 +1,7 @@
 {
  "date": "2026-12-22",
  "redo": {},
- "checked": "12:52",
+ "checked": "17:25",
  "items": [
   {
    "s": "morning",
@@ -30,6 +30,51 @@
   },
   {
    "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "law",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
    "pf": "youtube",
    "st": "ok"
   }
