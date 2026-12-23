@@ -912,7 +912,8 @@ class Painter:
                 m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 26, fill=255); im.putalpha(m)
                 o = card(im.width, im.height, 26, (255, 255, 255)); o.alpha_composite(im, (40, 40)); return o
             c = self.c(("oc", cp), mk); pop_in(cv, c, center_x(c), 250, t, 0.05, 0.5)   # 형: 마지막 시트는 화면 가득 (글자가 작아서)
-        fl = self.c("of", lambda: tag(self.m["handle"], ORANGE, 44)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)  # 형: 팔로우·영업 멘트 X, 계정 이름만
+        # 형 12/23: 계정 이름 + "프로필 링크" 안내 (설명란 링크는 안 눌림)
+        fl = self.c("of", lambda: tag(self.m["handle"] + ("  |  프로필 링크에서 더 보기" if self.ko else "  |  Links in our profile"), ORANGE, 40)); pop_in(cv, fl, center_x(fl), 130, t, 0.6)
 
     def frame(self, si, ts):
         sc = self.S[si]; cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); cv.alpha_composite(self.shade)
@@ -981,6 +982,12 @@ def render(meta, S, card_path, out, cover=None, offline=False, voice="en-US-AnaN
     import shorts_video as _sv
     _sv.UP, _sv.DN = ((235, 64, 52), (52, 120, 235)) if ko else ((46, 204, 113), (255, 82, 82))  # 한국: 오르면 빨강·내리면 파랑
     S[:] = [s for s in S if s]; SLOW["on"] = bool(meta.get("see"))
+    # 형 12/23 "프로필을 유도해": 마지막 끝인사에 한마디 (영상 설명란 링크는 안 눌려서 프로필 링크 모음으로)
+    outs = [s for s in S if s["type"] == "outro"]
+    if outs and not meta.get("no_cue"):
+        cue = "더 보고 싶으면 프로필 링크를 눌러 보세요!" if ko else "Want more? Tap the link in our profile!"
+        o = outs[-1]; o["say"] = (str(o.get("say") or "").rstrip() + " " + cue).strip()
+        if o.get("speak"): o["speak"] = o["speak"].rstrip() + " " + cue
     for i, sc in enumerate(S):
         sc["i"] = i
         sc["mp3"], words, vlen = speak(sc, ko, i, tmp, offline, voice)
