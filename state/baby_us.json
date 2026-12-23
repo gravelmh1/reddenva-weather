@@ -25,14 +25,15 @@
   "pbv:85698",
   "pbv:156965",
   "pbv:168573",
-  "pbv:73288"
+  "pbv:73288",
+  "pbv:40347"
  ],
  "recent": [
-  "calf highland cattle",
   "giant panda cub",
   "lamb",
   "duckling",
-  "foal"
+  "foal",
+  "gosling"
  ],
  "recent_groups": [
   "koala joey",
@@ -62,31 +63,32 @@
   "ko:레서판다",
   "lamb",
   "duckling",
-  "foal"
+  "foal",
+  "gosling"
  ],
  "pick": {
-  "week": "us-2026-12-22",
-  "id": "pbv:73288",
-  "artist": "cicclaproductora",
+  "week": "us-2026-12-23",
+  "id": "pbv:40347",
+  "artist": "AnniesPlanet",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.35,
-  "name_ko": "아기 말",
-  "name_en": "Foal",
+  "focus_x": 0.45,
+  "focus_y": 0.45,
+  "name_ko": "아기 거위",
+  "name_en": "Gosling",
   "lines_ko": [
-   "카메라를 신기하게 바라봄.",
-   "호기심 가득한 눈빛."
+   "물 위를 둥둥.",
+   "오늘의 수영 수업 중."
   ],
   "lines_en": [
-   "Curiously looking at camera.",
-   "Eyes full of wonder."
+   "Floating along.",
+   "Learning to swim today."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/05/06/73288-548173314_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2020/05/27/40347-425442433_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 17
+  "dur": 25
  }
 }
