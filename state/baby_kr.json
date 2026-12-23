@@ -25,14 +25,15 @@
   "pbv:136325",
   "pbv:263733",
   "pbv:131919",
-  "pbv:126212"
+  "pbv:126212",
+  "pbv:110098"
  ],
  "recent": [
-  "fox kit cub",
   "penguin chick",
   "lion cub",
   "kitten",
-  "baby elephant calf"
+  "baby elephant calf",
+  "alpaca cria"
  ],
  "recent_groups": [
   "dog",
@@ -60,31 +61,32 @@
   "penguin",
   "lion cub",
   "cat",
-  "baby elephant calf"
+  "baby elephant calf",
+  "alpaca cria"
  ],
  "pick": {
-  "week": "kr-2026-12-23",
-  "id": "pbv:126212",
-  "artist": "gavinllo",
+  "week": "kr-2026-12-24",
+  "id": "pbv:110098",
+  "artist": "azharkhandeena",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.17,
-  "focus_y": 0.62,
-  "name_ko": "아기 코끼리",
-  "name_en": "Baby elephant",
+  "focus_x": 0.28,
+  "focus_y": 0.25,
+  "name_ko": "아기 알파카",
+  "name_en": "Baby alpaca",
   "lines_ko": [
-   "엄마 뒤를 쪼르르 쫓아가는 중.",
-   "세상에서 제일 작은 발걸음."
+   "풀밭에 엎드려 여유 즐기는 중.",
+   "오늘 하루는 내가 주인공."
   ],
   "lines_en": [
-   "Trekking right behind mom.",
-   "The smallest steps in the world."
+   "Relaxing comfortably on the grass.",
+   "Today I am the main character."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/07/31/126212-735676463_large.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 14
+  "video": "https://cdn.pixabay.com/video/2022/03/08/110098-686962686_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 9
  }
 }
