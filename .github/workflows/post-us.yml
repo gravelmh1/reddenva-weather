@@ -33,7 +33,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75   # 단계별 제한을 다 더해도 안 넘게 (12/23: 45분에 걸려 통째로 취소됨)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,7 +64,8 @@ jobs:
           bash tools/git_sync.sh us "us post cleared" out
       - name: 폰트 설치
         if: ${{ steps.slot.outputs.slot != '' }}   # 12/20 아침 날씨를 없앤 뒤 그 시각 실행은 아무것도 안 함 → 설치도 건너뜀 (Actions 시간 절약)
-        run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
+        timeout-minutes: 8
+        run: bash tools/fonts_setup.sh
       - run: pip install -r requirements.txt
         if: ${{ steps.slot.outputs.slot != '' }}
       - name: (날씨) 카드 만들기
@@ -125,6 +126,34 @@ jobs:
           python post_slot.py us --write ${{ steps.slot.outputs.slot }}
           python feed.py us || true
           bash tools/git_sync.sh us "us post.json" out
+      - name: (릴스) 영상 재료 먼저 보관 — 영상 만들다 작업이 끊겨도 다시 깨운 실행이 같은 내용으로 만듦 (12/23 피부 상식)
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python reel.py --region us --keep-inputs
+      # 다른 시리즈 깨우기는 오래 걸리는 영상·게시 단계보다 먼저 (12/23: 맨 끝에 있어서 이 작업이 취소되자 미국 AI 지식도 같이 빠짐)
+      - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
+      - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 17시 오늘의 요리 깨우기 (13시 요일 시리즈 끝나면, 형 12/14)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 매일 게시 점검 깨우기 (12/23, GitHub 예약이 하루 몇 번만 돌아서) 미국 아침 때 = KST 23시 → 한국 21시 AI 지식까지, 미국 어제분도 확인
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/daily-check.yml/dispatches -f ref=main || true
       - name: (새 컨셉 릴스) 목소리·음악 도구 준비 — 레드덴바 진행 영상(모든 시리즈)
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
@@ -209,21 +238,6 @@ jobs:
         with:
           name: post-card-us
           path: out/*.jpg
-      - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
-      - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
-        if: ${{ always() && !inputs.dry_run && steps.slot.outputs.slot == 'weekly' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
-      - name: 17시 오늘의 요리 깨우기 (13시 요일 시리즈 끝나면, 형 12/14)
-        if: ${{ always() && !inputs.dry_run && steps.slot.outputs.slot == 'weekly' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f 'inputs[region]=us' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       # 12/20 형: '주말 풍경'(주말 감성 계절 영상) 없앰 → mood-weekend 안 깨움
       # 12/21 형: "레드덴바에 예스오어노 컨텐츠 빼자" → YES OR NO 안 깨움 (한·미, 모든 채널)
       - name: YES OR NO? 깨우기 (꺼짐, 형 12/21)

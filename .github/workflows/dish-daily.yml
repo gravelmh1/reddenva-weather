@@ -27,6 +27,10 @@ on:
         description: "요리 지정 (비우면 자동, 예: aglio)"
         type: string
         default: ""
+      back_hours:
+        description: "(재게시용) 몇 시간 전인 것처럼 — 어제분을 자정 넘기거나 다음 날 다시 올릴 때 (예: 24)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -42,6 +46,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: (재게시용) back_hours 시간 전인 것처럼 — 파이썬에만 적용
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.back_hours != '' }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q faketime
+          LIB=$(dpkg -L libfaketime | grep 'libfaketime.so.1$' | head -1)
+          { echo "LD_PRELOAD=$LIB"; echo "FAKETIME=-${{ inputs.back_hours }}h"; echo "FAKETIME_ONLY_CMDS=python,python3,python3.12"; echo "DONT_FAKE_MONOTONIC=1"; } >> "$GITHUB_ENV"
       - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
         id: go
         run: |
@@ -57,7 +67,8 @@ jobs:
           now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
           sf = f"state/{r}_ig_dish.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           sched = "${{ github.event_name }}" == "schedule"
-          ok = bool(os.environ.get("DRY")) or (not done and (not sched or 15 <= now.hour <= 19))
+          kick = "${{ inputs.wait }}" == "true"
+          ok = bool(os.environ.get("DRY")) or (not done and (15 <= now.hour <= 19 if sched else (now.hour, now.minute) >= (11, 55) if kick else True))  # 깨우기 실행은 기다릴 수 있는 시간 안일 때만 (12/23: 늦은 재게시가 자정 넘어 깨워 새벽 6시 반에 올라갈 뻔함)
           print("run=" + ("true" if ok else "false"))
           print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
           PY

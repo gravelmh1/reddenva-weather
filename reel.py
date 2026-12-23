@@ -534,6 +534,11 @@ def needs_retry(region, slot):
     return not os.path.exists(f"reel_out/{region}-video.json")
 
 
+def post_kind(meta):
+    name = os.path.basename(meta.get("image_url") or "")
+    return next((k for k in KINDS if name.startswith(k + "-")), "weather")
+
+
 def enabled(region):
     try: return bool(json.load(open(os.path.join(ROOT, "reels.json"))).get(region))
     except Exception: return False
@@ -544,7 +549,13 @@ def main():
     ap.add_argument("--enabled", action="store_true"); ap.add_argument("--kind"); ap.add_argument("--local")
     ap.add_argument("--preview", action="store_true", help="이번 실행에서 만든 카드 전부를 reel_out/에 영상으로 (테스트 실행용, 업로드 없음)")
     ap.add_argument("--needs-retry", metavar="SLOT", help="오늘 영상을 못 만들어 인스타에 못 올렸으면 종료코드 0")
+    ap.add_argument("--keep-inputs", action="store_true", help="영상 만들기 전에 재료(reel_in/)를 Release에 먼저 보관")
     a = ap.parse_args()
+    if a.keep_inputs:
+        meta = json.load(open(f"out/{a.region}-post.json", encoding="utf-8")); kind = post_kind(meta)
+        if enabled(a.region) and meta.get("image_url") and reel_data.load(kind, a.region): os.makedirs("reel_out", exist_ok=True); keep_inputs(kind, a.region, meta["date"])
+        else: print("보관할 영상 재료 없음")
+        return
     if a.needs_retry: sys.exit(0 if needs_retry(a.region, a.needs_retry) else 1)
     if a.enabled: sys.exit(0 if enabled(a.region) else 1)
     if a.preview or a.local: sys.path.insert(0, os.path.join(ROOT, "reels")); from render import render  # 예전 카드형 (시안 확인용, playwright 필요)
@@ -564,8 +575,7 @@ def main():
     if not enabled(a.region): print("릴스 꺼짐 (reels.json) → 카드 이미지로 게시"); return
     pj = f"out/{a.region}-post.json"; meta = json.load(open(pj, encoding="utf-8"))
     if not meta.get("image_url"): print("오늘 올릴 카드 없음"); return
-    name = os.path.basename(meta["image_url"])
-    kind = a.kind or next((k for k in KINDS if name.startswith(k + "-")), "weather")
+    kind = a.kind or post_kind(meta)
     os.makedirs("reel_out", exist_ok=True)
     if not reel_data.load(kind, a.region):  # 이번 실행에서 카드를 안 만들었으면(다시 올리기 등) 오늘 이미 만든 영상을 그대로 씀
         import requests

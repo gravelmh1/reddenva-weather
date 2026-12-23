@@ -67,7 +67,7 @@ jobs:
           sf = f"state/{r}_ig_ai.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           sched = "${{ github.event_name }}" == "schedule"
           kick = "${{ inputs.wait }}" == "true"  # post-kr이 미리 깨운 실행: 21시 전일 때만 (늦게 시작하면 다른 실행·점검에 맡김)
-          ok = bool(os.environ.get("DRY")) or (not done and (19 <= now.hour <= 22 if sched else now.hour <= 20 if kick else True))
+          ok = bool(os.environ.get("DRY")) or (not done and (19 <= now.hour <= 22 if sched else (15, 20) <= (now.hour, now.minute) < (21, 0) if kick else True))  # 깨우기 실행은 기다릴 수 있는 시간 안일 때만 (12/23: 늦은 재게시가 자정 넘어 깨워 새벽 6시 반에 올라갈 뻔함)
           print("run=" + ("true" if ok else "false"))
           print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
           PY

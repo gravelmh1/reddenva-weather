@@ -56,7 +56,8 @@ jobs:
           now = dt.datetime.now(ZoneInfo("Asia/Seoul" if r == "kr" else "America/Los_Angeles"))
           sf = f"state/{r}_ig_dessert.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           sched = "${{ github.event_name }}" == "schedule"
-          ok = bool(os.environ.get("DRY")) or (not done and (not sched or 12 <= now.hour <= 16))
+          kick = "${{ inputs.wait }}" == "true"
+          ok = bool(os.environ.get("DRY")) or (not done and (12 <= now.hour <= 16 if sched else (now.hour, now.minute) >= (11, 30) if kick else True))  # 깨우기 실행은 기다릴 수 있는 시간 안일 때만 (12/23: 늦은 재게시가 자정 넘어 깨워 새벽 6시 반에 올라갈 뻔함)
           print("run=" + ("true" if ok else "false"))
           print(r, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
           PY

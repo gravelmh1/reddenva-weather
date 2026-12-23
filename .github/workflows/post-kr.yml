@@ -33,7 +33,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75   # 단계별 제한을 다 더해도 안 넘게 (12/23: 45분에 걸려 통째로 취소됨)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,7 +59,8 @@ jobs:
           bash tools/git_sync.sh kr "kr post cleared" out
       - name: 폰트 설치
         if: ${{ steps.slot.outputs.slot != '' }}   # 12/20 아침 날씨를 없앤 뒤 그 시각 실행은 아무것도 안 함 → 설치도 건너뜀 (Actions 시간 절약)
-        run: sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk
+        timeout-minutes: 8
+        run: bash tools/fonts_setup.sh
       - run: pip install -r requirements.txt
         if: ${{ steps.slot.outputs.slot != '' }}
       - name: (날씨) 카드 만들기
@@ -122,6 +123,50 @@ jobs:
           python post_slot.py kr --write ${{ steps.slot.outputs.slot }}
           python feed.py kr || true
           bash tools/git_sync.sh kr "kr post.json" out
+      - name: (릴스) 영상 재료 먼저 보관 — 영상 만들다 작업이 끊겨도 다시 깨운 실행이 같은 내용으로 만듦 (12/23 피부 상식)
+        if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python reel.py --region kr --keep-inputs
+      # 다른 시리즈 깨우기는 오래 걸리는 영상·게시 단계보다 먼저 (12/23: 맨 끝에 있어서 이 작업이 취소되자 미국 AI 지식도 같이 빠짐)
+      - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
+      - name: 19시 오늘의 도시 깨우기 (GitHub 예약이 한국 쪽은 몇 시간씩 늦어서, 12/14) 한국 = 마감 때, 미국 = 한국 아침(LA 오후) 때
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$([ "${{ steps.slot.outputs.slot }}" = "close" ] && echo kr || echo us)
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/city-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$([ "${{ steps.slot.outputs.slot }}" = "weekly" ] && echo us || echo kr)
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/ai-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 17시 오늘의 요리 깨우기 (형 12/14) 한국 = 13시 요일 시리즈·마감 때, 미국 = 한국 아침(LA 오후) 때. 이미 올렸거나 줄 서 있으면 건너뜀
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$(case "${{ steps.slot.outputs.slot }}" in weekly|close) echo kr;; *) echo us;; esac)
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 매일 게시 점검 깨우기 (12/23, GitHub 예약이 하루 몇 번만 돌아서) 한국 마감 때 = LA 23시 → 미국 21시 AI 지식까지 확인
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/daily-check.yml/dispatches -f ref=main || true
       - name: (새 컨셉 릴스) 한국어 목소리 모델 캐시
         if: ${{ always() && inputs.ig && !inputs.dry_run && steps.slot.outputs.slot != '' }}
         continue-on-error: true
@@ -213,35 +258,4 @@ jobs:
         with:
           name: post-card-kr
           path: out/*.jpg
-      - name: 10시 아기 동물 깨우기 (GitHub 예약 실행이 자주 빠져서, Make가 확실히 깨우는 아침 브리프가 대신 깨움)
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
-      - name: 19시 오늘의 도시 깨우기 (GitHub 예약이 한국 쪽은 몇 시간씩 늦어서, 12/14) 한국 = 마감 때, 미국 = 한국 아침(LA 오후) 때
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          R=$([ "${{ steps.slot.outputs.slot }}" = "close" ] && echo kr || echo us)
-          gh api -X POST repos/${{ github.repository }}/actions/workflows/city-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
-      - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
-        if: ${{ always() && !inputs.dry_run && steps.slot.outputs.slot == 'weekly' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
-      - name: 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          R=$([ "${{ steps.slot.outputs.slot }}" = "weekly" ] && echo us || echo kr)
-          gh api -X POST repos/${{ github.repository }}/actions/workflows/ai-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
-      - name: 17시 오늘의 요리 깨우기 (형 12/14) 한국 = 13시 요일 시리즈·마감 때, 미국 = 한국 아침(LA 오후) 때. 이미 올렸거나 줄 서 있으면 건너뜀
-        if: ${{ always() && !inputs.dry_run && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          R=$(case "${{ steps.slot.outputs.slot }}" in weekly|close) echo kr;; *) echo us;; esac)
-          gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       # 12/20 형: '주말 풍경'(주말 감성 계절 영상) 없앰 → mood-weekend 안 깨움
