@@ -1083,8 +1083,8 @@ def make(kind, region, d, out, cover=None, offline=False):
     import cute_scenes
     meta, S = cute_scenes.build(kind, region, d)
     S = [sc for sc in S if sc]  # 12/9: 뉴스가 비면 news_scene이 None → 새 컨셉 릴스 전체가 실패했음
-    for sc in S:  # 형 12/5: 모든 콘텐츠 첫 섬네일(제목) 장면은 1초 정도로 짧게 → 인사말 없이 1초
-        if sc["type"] == "title": sc.update(say="", min=1.0)
+    for sc in S:  # 형 12/5: 첫 섬네일(제목) 장면은 짧게, 인사말 없이. 12/23 "너무 짧아서 주제를 못 읽겠어, 2초면 될까?" → 2초
+        if sc["type"] == "title": sc.update(say="", min=2.0)
     card_path = (d.get("cards") or [d.get("card")])[0]
     try:  # 형 12/12: 유튜브는 날짜 대신 주제 제목 (yt_topic.py). 날짜가 필요한 시리즈는 None
         import yt_topic; t = yt_topic.topic(kind, region, yt_topic.ident_from_data(kind, d), meta["day"])
