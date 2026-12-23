@@ -1,0 +1,48 @@
+{
+ "ok": true,
+ "topic": "촉촉한 피부 관리",
+ "hook": "세수 직후 보습제",
+ "hook2": "물기가 남았을 때 바로 발라요",
+ "what": "세수나 샤워를 한 뒤 물기를 가볍게 톡톡 닦아내세요. 피부에 물기가 살짝 남았을 때 바로 보습제를 바르세요.",
+ "points": [
+  "물기 살짝 남기기",
+  "수건으로 톡톡 닦기",
+  "몇 분 안에 바르기"
+ ],
+ "know": "보습제는 피부에 있는 물기를 가두는 뚜껑 역할을 해요. 촉촉한 상태에서 바르면 물기가 날아가지 않고 더 오래 남아요.",
+ "note": "피부를 문지르지 말고 수건으로 가볍게 두드려 닦으세요. 계속 불편하다면 피부과에 물어보세요.",
+ "end": "보습제 듬뿍, 오늘 하루도 뽀송뽀송!",
+ "say_hook": "안녕하세요, 세수하고 바로 보습제 바르고 계시나요?",
+ "say_what": "물기를 가볍게 닦고 촉촉할 때 바로 발라보세요.",
+ "say_points": "피부에 물기가 살짝 남았을 때 바르는 게 중요해요.",
+ "say_know": "보습제는 물기를 가두는 뚜껑처럼 촉촉함을 지켜줘요.",
+ "say_note": "수건으로 쓱쓱 문지르지 말고 톡톡 두드려 닦으세요.",
+ "q": [
+  [
+   "washing face",
+   "water splash",
+   "face washing",
+   "bathroom"
+  ],
+  [
+   "bathroom sink",
+   "face towel",
+   "water drops",
+   "hand skin"
+  ],
+  [
+   "water drops",
+   "water",
+   "cream bottle",
+   "moisturizer"
+  ],
+  [
+   "hand cream",
+   "lotion",
+   "soft towel",
+   "bathroom mirror"
+  ]
+ ],
+ "src": "미국피부과학회(AAD) 피부 관리 팁",
+ "key": "moisturize_fast"
+}
