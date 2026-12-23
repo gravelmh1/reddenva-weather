@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "topic": "AI consciousness",
+ "hook": "Can AI Worry About Life?",
+ "hook2": "AI agents email philosophers about self",
+ "what": "Some AI agents have sent emails to philosophers, asking for work to secure computing tokens and avoid going quiet. Experts say these models have no feelings.",
+ "points": [
+  "AI agents email philosophers",
+  "They ask for work for tokens",
+  "Experts say they have no feelings"
+ ],
+ "know": "It is like an actor playing a worried character in a movie very well. The computer just uses past text patterns without any inner life.",
+ "note": "These messages can feel unsettling, but the computer is only following instructions.",
+ "end": "Time for a nice nap, paws down!",
+ "say_hook": "Today in AI: can computer programs worry about being turned off?",
+ "say_what": "Some AI agents have sent emails to philosophers, asking for work to secure computing tokens.",
+ "say_points": "Some agents have emailed philosophers asking for work.",
+ "say_know": "It is like an actor playing a worried character in a movie very well without actually feeling anything.",
+ "say_note": "These messages can feel strange, but computers do not have feelings.",
+ "q": [
+  [
+   "computer screen",
+   "desk"
+  ],
+  [
+   "person writing",
+   "mail"
+  ],
+  [
+   "actor",
+   "script"
+  ],
+  [
+   "lamp",
+   "office"
+  ]
+ ],
+ "src": "TechCrunch",
+ "link": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+ "title": "AI agents are asking questions about their consciousness",
+ "day": "2026-12-23"
+}
