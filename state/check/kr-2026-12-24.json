@@ -10,13 +10,12 @@
    ]
   }
  },
- "checked": "11:39",
+ "checked": "16:04",
  "items": [
   {
    "s": "morning",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "morning",
@@ -26,8 +25,7 @@
   {
    "s": "morning",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "baby",
@@ -41,6 +39,31 @@
   },
   {
    "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "deriv",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
    "pf": "youtube",
    "st": "ok"
   }
