@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-24T10:06:25Z",
+ "updated": "2026-12-24T10:35:54Z",
  "categories": [
   {
    "series": "books",
@@ -129,8 +129,8 @@
    "label": "오늘의 AI 지식",
    "date": "2026-12-24",
    "date_label": "2026.12.24 (목)",
-   "title": "오늘의 AI 지식: 물건 방향을 찾는 AI 🤖",
-   "text": "사람이 물건을 보고 앞뒤를 자연스럽게 구분하듯, AI도 여러 가능성을 지도처럼 펼쳐두고 가장 알맞은 방향을 골라내는 원리예요.",
+   "title": "오늘의 AI 지식: 인기 앱 순위 휩쓴 AI 비서 🤖",
+   "text": "인기 앱들이 마치 인기 있는 가게들처럼 손님들을 끌어모으는 것과 비슷해요. 많은 사람들이 편리함을 찾아 모여들면서 순위가 올라갔답니다.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-24-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-24-2.jpg",
