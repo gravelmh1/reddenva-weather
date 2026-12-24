@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "Coding on mobile",
+ "hook": "Code from Your Phone",
+ "hook2": "New app lets programmers work on the go",
+ "what": "Cognition brings its AI coding assistant Devin to the iPhone and iPad, letting developers write code, review changes, and chat with AI.",
+ "points": [
+  "Runs in the cloud",
+  "Sends push alerts",
+  "Supports live voice"
+ ],
+ "know": "Think of it like having a kitchen assistant who preps the ingredients in the back while you are away, then calls you only when it needs you to taste the sauce.",
+ "note": "App is free to download with in-app purchases for Devin Pro and Max plans.",
+ "end": "Time to take code for a walk! Red Denva",
+ "cap_what": "Code on the go",
+ "cap_know": "Like a remote helper",
+ "cap_note": "Free with paid plans",
+ "say_hook": "Today in AI: how can developers write code right from their phones?",
+ "say_what": "Cognition brings its AI coding assistant Devin to the iPhone and iPad, letting developers write code and chat with AI.",
+ "say_points": "The tool runs in the cloud and sends push alerts.",
+ "say_know": "Think of it like having a kitchen assistant who preps food while you are away.",
+ "say_note": "The app is free to download with paid subscription plans available.",
+ "q": [
+  [
+   "smartphone",
+   "developer"
+  ],
+  [
+   "mobile phone",
+   "coding"
+  ],
+  [
+   "remote work",
+   "laptop"
+  ],
+  [
+   "app store",
+   "digital"
+  ]
+ ],
+ "src": "TechCrunch",
+ "link": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+ "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+ "day": "2026-12-23"
+}

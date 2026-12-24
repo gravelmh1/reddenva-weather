@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-24T03:05:51Z",
+ "updated": "2026-12-24T04:09:35Z",
  "categories": [
   {
    "series": "books",
@@ -136,6 +136,20 @@
    "text": "Sunny beaches, a short drive away.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-23.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Today in AI: Code from Your Phone 🤖",
+   "text": "Think of it like having a kitchen assistant who preps the ingredients in the back while you are away, then calls you only when it needs you to taste the sauce.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-4.jpg"
    ]
   },
   {
