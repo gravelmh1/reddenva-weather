@@ -38,7 +38,7 @@ if tok:
         r = requests.delete("https://www.googleapis.com/youtube/v3/videos", params={"id": oid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
         print("유튜브 예전 쇼츠 삭제:", oid, r.status_code, r.text[:200])
     try:
-        yt_meta.add_to_playlist(tok, pid, vid); yt_post.wait_processed(tok, vid)
+        yt_meta.add_to_playlist(tok, pid, vid); yt_post.wait_processed(tok, vid); yt_post.thank(tok, vid, R)
         yt_post.set_thumb(tok, vid, yt_post.yt_cover(cu) if m.get("topic") else cu, R)
     except Exception as e: print("::warning::재생목록·섬네일 실패:", e)
 
