@@ -26,14 +26,15 @@
   "pbv:263733",
   "pbv:131919",
   "pbv:126212",
-  "pbv:110098"
+  "pbv:110098",
+  "pbv:180810"
  ],
  "recent": [
-  "penguin chick",
   "lion cub",
   "kitten",
   "baby elephant calf",
-  "alpaca cria"
+  "alpaca cria",
+  "foal"
  ],
  "recent_groups": [
   "dog",
@@ -62,31 +63,32 @@
   "lion cub",
   "cat",
   "baby elephant calf",
-  "alpaca cria"
+  "alpaca cria",
+  "foal"
  ],
  "pick": {
-  "week": "kr-2026-12-24",
-  "id": "pbv:110098",
-  "artist": "azharkhandeena",
+  "week": "kr-2026-12-25",
+  "id": "pbv:180810",
+  "artist": "tahagem_nin",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.28,
-  "focus_y": 0.25,
-  "name_ko": "아기 알파카",
-  "name_en": "Baby alpaca",
+  "focus_x": 0.65,
+  "focus_y": 0.62,
+  "name_ko": "아기 말",
+  "name_en": "Foal",
   "lines_ko": [
-   "풀밭에 엎드려 여유 즐기는 중.",
-   "오늘 하루는 내가 주인공."
+   "따스한 햇살 아래서 쉬는 중.",
+   "낮잠 준비 끝."
   ],
   "lines_en": [
-   "Relaxing comfortably on the grass.",
-   "Today I am the main character."
+   "Taking a cozy nap in the sun.",
+   "Ready for sweet dreams."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/03/08/110098-686962686_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 9
+  "aside_ko": "부럽다",
+  "aside_en": "Jealous",
+  "video": "https://cdn.pixabay.com/video/2023/09/16/180810-865223820_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 17
  }
 }
