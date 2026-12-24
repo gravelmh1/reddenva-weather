@@ -82,7 +82,7 @@ def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) ->
     raise RuntimeError(last)
 
 
-THANKS = {"kr": "봐주셔서 감사합니다🧡", "us": "Thanks for watching!🧡"}   # 형 12/23: 릴스·쇼츠 올리면 우리 계정으로 댓글 하나
+THANKS = {"kr": "봐주셔서 감사합니다😊", "us": "Thanks for watching!😊"}   # 형 12/23: 릴스·쇼츠 올리면 우리 계정으로 댓글 하나
 
 
 def ig_thank(region: str, media_id: str) -> bool:
