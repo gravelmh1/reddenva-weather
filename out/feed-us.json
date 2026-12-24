@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-24T04:09:35Z",
+ "updated": "2026-12-24T14:32:17Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,17 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "Nasdaq up 1.14%. More of the same.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-24.jpg"
+   ]
+  },
+  {
    "series": "skin",
    "label": "Skin smarts",
    "date": "2026-12-23",
@@ -157,7 +168,7 @@
    "label": "Morning Brief",
    "date": "2026-12-23",
    "date_label": "Wed, Dec 23, 2026",
-   "title": "DDR5 down to $49.50. I need a nap.",
+   "title": "Semis dropped 2.91%. That is all.",
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
