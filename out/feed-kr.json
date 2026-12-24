@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-24T04:06:43Z",
+ "updated": "2026-12-24T04:10:09Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-24.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-24",
+   "date_label": "2026.12.24 (목)",
+   "title": "오늘의 디저트: 원볼 초코 케이크 🍰",
+   "text": "그릇 하나로 끝나는 촉촉한 초코 케이크예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-24.jpg"
    ]
   },
   {
