@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-24T21:08:15Z",
+ "updated": "2026-12-24T21:17:19Z",
  "categories": [
   {
    "series": "books",
@@ -123,6 +123,17 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-24-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-24-2.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "Nasdaq up 0.63% on a half day. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-24.jpg"
    ]
   },
   {
