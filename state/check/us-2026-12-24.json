@@ -1,7 +1,7 @@
 {
  "date": "2026-12-24",
  "redo": {},
- "checked": "09:45",
+ "checked": "14:55",
  "items": [
   {
    "s": "morning",
@@ -15,6 +15,61 @@
   },
   {
    "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "deriv",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "close",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "close",
    "pf": "youtube",
    "st": "ok"
   }
