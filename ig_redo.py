@@ -22,3 +22,6 @@ if a.delete_id and not publish.instagram_delete(a.region, a.delete_id):
 pid = publish.instagram_reel(a.region, base + ".mp4", base + ".jpg", meta["caption"])
 print("릴스 게시 완료:", pid)
 links.save(a.region, f"{a.slot}-{meta['date']}", "instagram", pid)
+# 오늘 올렸다고 기록 → 같은 날 다른 실행이 또 올리지 않게. 지난 날짜 것이면 더 최근 기록을 덮지 않음
+sf = f"state/{a.region}_ig_{a.slot}.txt"; prev = open(sf).read().strip() if os.path.exists(sf) else ""
+if meta["date"] > prev: open(sf, "w").write(meta["date"] + "\n")

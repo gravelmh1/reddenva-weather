@@ -7,13 +7,25 @@
 
   python ig_post.py --region us --slot weather
 """
-import argparse, datetime as dt, json, os
+import argparse, calendar, datetime as dt, json, os, time
 from zoneinfo import ZoneInfo
 import requests
 import publish, weather
 
 # Instagram 비즈니스 계정 번호 (공개 정보, Meta 개발자 화면·Make에 보이는 값)
 IG_IDS = {"kr": "17841415970047103", "us": "17841468623391374"}
+
+
+def already_up(region, token, caption, hours=20):
+    """최근 20시간 안에 똑같은 캡션으로 올라간 게시물이 있으면 그 게시물. 확인 못 하면 None(그냥 진행)."""
+    try:
+        r = requests.get(f"{publish.ig_base(token)}/{IG_IDS[region]}/media", params={"fields": "id,timestamp,permalink,caption", "limit": 20},
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30); r.raise_for_status()
+        for m in r.json().get("data", []):
+            age = time.time() - calendar.timegm(time.strptime(m["timestamp"][:19], "%Y-%m-%dT%H:%M:%S"))
+            if (m.get("caption") or "").strip() == caption.strip() and age < hours * 3600: return m
+    except Exception as e: print("중복 확인 실패(무시):", e)
+    return None
 
 
 def main():
@@ -49,6 +61,10 @@ def main():
     if v.get("date") == day and v.get("image_url") == meta["image_url"]: meta.update(video_url=v["video_url"], cover_url=v.get("cover_url"))
     if reel.enabled(a.region) and not meta.get("video_url"):  # 형: 인스타는 반드시 릴스 → 카드 그림으로 대신 올리지 않고 누락으로 남겨 재시도
         print("::error::릴스 영상이 없어 인스타 게시 안 함 (다시 만들어 올림)"); return
+    dup = already_up(a.region, token, meta["caption"])
+    if dup:  # 지난 실행이 올려 놓고 응답만 못 받은 경우 → 다시 올리면 중복
+        print("Instagram: 같은 글이 이미 계정에 있음 → 건너뜀", dup["permalink"]); import links
+        links.save(a.region, f"{a.slot}-{day}", "instagram", dup["id"]); open(sf, "w").write(day + "\n"); return
     import claim as _claim   # 형 12/21: only one of two runs that wake together may post (KR AI went up twice)
     prev = open(sf).read().strip() if os.path.exists(sf) else ""
     if not _claim.claim(sf, day):

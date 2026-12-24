@@ -101,13 +101,12 @@ jobs:
         with:
           name: baby-${{ env.REGION }}
           path: reel_out/*
-      - name: 게시할 카드 정하기 (post.json)
+      - name: 카드 기록 (post.json은 안 건드림 — 12/24 한국 모닝 브리프가 영상 만드는 사이 덮어써서 릴스가 안 올라감)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         run: |
           bash tools/git_sync.sh $REGION
-          python post_slot.py $REGION --write baby
           python feed.py $REGION || true   # 블로그 목록에도 올림
-          bash tools/git_sync.sh $REGION "$REGION baby post.json" out
+          bash tools/git_sync.sh $REGION "$REGION baby ready" out
       - name: (새 컨셉 릴스) 한국 목소리 모델 캐시
         if: steps.go.outputs.run == 'true' && env.DRY != '1' && env.REGION == 'kr'
         continue-on-error: true
@@ -131,7 +130,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python reel.py --region $REGION
+        run: python reel.py --region $REGION --post out/baby-$REGION-latest.json
       - name: 10시까지 기다리기
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         env:

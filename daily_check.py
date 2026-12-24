@@ -148,6 +148,10 @@ def check(region, now, redo=True):
             wf, inp = ("mood-weekend.yml", {"region": region, "dry_run": "false", "threads_only": "true"}) if it["s"] == "mood" else ("threads-redo.yml", {"region": region, "kind": k})
         elif it["pf"] == "youtube" and not wf.startswith("post-") and not ig_miss:
             it["note"] = "유튜브만 빠짐 (인스타·Threads는 정상)"; continue
+        elif it["pf"] == "instagram" and not wf.startswith("post-") and sum(x["s"] == it["s"] and x["st"] == "missing" for x in items) == 1 and made(it["s"], region, D):
+            # 영상은 이미 만들어져 쇼츠·Threads에 나갔는데 인스타만 빠짐 → 새로 만들지 않고 같은 영상을 릴스로
+            if running(wf): it["note"] = "게시 실행 중 (기다리는 중)"; continue
+            wf, inp = "ig-redo-reel.yml", {"region": region, "kind": it["s"], "latest": f"out/{it['s']}-{region}-latest.json", "slot": it["s"]}
         acts.setdefault((wf, json.dumps(inp, sort_keys=True)), []).append(it)
     real = dt.datetime.now(TZ[region]); late = day < real.date() or real.hour >= REDO_UNTIL
     for (wf, inp), its in acts.items():
@@ -160,7 +164,7 @@ def check(region, now, redo=True):
         if running(wf):
             for it in its: it["note"] = "게시 실행 중 (기다리는 중)"
             continue
-        ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late else {})})
+        ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late and wf != "ig-redo-reel.yml" else {})})
         st["redo"][key] = {"at": ("다음 날 " if day < real.date() else "") + real.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
         for it in its: it["note"] = "재게시 실행함" if ok else "재게시 실행 실패"
     # 형이 직접 올린 게시물(12/17 산타 영상 등)은 점검·재게시 판단에서 뺌 — 보고에도 '중복 확인'이 아니라 '형 게시물'로만
@@ -177,6 +181,14 @@ def check(region, now, redo=True):
     return st
 
 
+def made(s, region, D):
+    """그날 영상이 Release에 있고, 캡션 파일도 그날 것인가"""
+    try:
+        if json.load(open(f"out/{s}-{region}-latest.json", encoding="utf-8")).get("date") != D: return False
+        return requests.head(f"https://github.com/gravelmh1/reddenva-weather/releases/download/reels/{s}-{region}-{D}.mp4", allow_redirects=True, timeout=30).ok
+    except Exception: return False
+
+
 def back_hours(real, day):
     """몇 시간 전인 것처럼 돌리면 그 날짜 밤 21~22시대가 되나"""
     return 2 if day == real.date() else real.hour + 2
@@ -185,6 +197,7 @@ def back_hours(real, day):
 def late_ok(region, real, day, wf, inp, its):
     """지난 시각의 것을 그 날짜인 것처럼 다시 올려도 되나.
     오늘분 예정 시각이 가까우면 안 함: '오늘 올렸음' 기록은 날짜 하나뿐이라, 오늘분을 올린 뒤 어제분을 올리면 기록이 어제로 돌아가 오늘분이 두 번 올라감."""
+    if wf == "ig-redo-reel.yml": return (real.date() - day).days <= 1   # 만들어 둔 영상 그대로라 시각과 상관없음
     if wf not in LATE_WF and not (wf.startswith("post-") and inp.get("slot") == "weekly"): return False
     if day == real.date(): return True
     if (real.date() - day).days > 1: return False

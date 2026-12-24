@@ -525,13 +525,13 @@ def restore_inputs(kind, region, day):
 
 
 def needs_retry(region, slot):
-    """오늘 카드는 있는데 릴스 영상이 없어 인스타에 못 올린 상태인가 (워크플로가 자기를 한 번 더 깨울지 판단)."""
+    """오늘 카드는 있는데 인스타 릴스가 안 올라간 상태인가 (워크플로가 자기를 한 번 더 깨울지 판단).
+    영상을 못 만든 경우뿐 아니라 영상은 있는데 게시만 실패한 경우도 (12/24 한국 모닝: 5시간 뒤 점검 때에야 올라감)."""
     from zoneinfo import ZoneInfo
     day = dt.datetime.now(ZoneInfo("Asia/Seoul" if region == "kr" else "America/Los_Angeles")).date().isoformat()
     m = json.load(open(f"out/{region}-post.json", encoding="utf-8")); sf = f"state/{region}_ig_{slot}.txt"
     if not enabled(region) or m.get("date") != day or not m.get("image_url"): return False
-    if os.path.exists(sf) and open(sf).read().strip() == day: return False
-    return not os.path.exists(f"reel_out/{region}-video.json")
+    return not (os.path.exists(sf) and open(sf).read().strip() == day)
 
 
 def post_kind(meta):
@@ -549,6 +549,7 @@ def main():
     ap.add_argument("--enabled", action="store_true"); ap.add_argument("--kind"); ap.add_argument("--local")
     ap.add_argument("--preview", action="store_true", help="이번 실행에서 만든 카드 전부를 reel_out/에 영상으로 (테스트 실행용, 업로드 없음)")
     ap.add_argument("--needs-retry", metavar="SLOT", help="오늘 영상을 못 만들어 인스타에 못 올렸으면 종료코드 0")
+    ap.add_argument("--post", help="올릴 카드 파일 (기본 out/{region}-post.json). 브리프와 같은 시각에 도는 시리즈는 자기 파일을 씀")
     ap.add_argument("--keep-inputs", action="store_true", help="영상 만들기 전에 재료(reel_in/)를 Release에 먼저 보관")
     a = ap.parse_args()
     if a.keep_inputs:
@@ -573,7 +574,7 @@ def main():
         if not bgm.add(a.local, a.kind, f"{dt.date.today()}-{a.region}"): sys.exit("::error::배경음악 실패")
         return
     if not enabled(a.region): print("릴스 꺼짐 (reels.json) → 카드 이미지로 게시"); return
-    pj = f"out/{a.region}-post.json"; meta = json.load(open(pj, encoding="utf-8"))
+    pj = a.post or f"out/{a.region}-post.json"; meta = json.load(open(pj, encoding="utf-8"))
     if not meta.get("image_url"): print("오늘 올릴 카드 없음"); return
     kind = a.kind or post_kind(meta)
     os.makedirs("reel_out", exist_ok=True)
