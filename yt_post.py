@@ -109,6 +109,21 @@ def yt_cover(cover_url: str) -> str:
     return cover_url
 
 
+def thank(token: str, vid: str, region: str) -> bool:
+    """형 12/23: 새 쇼츠에 우리 채널 이름으로 '봐주셔서 감사합니다' 댓글. 권한(youtube.force-ssl)이 없으면 경고만."""
+    import publish
+    body = {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": publish.THANKS[region]}}}}
+    try:
+        r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads", params={"part": "snippet"},
+                          headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, data=json.dumps(body), timeout=30)
+        if r.ok:
+            print("유튜브 감사 댓글 달았음:", r.json().get("id")); return True
+        print(f"::warning::유튜브 감사 댓글 실패 {r.status_code}: {r.text[:300]}")
+    except Exception as e:
+        print("::warning::유튜브 감사 댓글 실패:", e)
+    return False
+
+
 def wait_processed(token: str, vid: str, limit: int = 300) -> None:
     """유튜브가 영상 처리를 끝낼 때까지 기다림(최대 5분). 실패해도 그냥 넘어감."""
     import time
@@ -189,6 +204,7 @@ def main():
     # 형 12/7: 올리자마자 섬네일을 넣으면(영상 처리 중) 쇼츠 탭 목록용 섬네일이 안 만들어져 영상 중간 장면이 보임
     # → 처리 끝날 때까지 기다렸다 넣고, 다음 실행 때 한 번 더 넣도록 목록에도 남겨 둠
     wait_processed(token, vid)
+    thank(token, vid, a.region)
     cu = yt_cover(v.get("cover_url") or "") if m.get("topic") else (v.get("cover_url") or "")
     set_thumb(token, vid, cu, a.region)
     if cu:

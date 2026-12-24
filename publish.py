@@ -70,7 +70,9 @@ def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) ->
         while time.time() - t0 < minutes * 60:
             s = requests.get(f"{B}/{c}", params={"fields": "status_code,status"}, headers={"Authorization": f"Bearer {token}"}, timeout=30).json()
             if s.get("status_code") == "FINISHED":
-                return _post(f"{B}/{uid}/media_publish", {"creation_id": c}, token)["id"]
+                pid = _post(f"{B}/{uid}/media_publish", {"creation_id": c}, token)["id"]
+                ig_thank(region, pid)
+                return pid
             if s.get("status_code") == "ERROR":
                 last = f"릴스 영상 처리 오류: {s}"; break
             time.sleep(10)
@@ -78,6 +80,22 @@ def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) ->
             last = f"릴스 영상 처리가 {minutes}분 안에 안 끝남"
         print(f"릴스 {attempt}번째 시도 실패: {last}")
     raise RuntimeError(last)
+
+
+THANKS = {"kr": "봐주셔서 감사합니다", "us": "Thanks for watching!"}   # 형 12/23: 릴스·쇼츠 올리면 우리 계정으로 댓글 하나
+
+
+def ig_thank(region: str, media_id: str) -> bool:
+    """새 릴스에 '봐주셔서 감사합니다' 댓글. 실패해도 게시는 그대로 (권한 없으면 경고만)."""
+    try:
+        token = os.environ[f"IG_TOKEN_{region.upper()}"]
+        r = requests.post(f"{ig_base(token)}/{media_id}/comments", data={"message": THANKS[region]}, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        if r.ok:
+            print("인스타 감사 댓글 달았음:", r.json().get("id")); return True
+        print(f"::warning::인스타 감사 댓글 실패 {r.status_code}: {r.text[:300]}")
+    except Exception as e:
+        print("::warning::인스타 감사 댓글 실패:", e)
+    return False
 
 
 def instagram_delete(region: str, media_id: str) -> bool:
