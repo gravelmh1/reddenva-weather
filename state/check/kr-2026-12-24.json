@@ -1,8 +1,50 @@
 {
  "date": "2026-12-24",
- "redo": {},
- "checked": "06:56",
- "items": [],
+ "redo": {
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"morning\"}": {
+   "at": "11:39",
+   "ok": true,
+   "what": [
+    "모닝 브리프 유튜브",
+    "모닝 브리프 인스타"
+   ]
+  }
+ },
+ "checked": "11:39",
+ "items": [
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
