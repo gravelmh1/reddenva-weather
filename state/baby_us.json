@@ -26,14 +26,15 @@
   "pbv:156965",
   "pbv:168573",
   "pbv:73288",
-  "pbv:40347"
+  "pbv:40347",
+  "pbv:4250"
  ],
  "recent": [
-  "giant panda cub",
   "lamb",
   "duckling",
   "foal",
-  "gosling"
+  "gosling",
+  "baby hedgehog hoglet"
  ],
  "recent_groups": [
   "koala joey",
@@ -64,31 +65,32 @@
   "lamb",
   "duckling",
   "foal",
-  "gosling"
+  "gosling",
+  "baby hedgehog hoglet"
  ],
  "pick": {
-  "week": "us-2026-12-23",
-  "id": "pbv:40347",
-  "artist": "AnniesPlanet",
+  "week": "us-2026-12-24",
+  "id": "pbv:4250",
+  "artist": "klimkin",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.45,
-  "name_ko": "아기 거위",
-  "name_en": "Gosling",
+  "focus_x": 0.5,
+  "focus_y": 0.4,
+  "name_ko": "아기 고슴도치",
+  "name_en": "Baby hedgehog",
   "lines_ko": [
-   "물 위를 둥둥.",
-   "오늘의 수영 수업 중."
+   "풀잎 왕관 쓴 꼬마.",
+   "오늘의 숲속 주인공."
   ],
   "lines_en": [
-   "Floating along.",
-   "Learning to swim today."
+   "Wearing a crown of grass.",
+   "Nature's little explorer."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2020/05/27/40347-425442433_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2016/08/05/4250-177819845_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 25
+  "dur": 12
  }
 }
