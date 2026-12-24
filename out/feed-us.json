@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-24T21:06:18Z",
+ "updated": "2026-12-24T21:08:15Z",
  "categories": [
   {
    "series": "books",
@@ -100,6 +100,17 @@
    "text": "Breakfast, snack, dessert. It does it all. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-24.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "What's for dinner? Homemade Pepperoni Pizza 🍳",
+   "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-24.jpg"
    ]
   },
   {
