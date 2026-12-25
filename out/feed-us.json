@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-25T14:32:13Z",
+ "updated": "2026-12-25T14:35:35Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,17 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-25",
+   "date_label": "Fri, Dec 25, 2026",
+   "title": "Today's baby animal: Chick",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-25.jpg"
+   ]
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
@@ -246,17 +257,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-23",
-   "date_label": "Wed, Dec 23, 2026",
-   "title": "Semis dropped 2.91%. That is all.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-23",
    "date_label": "Wed, Dec 23, 2026",
@@ -264,6 +264,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Semis dropped 2.91%. That is all.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
    ]
   },
   {
@@ -662,17 +673,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-18",
-   "date_label": "Fri, Dec 18, 2026",
-   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-18.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-18",
    "date_label": "Fri, Dec 18, 2026",
@@ -680,6 +680,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-18.jpg"
    ]
   },
   {
@@ -754,17 +765,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-17",
-   "date_label": "Thu, Dec 17, 2026",
-   "title": "SOX up 8.65%. Wake me when it hits 9%.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-17.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-17",
    "date_label": "Thu, Dec 17, 2026",
@@ -772,6 +772,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "SOX up 8.65%. Wake me when it hits 9%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-17.jpg"
    ]
   },
   {
@@ -831,17 +842,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-16",
-   "date_label": "Wed, Dec 16, 2026",
-   "title": "Nasdaq 100 futures up 2.48%, somehow.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-16",
    "date_label": "Wed, Dec 16, 2026",
@@ -849,6 +849,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Nasdaq 100 futures up 2.48%, somehow.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
    ]
   },
   {
@@ -1141,17 +1152,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-11",
-   "date_label": "Fri, Dec 11, 2026",
-   "title": "Basically flat. Even the market looks sleepy.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-11.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-11",
    "date_label": "Fri, Dec 11, 2026",
@@ -1159,6 +1159,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "Basically flat. Even the market looks sleepy.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-11.jpg"
    ]
   },
   {
@@ -1307,17 +1318,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-08",
-   "date_label": "Tue, Dec 8, 2026",
-   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
-   ]
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-08",
    "date_label": "Tue, Dec 8, 2026",
@@ -1325,6 +1325,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
+   ]
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
    ]
   },
   {
