@@ -59,21 +59,6 @@
    "st": "ok"
   },
   {
-   "s": "close",
-   "pf": "instagram",
-   "st": "ok"
-  },
-  {
-   "s": "close",
-   "pf": "threads",
-   "st": "ok"
-  },
-  {
-   "s": "close",
-   "pf": "youtube",
-   "st": "ok"
-  },
-  {
    "s": "dish",
    "pf": "instagram",
    "st": "ok"
@@ -85,21 +70,6 @@
   },
   {
    "s": "dish",
-   "pf": "youtube",
-   "st": "ok"
-  },
-  {
-   "s": "city",
-   "pf": "instagram",
-   "st": "ok"
-  },
-  {
-   "s": "city",
-   "pf": "threads",
-   "st": "ok"
-  },
-  {
-   "s": "city",
    "pf": "youtube",
    "st": "ok"
   },
