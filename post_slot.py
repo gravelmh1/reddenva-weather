@@ -30,8 +30,9 @@ if len(sys.argv) == 2:
         slot = ("wrap" if now.weekday() == 5 else "ahead" if now.weekday() == 6 else "morning") if et.hour == 9 and et.minute >= 20 else "close" if et.hour == 16 and et.minute >= 10 else "weekly" if now.hour in (12, 13) else "weather"
     if slot == "weather":  # 형 12/20 "매일 아침 레드덴바 날씨 없애자" → 아침 날씨 게시 안 함 (Make가 깨워도 바로 끝남)
         print("slot="); sys.exit(0)
-    if slot == "close" and now.weekday() >= 5:  # 주말엔 마감이 없음 → 그 자리에 "주말 감성" 영상 (형 12/5). 다른 게시 단계는 건너뛰게 slot은 비움
+    if slot == "close":  # 형 12/25 "마감 브리프 없애" → 마감 브리프는 안 만듦. 이 실행은 한국 쪽 다른 시리즈(도시·요리·AI)·매일 점검을 깨우는 용도로만 씀
         print("slot="); print("mood=1")
+        if now.weekday() < 5: print("wd=1")
     else:
         print("slot=" + slot)
 elif sys.argv[2] == "--clear":
