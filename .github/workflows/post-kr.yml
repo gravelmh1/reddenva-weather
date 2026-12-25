@@ -131,11 +131,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
       - name: 19시 오늘의 도시 깨우기 (GitHub 예약이 한국 쪽은 몇 시간씩 늦어서, 12/14) 한국 = 마감 때, 미국 = 한국 아침(LA 오후) 때
-        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap') }}
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.wd == '1' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=$([ "${{ steps.slot.outputs.slot }}" = "close" ] && echo kr || echo us)
+          R=$([ "${{ steps.slot.outputs.slot }}" = "close" ] || [ "${{ steps.slot.outputs.wd }}" = "1" ] && echo kr || echo us)
           gh api -X POST repos/${{ github.repository }}/actions/workflows/city-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
         if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
@@ -150,11 +150,11 @@ jobs:
           R=$([ "${{ steps.slot.outputs.slot }}" = "weekly" ] && echo us || echo kr)
           gh api -X POST repos/${{ github.repository }}/actions/workflows/ai-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 17시 오늘의 요리 깨우기 (형 12/14) 한국 = 13시 요일 시리즈·마감 때, 미국 = 한국 아침(LA 오후) 때. 이미 올렸거나 줄 서 있으면 건너뜀
-        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead' || steps.slot.outputs.mood == '1') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          R=$(case "${{ steps.slot.outputs.slot }}" in weekly|close) echo kr;; *) echo us;; esac)
+          R=$(case "${{ steps.slot.outputs.slot }}" in weekly|close) echo kr;; '') echo kr;; *) echo us;; esac)
           gh api -X POST repos/${{ github.repository }}/actions/workflows/dish-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 매일 게시 점검 깨우기 (12/23, GitHub 예약이 하루 몇 번만 돌아서) 한국 마감 때 = LA 23시 → 미국 21시 AI 지식까지 확인
         if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}

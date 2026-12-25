@@ -54,7 +54,7 @@ def expected(region, day):
         L.append(("weekly", "weekly", "13:00", ("instagram", "youtube") if k != "deriv" else ("instagram",), P("weekly")))
         L.append((k, k, "13:00", ("threads",), P("weekly")))
     if D >= START[f"dessert-{region}"]: L.append(("dessert", "dessert", "14:00", A, own("dessert-daily.yml")))
-    if wd < 5 and not hol: L.append(("close", "close", close_t, A, P("close")))
+    # 12/25 형 "마감 브리프 없애" → 마감 브리프 점검 안 함
     # 12/20 형: 주말 풍경(mood) 없앰 → 점검·재게시 안 함
     if D >= START[f"dish-{region}"]: L.append(("dish", "dish", "17:00", A, own("dish-daily.yml")))
     if wd < 5 and D >= START["city"]: L.append(("city", "city", "19:00", A, own("city-daily.yml")))
