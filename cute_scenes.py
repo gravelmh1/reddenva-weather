@@ -446,24 +446,25 @@ def netflix(d, ko):
     c = d["c"]; day = _day(d, "date"); t = c["title"]; rest = [r for r in (c.get("rest") or []) if r and r[1]][:4]
     q = ["popcorn", "living room tv", "cinema"]
     rows = [((f"{r}위" if ko else f"#{r}"), f"{tt} {s}".strip()) for r, tt, s in rest]
-    if c.get("film"): rows.append(("영화 1위" if ko else "#1 film", c["film"]))
+    fm = c.get("mode") == "film"  # 형 12/25: 토요일 = 영화 편
+    if c.get("film"): rows.append((c.get("film_label") or ("영화 1위" if ko else "#1 film"), c["film"]))
     if ko:
         meta = _m(True, "netflix", day, "넷플릭스", ("이번 주", "뭐 볼까?"), "지난주 한국 넷플릭스 순위", pose="a17")
         line = c.get("line") or ""
         S = [dict(type="title", say="안녕하세요, 레드덴바예요! 이번 주 뭐 볼지 골라 왔어요!", q=q, min=2.4),
              dict(type="spot", badge=c.get("weeks") or "1위", badge_bg=(229, 9, 20), name=t, line=" · ".join(x for x in (c.get("season"), c.get("genre")) if x) or None,
-                  say=f"지난주 한국 넷플릭스 1위는 {josa(t, '이에요', '예요')}! " + _end(line, True), pose="a17", q=["popcorn", "movie night"])]
+                  say=f"지난주 한국 넷플릭스 {'영화' if fm else '시리즈'} 1위는 {josa(t, '이에요', '예요')}! " + _end(line, True), pose="a17", q=["popcorn", "movie night"])]
         if rows: S.append(dict(type="agenda", label=c.get("list_title") or "2~5위", data=rows, pose="a23", q=["living room tv", "couch"],
-                               say=(f"영화 1위는 {josa(c['film'], '이에요', '예요')}. " if c.get("film") else "") + "간식 준비됐나요?"))
-        S.append(dict(type="outro", say="즐거운 정주행 되세요!", min=3.6))
+                               say=(f"{'시리즈' if fm else '영화'} 1위는 {josa(c['film'], '이에요', '예요')}. " if c.get("film") else "") + "간식 준비됐나요?"))
+        S.append(dict(type="outro", say="즐거운 영화 보세요!" if fm else "즐거운 정주행 되세요!", min=3.6))
         return meta, _with_poster(d, True, S)
     meta = _m(False, "netflix", day, "NETFLIX", ("WHAT TO", "WATCH"), "LAST WEEK'S NETFLIX US TOP 10", pose="a17")
     line = c.get("line") or ""; line = "" if line.startswith("The most-watched") else line
     S = [dict(type="title", say="Hi, it's Red Denva! Let's pick tonight's show.", q=q, min=2.4),
          dict(type="spot", badge=c.get("weeks") or "#1", badge_bg=(229, 9, 20), name=t, line=" · ".join(x for x in (c.get("season"), c.get("genre")) if x) or None,
-              say=f"Last week's number one series: {t}! " + _end(line, False), pose="a17", q=["popcorn", "movie night"])]
+              say=f"Last week's number one {'movie' if fm else 'series'}: {t}! " + _end(line, False), pose="a17", q=["popcorn", "movie night"])]
     if rows: S.append(dict(type="agenda", label=c.get("list_title") or "#2-5", data=rows, pose="a23", q=["living room tv", "couch"],
-                           say=(f"Top movie: {c['film']}. " if c.get("film") else "") + "Snacks ready?"))
+                           say=(f"Top {'series' if fm else 'movie'}: {c['film']}. " if c.get("film") else "") + "Snacks ready?"))
     S.append(dict(type="outro", say="Happy binge-watching!", min=3.6))
     return meta, _with_poster(d, False, S)
 
@@ -1094,7 +1095,7 @@ def _scene_texts(kind, d, ko, S):
     for k, sc in enumerate(S):
         ty = sc["type"]; t = None
         if kind == "netflix":
-            mood = f"{c.get('genre') or ''} TV series: {c.get('line') or c.get('title') or ''}"
+            mood = f"{c.get('genre') or ''} {'film' if c.get('mode') == 'film' else 'TV series'}: {c.get('line') or c.get('title') or ''}"
             t = {"title": "cozy movie night at home", "spot": f"The setting and atmosphere of this {mood}", "bookcover": f"The setting and atmosphere of this {mood}",
                  "agenda": "relaxing on the couch watching TV at night, snacks", "outro": f"A different shot of the world of this {mood}"}.get(ty)
         elif kind == "books":
