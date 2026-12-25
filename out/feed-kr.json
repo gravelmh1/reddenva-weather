@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-25T04:04:56Z",
+ "updated": "2026-12-25T04:07:05Z",
  "categories": [
   {
    "series": "books",
@@ -100,6 +100,17 @@
    "text": "볼 하나로 끝나는 초콜릿 디저트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-25.jpg"
+   ]
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-25",
+   "date_label": "2026.12.25 (금)",
+   "title": "오늘의 요리: 바삭 프라이드치킨 🍳",
+   "text": "치킨집처럼 바삭하게, 두 번 튀기는 게 비결이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-25.jpg"
    ]
   },
   {
