@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 TZ = {"kr": ZoneInfo("Asia/Seoul"), "us": ZoneInfo("America/Los_Angeles")}
-WEEKLY = ["books", None, "skin", "deriv", "trip", None, "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름). 12/20 토요일 동물 상식 뺌, 12/25 화요일 법·세금 뺌 → None
+WEEKLY = ["books", None, "skin", "deriv", "trip", "netflix", "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름). 12/20 토요일 동물 상식 뺌, 12/25 화요일 법·세금 뺌 → None(화요일 13시는 오늘의 도시, 따로 점검), 12/25 토요일 = 넷플릭스 영화 편
 NAME = {"weather": "날씨", "morning": "모닝 브리프", "close": "마감 브리프", "wrap": "주간 정리", "ahead": "다음 주 일정", "baby": "아기 동물",
         "weekly": "13시 요일 시리즈", "dessert": "디저트", "dish": "오늘의 요리", "city": "오늘의 도시", "ai": "AI 지식", "mood": "주말 감성", "yesno": "YES or NO",
         "books": "책", "news": "좋은 뉴스", "dart": "동전 던지기", "law": "바뀌는 법과 세금", "skin": "피부 상식", "deriv": "파생 브리핑", "trip": "주말 여행", "facts": "동물 상식", "netflix": "넷플릭스"}
@@ -57,7 +57,7 @@ def expected(region, day):
     # 12/25 형 "마감 브리프 없애" → 마감 브리프 점검 안 함
     # 12/20 형: 주말 풍경(mood) 없앰 → 점검·재게시 안 함
     if D >= START[f"dish-{region}"]: L.append(("dish", "dish", "17:00", A, own("dish-daily.yml")))
-    if wd < 5 and D >= START["city"]: L.append(("city", "city", "19:00", A, own("city-daily.yml")))
+    if wd == 1 and D >= START["city"]: L.append(("city", "city", "13:00", A, own("city-daily.yml")))  # 12/25 화요일 13시만
     if D >= START[f"ai-{region}"]: L.append(("ai", "ai", "21:00", A, own("ai-daily.yml")))  # 형 12/17 오늘의 AI 지식
     # 12/21 형: YES OR NO 없앰 → 점검·재게시 안 함
     return L

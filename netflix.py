@@ -1,4 +1,4 @@
-"""일요일 시리즈 "이번 주 넷플릭스 뭐 볼까": 넷플릭스 공식 나라별 주간 Top 10(한국/미국)으로 만든 카드.
+"""토·일 시리즈 "이번 주 넷플릭스 뭐 볼까" (형 12/25 "토,일을 넷플릭스 추천으로": 토요일 = 영화, 일요일 = 시리즈): 넷플릭스 공식 나라별 주간 Top 10(한국/미국)으로 만든 카드.
 
 - 순위·제목은 넷플릭스가 공개하는 공식 자료(top10.netflix.com의 all-weeks-countries.tsv)를 그대로 쓴다.
 - 포스터·장면 사진은 저작권 때문에 쓰지 않는다. 우리 디자인(레드덴바) 카드로 만든다.
@@ -106,34 +106,38 @@ def label(row, region, info):
     return t, s
 
 
-def build(region, week, tv, film, day):
-    ko = region == "kr"; end = dt.date.fromisoformat(week); start = end - dt.timedelta(days=6)
-    yr = end.year; top = tv[0]; info = wiki(top["show_title"], "tv", yr); p = pitch(info, top["show_title"])
+def build(region, week, tv, film, day, mode="tv"):
+    """mode tv = 일요일 시리즈 1위 + 2~5위 + 영화 1위 / mode film = 토요일 영화 1위 + 2~5위 + 시리즈 1위."""
+    ko = region == "kr"; end = dt.date.fromisoformat(week)
+    yr = end.year; fm = mode == "film" and bool(film)
+    main_l, other_l, kind = (film, tv, "film") if fm else (tv, film, "tv")
+    top = main_l[0]; info = wiki(top["show_title"], kind, yr); p = pitch(info, top["show_title"])
     title, seas = label(top, region, info)
+    if fm: seas = ""
     rest = []
-    for row in tv[1:5]:
-        t, s = label(row, region, wiki(row["show_title"], "tv", yr) if ko else None); rest.append((int(row["weekly_rank"]), t, s))
-    f = film[0] if film else None
-    ft = label(f, region, wiki(f["show_title"], "film", yr) if ko else None)[0] if f else ""
+    for row in main_l[1:5]:
+        t, s = label(row, region, wiki(row["show_title"], kind, yr) if ko else None); rest.append((int(row["weekly_rank"]), t, "" if fm else s))
+    o = other_l[0] if other_l else None
+    ot = label(o, region, wiki(o["show_title"], "tv" if fm else "film", yr) if ko else None)[0] if o else ""
     weeks = int(top.get("cumulative_weeks_in_top_10") or 1)
-    rng = f"{start.month}/{start.day}–{end.month}/{end.day}"
-    c = dict(top="NETFLIX TOP 10", date=day, handle=f"@reddenva.{region}",  # 형 12/20: 날짜·요일 넣지 않기
-             kicker=("지난주 한국 넷플릭스 시리즈 1위" if ko else "Last week's #1 series on Netflix US"),
+    what_ko, what_en = ("영화", "film") if fm else ("시리즈", "series")
+    c = dict(top="NETFLIX TOP 10", date=day, handle=f"@reddenva.{region}", mode=("film" if fm else "tv"),  # 형 12/20: 날짜·요일 넣지 않기
+             kicker=(f"지난주 한국 넷플릭스 {what_ko} 1위" if ko else f"Last week's #1 {what_en} on Netflix US"),
              title=title, season=seas, genre=(p or {}).get("genre_ko" if ko else "genre_en", ""),
-             line=(p or {}).get("line_ko" if ko else "line_en", "") or ("지난주 한국에서 가장 많이 본 넷플릭스 시리즈." if ko else "The most-watched Netflix series in the US last week."), who=(p or {}).get("who_ko" if ko else "who_en", ""), who_label="추천: " if ko else "For: ",
+             line=(p or {}).get("line_ko" if ko else "line_en", "") or (f"지난주 한국에서 가장 많이 본 넷플릭스 {what_ko}." if ko else f"The most-watched Netflix {what_en} in the US last week."), who=(p or {}).get("who_ko" if ko else "who_en", ""), who_label="추천: " if ko else "For: ",
              weeks=(f"{weeks}주째 Top 10" if ko else f"{weeks} week{'s' if weeks > 1 else ''} in Top 10"),
-             list_title="시리즈 2~5위" if ko else "Series #2–5", rest=rest,
-             film_label="영화 1위" if ko else "#1 film", film=ft,
+             list_title=(f"{what_ko} 2~5위" if ko else f"{'Films' if fm else 'Series'} #2–5"), rest=rest,
+             film_label=(("시리즈 1위" if fm else "영화 1위") if ko else ("#1 series" if fm else "#1 film")), film=ot,
              foot=["출처: 넷플릭스 공식 Top 10 (주간 시청 순위)" if ko else "Source: Netflix official Top 10 (weekly)",
                    "레드덴바 · 이번 주 뭐 볼까" if ko else "Red Denva · What to watch"])
     s_txt = f" {seas}" if seas else ""
     tag = re.sub(r"[^0-9A-Za-z가-힣]", "", title)[:24]
-    cap = (f"🍿 지난주 한국 넷플릭스 시리즈 1위: 《{title}》{s_txt}\n\n#{tag} #넷플릭스 #넷플릭스추천 #드라마추천 #주말뭐보지 #레드덴바" if ko else
-           f"🍿 Last week's #1 series on Netflix US: {title}{s_txt}\n\n#{tag} #Netflix #WhatToWatch #NetflixTop10 #bingewatch #reddenva")
+    cap = (f"🍿 지난주 한국 넷플릭스 {what_ko} 1위: 《{title}》{s_txt}\n\n#{tag} #넷플릭스 #넷플릭스추천 #{'영화추천' if fm else '드라마추천'} #주말뭐보지 #레드덴바" if ko else
+           f"🍿 Last week's #1 {what_en} on Netflix US: {title}{s_txt}\n\n#{tag} #Netflix #WhatToWatch #NetflixTop10 #{'movienight' if fm else 'bingewatch'} #reddenva")
     return c, cap
 
 
-def tmdb_photos(names, region):
+def tmdb_photos(names, region, kind="tv"):
     """형 12/6 '유튜브는 진짜를 보여줘야': TMDB(무료 API, 출처 표기)에서 실제 포스터·스틸컷. 키(TMDB_API_KEY) 없거나 실패하면 빈 dict → 분위기 영상."""
     key = os.environ.get("TMDB_API_KEY", "").strip()
     names = [n for n in ([names] if isinstance(names, str) else names) if n]
@@ -144,15 +148,16 @@ def tmdb_photos(names, region):
         auth = dict(headers={"Authorization": f"Bearer {key}"}, params={}) if key.startswith("eyJ") else dict(headers={}, params={"api_key": key})
         def get(path, **q): return requests.get(f"https://api.themoviedb.org/3{path}", headers=auth["headers"], params={**auth["params"], **q}, timeout=20).json()
         want = {norm(n) for n in names}
-        ok = lambda h: any(w and (w == norm(h.get("name")) or w == norm(h.get("original_name")) or (len(w) >= 4 and (w in norm(h.get("name")) or w in norm(h.get("original_name"))))) for w in want)
+        nm = lambda h: (h.get("name") or h.get("title")); on = lambda h: (h.get("original_name") or h.get("original_title"))
+        ok = lambda h: any(w and (w == norm(nm(h)) or w == norm(on(h)) or (len(w) >= 4 and (w in norm(nm(h)) or w in norm(on(h))))) for w in want)
         hit = None
         for n in names:  # 제목이 정확히 맞는 작품만 (12/6: 다른 작품 '닥터 후'가 잡힘)
             for lang in (("ko-KR", "en-US") if region == "kr" else ("en-US",)):
-                hit = next((h for h in get("/search/tv", query=n, language=lang).get("results") or [] if ok(h)), None)
+                hit = next((h for h in get(f"/search/{kind}", query=n, language=lang).get("results") or [] if ok(h)), None)
                 if hit: break
             if hit: break
         if not hit: print("TMDB: 제목이 맞는 작품 없음", names); return {}
-        im = get(f"/tv/{hit['id']}/images", include_image_language=("ko,en,null" if region == "kr" else "en,null"))
+        im = get(f"/{kind}/{hit['id']}/images", include_image_language=("ko,en,null" if region == "kr" else "en,null"))
         lang = "ko" if region == "kr" else "en"
         posters = sorted(im.get("posters") or [], key=lambda x: (x.get("iso_639_1") == lang, x.get("vote_average", 0)), reverse=True)
         backs = sorted(im.get("backdrops") or [], key=lambda x: (x.get("iso_639_1") is None, x.get("vote_average", 0)), reverse=True)
@@ -161,7 +166,7 @@ def tmdb_photos(names, region):
             r = requests.get(f"https://image.tmdb.org/t/p/{size}{path}", timeout=30); r.raise_for_status(); return Image.open(BytesIO(r.content)).convert("RGB")
         if posters: out["poster"] = dl(posters[0]["file_path"], "w780")
         for i, b in enumerate(backs[:3]): out[f"b{i}"] = dl(b["file_path"], "w1280")
-        print("TMDB:", hit.get("name"), "포스터", "poster" in out, "스틸", len(out) - ("poster" in out)); return out
+        print("TMDB:", hit.get("name") or hit.get("title"), "포스터", "poster" in out, "스틸", len(out) - ("poster" in out)); return out
     except Exception as e: print("TMDB 실패:", type(e).__name__, e); return {}
 
 
@@ -171,17 +176,18 @@ def main():
     a = ap.parse_args(); region = a.region
     tz = ZoneInfo(weather.REGIONS[region]["tz"]); today = dt.datetime.now(tz).date(); day = today.isoformat()
     os.makedirs("out", exist_ok=True)
-    if not a.force and today.weekday() != 6:
-        print("일요일이 아님 → 건너뜀"); return
+    if not a.force and today.weekday() not in (5, 6):
+        print("토·일요일이 아님 → 건너뜀"); return
+    mode = "film" if today.weekday() == 5 else "tv"  # 형 12/25: 토요일 = 영화, 일요일 = 시리즈
     lp = f"out/netflix-{region}-latest.json"
     if not a.force and os.path.exists(lp) and json.load(open(lp, encoding="utf-8")).get("date") == day:
         print("오늘 이미 만들었음. 건너뜀"); return
     week, tv, film = load(region)
     if not tv: raise RuntimeError("시리즈 순위가 비어 있음")
-    card, cap = build(region, week, tv, film, day)
+    card, cap = build(region, week, tv, film, day, mode)
     print(json.dumps(card, ensure_ascii=False)); print(cap)
     img_rel = f"out/netflix-{region}-{day}.jpg"; netflix_render.card(card, img_rel)
-    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]}, photos=tmdb_photos([card["title"], tv[0]["show_title"]], region))
+    import reel_data; reel_data.save("netflix", region, {"c": card, "cards": [os.path.abspath(img_rel)]}, photos=(tmdb_photos([card["title"], film[0]["show_title"]], region, "movie") if card.get("mode") == "film" else tmdb_photos([card["title"], tv[0]["show_title"]], region)))
     if a.dry_run: print("(dry-run) 카드 저장:", img_rel); return
     git_push(["out"], f"netflix {region} {day} card")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()

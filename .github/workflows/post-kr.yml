@@ -94,7 +94,7 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python trips.py --region kr ${{ inputs.dry_run && '--dry-run --force' || '' }}
       # 12/20 형: 토요일 '신기한 동물상식' 시리즈 뺌 (facts.py 안 돌림)
-      - name: (주간) 넷플릭스 카드 만들기 (일요일에만 실제 실행)
+      - name: (주간) 넷플릭스 카드 만들기 (토요일 영화·일요일 시리즈, 형 12/25)
         if: ${{ steps.slot.outputs.slot == 'weekly' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -130,13 +130,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/baby-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -f 'inputs[wait]=true' || true
-      - name: 19시 오늘의 도시 깨우기 (GitHub 예약이 한국 쪽은 몇 시간씩 늦어서, 12/14) 한국 = 마감 때, 미국 = 한국 아침(LA 오후) 때
-        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.wd == '1' || steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap') }}
+      - name: 화요일 13시 오늘의 도시 깨우기 (형 12/25 화요일만, 13시 요일 시리즈 자리. 화요일이 아니면 도시 쪽이 알아서 건너뜀)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          R=$([ "${{ steps.slot.outputs.slot }}" = "close" ] || [ "${{ steps.slot.outputs.wd }}" = "1" ] && echo kr || echo us)
-          gh api -X POST repos/${{ github.repository }}/actions/workflows/city-daily.yml/dispatches -f ref=main -f "inputs[region]=$R" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/city-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 14시 오늘의 디저트 깨우기 (13시 요일 시리즈 끝나면, 형 12/6)
         if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
         env:
