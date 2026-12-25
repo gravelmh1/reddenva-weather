@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-25T04:01:58Z",
+ "updated": "2026-12-25T04:04:56Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,17 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-25.jpg"
+   ]
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-25",
+   "date_label": "2026.12.25 (금)",
+   "title": "오늘의 디저트: 꾸덕 브라우니 🍰",
+   "text": "볼 하나로 끝나는 초콜릿 디저트예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-25.jpg"
    ]
   },
   {
