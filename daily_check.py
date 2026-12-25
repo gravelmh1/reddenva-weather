@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 TZ = {"kr": ZoneInfo("Asia/Seoul"), "us": ZoneInfo("America/Los_Angeles")}
-WEEKLY = ["books", "law", "skin", "deriv", "trip", None, "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름). 12/20 토요일 동물 상식 뺌 → None
+WEEKLY = ["books", None, "skin", "deriv", "trip", None, "netflix"]  # 월~일 13시 요일 시리즈 (Threads 기록 이름). 12/20 토요일 동물 상식 뺌, 12/25 화요일 법·세금 뺌 → None
 NAME = {"weather": "날씨", "morning": "모닝 브리프", "close": "마감 브리프", "wrap": "주간 정리", "ahead": "다음 주 일정", "baby": "아기 동물",
         "weekly": "13시 요일 시리즈", "dessert": "디저트", "dish": "오늘의 요리", "city": "오늘의 도시", "ai": "AI 지식", "mood": "주말 감성", "yesno": "YES or NO",
         "books": "책", "news": "좋은 뉴스", "dart": "동전 던지기", "law": "바뀌는 법과 세금", "skin": "피부 상식", "deriv": "파생 브리핑", "trip": "주말 여행", "facts": "동물 상식", "netflix": "넷플릭스"}
