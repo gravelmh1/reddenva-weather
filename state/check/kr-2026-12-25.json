@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
  "redo": {},
- "checked": "12:08",
+ "checked": "16:03",
  "items": [
   {
    "s": "baby",
@@ -15,6 +15,36 @@
   },
   {
    "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "trip",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
    "pf": "youtube",
    "st": "ok"
   }
