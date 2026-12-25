@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-24T22:05:30Z",
+ "updated": "2026-12-25T04:05:45Z",
  "categories": [
   {
    "series": "books",
@@ -122,6 +122,20 @@
    "text": "Rain, roses, and waterfalls.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-24.jpg"
+   ]
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "Today in AI: Guarding the Digital Door 🤖",
+   "text": "Like a digital watchman that patrols many hallways at once to spot and lock loose doors before intruders enter.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-4.jpg"
    ]
   },
   {

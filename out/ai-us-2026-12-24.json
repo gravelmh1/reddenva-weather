@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "Cyber defense AI",
+ "hook": "Guarding the Digital Door",
+ "hook2": "New AI helps secure computer systems",
+ "what": "Gemini Helium for cyber helps approved teams find vulnerabilities, draft patches, and review findings.",
+ "points": [
+  "Built for large-scale security tasks",
+  "Runs through Gemini Platform API",
+  "Uses safety logs for 30 days"
+ ],
+ "know": "Like a digital watchman that patrols many hallways at once to spot and lock loose doors before intruders enter.",
+ "note": "Available to approved accounts in the Fairwind Program via Gemini Platform API with 30 days of logging.",
+ "end": "Time for a nap, your data is safe!",
+ "cap_what": "Security AI tool",
+ "cap_know": "Like a digital watchman",
+ "cap_note": "Requires special access",
+ "say_hook": "Today in AI: how do computers use defense tools to find security flaws?",
+ "say_what": "Gemini Helium for cyber helps approved teams find vulnerabilities, draft patches, and review findings.",
+ "say_points": "It is built for large-scale security tasks.",
+ "say_know": "Like a digital watchman that patrols many hallways at once to spot loose doors.",
+ "say_note": "It requires prior approval and access through the Gemini Platform API.",
+ "q": [
+  [
+   "computer screens",
+   "security locks"
+  ],
+  [
+   "office workers",
+   "computer code"
+  ],
+  [
+   "digital guard",
+   "computer network"
+  ],
+  [
+   "approved badge",
+   "computer desk"
+  ]
+ ],
+ "src": "The Decoder",
+ "link": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+ "title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
+ "day": "2026-12-24"
+}
