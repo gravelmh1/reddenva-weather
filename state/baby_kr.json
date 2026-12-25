@@ -27,14 +27,15 @@
   "pbv:131919",
   "pbv:126212",
   "pbv:110098",
-  "pbv:180810"
+  "pbv:180810",
+  "pbv:74844"
  ],
  "recent": [
-  "lion cub",
   "kitten",
   "baby elephant calf",
   "alpaca cria",
-  "foal"
+  "foal",
+  "baby rabbit"
  ],
  "recent_groups": [
   "dog",
@@ -64,31 +65,32 @@
   "cat",
   "baby elephant calf",
   "alpaca cria",
-  "foal"
+  "foal",
+  "rabbit"
  ],
  "pick": {
-  "week": "kr-2026-12-25",
-  "id": "pbv:180810",
-  "artist": "tahagem_nin",
+  "week": "kr-2026-12-26",
+  "id": "pbv:74844",
+  "artist": "FinjaM",
   "license": "",
   "src": "Pixabay",
   "focus_x": 0.65,
-  "focus_y": 0.62,
-  "name_ko": "아기 말",
-  "name_en": "Foal",
+  "focus_y": 0.55,
+  "name_ko": "아기 토끼",
+  "name_en": "Baby bunny",
   "lines_ko": [
-   "따스한 햇살 아래서 쉬는 중.",
-   "낮잠 준비 끝."
+   "풀숲 사이로 고개 내밈.",
+   "호기심 가득한 눈빛."
   ],
   "lines_en": [
-   "Taking a cozy nap in the sun.",
-   "Ready for sweet dreams."
+   "Peeking through the green leaves.",
+   "Eyes full of gentle curiosity."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2023/09/16/180810-865223820_large.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2021/05/22/74844-553838463_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 17
+  "dur": 30
  }
 }
