@@ -82,6 +82,13 @@ def main(region):
         if os.path.exists(p):
             latest[kind] = json.load(open(p, encoding="utf-8"))
 
+    # 형 12/25 블로그 "오늘의 쇼츠": 같은 날 같은 시리즈로 올린 유튜브 쇼츠 ID (state/yt_videos-{region}.json)
+    vids = {}
+    vp = os.path.join("state", f"yt_videos-{region}.json")
+    if os.path.exists(vp):
+        for vid, m in json.load(open(vp, encoding="utf-8")).items():
+            vids[(m.get("kind"), m.get("date"))] = vid
+    YT = {"baby": "baby", "puppy": "baby"}
     items = []
     for (kind, date), files in groups.items():
         key, ko, en = SERIES[kind]
@@ -98,6 +105,7 @@ def main(region):
             "title": title or (ko if region == "kr" else en),
             "text": text,
             "images": [RAW + n for _, n in sorted(files)],
+            "video": vids.get((YT.get(kind, kind), date)) or prev.get("video", ""),
         })
     order = list(s[0] for s in SERIES.values())
     items.sort(key=lambda x: (x["date"], -order.index(x["series"])), reverse=True)

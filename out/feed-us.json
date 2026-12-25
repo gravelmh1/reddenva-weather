@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-25T21:08:27Z",
+ "updated": "2026-12-25T21:43:42Z",
  "categories": [
   {
    "series": "books",
@@ -89,7 +89,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-25.jpg"
-   ]
+   ],
+   "video": "AxLam9JB-Ak"
   },
   {
    "series": "dessert",
@@ -100,7 +101,8 @@
    "text": "Easier than pie. Just as cozy. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-25.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "dish",
@@ -111,7 +113,8 @@
    "text": "Steakhouse steak at home. The butter baste is the secret. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-25.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -124,7 +127,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-25-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-25-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-25-3.jpg"
-   ]
+   ],
+   "video": "U8w4oKW0TFU"
   },
   {
    "series": "animal",
@@ -135,7 +139,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": "ACru8SN4NTM"
   },
   {
    "series": "dessert",
@@ -146,7 +151,8 @@
    "text": "Breakfast, snack, dessert. It does it all. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": "-7QGML-A0HU"
   },
   {
    "series": "dish",
@@ -157,7 +163,8 @@
    "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": "D47EYXLqXGo"
   },
   {
    "series": "city",
@@ -168,7 +175,8 @@
    "text": "Rain, roses, and waterfalls.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": "6XwRTCKeDok"
   },
   {
    "series": "ai",
@@ -182,7 +190,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-24-4.jpg"
-   ]
+   ],
+   "video": "gvFcdtNLNd8"
   },
   {
    "series": "deriv",
@@ -194,18 +203,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-24-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-24-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-24",
-   "date_label": "Thu, Dec 24, 2026",
-   "title": "Nasdaq up 0.63% on a half day. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -216,7 +215,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-24.jpg"
-   ]
+   ],
+   "video": "pc2yg7P3Gmc"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "Nasdaq up 0.63% on a half day. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-24.jpg"
+   ],
+   "video": "vWJXwgWvkXs"
   },
   {
    "series": "skin",
@@ -230,7 +242,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-23-4.jpg"
-   ]
+   ],
+   "video": "oarVNpWUneE"
   },
   {
    "series": "animal",
@@ -241,7 +254,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "j5KdvHYSHmw"
   },
   {
    "series": "dessert",
@@ -252,7 +266,8 @@
    "text": "Bright, buttery, with a lemon glaze. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "a0S5r3V3vbk"
   },
   {
    "series": "dish",
@@ -263,7 +278,8 @@
    "text": "Korean BBQ at home: grill it, wrap it in lettuce. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "c5PEJVxkLCc"
   },
   {
    "series": "city",
@@ -274,7 +290,8 @@
    "text": "Sunny beaches, a short drive away.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "Vy0jV6JC8VY"
   },
   {
    "series": "ai",
@@ -288,7 +305,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-23-4.jpg"
-   ]
+   ],
+   "video": "aCh8oJVFhKA"
   },
   {
    "series": "brief",
@@ -299,7 +317,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "8WSN5383lTM"
   },
   {
    "series": "brief",
@@ -310,7 +329,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
-   ]
+   ],
+   "video": "J_IM-5n8W94"
   },
   {
    "series": "law",
@@ -324,7 +344,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-us-2026-12-22-4.jpg"
-   ]
+   ],
+   "video": "zfzW7v2s54o"
   },
   {
    "series": "animal",
@@ -335,7 +356,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "AuXgQOUH1pk"
   },
   {
    "series": "dessert",
@@ -346,7 +368,8 @@
    "text": "The easiest way to make breakfast a dessert. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "aTsRfVzCbKk"
   },
   {
    "series": "dish",
@@ -357,7 +380,8 @@
    "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "_7fGkDGWqH8"
   },
   {
    "series": "city",
@@ -368,7 +392,8 @@
    "text": "Coffee, mountains, and the sea.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "DUI0EjA2ChA"
   },
   {
    "series": "ai",
@@ -382,7 +407,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-22-4.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -393,7 +419,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "KzJzXN65UTo"
   },
   {
    "series": "brief",
@@ -404,7 +431,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-22.jpg"
-   ]
+   ],
+   "video": "A6eHn8puCm0"
   },
   {
    "series": "books",
@@ -415,7 +443,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "Q39EIKYzIKI"
   },
   {
    "series": "animal",
@@ -426,7 +455,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "p0EVWizlRzk"
   },
   {
    "series": "dessert",
@@ -437,7 +467,8 @@
    "text": "The cheesecake that's supposed to look burnt. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "jtvLl642eUM"
   },
   {
    "series": "dish",
@@ -448,7 +479,8 @@
    "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "STsyCKzKwBU"
   },
   {
    "series": "city",
@@ -459,7 +491,8 @@
    "text": "Monuments and free museums everywhere.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "2RntK3KH1vA"
   },
   {
    "series": "ai",
@@ -473,7 +506,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-21-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-21-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-21-4.jpg"
-   ]
+   ],
+   "video": "K6q0MSZ3jlg"
   },
   {
    "series": "brief",
@@ -484,7 +518,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "e_3X_Nxfp0M"
   },
   {
    "series": "brief",
@@ -495,7 +530,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-21.jpg"
-   ]
+   ],
+   "video": "lAMbkuFVmzc"
   },
   {
    "series": "animal",
@@ -506,7 +542,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-20.jpg"
-   ]
+   ],
+   "video": "ekBnvvCuivU"
   },
   {
    "series": "dessert",
@@ -517,7 +554,8 @@
    "text": "One bowl, super moist, all chocolate. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-20.jpg"
-   ]
+   ],
+   "video": "FCmHPbAQB1U"
   },
   {
    "series": "dish",
@@ -528,7 +566,8 @@
    "text": "Garlic, olive oil and pasta. Three ingredients, done. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-20.jpg"
-   ]
+   ],
+   "video": "30wiQymlurA"
   },
   {
    "series": "ai",
@@ -542,7 +581,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-20-4.jpg"
-   ]
+   ],
+   "video": "woc_65-n32M"
   },
   {
    "series": "netflix",
@@ -553,7 +593,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-20.jpg"
-   ]
+   ],
+   "video": "WLeVemnZsfE"
   },
   {
    "series": "brief",
@@ -564,7 +605,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-12-20.jpg"
-   ]
+   ],
+   "video": "NIpz16XHFPA"
   },
   {
    "series": "animal",
@@ -575,7 +617,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-19.jpg"
-   ]
+   ],
+   "video": "8YpbNtawOJU"
   },
   {
    "series": "dessert",
@@ -586,7 +629,8 @@
    "text": "The best glow-up for spotty bananas. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-19.jpg"
-   ]
+   ],
+   "video": "yp_ef5FQARI"
   },
   {
    "series": "dish",
@@ -597,7 +641,8 @@
    "text": "Steakhouse steak at home. The butter baste is the secret. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-19.jpg"
-   ]
+   ],
+   "video": "UAVuq0HZzzc"
   },
   {
    "series": "ai",
@@ -611,7 +656,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-19-4.jpg"
-   ]
+   ],
+   "video": "vbfvoVAeq_8"
   },
   {
    "series": "facts",
@@ -622,7 +668,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-us-2026-12-19.jpg"
-   ]
+   ],
+   "video": "g55mh31fwXs"
   },
   {
    "series": "brief",
@@ -633,7 +680,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-us-2026-12-19.jpg"
-   ]
+   ],
+   "video": "F4JiSBq-m7w"
   },
   {
    "series": "animal",
@@ -644,7 +692,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "y95PbGTFaBY"
   },
   {
    "series": "dessert",
@@ -655,7 +704,8 @@
    "text": "Perfect for decorating with the kids. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "C6bTyC1otF4"
   },
   {
    "series": "dish",
@@ -666,7 +716,8 @@
    "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "lyTRlzcfeJk"
   },
   {
    "series": "city",
@@ -677,7 +728,8 @@
    "text": "Welcome to Music City.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "iGk8P80-gJs"
   },
   {
    "series": "ai",
@@ -691,7 +743,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-18-4.jpg"
-   ]
+   ],
+   "video": "2WjjtgDU8fw"
   },
   {
    "series": "trip",
@@ -704,18 +757,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-18-3.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-18",
-   "date_label": "Fri, Dec 18, 2026",
-   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "q2fKJNZYDU8"
   },
   {
    "series": "brief",
@@ -726,7 +769,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-18.jpg"
-   ]
+   ],
+   "video": "MhpjI0ALXrw"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
+   ],
+   "video": "V9KpfHsl3ZI"
   },
   {
    "series": "animal",
@@ -737,7 +793,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": "xUldfx43Vk8"
   },
   {
    "series": "dessert",
@@ -748,7 +805,8 @@
    "text": "Simple, buttery, impossible to eat just one. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": "bT6QUL8lQQk"
   },
   {
    "series": "dish",
@@ -759,7 +817,8 @@
    "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": "H9XZtJkRlQA"
   },
   {
    "series": "city",
@@ -770,7 +829,8 @@
    "text": "Bright lights in the middle of the desert.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": "_ckRRf6BfCA"
   },
   {
    "series": "ai",
@@ -784,7 +844,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-17-4.jpg"
-   ]
+   ],
+   "video": "OKNzLGTBpng"
   },
   {
    "series": "deriv",
@@ -796,18 +857,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-17-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-17-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-17",
-   "date_label": "Thu, Dec 17, 2026",
-   "title": "SOX up 8.65%. Wake me when it hits 9%.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -818,7 +869,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-17.jpg"
-   ]
+   ],
+   "video": "kMi4HfTP12U"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "SOX up 8.65%. Wake me when it hits 9%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
+   ],
+   "video": "i51-4I54wxo"
   },
   {
    "series": "coin",
@@ -829,7 +893,8 @@
    "text": "Last week's coin: miss (Nasdaq -2.6%) · record 1-1",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "zB1alV6DzQ4"
   },
   {
    "series": "animal",
@@ -840,7 +905,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "jIsWym1sls4"
   },
   {
    "series": "dessert",
@@ -851,7 +917,8 @@
    "text": "The classic that never misses. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "kYWEUOrXAAU"
   },
   {
    "series": "dish",
@@ -862,7 +929,8 @@
    "text": "Smash them flat for crispy, lacy edges. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "c14t_YBL6BE"
   },
   {
    "series": "city",
@@ -873,18 +941,8 @@
    "text": "Hills, fog, and cable cars.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-16.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-16",
-   "date_label": "Wed, Dec 16, 2026",
-   "title": "Nasdaq 100 futures up 2.48%, somehow.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "2o3iUuBuIT8"
   },
   {
    "series": "brief",
@@ -895,7 +953,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
-   ]
+   ],
+   "video": "Js--xN4fFU0"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Nasdaq 100 futures up 2.48%, somehow.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
+   ],
+   "video": "fDGwfTMszh4"
   },
   {
    "series": "news",
@@ -906,7 +977,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "uSNmoRnAIO8"
   },
   {
    "series": "animal",
@@ -917,7 +989,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "Jh929J3Qa70"
   },
   {
    "series": "dessert",
@@ -928,7 +1001,8 @@
    "text": "One bowl. Maximum chocolate. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "aiaIgvPpuRM"
   },
   {
    "series": "dish",
@@ -939,7 +1013,8 @@
    "text": "Korean BBQ at home: grill it, wrap it in lettuce. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "uoIp72ClCH4"
   },
   {
    "series": "city",
@@ -950,7 +1025,8 @@
    "text": "Waikiki waves and island time.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "Zr4CNvbbArs"
   },
   {
    "series": "brief",
@@ -961,7 +1037,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "Ci1ZStwk7UU"
   },
   {
    "series": "brief",
@@ -972,7 +1049,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-15.jpg"
-   ]
+   ],
+   "video": "VNR7dkjS1gw"
   },
   {
    "series": "books",
@@ -983,7 +1061,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "utZCfpfccWg"
   },
   {
    "series": "animal",
@@ -994,7 +1073,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "GuHfMgsYQWk"
   },
   {
    "series": "dessert",
@@ -1005,7 +1085,8 @@
    "text": "Strawberry season deserves a real cake. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "jOeWJ9lFpRQ"
   },
   {
    "series": "dish",
@@ -1016,7 +1097,8 @@
    "text": "Pizza from scratch is easier than you think. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "1dEDh427wOc"
   },
   {
    "series": "city",
@@ -1027,7 +1109,8 @@
    "text": "Beaches, pastel buildings, and sunshine.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "hwieJT6RxQo"
   },
   {
    "series": "brief",
@@ -1038,7 +1121,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "3nrXTghseH4"
   },
   {
    "series": "brief",
@@ -1049,7 +1133,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-14.jpg"
-   ]
+   ],
+   "video": "Yz8TbbpXElE"
   },
   {
    "series": "animal",
@@ -1060,7 +1145,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-13.jpg"
-   ]
+   ],
+   "video": "goCf5JQ4FJ4"
   },
   {
    "series": "dessert",
@@ -1071,7 +1157,8 @@
    "text": "December smells like ginger and cinnamon. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-13.jpg"
-   ]
+   ],
+   "video": "Mr40uGxlY1k"
   },
   {
    "series": "netflix",
@@ -1082,7 +1169,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-13.jpg"
-   ]
+   ],
+   "video": "_qgL08eIyPo"
   },
   {
    "series": "brief",
@@ -1093,7 +1181,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-12-13.jpg"
-   ]
+   ],
+   "video": "8e63Ouh_A1Y"
   },
   {
    "series": "animal",
@@ -1104,7 +1193,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-12.jpg"
-   ]
+   ],
+   "video": "62QdPOdSMas"
   },
   {
    "series": "dessert",
@@ -1115,7 +1205,8 @@
    "text": "Breakfast, snack, dessert. It does it all. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-12.jpg"
-   ]
+   ],
+   "video": "kiqAwPpcW3M"
   },
   {
    "series": "facts",
@@ -1126,7 +1217,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-us-2026-12-12.jpg"
-   ]
+   ],
+   "video": "iNBTbMu68PA"
   },
   {
    "series": "brief",
@@ -1137,7 +1229,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-us-2026-12-12.jpg"
-   ]
+   ],
+   "video": "d9N2XBdS9yU"
   },
   {
    "series": "animal",
@@ -1148,7 +1241,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-11.jpg"
-   ]
+   ],
+   "video": "oXtNyx0rMfU"
   },
   {
    "series": "dessert",
@@ -1159,7 +1253,8 @@
    "text": "Easier than pie. Just as cozy. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-11.jpg"
-   ]
+   ],
+   "video": "TQah6M1Xx3Q"
   },
   {
    "series": "city",
@@ -1170,7 +1265,8 @@
    "text": "Big skyline, even bigger lake.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-11.jpg"
-   ]
+   ],
+   "video": "zjdLGlzhuqQ"
   },
   {
    "series": "trip",
@@ -1183,18 +1279,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-11-3.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-11",
-   "date_label": "Fri, Dec 11, 2026",
-   "title": "Basically flat. Even the market looks sleepy.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
-   ]
+   ],
+   "video": "FVG3Ntker0Y"
   },
   {
    "series": "brief",
@@ -1205,7 +1291,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-11.jpg"
-   ]
+   ],
+   "video": "NRb8U54bSHA"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "Basically flat. Even the market looks sleepy.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
+   ],
+   "video": "PB_Azf_aLb4"
   },
   {
    "series": "animal",
@@ -1216,7 +1315,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-10.jpg"
-   ]
+   ],
+   "video": "U3Zg2NwdVVw"
   },
   {
    "series": "dessert",
@@ -1227,7 +1327,8 @@
    "text": "Bright, buttery, with a lemon glaze. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-10.jpg"
-   ]
+   ],
+   "video": "4J5MahKN4Gg"
   },
   {
    "series": "city",
@@ -1238,7 +1339,8 @@
    "text": "The city that never sleeps.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-10.jpg"
-   ]
+   ],
+   "video": "ge19Qnta3_w"
   },
   {
    "series": "deriv",
@@ -1250,7 +1352,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-10-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-10-2.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -1261,7 +1364,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-10.jpg"
-   ]
+   ],
+   "video": "eWDvSq5ODxE"
   },
   {
    "series": "brief",
@@ -1272,7 +1376,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-10.jpg"
-   ]
+   ],
+   "video": "HAnpE3bCJus"
   },
   {
    "series": "coin",
@@ -1283,7 +1388,8 @@
    "text": "Last week's coin: hit (Nasdaq -2.5%) · record 1-0",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-us-2026-12-09.jpg"
-   ]
+   ],
+   "video": "8DaP6Imb-Wc"
   },
   {
    "series": "animal",
@@ -1294,7 +1400,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-09.jpg"
-   ]
+   ],
+   "video": "OsHfhkLduG0"
   },
   {
    "series": "city",
@@ -1305,18 +1412,8 @@
    "text": "The Mile High City.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-09.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
-   ]
+   ],
+   "video": "_M1veqHiDFw"
   },
   {
    "series": "brief",
@@ -1327,7 +1424,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ]
+   ],
+   "video": "t1Zvbp3BUdc"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
+   ],
+   "video": "n-t02WfG-Uc"
   },
   {
    "series": "news",
@@ -1338,7 +1448,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-us-2026-12-08.jpg"
-   ]
+   ],
+   "video": "24_0tXXdf4w"
   },
   {
    "series": "animal",
@@ -1349,18 +1460,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-08.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-08",
-   "date_label": "Tue, Dec 8, 2026",
-   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
-   ]
+   ],
+   "video": "MEHi2wwpF4s"
   },
   {
    "series": "brief",
@@ -1371,7 +1472,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
-   ]
+   ],
+   "video": "38gmameZp80"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
+   ],
+   "video": "OY-Gw8ziHCU"
   },
   {
    "series": "books",
@@ -1382,7 +1496,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-07.jpg"
-   ]
+   ],
+   "video": "lFQ6nJGzkOk"
   },
   {
    "series": "animal",
@@ -1393,18 +1508,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-07.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-07",
-   "date_label": "Mon, Dec 7, 2026",
-   "title": "Nasdaq down 2.37% is a snooze.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
-   ]
+   ],
+   "video": "q6r1x_6syng"
   },
   {
    "series": "brief",
@@ -1415,7 +1520,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-07.jpg"
-   ]
+   ],
+   "video": "Q-f2RsCF4ys"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Nasdaq down 2.37% is a snooze.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
+   ],
+   "video": "t9xdsu_E2ZI"
   },
   {
    "series": "animal",
@@ -1426,7 +1544,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "dessert",
@@ -1437,7 +1556,8 @@
    "text": "The cheesecake that's supposed to look burnt. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "netflix",
@@ -1448,7 +1568,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -1459,7 +1580,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-us-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1472,7 +1594,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-04-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-04-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-12-04-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1484,7 +1607,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-03-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-12-03-2.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1497,7 +1621,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-27-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-27-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-27-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1509,7 +1634,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-26-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-26-2.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1522,7 +1648,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-20-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-20-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2026-11-20-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1534,7 +1661,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-19-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-us-2026-11-19-2.jpg"
-   ]
+   ],
+   "video": ""
   }
  ]
 }

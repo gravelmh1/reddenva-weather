@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-25T10:44:48Z",
+ "updated": "2026-12-25T21:43:42Z",
  "categories": [
   {
    "series": "books",
@@ -89,7 +89,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-25.jpg"
-   ]
+   ],
+   "video": "hkf7_-ouiK4"
   },
   {
    "series": "dessert",
@@ -100,7 +101,8 @@
    "text": "볼 하나로 끝나는 초콜릿 디저트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-25.jpg"
-   ]
+   ],
+   "video": "xJATwJ7gtVk"
   },
   {
    "series": "dish",
@@ -111,7 +113,8 @@
    "text": "치킨집처럼 바삭하게, 두 번 튀기는 게 비결이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-25.jpg"
-   ]
+   ],
+   "video": "ZOOZKclKbko"
   },
   {
    "series": "city",
@@ -122,7 +125,8 @@
    "text": "오페라하우스와 바다가 한 컷에 들어와요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-25.jpg"
-   ]
+   ],
+   "video": "QrRXwAyR4oo"
   },
   {
    "series": "ai",
@@ -136,7 +140,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-25-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-25-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-25-4.jpg"
-   ]
+   ],
+   "video": "T4WysX928n8"
   },
   {
    "series": "trip",
@@ -149,7 +154,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-25-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-25-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-25-3.jpg"
-   ]
+   ],
+   "video": "6ftLOoQYZxA"
   },
   {
    "series": "animal",
@@ -160,7 +166,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": "wdVBtVHcq38"
   },
   {
    "series": "dessert",
@@ -171,7 +178,8 @@
    "text": "그릇 하나로 끝나는 촉촉한 초코 케이크예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": "rIX8GCNZ5kw"
   },
   {
    "series": "dish",
@@ -182,7 +190,8 @@
    "text": "마늘, 올리브유, 면. 재료 셋이면 끝나는 파스타예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": "wP47R9aqybo"
   },
   {
    "series": "city",
@@ -193,7 +202,8 @@
    "text": "오사카는 먹다 보면 하루가 끝나요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": "NShFNPAE8p0"
   },
   {
    "series": "ai",
@@ -207,7 +217,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-24-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-24-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-24-4.jpg"
-   ]
+   ],
+   "video": "7y6gDaSbH2g"
   },
   {
    "series": "deriv",
@@ -219,18 +230,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-24-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-24-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-24",
-   "date_label": "2026.12.24 (목)",
-   "title": "코스피 5,246.43 올랐네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -241,7 +242,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-24.jpg"
-   ]
+   ],
+   "video": "Vc6yeJgrwzc"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-24",
+   "date_label": "2026.12.24 (목)",
+   "title": "코스피 5,246.43 올랐네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-24.jpg"
+   ],
+   "video": "rF7qj7kR5Ss"
   },
   {
    "series": "skin",
@@ -255,7 +269,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-23-4.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "animal",
@@ -266,7 +281,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "cFmjSUwwcEU"
   },
   {
    "series": "dessert",
@@ -277,7 +293,8 @@
    "text": "까맣게 익은 바나나의 최고의 변신이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "VINUfUzWqpI"
   },
   {
    "series": "dish",
@@ -288,7 +305,8 @@
    "text": "냉장고 속 김치와 찬밥이면 충분해요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "8fMhGwxIcQo"
   },
   {
    "series": "city",
@@ -299,7 +317,8 @@
    "text": "황금 사원과 야시장의 도시예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "0ZqtMGIeQQU"
   },
   {
    "series": "ai",
@@ -313,7 +332,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-23-4.jpg"
-   ]
+   ],
+   "video": "FSqyOxYUtj4"
   },
   {
    "series": "brief",
@@ -324,7 +344,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "WI2BVuA5ir0"
   },
   {
    "series": "brief",
@@ -335,7 +356,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-23.jpg"
-   ]
+   ],
+   "video": "A8oeVhaFvmw"
   },
   {
    "series": "law",
@@ -349,7 +371,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-kr-2026-12-22-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-kr-2026-12-22-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/law-kr-2026-12-22-4.jpg"
-   ]
+   ],
+   "video": "xCacCh30EyY"
   },
   {
    "series": "animal",
@@ -360,7 +383,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "0h4Z8YCzDtc"
   },
   {
    "series": "dessert",
@@ -371,7 +395,8 @@
    "text": "12월엔 생강 계피 향이죠. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "oo3e0kwHgGI"
   },
   {
    "series": "dish",
@@ -382,7 +407,8 @@
    "text": "버터 끼얹기 하나로 집에서도 스테이크 하우스처럼! 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "MuXNr3ehorU"
   },
   {
    "series": "city",
@@ -393,7 +419,8 @@
    "text": "홍콩은 밤이 진짜예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "cUrvmWi98wQ"
   },
   {
    "series": "ai",
@@ -407,18 +434,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-22-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-22-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-22-4.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-22",
-   "date_label": "2026.12.22 (화)",
-   "title": "삼성전자 4.72% 올랐네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "IwG5AToD-ls"
   },
   {
    "series": "brief",
@@ -429,7 +446,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-22.jpg"
-   ]
+   ],
+   "video": "5spEpYegAbY"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-22",
+   "date_label": "2026.12.22 (화)",
+   "title": "삼성전자 4.72% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-22.jpg"
+   ],
+   "video": "8Qhca4SW07c"
   },
   {
    "series": "books",
@@ -440,7 +470,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "Adq9PfbAdMQ"
   },
   {
    "series": "animal",
@@ -451,7 +482,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "4c_LAVoQf_A"
   },
   {
    "series": "dessert",
@@ -462,7 +494,8 @@
    "text": "아이랑 같이 꾸미기 딱 좋은 디저트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "18ChTaJQqjE"
   },
   {
    "series": "dish",
@@ -473,7 +506,8 @@
    "text": "반죽부터 직접! 생각보다 훨씬 쉬운 피자예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "-0xMKTAXyHQ"
   },
   {
    "series": "city",
@@ -484,7 +518,8 @@
    "text": "야시장도 온천도 지하철로 가요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "0M746tSpIXI"
   },
   {
    "series": "ai",
@@ -498,18 +533,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-21-4.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-21",
-   "date_label": "2026.12.21 (월)",
-   "title": "삼성전자 4.39% 올랐네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "UqeOVGsE7FY"
   },
   {
    "series": "brief",
@@ -520,7 +545,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-21.jpg"
-   ]
+   ],
+   "video": "zomxSWfTx3I"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-21",
+   "date_label": "2026.12.21 (월)",
+   "title": "삼성전자 4.39% 올랐네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-21.jpg"
+   ],
+   "video": "KKJqkOw3dgk"
   },
   {
    "series": "animal",
@@ -531,7 +569,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-20.jpg"
-   ]
+   ],
+   "video": "RQ45l2w497Q"
   },
   {
    "series": "dessert",
@@ -542,7 +581,8 @@
    "text": "딸기 철엔 이걸 꼭 한 번 만들어야죠. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-20.jpg"
-   ]
+   ],
+   "video": "puzN_Zbp8u8"
   },
   {
    "series": "dish",
@@ -553,7 +593,8 @@
    "text": "한국인의 소울푸드! 잘 익은 김치면 반은 성공이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-20.jpg"
-   ]
+   ],
+   "video": "Wgr8DhnwIG0"
   },
   {
    "series": "ai",
@@ -567,7 +608,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-20-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-20-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-20-4.jpg"
-   ]
+   ],
+   "video": "IvqPXVMEvpk"
   },
   {
    "series": "netflix",
@@ -578,7 +620,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2026-12-20.jpg"
-   ]
+   ],
+   "video": "CSmAlkaiThc"
   },
   {
    "series": "brief",
@@ -589,7 +632,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-12-20.jpg"
-   ]
+   ],
+   "video": "IYWfQgPxwic"
   },
   {
    "series": "animal",
@@ -600,7 +644,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-19.jpg"
-   ]
+   ],
+   "video": "ZqSDhM9dm-E"
   },
   {
    "series": "dessert",
@@ -611,7 +656,8 @@
    "text": "실패 없는 기본 중의 기본이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-19.jpg"
-   ]
+   ],
+   "video": "LNCxaC8UE3s"
   },
   {
    "series": "dish",
@@ -622,7 +668,8 @@
    "text": "꾹 눌러 굽는 게 전부! 바삭한 테두리가 매력이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-19.jpg"
-   ]
+   ],
+   "video": "DdRMPP-WvVU"
   },
   {
    "series": "ai",
@@ -636,7 +683,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-19-4.jpg"
-   ]
+   ],
+   "video": "ysYGvoy9P8c"
   },
   {
    "series": "facts",
@@ -647,7 +695,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-12-19.jpg"
-   ]
+   ],
+   "video": "aIzmU7LcMic"
   },
   {
    "series": "brief",
@@ -658,7 +707,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-12-19.jpg"
-   ]
+   ],
+   "video": "c-li1xVujDk"
   },
   {
    "series": "animal",
@@ -669,7 +719,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "I13NYun_YNI"
   },
   {
    "series": "dessert",
@@ -680,7 +731,8 @@
    "text": "파이보다 쉽고, 맛은 파이 못지않아요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "6oy_4rwCMlQ"
   },
   {
    "series": "dish",
@@ -691,7 +743,8 @@
    "text": "마늘, 올리브유, 면. 재료 셋이면 끝나는 파스타예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "PBFicIeAdrM"
   },
   {
    "series": "city",
@@ -702,7 +755,8 @@
    "text": "사막 위에 세운 신기록 도시예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "s8I57yMd2uA"
   },
   {
    "series": "ai",
@@ -716,7 +770,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-18-4.jpg"
-   ]
+   ],
+   "video": "SWEYyy6aU7s"
   },
   {
    "series": "trip",
@@ -729,18 +784,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-18-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-18-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-18-3.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-18",
-   "date_label": "2026.12.18 (금)",
-   "title": "삼성전자 -1.77% 빠졌네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "qXnaFUc1cFo"
   },
   {
    "series": "brief",
@@ -751,7 +796,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-18.jpg"
-   ]
+   ],
+   "video": "J5ONT5HmKZU"
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-18",
+   "date_label": "2026.12.18 (금)",
+   "title": "삼성전자 -1.77% 빠졌네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-18.jpg"
+   ],
+   "video": "pUnCHtCvRdA"
   },
   {
    "series": "animal",
@@ -762,7 +820,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": "4XikpF5NmI8"
   },
   {
    "series": "dessert",
@@ -773,7 +832,8 @@
    "text": "아침에도 간식으로도 좋은 머핀이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": "bG31w27coXc"
   },
   {
    "series": "dish",
@@ -784,7 +844,8 @@
    "text": "버터 끼얹기 하나로 집에서도 스테이크 하우스처럼! 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": "ES5wm69T8EY"
   },
   {
    "series": "city",
@@ -795,7 +856,8 @@
    "text": "옛 골목과 미래 도시가 한 동네에 있어요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": "WUACrCUxxpI"
   },
   {
    "series": "deriv",
@@ -807,18 +869,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-17-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-17-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-17",
-   "date_label": "2026.12.17 (목)",
-   "title": "SK하이닉스 3.82% 올랐네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -829,7 +881,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-17.jpg"
-   ]
+   ],
+   "video": "egMS__tsiLo"
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-17",
+   "date_label": "2026.12.17 (목)",
+   "title": "SK하이닉스 3.82% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-17.jpg"
+   ],
+   "video": "etbNKmOeT4g"
   },
   {
    "series": "coin",
@@ -840,7 +905,8 @@
    "text": "지난주 동전 빗나감 (코스피 -4.2%) · 누적 0승 2패",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "_BlSXpXJGEo"
   },
   {
    "series": "animal",
@@ -851,7 +917,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "pGLbmMvDP04"
   },
   {
    "series": "dessert",
@@ -862,7 +929,8 @@
    "text": "주말 아침을 디저트로 바꾸는 법이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "ZsH7cTx3Tmo"
   },
   {
    "series": "dish",
@@ -873,7 +941,8 @@
    "text": "치킨집처럼 바삭하게, 두 번 튀기는 게 비결이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "WwQNiB4uLf0"
   },
   {
    "series": "city",
@@ -884,18 +953,8 @@
    "text": "걷기만 해도 영화 같은 도시예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-16.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-16",
-   "date_label": "2026.12.16 (수)",
-   "title": "하이닉스 2.26% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "Qpc6WFHZSJ0"
   },
   {
    "series": "brief",
@@ -906,7 +965,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-16.jpg"
-   ]
+   ],
+   "video": "4eucxRnOlwg"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-16",
+   "date_label": "2026.12.16 (수)",
+   "title": "하이닉스 2.26% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-16.jpg"
+   ],
+   "video": "W4rmHgACwII"
   },
   {
    "series": "news",
@@ -917,7 +989,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "iPM6CgXaz3I"
   },
   {
    "series": "animal",
@@ -928,7 +1001,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "seh_B-rBbrA"
   },
   {
    "series": "dessert",
@@ -939,7 +1013,8 @@
    "text": "일부러 태우는, 실패할 수 없는 치즈케이크예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "ENBSI5wDk4M"
   },
   {
    "series": "dish",
@@ -950,7 +1025,8 @@
    "text": "냉장고 속 김치와 찬밥이면 충분해요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "Epnn4qjbelY"
   },
   {
    "series": "city",
@@ -961,7 +1037,8 @@
    "text": "다뉴브의 진주라고 불려요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "PGV79_e3kpk"
   },
   {
    "series": "brief",
@@ -972,7 +1049,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "Pf7nqFyl5lY"
   },
   {
    "series": "brief",
@@ -983,7 +1061,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-15.jpg"
-   ]
+   ],
+   "video": "9gouCaQHVyA"
   },
   {
    "series": "books",
@@ -994,7 +1073,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-14.jpg"
-   ]
+   ],
+   "video": "YDxZnUXbzCU"
   },
   {
    "series": "animal",
@@ -1005,7 +1085,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-14.jpg"
-   ]
+   ],
+   "video": "dHSY4xuabUw"
   },
   {
    "series": "dessert",
@@ -1016,7 +1097,8 @@
    "text": "그릇 하나로 끝나는 촉촉한 초코 케이크예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-14.jpg"
-   ]
+   ],
+   "video": "_eNuKU0bnOY"
   },
   {
    "series": "city",
@@ -1027,18 +1109,8 @@
    "text": "큰 박물관이 대부분 무료예요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-kr-2026-12-14.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-14",
-   "date_label": "2026.12.14 (월)",
-   "title": "마이크론은 올랐는데 하이닉스는 내렸네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-14.jpg"
-   ]
+   ],
+   "video": "dlxq-QKJmWw"
   },
   {
    "series": "brief",
@@ -1049,7 +1121,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-14.jpg"
-   ]
+   ],
+   "video": "QhUIl9me16k"
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-14",
+   "date_label": "2026.12.14 (월)",
+   "title": "마이크론은 올랐는데 하이닉스는 내렸네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-14.jpg"
+   ],
+   "video": "f_ynpJrkb2E"
   },
   {
    "series": "animal",
@@ -1060,7 +1145,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-13.jpg"
-   ]
+   ],
+   "video": "7utQS3AmN_Q"
   },
   {
    "series": "dessert",
@@ -1071,7 +1157,8 @@
    "text": "상큼한 레몬 글레이즈가 포인트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-13.jpg"
-   ]
+   ],
+   "video": "-adDZ-gWR8E"
   },
   {
    "series": "netflix",
@@ -1082,7 +1169,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2026-12-13.jpg"
-   ]
+   ],
+   "video": "rOEhLurq_1A"
   },
   {
    "series": "brief",
@@ -1093,7 +1181,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-12-13.jpg"
-   ]
+   ],
+   "video": "tAqXwslN7ZE"
   },
   {
    "series": "animal",
@@ -1104,7 +1193,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-12.jpg"
-   ]
+   ],
+   "video": "UmvpdrcmFrQ"
   },
   {
    "series": "dessert",
@@ -1115,7 +1205,8 @@
    "text": "버터 향 하나로 승부하는 쿠키예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-12.jpg"
-   ]
+   ],
+   "video": "byr_DMbMZEk"
   },
   {
    "series": "facts",
@@ -1126,7 +1217,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/facts-kr-2026-12-12.jpg"
-   ]
+   ],
+   "video": "Uj0YlRjyyxI"
   },
   {
    "series": "brief",
@@ -1137,7 +1229,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-12-12.jpg"
-   ]
+   ],
+   "video": "LWWW_R89T6w"
   },
   {
    "series": "animal",
@@ -1148,7 +1241,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-11.jpg"
-   ]
+   ],
+   "video": "vF5nsnRNNQg"
   },
   {
    "series": "dessert",
@@ -1159,7 +1253,8 @@
    "text": "까맣게 익은 바나나의 최고의 변신이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-11.jpg"
-   ]
+   ],
+   "video": "-0RtDFzU_hw"
   },
   {
    "series": "trip",
@@ -1172,7 +1267,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-11-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-11-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-11-3.jpg"
-   ]
+   ],
+   "video": "96xDhcekxtM"
   },
   {
    "series": "brief",
@@ -1183,7 +1279,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-11.jpg"
-   ]
+   ],
+   "video": "vumKYghCPsc"
   },
   {
    "series": "brief",
@@ -1194,7 +1291,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-11.jpg"
-   ]
+   ],
+   "video": "0YFZMHVuBZ8"
   },
   {
    "series": "animal",
@@ -1205,7 +1303,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-10.jpg"
-   ]
+   ],
+   "video": "JT9rbZ_mmSc"
   },
   {
    "series": "dessert",
@@ -1216,7 +1315,8 @@
    "text": "볼 하나로 끝나는 초콜릿 디저트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-10.jpg"
-   ]
+   ],
+   "video": "AslK4X4o1Vw"
   },
   {
    "series": "deriv",
@@ -1228,18 +1328,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-10-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-10-2.jpg"
-   ]
-  },
-  {
-   "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-10",
-   "date_label": "2026.12.10 (목)",
-   "title": "마이크론은 11.11% 올랐네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-10.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -1250,7 +1340,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-10.jpg"
-   ]
+   ],
+   "video": "z0w5rObWr4U"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-10",
+   "date_label": "2026.12.10 (목)",
+   "title": "마이크론은 11.11% 올랐네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-10.jpg"
+   ],
+   "video": "BvQeTvAZP8c"
   },
   {
    "series": "coin",
@@ -1261,7 +1364,8 @@
    "text": "지난주 동전 빗나감 (코스피 -1.4%) · 누적 0승 1패",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dart-kr-2026-12-09.jpg"
-   ]
+   ],
+   "video": "eanDJJnCF2s"
   },
   {
    "series": "animal",
@@ -1272,7 +1376,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-09.jpg"
-   ]
+   ],
+   "video": "W9EOf3Z_9jA"
   },
   {
    "series": "dessert",
@@ -1283,7 +1388,8 @@
    "text": "실패 없는 기본 중의 기본이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-09.jpg"
-   ]
+   ],
+   "video": "dXkHtkaoCZk"
   },
   {
    "series": "brief",
@@ -1294,7 +1400,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
-   ]
+   ],
+   "video": "zzLJP4kl6Ss"
   },
   {
    "series": "brief",
@@ -1305,7 +1412,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
-   ]
+   ],
+   "video": "e0XsUIhK5Hc"
   },
   {
    "series": "news",
@@ -1316,7 +1424,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/news-kr-2026-12-08.jpg"
-   ]
+   ],
+   "video": "iWjYRStUNlQ"
   },
   {
    "series": "animal",
@@ -1327,7 +1436,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-08.jpg"
-   ]
+   ],
+   "video": "FBrMzAmIsLY"
   },
   {
    "series": "dessert",
@@ -1338,7 +1448,8 @@
    "text": "아이랑 같이 꾸미기 딱 좋은 디저트예요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-08.jpg"
-   ]
+   ],
+   "video": "hhUfkIN3zLY"
   },
   {
    "series": "brief",
@@ -1349,7 +1460,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-08.jpg"
-   ]
+   ],
+   "video": "wU14AwV_m0U"
   },
   {
    "series": "brief",
@@ -1360,7 +1472,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-08.jpg"
-   ]
+   ],
+   "video": "TZBuW99a3mw"
   },
   {
    "series": "books",
@@ -1371,7 +1484,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-07.jpg"
-   ]
+   ],
+   "video": "R8cHRWv6eY8"
   },
   {
    "series": "animal",
@@ -1382,7 +1496,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-07.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "dessert",
@@ -1393,7 +1508,8 @@
    "text": "아침에도 간식으로도 좋은 머핀이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-07.jpg"
-   ]
+   ],
+   "video": "d0v65NKf5as"
   },
   {
    "series": "brief",
@@ -1404,7 +1520,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-07.jpg"
-   ]
+   ],
+   "video": "v4iFRHzyZcQ"
   },
   {
    "series": "brief",
@@ -1415,7 +1532,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-07.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "animal",
@@ -1426,7 +1544,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "netflix",
@@ -1437,7 +1556,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "brief",
@@ -1448,7 +1568,8 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-12-06.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1460,7 +1581,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-04-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-04-2.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1473,7 +1595,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-04-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-04-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-12-04-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1486,7 +1609,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-27-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-27-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-27-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1498,7 +1622,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-26-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-26-2.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "trip",
@@ -1511,7 +1636,8 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-20-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-20-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2026-11-20-3.jpg"
-   ]
+   ],
+   "video": ""
   },
   {
    "series": "deriv",
@@ -1523,7 +1649,8 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-19-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-11-19-2.jpg"
-   ]
+   ],
+   "video": ""
   }
  ]
 }
