@@ -191,6 +191,7 @@ def main():
             with open(path, "wb") as f:
                 for c in r.iter_content(1 << 20): f.write(c)
         cap = meta.get("caption", "")
+        cap = re.sub(r"💬 댓글에 '링크'[^\n]*", "제품 정보는 프로필 링크 → 덴바 픽템에 있어요.", cap)   # 덴바 픽템: 댓글 DM은 인스타만 (12/26)
         # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
         pid = yt_meta.playlist_for(token, a.region, kind)
         import yt_topic
