@@ -365,7 +365,7 @@ def _day(d, *keys):
     return dt.date.today()
 
 
-SEE = {"ai", "dessert", "dish", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
+SEE = {"pick", "ai", "dessert", "dish", "city", "baby", "puppy", "facts", "doc", "trip", "babymix", "mood", "netflix", "books", "news"}  # 영상이 주인공 → 레드덴바·글 작게 (형 12/5, 12/6 취미 전부)
 
 # 형 12/6: 쇼츠니까 취미 시리즈도 실제 영상을 최대한. 장면 내용에 맞는 무료 스톡 영상(Pixabay) 검색어를 Gemini가 고르고, 실패하면 기본 검색어.
 Q_BAN = {"gun", "guns", "knife", "weapon", "blood", "murder", "crime", "police", "corpse", "dead", "death", "horror", "scary", "creepy", "zombie", "skull",
@@ -1076,11 +1076,35 @@ def deriv_us(d):
     return meta, S
 
 
+PICK_NEED = {"kitchen": {"kitchen", "cooking", "cook", "food", "chef", "recipe", "meal", "dinner", "breakfast", "homemade", "vegetables", "vegetable", "onion", "garlic",
+                         "pan", "pot", "egg", "eggs", "potato", "potatoes", "baking", "bake", "muffins", "cupcake", "spices", "oil", "fryer", "container", "table", "kitchenware"},
+             "living": {"home", "house", "room", "living", "interior", "cleaning", "clean", "laundry", "bathroom", "bedroom", "sofa", "couch", "cozy", "apartment", "towel",
+                        "towels", "closet", "wardrobe", "clothes", "organize", "storage", "window", "light", "lamp", "blanket", "bed", "dust", "vacuum", "floor", "mop", "desk", "hallway"}}
+PICK_BAN = {"woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine", "alcohol", "smoking", "cigarette", "money", "coin", "cash", "halloween", "horror",
+            "fire", "flame", "candle", "candles", "fireplace", "blood", "knife", "meat", "butcher", "phone", "iphone", "laptop", "computer", "screen", "logo", "text"}
+
+
+def pick(d, ko):
+    """덴바 픽템 (형 12/25, 16시 주방·19시 리빙): 생활 장면 영상 위에 쿠팡 대표 사진 하나 크게 → 이럴 때 좋아요 → 덴바 팁 → 카드.
+    링크·가격은 영상에 없음. 끝에서 프로필 링크(블로그 덴바 픽템)로 안내. d = data/picks-kr.json 제품 하나 + slot, day, photo."""
+    day = _day(d, "day"); slot = d["slot"]; sk = {"kitchen": "주방", "living": "리빙"}[slot]
+    meta = _m(True, "pick", day, f"덴바 픽템 · {sk}", ("덴바 픽템", sk), d["name"], pose="a05", mood="light")
+    meta.update(nopop=True, need=PICK_NEED[slot], ban=PICK_BAN, no_cue=True)   # 끝말은 아래 outro가 프로필 안내를 직접 함
+    q = d.get("q") or (["kitchen", "cooking"] if slot == "kitchen" else ["cozy home", "living room"])
+    S = [dict(type="title", say="", q=q, min=2.0),
+         dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=4.0,
+              say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! " + _end(d["why"], True)),
+         dict(type="text", label="이럴 때 좋아요", cap=d["use_cap"], body=d["use"], q=q[1:] + q[:1], pose="a19", min=3.6, say=d["use"]),
+         dict(type="text", label="덴바 팁", label_bg=ORANGE_T, cap=d["tip_cap"], body=d["tip"], q=q[2:] + q[:2], pose="a12", min=3.6, say=d["tip"]),
+         dict(type="outro", say="제품 정보는 프로필 링크, 덴바 픽템에 있어요.", q=q, min=4.0)]
+    return meta, S
+
+
 NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai,
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai, "pick": pick,
          "law": lambda d, ko: explainer(d, ko, "law"), "skin": lambda d, ko: explainer(d, ko, "skin")}
 KINDS |= set(HOBBY)
 

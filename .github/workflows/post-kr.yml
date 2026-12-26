@@ -140,6 +140,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 16시 덴바 픽템·주방 깨우기 (형 12/25, 13시 요일 시리즈 끝나면 → 16시까지 기다렸다 올림)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f 'inputs[slot]=kitchen' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 19시 덴바 픽템·리빙 깨우기 (형 12/25, 마감 시각 실행 때 → 19시까지 기다렸다 올림. 주방이 빠졌으면 같이)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f 'inputs[slot]=living' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f 'inputs[slot]=kitchen' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
         if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
         env:
