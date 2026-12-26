@@ -33,7 +33,7 @@ def choose(slot, items, day):
 
 
 def caption(p, slot):
-    pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
+    pts = "".join(f"✔️ {f[0]}\n" for f in (p.get("feats") or [])[:3])
     return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}"
             f"💬 댓글에 '링크'라고 남기면 DM으로 보내드려요.\n\n#덴바픽템 #살림템 #{ {'kitchen': '주방템', 'living': '리빙템', 'gadget': '아이디어가전'}[slot] } #레드덴바\n\n{DISCLOSURE}")
 
@@ -41,7 +41,7 @@ def caption(p, slot):
 def threads_caption(p, slot):
     """스레드는 글 안 링크가 눌림 → 쿠팡에 스레드가 등록된 뒤(data/pick-links.json threads=true)엔 링크를 바로. 그 전엔 프로필 안내."""
     on = json.load(open(os.path.join(ROOT, "data/pick-links.json"), encoding="utf-8")).get("threads") and p.get("url")
-    pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
+    pts = "".join(f"✔️ {f[0]}\n" for f in (p.get("feats") or [])[:3])
     tail = f"👉 {p['url']}" if on else "제품 정보는 프로필 링크 → 덴바 픽템에 있어요."
     return f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}{tail}\n\n{DISCLOSURE}"
 
