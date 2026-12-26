@@ -1,5 +1,6 @@
 """형 12/26: 형의 스레드 글을 레드덴바 목소리 릴스로 (한 번만). data/story-kr.json → reel_out/story-kr.mp4
   python story.py            # 영상 만들기
+  python story.py --post     # 형이 본 샘플(samples 브랜치 story/) 그대로 올릴 준비 → ig_post/yt_post --slot story
 """
 import datetime as dt, json, os, sys
 from zoneinfo import ZoneInfo
@@ -18,5 +19,22 @@ def main():
     print("만듦:", stem + ".mp4")
 
 
+def prep_post(region="kr"):
+    """형 12/26 "올려": 형이 확인한 샘플 영상 그대로 (다시 만들지 않음)."""
+    import requests, reel
+    day = dt.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat(); os.makedirs("reel_out", exist_ok=True); os.makedirs("out", exist_ok=True)
+    raw = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/samples/story"
+    paths = []
+    for ext in ("mp4", "jpg"):
+        p = f"reel_out/story-{region}-{day}.{ext}"
+        r = requests.get(f"{raw}/story-{region}.{ext}", timeout=120); r.raise_for_status(); open(p, "wb").write(r.content); paths.append(p)
+    vu, cu = reel.upload(paths)
+    d = json.load(open(os.path.join(ROOT, f"data/story-{region}.json"), encoding="utf-8"))
+    meta = {"date": day, "image_url": cu, "caption": d["caption"], "title": d["title"]}
+    json.dump(meta, open(f"out/story-{region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"date": day, "image_url": cu, "video_url": vu, "cover_url": cu}, open(f"reel_out/{region}-video.json", "w", encoding="utf-8"))
+    print("올릴 준비:", vu)
+
+
 if __name__ == "__main__":
-    main()
+    prep_post() if "--post" in sys.argv else main()

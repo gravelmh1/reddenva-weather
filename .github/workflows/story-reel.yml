@@ -2,6 +2,11 @@ name: story-reel
 # 형 12/26: 형이 스레드에 쓴 글을 레드덴바 목소리 릴스로 (한 번만). 먼저 samples 브랜치 story/ 에 영상만.
 on:
   workflow_dispatch:
+    inputs:
+      post:
+        description: "true = 형이 확인한 샘플을 한국 인스타·유튜브에 올림"
+        type: boolean
+        default: false
 permissions: { contents: write }
 jobs:
   make:
@@ -12,22 +17,45 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
+      - name: (올리기) 샘플 그대로 인스타 릴스
+        if: inputs.post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          python story.py --post && python ig_post.py --region kr --slot story
+      - name: (올리기) 같은 영상 유튜브 쇼츠
+        if: ${{ !cancelled() && inputs.post }}
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+        run: python yt_post.py --region kr --slot story
+      - name: (올리기) 기록 저장
+        if: ${{ !cancelled() && inputs.post }}
+        run: bash tools/git_sync.sh kr "kr story posted" state
       - name: 한국 목소리 모델 캐시
+        if: ${{ !inputs.post }}
         continue-on-error: true
         uses: actions/cache@v4
         with:
           path: ~/.supertonic
           key: supertonic3-aafc6e3
       - name: 목소리·음악 도구 준비
+        if: ${{ !inputs.post }}
         timeout-minutes: 8
         run: bash tools/cute_setup.sh kr
       - name: 영상 만들기
+        if: ${{ !inputs.post }}
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python story.py
       - name: samples 브랜치 story/ 에 저장
+        if: ${{ !inputs.post }}
         run: |
           mkdir -p /tmp/s; cp reel_out/story-kr* /tmp/s/ 2>/dev/null || true; ls -la /tmp/s
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
