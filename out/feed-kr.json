@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-26T22:19:02Z",
+ "updated": "2026-12-26T22:24:18Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2026-12-27",
+   "date_label": "2026.12.27 (일)",
+   "title": "오늘의 아기 동물: 아기 양",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-27.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "brief",
    "label": "다음 주 일정",
    "date": "2026-12-27",
@@ -90,7 +102,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ahead-kr-2026-12-27.jpg"
    ],
-   "video": ""
+   "video": "ff2LDaqita8"
   },
   {
    "series": "animal",
@@ -322,18 +334,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-24",
-   "date_label": "2026.12.24 (목)",
-   "title": "코스피 5,246.43 올랐네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-24.jpg"
-   ],
-   "video": "rF7qj7kR5Ss"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-24",
    "date_label": "2026.12.24 (목)",
@@ -343,6 +343,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-24.jpg"
    ],
    "video": "Vc6yeJgrwzc"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-24",
+   "date_label": "2026.12.24 (목)",
+   "title": "코스피 5,246.43 올랐네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-24.jpg"
+   ],
+   "video": "rF7qj7kR5Ss"
   },
   {
    "series": "skin",
@@ -424,18 +436,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-23",
-   "date_label": "2026.12.23 (수)",
-   "title": "삼성전자 1.69% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-23.jpg"
-   ],
-   "video": "WI2BVuA5ir0"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-23",
    "date_label": "2026.12.23 (수)",
@@ -445,6 +445,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-23.jpg"
    ],
    "video": "A8oeVhaFvmw"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-23",
+   "date_label": "2026.12.23 (수)",
+   "title": "삼성전자 1.69% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-23.jpg"
+   ],
+   "video": "WI2BVuA5ir0"
   },
   {
    "series": "law",
@@ -625,18 +637,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-21",
-   "date_label": "2026.12.21 (월)",
-   "title": "삼성전자 4.39% 올랐네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-21.jpg"
-   ],
-   "video": "KKJqkOw3dgk"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-21",
    "date_label": "2026.12.21 (월)",
@@ -646,6 +646,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-21.jpg"
    ],
    "video": "zomxSWfTx3I"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-21",
+   "date_label": "2026.12.21 (월)",
+   "title": "삼성전자 4.39% 올랐네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-21.jpg"
+   ],
+   "video": "KKJqkOw3dgk"
   },
   {
    "series": "animal",
@@ -876,18 +888,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-18",
-   "date_label": "2026.12.18 (금)",
-   "title": "삼성전자 -1.77% 빠졌네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-18.jpg"
-   ],
-   "video": "pUnCHtCvRdA"
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-18",
    "date_label": "2026.12.18 (금)",
@@ -897,6 +897,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-18.jpg"
    ],
    "video": "J5ONT5HmKZU"
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-18",
+   "date_label": "2026.12.18 (금)",
+   "title": "삼성전자 -1.77% 빠졌네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-18.jpg"
+   ],
+   "video": "pUnCHtCvRdA"
   },
   {
    "series": "animal",
@@ -1045,18 +1057,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-16",
-   "date_label": "2026.12.16 (수)",
-   "title": "하이닉스 2.26% 올랐네요",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-16.jpg"
-   ],
-   "video": "W4rmHgACwII"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-16",
    "date_label": "2026.12.16 (수)",
@@ -1066,6 +1066,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-16.jpg"
    ],
    "video": "4eucxRnOlwg"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-16",
+   "date_label": "2026.12.16 (수)",
+   "title": "하이닉스 2.26% 올랐네요",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-16.jpg"
+   ],
+   "video": "W4rmHgACwII"
   },
   {
    "series": "news",
@@ -1201,18 +1213,6 @@
   },
   {
    "series": "brief",
-   "label": "모닝 브리프",
-   "date": "2026-12-14",
-   "date_label": "2026.12.14 (월)",
-   "title": "마이크론은 올랐는데 하이닉스는 내렸네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-14.jpg"
-   ],
-   "video": "f_ynpJrkb2E"
-  },
-  {
-   "series": "brief",
    "label": "마감 브리프",
    "date": "2026-12-14",
    "date_label": "2026.12.14 (월)",
@@ -1222,6 +1222,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-14.jpg"
    ],
    "video": "QhUIl9me16k"
+  },
+  {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-14",
+   "date_label": "2026.12.14 (월)",
+   "title": "마이크론은 올랐는데 하이닉스는 내렸네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-14.jpg"
+   ],
+   "video": "f_ynpJrkb2E"
   },
   {
    "series": "animal",
@@ -1480,18 +1492,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-09",
-   "date_label": "2026.12.09 (수)",
-   "title": "삼성전자 -2.15%네요. 자야겠어요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
-   ],
-   "video": "zzLJP4kl6Ss"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-09",
    "date_label": "2026.12.09 (수)",
@@ -1501,6 +1501,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-09.jpg"
    ],
    "video": "e0XsUIhK5Hc"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-09",
+   "date_label": "2026.12.09 (수)",
+   "title": "삼성전자 -2.15%네요. 자야겠어요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-09.jpg"
+   ],
+   "video": "zzLJP4kl6Ss"
   },
   {
    "series": "news",
@@ -1540,18 +1552,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-08",
-   "date_label": "2026.12.08 (화)",
-   "title": "코스피 5,328.41 올랐네요. 자야지.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-08.jpg"
-   ],
-   "video": "wU14AwV_m0U"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-08",
    "date_label": "2026.12.08 (화)",
@@ -1561,6 +1561,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-08.jpg"
    ],
    "video": "TZBuW99a3mw"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-08",
+   "date_label": "2026.12.08 (화)",
+   "title": "코스피 5,328.41 올랐네요. 자야지.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-08.jpg"
+   ],
+   "video": "wU14AwV_m0U"
   },
   {
    "series": "books",
@@ -1600,18 +1612,6 @@
   },
   {
    "series": "brief",
-   "label": "마감 브리프",
-   "date": "2026-12-07",
-   "date_label": "2026.12.07 (월)",
-   "title": "엔비디아 7.81% 밀렸네요.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-07.jpg"
-   ],
-   "video": "v4iFRHzyZcQ"
-  },
-  {
-   "series": "brief",
    "label": "모닝 브리프",
    "date": "2026-12-07",
    "date_label": "2026.12.07 (월)",
@@ -1619,6 +1619,18 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-07.jpg"
+   ],
+   "video": "v4iFRHzyZcQ"
+  },
+  {
+   "series": "brief",
+   "label": "마감 브리프",
+   "date": "2026-12-07",
+   "date_label": "2026.12.07 (월)",
+   "title": "엔비디아 7.81% 밀렸네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-kr-2026-12-07.jpg"
    ],
    "video": "v4iFRHzyZcQ"
   },
