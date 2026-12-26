@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "topic": "음성 제어 AI",
+ "hook": "키보드 대신 목소리로",
+ "hook2": "글로벌 기업들의 음성 AI 시장 경쟁",
+ "what": "최근 오픈AI, 앤트로픽, 메타 등 글로벌 AI 기업들이 음성 명령으로 컴퓨터를 제어하고 문서를 작성하는 다양한 음성 AI 기술을 잇달아 공개했어요. 말 한마디로 복잡한 업무를 처리하며 실시간으로 대화하는 기능이 빠르게 발전하고 있어요.",
+ "points": [
+  "음성으로 컴퓨터 조작",
+  "실시간 화면 인식 대화",
+  "다양한 언어 지원 확대"
+ ],
+ "know": "마치 비서에게 말하듯 목소리로 일처리를 부탁하는 것과 같아요. 컴퓨터가 내 목소리를 알아듣고 알아서 마우스를 움직여 일을 끝내는 원리랍니다.",
+ "note": "음성 AI의 대중화를 위해서는 높은 연산 비용과 개인정보 보호, 보안 문제 등을 해결해야 해요.",
+ "end": "목소리로 척척 해내니 정말 덴바람이 불어오네요!",
+ "cap_what": "목소리로 컴퓨터를",
+ "cap_know": "똑똑한 비서처럼",
+ "cap_note": "보안과 비용은 주의",
+ "say_hook": "오늘의 AI 지식! 목소리로 컴퓨터를 조작하는 AI는 어떻게 일할까요?",
+ "say_what": "글로벌 기업들이 음성 명령으로 컴퓨터를 제어하고 문서를 작성하는 새로운 기술들을 공개했어요.",
+ "say_points": "음성 명령만으로 컴퓨터를 제어하고 문서까지 작성할 수 있게 되었어요.",
+ "say_know": "마치 옆에서 비서가 내 말을 듣고 컴퓨터를 대신 조작해 주는 것과 같아요.",
+ "say_note": "편리하지만 아직은 보안 문제나 비용을 함께 살펴봐야 해요.",
+ "q": [
+  [
+   "microphone",
+   "person speaking",
+   "office worker"
+  ],
+  [
+   "computer screen",
+   "typing laptop",
+   "software interface"
+  ],
+  [
+   "voice recording",
+   "smart assistant",
+   "audio wave"
+  ],
+  [
+   "security lock",
+   "digital data",
+   "protection shield"
+  ]
+ ],
+ "src": "헬로티",
+ "link": "https://www.hellot.net/news/article.html?no=117401",
+ "title": "키보드 대신 목소리로…빅3의 음성 AI 시장 쟁탈전",
+ "day": "2026-12-26"
+}
