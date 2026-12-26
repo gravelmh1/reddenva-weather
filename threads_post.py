@@ -37,6 +37,7 @@ def main():
         me = r.json()
         os.environ[f"THREADS_USER_ID_{a.region.upper()}"] = me["id"]
         pid = None
+        if meta.get("threads_caption"): meta["caption"] = meta["threads_caption"]   # 덴바 픽템: 스레드는 글 안 링크가 눌려서 따로 (12/26)
         if meta.get("threads_video") and meta.get("video_url"):
             try:
                 pid = publish.threads_video(a.region, meta["video_url"], meta["caption"])

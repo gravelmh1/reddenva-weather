@@ -35,7 +35,15 @@ def choose(slot, items, day):
 def caption(p, slot):
     pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
     return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}"
-            f"제품 정보는 프로필 링크 → 덴바 픽템에 있어요.\n\n#덴바픽템 #살림템 #{'주방템' if slot == 'kitchen' else '리빙템'} #레드덴바\n\n{DISCLOSURE}")
+            f"💬 댓글에 '링크'라고 남기면 DM으로 보내드려요.\n\n#덴바픽템 #살림템 #{'주방템' if slot == 'kitchen' else '리빙템'} #레드덴바\n\n{DISCLOSURE}")
+
+
+def threads_caption(p, slot):
+    """스레드는 글 안 링크가 눌림 → 쿠팡에 스레드가 등록된 뒤(data/pick-links.json threads=true)엔 링크를 바로. 그 전엔 프로필 안내."""
+    on = json.load(open(os.path.join(ROOT, "data/pick-links.json"), encoding="utf-8")).get("threads") and p.get("url")
+    pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
+    tail = f"👉 {p['url']}" if on else "제품 정보는 프로필 링크 → 덴바 픽템에 있어요."
+    return f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}{tail}\n\n{DISCLOSURE}"
 
 
 def main():
@@ -56,7 +64,7 @@ def main():
     if a.dry_run: print("(테스트) 영상만 만듦:", stem + ".mp4"); return
     import shutil; kc = stem + "-card.jpg"; shutil.copy(card, kc)
     vu, cu, ku = reel.upload([stem + ".mp4", stem + ".jpg", kc])
-    meta = {"date": day.isoformat(), "image_url": ku, "caption": caption(p, a.slot), "title": p["name"], "key": key}
+    meta = {"date": day.isoformat(), "image_url": ku, "caption": caption(p, a.slot), "title": p["name"], "key": key, "threads_caption": threads_caption(p, a.slot)}
     json.dump(meta, open(f"out/{kind}-{region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"date": meta["date"], "image_url": ku, "video_url": vu, "cover_url": cu}, open(f"reel_out/{region}-video.json", "w", encoding="utf-8"))
     st = [x for x in state(a.slot) if x.get("date") != meta["date"]] + [{"date": meta["date"], "key": key}]
