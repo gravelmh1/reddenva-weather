@@ -167,7 +167,7 @@ def main():
     if not token:
         print(f"YouTube 연결 전(YT_REFRESH_{a.region.upper()} 없음) → 건너뜀"); return
     retry_thumbs(token, a.region)
-    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "mood", "dessert", "dish", "city", "ai", "pick_kitchen", "pick_living") else f"out/{a.region}-post.json"
+    mp = f"out/{a.slot}-{a.region}-latest.json" if a.slot in ("baby", "yesno", "mood", "dessert", "dish", "city", "ai", "pick_kitchen", "pick_living", "pick_gadget") else f"out/{a.region}-post.json"
     meta = json.load(open(mp, encoding="utf-8"))
     vf = f"reel_out/{a.region}-video.json"
     if meta.get("date") != day or not os.path.exists(vf):

@@ -1080,6 +1080,7 @@ PICK_NEED = {"kitchen": {"kitchen", "cooking", "cook", "food", "chef", "recipe",
                          "pan", "pot", "egg", "eggs", "potato", "potatoes", "baking", "bake", "muffins", "cupcake", "spices", "oil", "fryer", "container", "table", "kitchenware"},
              "living": {"home", "house", "room", "living", "interior", "cleaning", "clean", "laundry", "bathroom", "bedroom", "sofa", "couch", "cozy", "apartment", "towel",
                         "towels", "closet", "wardrobe", "clothes", "organize", "storage", "window", "light", "lamp", "blanket", "bed", "dust", "vacuum", "floor", "mop", "desk", "hallway"}}
+PICK_NEED["gadget"] = PICK_NEED["kitchen"] | PICK_NEED["living"] | {"coffee", "sandwich", "waffle", "grill", "dinner", "party", "celebration", "bedroom", "family"}   # 형 12/26 아이디어 가전
 PICK_BAN = {"woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine", "alcohol", "smoking", "cigarette", "money", "coin", "cash", "halloween", "horror",
             "fire", "flame", "candle", "candles", "fireplace", "blood", "knife", "meat", "butcher", "phone", "iphone", "laptop", "computer", "screen", "logo", "text"}
 
@@ -1088,7 +1089,7 @@ def pick(d, ko):
     """덴바 픽템 (형 12/25, 16시 주방·19시 리빙). 형 12/26 "덴바팁은 중요하지않지 저 제품이 뭐가 특징이고 뭐가 달라서 좋은지를 알려줘야지":
     대표 사진 → 특징 3개(사진 위 + 큰 한마디 주황 밑줄) → 보통은 vs 이건 → 프로필 안내. 특징은 상세페이지 사실을 우리 말로, 사진은 쿠팡 대표 1장.
     링크·가격은 영상에 없음. d = data/picks-kr.json 제품 하나 + slot, day, photo."""
-    day = _day(d, "day"); slot = d["slot"]; sk = {"kitchen": "주방", "living": "리빙"}[slot]
+    day = _day(d, "day"); slot = d["slot"]; sk = {"kitchen": "주방", "living": "리빙", "gadget": "아이디어 가전"}[slot]
     meta = _m(True, "pick", day, f"덴바 픽템 · {sk}", ("덴바 픽템", sk), d["name"], pose="a05", mood="light")
     meta.update(nopop=True, need=PICK_NEED[slot], ban=PICK_BAN, no_cue=True)   # 끝말은 아래 outro가 프로필 안내를 직접 함
     q = d.get("q") or (["kitchen", "cooking"] if slot == "kitchen" else ["cozy home", "living room"])

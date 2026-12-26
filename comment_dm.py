@@ -33,7 +33,7 @@ def get(path, token, **params):
 
 def products():
     d = json.load(open("data/picks-kr.json", encoding="utf-8"))
-    return {p["name"]: p for s in ("kitchen", "living") for p in d[s] if p.get("url")}
+    return {p["name"]: p for s in ("kitchen", "living", "gadget") for p in d[s] if p.get("url")}
 
 
 def pick_media(token, days=7):
@@ -43,7 +43,7 @@ def pick_media(token, days=7):
         ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         if ts < since: break
         cap = m.get("caption") or ""
-        hit = re.match(r"덴바 픽템 · (주방|리빙): (.+?) 🛒", cap)
+        hit = re.match(r"덴바 픽템 · (주방|리빙|아이디어 가전): (.+?) 🛒", cap)
         if hit: out.append((m["id"], hit.group(2).strip()))
     return out
 

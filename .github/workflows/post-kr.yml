@@ -140,6 +140,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/dessert-daily.yml/dispatches -f ref=main -f 'inputs[region]=kr' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
+      - name: 11시 덴바 픽템·아이디어 가전 깨우기 (형 12/26 "하루 한 편 추가", 아침 7시 실행 때 → 11시까지 기다렸다 올림)
+        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'morning' || steps.slot.outputs.slot == 'wrap' || steps.slot.outputs.slot == 'ahead') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f 'inputs[slot]=gadget' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
       - name: 16시 덴바 픽템·주방 깨우기 (형 12/25, 13시 요일 시리즈 끝나면 → 16시까지 기다렸다 올림)
         if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && steps.slot.outputs.slot == 'weekly' }}
         env:

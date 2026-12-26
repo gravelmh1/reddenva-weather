@@ -11,7 +11,7 @@ from shorts_video import sticker
 
 W, H = 1080, 1350
 PINK = (232, 87, 122)
-SLOT_KO = {"kitchen": "주방", "living": "리빙"}
+SLOT_KO = {"kitchen": "주방", "living": "리빙", "gadget": "아이디어 가전"}
 
 
 def load(slot, key=None):
