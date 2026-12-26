@@ -4,13 +4,12 @@ name: pick-daily
 # 영상엔 링크·가격 없음. Instagram 릴스 + YouTube Shorts + Threads(카드). 같은 날 두 번 올리지 않음(state/kr_ig_pick_{slot}.txt).
 on:
   schedule:
-    - cron: "35 1 * * *"    # 한국 10:35 KST → 아이디어 가전 (예비, 형 12/26 "하루 한 편 추가")
-    - cron: "35 6 * * *"    # 한국 15:35 KST → 주방 (예비)
-    - cron: "35 9 * * *"    # 한국 18:35 KST → 리빙 (예비)
+    - cron: "35 6 * * *"    # 한국 15:35 KST → 16시 주방/리빙 (12/27부터 하루씩 번갈아) (예비)
+    - cron: "35 9 * * *"    # 한국 18:35 KST → 19시 아이디어 가전 (12/27부터, 그 전엔 리빙) (예비)
   workflow_dispatch:
     inputs:
       slot:
-        description: "gadget(11시 아이디어 가전) / kitchen(16시 주방) / living(19시 리빙)"
+        description: "kitchen·living(16시, 12/27부터 하루씩 번갈아) / gadget(19시 아이디어 가전)"
         type: choice
         options: [gadget, kitchen, living]
         default: kitchen
@@ -50,8 +49,16 @@ jobs:
           from zoneinfo import ZoneInfo
           now = dt.datetime.now(ZoneInfo("Asia/Seoul"))
           sched = "${{ github.event_name }}" == "schedule"
-          slot = ("gadget" if now.hour < 13 else "kitchen" if now.hour < 17 else "living") if sched else "${{ inputs.slot }}"
-          hour = {"gadget": 11, "kitchen": 16, "living": 19}[slot]
+          # 형 12/26 "쇼핑 하루 3개는 싫어 → 요리(주방)와 리빙을 번갈아, 리빙 시간(19시)엔 아이디어 가전": 12/27부터 16시 = 주방/리빙 하루씩, 19시 = 아이디어 가전
+          kick0 = "${{ inputs.wait }}" == "true"
+          if now.date() >= dt.date(2026, 12, 27):
+              alt = "kitchen" if now.date().toordinal() % 2 == 1 else "living"
+              slot = (alt if now.hour < 17 else "gadget") if sched else "${{ inputs.slot }}"
+              if not sched and kick0 and slot in ("kitchen", "living"): slot = alt   # 깨우는 쪽이 주방·리빙 무엇을 보내도 오늘 차례로
+              hour = {"kitchen": 16, "living": 16, "gadget": 19}[slot]
+          else:
+              slot = ("kitchen" if now.hour < 17 else "living") if sched else "${{ inputs.slot }}"
+              hour = {"kitchen": 16, "living": 19, "gadget": 19}[slot]
           open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nHOUR={hour}\n")
           sf = f"state/kr_ig_pick_{slot}.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
           kick = "${{ inputs.wait }}" == "true"
