@@ -48,10 +48,26 @@ def pick_media(token, days=7):
     return out
 
 
+_PAGE = {}
+
+
+def _page(token):
+    """시스템 사용자(EAA) 토큰: 인스타 계정과 이어진 페이지와 그 페이지 토큰 (비공개 답장은 페이지 주소로 보내는 경우가 있음)."""
+    if "id" not in _PAGE:
+        r = requests.get(f"{publish.FB}/me/accounts", params={"fields": "id,access_token,instagram_business_account"},
+                         headers={"Authorization": f"Bearer {token}"}, timeout=30)
+        for pg in (r.json().get("data") or []) if r.ok else []:
+            if (pg.get("instagram_business_account") or {}).get("id") == IG_ID: _PAGE.update(id=pg["id"], tok=pg.get("access_token") or token)
+        _PAGE.setdefault("id", None)
+    return _PAGE
+
+
 def send(token, comment_id, text):
-    url = f"{publish.ig_base(token)}/{IG_ID}/messages"
-    r = requests.post(url, json={"recipient": {"comment_id": comment_id}, "message": {"text": text}},
-                      headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    body = {"recipient": {"comment_id": comment_id}, "message": {"text": text}}
+    r = requests.post(f"{publish.ig_base(token)}/{IG_ID}/messages", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+    if not r.ok and token.startswith("EAA") and _page(token).get("id"):
+        print("인스타 주소로 실패 → 페이지 주소로 다시:", r.status_code, r.text[:150])
+        r = requests.post(f"{publish.FB}/{_PAGE['id']}/messages", json=body, headers={"Authorization": f"Bearer {_PAGE['tok']}"}, timeout=30)
     return r
 
 
