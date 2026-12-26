@@ -24,7 +24,7 @@ SERIES = {
                 "us": ("Today's Dessert", False, "One easy dessert every afternoon at 2 PM — full recipe at the end.", "dessert", ["dessert", "home baking", "baking", "dessert recipe", "easy recipe"], "26")},
     "dish": {"kr": ("오늘의 요리", False, "매일 오후 5시, 오늘 저녁 메뉴 고민 끝! 집에서 따라 만드는 요리 한 가지. 레시피는 영상 끝에 있어요.", "오늘의요리", ["요리", "집밥", "레시피", "저녁메뉴", "간단요리"], "26"),
              "us": ("What's for Dinner?", False, "One easy dinner idea every day at 5 PM — full recipe at the end.", "dinnerideas", ["dinner ideas", "easy recipe", "home cooking", "what's for dinner", "quick dinner"], "26")},
-    "pick": {"kr": ("덴바 픽템", False, "매일 오후 4시 주방, 7시 리빙. 레시피와 살림에 어울리는 물건 하나를 골라 쓰는 법과 팁까지 보여드려요. 제품 정보는 블로그 덴바 픽템에 있어요.", "덴바픽템", ["살림템", "주방템", "리빙템", "생활용품", "살림팁"], "26"),
+    "pick": {"kr": ("덴바 픽템", False, "매일 오전 11시 아이디어 가전, 오후 4시 주방, 7시 리빙. 물건 하나를 골라 특징과 뭐가 다른지 보여드려요. 제품 정보는 블로그 덴바 픽템에 있어요.", "덴바픽템", ["살림템", "주방템", "리빙템", "생활용품", "살림팁"], "26"),
              "us": ("Denva Picks", False, "One handy home item a day.", "denvapicks", ["home finds", "kitchen gadgets", "home organization"], "26")},
     "ai": {"kr": ("오늘의 AI 지식", False, "매일 밤 9시, 오늘 나온 AI 소식 하나와 그 원리를 쉽게 정리해요.", "AI뉴스", ["AI", "인공지능", "AI뉴스", "AI지식", "IT상식"], "28"),
            "us": ("Today in AI", False, "Every night at 9 PM: one AI story from today, and how it works, in plain words.", "AInews", ["AI", "AI news", "artificial intelligence", "tech explained", "AI tools"], "28")},

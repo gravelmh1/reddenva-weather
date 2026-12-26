@@ -623,5 +623,317 @@
    ],
    "url": "https://link.coupang.com/a/jMvtBdmQBE"
   }
+ ],
+ "gadget": [
+  {
+   "key": "eggcooker",
+   "name": "에그쿠커",
+   "full": "에버튼하우스 에그쿠커, DIHY-ES38(옐로우)",
+   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/a201/2dd15aac8555890470c5504040f83df6c16272be3321371efeb81513ca50.jpg",
+   "url": "https://link.coupang.com/a/jNcU8wR9mC",
+   "why": "계란을 물로 쪄 주는 에그쿠커",
+   "feats": [
+    [
+     "물만 붓고 찌기",
+     "계량한 물을 붓고 계란을 올리면 쪄져요"
+    ],
+    [
+     "익힘 조절",
+     "물 양으로 반숙, 완숙을 맞춰요"
+    ],
+    [
+     "작은 크기",
+     "주방 한쪽에 두기 좋은 작은 크기예요"
+    ]
+   ],
+   "vs": [
+    "냄비에 삶으면 물 끓이고 시간을 재야 해요",
+    "올려 두기만 하면 알아서 쪄져요"
+   ],
+   "q": [
+    "eggs",
+    "breakfast",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "humidifier",
+   "name": "미니 무선 가습기",
+   "full": "오아 듀얼미스트 미니 휴대용 초음파 탁상용 무선가습기, oa-hm048, 화이트",
+   "img": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/88680681070877-4cd94524-948e-44aa-8b2a-94e5a2bcfea5.jpg",
+   "url": "https://link.coupang.com/a/jNcVfCkI9I",
+   "why": "책상에 두는 작은 무선 가습기",
+   "feats": [
+    [
+     "분무구 두 개",
+     "듀얼미스트라 물안개가 두 줄로 나와요"
+    ],
+    [
+     "무선 충전식",
+     "선이 없어서 책상, 침대 옆 어디든 둬요"
+    ],
+    [
+     "초음파 방식",
+     "초음파로 고운 물안개를 뿜어요"
+    ]
+   ],
+   "vs": [
+    "큰 가습기는 자리를 차지하고 옮기기 무거워요",
+    "손에 들고 원하는 자리로 옮겨요"
+   ],
+   "q": [
+    "cozy home",
+    "desk",
+    "bedroom"
+   ]
+  },
+  {
+   "key": "chopper2",
+   "name": "초퍼 핸드블렌더",
+   "full": "닌자 프로페셔널 초퍼 핸드블렌더, NJ1001KR",
+   "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0fe9/43a78d28d01977c1c740cd27436edc21e17efe141add062b43410d531411.jpg",
+   "url": "https://link.coupang.com/a/jNcVkEWe16",
+   "why": "갈기와 다지기를 하나로 하는 핸드블렌더",
+   "feats": [
+    [
+     "손에 쥐고 갈기",
+     "컵이나 냄비에 바로 넣고 갈아요"
+    ],
+    [
+     "다지기 통",
+     "통에 넣으면 채소를 잘게 다져요"
+    ],
+    [
+     "하나로 두 가지",
+     "블렌더와 다지기를 따로 살 필요가 없어요"
+    ]
+   ],
+   "vs": [
+    "큰 믹서기는 꺼내고 씻기가 번거로워요",
+    "쓰던 그릇에 바로 넣고 갈아요"
+   ],
+   "q": [
+    "kitchen",
+    "cooking",
+    "vegetables"
+   ]
+  },
+  {
+   "key": "frother",
+   "name": "무선 우유 거품기",
+   "full": "플루밍 무선 전동 휘핑기, FM01W",
+   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0629/760d15b0778fe62baf34bf8ae63f40d2457156c75c18a8019268d0b1a607.jpg",
+   "url": "https://link.coupang.com/a/jNcVpV8Ak8",
+   "why": "라떼 거품을 만드는 무선 휘핑기",
+   "feats": [
+    [
+     "무선",
+     "선 없이 컵에 넣고 바로 돌려요"
+    ],
+    [
+     "우유 거품",
+     "카페 라떼 거품을 집에서 만들어요"
+    ],
+    [
+     "한 손 크기",
+     "서랍에 쏙 들어가는 크기예요"
+    ]
+   ],
+   "vs": [
+    "손 거품기는 팔 아프게 저어야 해요",
+    "버튼만 누르면 금방 거품이 나요"
+   ],
+   "q": [
+    "coffee",
+    "breakfast",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "grill",
+   "name": "반반 전기그릴",
+   "full": "홈플래닛 반반 멀티 전기그릴(개별 온도 조절), AD-SK18",
+   "img": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/c332/7d8838f696200d8dba3a4db312e2435502b64daca2df5a32404bd73adb48.jpg",
+   "url": "https://link.coupang.com/a/jNcVveKeFU",
+   "why": "한 판에 두 가지를 굽는 전기그릴",
+   "feats": [
+    [
+     "반반 그릴",
+     "한 판을 반으로 나눠 두 가지를 같이 구워요"
+    ],
+    [
+     "온도 따로",
+     "양쪽 온도를 따로 맞춰요"
+    ],
+    [
+     "식탁에서 바로",
+     "식탁에 올려 구우면서 먹어요"
+    ]
+   ],
+   "vs": [
+    "프라이팬은 한 번에 한 가지만 구워요",
+    "고기와 채소를 온도 따로 같이 구워요"
+   ],
+   "q": [
+    "dinner table",
+    "family dinner",
+    "cooking"
+   ]
+  },
+  {
+   "key": "scrubber",
+   "name": "전동 욕실 청소기",
+   "full": "88그로스 화장실 무선 전동 욕실 청소기, BP202501WH, 화이트",
+   "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/249918088686617-fca29f65-891a-4753-9fd0-8411f3844f5c.png",
+   "url": "https://link.coupang.com/a/jNcVAlpYE8",
+   "why": "솔이 돌아가는 무선 욕실 청소기",
+   "feats": [
+    [
+     "전동 회전 솔",
+     "솔이 알아서 돌면서 문질러요"
+    ],
+    [
+     "무선",
+     "선 없이 욕실 구석까지 들고 가요"
+    ],
+    [
+     "욕실 청소용",
+     "타일, 줄눈, 세면대를 닦아요"
+    ]
+   ],
+   "vs": [
+    "손솔은 팔 힘으로 박박 문질러야 해요",
+    "대고만 있어도 솔이 돌아요"
+   ],
+   "q": [
+    "bathroom",
+    "cleaning",
+    "clean bathroom"
+   ]
+  },
+  {
+   "key": "waffle",
+   "name": "샌드위치 와플메이커",
+   "full": "쿠킨 2in1 샌드위치 와플메이커, KFW-JT300DCP",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/8653744858929425-6efc4d81-dec4-4758-b893-649eace0e901.jpg",
+   "url": "https://link.coupang.com/a/jNcVFmWRno",
+   "why": "샌드위치와 와플을 하나로 만드는 메이커",
+   "feats": [
+    [
+     "2in1",
+     "식빵 샌드위치와 와플을 하나로 만들어요"
+    ],
+    [
+     "양면 같이 굽기",
+     "뚜껑을 닫으면 위아래가 같이 구워져요"
+    ],
+    [
+     "아침 간편",
+     "빵만 넣으면 아침이 금방 돼요"
+    ]
+   ],
+   "vs": [
+    "프라이팬은 한 면씩 뒤집어야 해요",
+    "뚜껑 닫고 기다리면 양면이 같이 익어요"
+   ],
+   "q": [
+    "breakfast",
+    "sandwich",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "sensorbin",
+   "name": "자동 센서 휴지통",
+   "full": "다룸 스마트 자동센서 스마트 쓰레기통 날개형 + 전용봉투, 아이보리, 1개",
+   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/491409321418945-4f3eff9a-6dd4-43c1-8900-b3005c9e8b64.jpg",
+   "url": "https://link.coupang.com/a/jNcVKAvfOe",
+   "why": "손 안 대고 열리는 센서 휴지통",
+   "feats": [
+    [
+     "자동 센서",
+     "손을 가까이 대면 뚜껑이 열려요"
+    ],
+    [
+     "날개형 뚜껑",
+     "날개처럼 양쪽으로 열려요"
+    ],
+    [
+     "전용 봉투",
+     "맞는 봉투가 같이 와요"
+    ]
+   ],
+   "vs": [
+    "발판 휴지통은 밟거나 뚜껑을 만져야 해요",
+    "손 안 대고 열리고 닫혀요"
+   ],
+   "q": [
+    "kitchen",
+    "clean home",
+    "home"
+   ]
+  },
+  {
+   "key": "grinder",
+   "name": "전동 소금후추 그라인더",
+   "full": "마리슈타이거 프로피 듀오 전자동 소금후추 그라인더, 75ml, 1개",
+   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1246357561187025-c54bfcbe-daad-4741-ba33-19156038431b.jpg",
+   "url": "https://link.coupang.com/a/jNcVQvyUQm",
+   "why": "버튼으로 가는 전자동 그라인더",
+   "feats": [
+    [
+     "전자동",
+     "버튼만 누르면 갈려 나와요"
+    ],
+    [
+     "한 손으로",
+     "고기 구우면서 한 손으로 뿌려요"
+    ],
+    [
+     "통후추 그대로",
+     "통후추, 굵은소금을 넣고 바로 갈아요"
+    ]
+   ],
+   "vs": [
+    "손 그라인더는 두 손으로 돌려야 해요",
+    "한 손으로 눌러서 끝나요"
+   ],
+   "q": [
+    "cooking",
+    "spices",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "opener",
+   "name": "전동 와인 오프너",
+   "full": "트레비앙 전동와인오프너 DM-301, 실버, 1개",
+   "img": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/339657451755641-f2e768fa-dafd-4e8e-a84a-798fcf41119b.jpg",
+   "url": "https://link.coupang.com/a/jNcVVNs8v6",
+   "why": "버튼 하나로 코르크를 빼는 오프너",
+   "feats": [
+    [
+     "전동 오프너",
+     "병에 대고 버튼을 누르면 코르크가 빠져요"
+    ],
+    [
+     "힘 안 들이기",
+     "돌리고 당기는 힘이 필요 없어요"
+    ],
+    [
+     "실버 색상",
+     "식탁에 두어도 깔끔한 실버예요"
+    ]
+   ],
+   "vs": [
+    "코르크 따개는 돌리다 코르크가 부서지기도 해요",
+    "버튼 한 번으로 쏙 빠져요"
+   ],
+   "q": [
+    "dinner table",
+    "party",
+    "celebration"
+   ]
+  }
  ]
 }

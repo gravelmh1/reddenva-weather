@@ -1,4 +1,4 @@
-"""덴바 픽템 릴스 (형 12/25 "만들어"): 매일 16시 주방 픽, 19시 리빙 픽 (한국만. 미국은 Walmart 승인 뒤).
+"""덴바 픽템 릴스 (형 12/25 "만들어"): 매일 11시 아이디어 가전(12/26 추가), 16시 주방 픽, 19시 리빙 픽 (한국만. 미국은 Walmart 승인 뒤).
 data/picks-kr.json에서 오늘 제품을 차례로 고르고(최근 것 제외) 카드 + 영상(shorts_cute, Pixabay 생활 영상 + 쿠팡 대표 사진)을 만든다.
 영상엔 링크·가격 없음. 캡션 끝에 쿠팡 파트너스 문구 한 줄, 링크는 프로필(블로그 덴바 픽템)로 안내.
 영상이 안 만들어지면 아무것도 올리지 않는다.
@@ -9,7 +9,7 @@ import argparse, datetime as dt, json, os, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SLOT_KO = {"kitchen": "주방", "living": "리빙"}
+SLOT_KO = {"kitchen": "주방", "living": "리빙", "gadget": "아이디어 가전"}
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
 
@@ -35,7 +35,7 @@ def choose(slot, items, day):
 def caption(p, slot):
     pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
     return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}"
-            f"💬 댓글에 '링크'라고 남기면 DM으로 보내드려요.\n\n#덴바픽템 #살림템 #{'주방템' if slot == 'kitchen' else '리빙템'} #레드덴바\n\n{DISCLOSURE}")
+            f"💬 댓글에 '링크'라고 남기면 DM으로 보내드려요.\n\n#덴바픽템 #살림템 #{ {'kitchen': '주방템', 'living': '리빙템', 'gadget': '아이디어가전'}[slot] } #레드덴바\n\n{DISCLOSURE}")
 
 
 def threads_caption(p, slot):
