@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-25T22:04:22Z",
+ "updated": "2026-12-26T04:02:22Z",
  "categories": [
   {
    "series": "books",
@@ -90,6 +90,18 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-26.jpg"
    ],
+   "video": "-UyylEb8LYc"
+  },
+  {
+   "series": "netflix",
+   "label": "넷플릭스",
+   "date": "2026-12-26",
+   "date_label": "2026.12.26 (토)",
+   "title": "지난주 한국 넷플릭스 영화 1위: 《Hope》",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2026-12-26.jpg"
+   ],
    "video": ""
   },
   {
@@ -102,7 +114,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2026-12-26.jpg"
    ],
-   "video": ""
+   "video": "0Qe6Rvldy8M"
   },
   {
    "series": "animal",
