@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-25T21:43:42Z",
+ "updated": "2026-12-26T04:07:05Z",
  "categories": [
   {
    "series": "books",
@@ -102,7 +102,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-25.jpg"
    ],
-   "video": ""
+   "video": "qR7T3SJJ9FE"
   },
   {
    "series": "dish",
@@ -113,6 +113,21 @@
    "text": "Steakhouse steak at home. The butter baste is the secret. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-25.jpg"
+   ],
+   "video": "d1hMh4D7V2M"
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-25",
+   "date_label": "Fri, Dec 25, 2026",
+   "title": "Today in AI: Shopping AI on Amazon 🤖",
+   "text": "Like a helpful store clerk who points you to an aisle, but you still take the item to the cash register to pay.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-25-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-25-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-25-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-25-4.jpg"
    ],
    "video": ""
   },
@@ -208,18 +223,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-24",
-   "date_label": "Thu, Dec 24, 2026",
-   "title": "Nasdaq up 1.14%. More of the same.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-24.jpg"
-   ],
-   "video": "pc2yg7P3Gmc"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-24",
    "date_label": "Thu, Dec 24, 2026",
@@ -229,6 +232,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-24.jpg"
    ],
    "video": "vWJXwgWvkXs"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-24",
+   "date_label": "Thu, Dec 24, 2026",
+   "title": "Nasdaq up 1.14%. More of the same.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-24.jpg"
+   ],
+   "video": "pc2yg7P3Gmc"
   },
   {
    "series": "skin",
@@ -310,18 +325,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-23",
-   "date_label": "Wed, Dec 23, 2026",
-   "title": "Semis dropped 2.91%. That is all.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
-   ],
-   "video": "8WSN5383lTM"
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-23",
    "date_label": "Wed, Dec 23, 2026",
@@ -331,6 +334,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
    ],
    "video": "J_IM-5n8W94"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Semis dropped 2.91%. That is all.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
+   ],
+   "video": "8WSN5383lTM"
   },
   {
    "series": "law",
@@ -1417,18 +1432,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-09",
-   "date_label": "Wed, Dec 9, 2026",
-   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
-   ],
-   "video": "t1Zvbp3BUdc"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-09",
    "date_label": "Wed, Dec 9, 2026",
@@ -1438,6 +1441,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-09.jpg"
    ],
    "video": "n-t02WfG-Uc"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-09",
+   "date_label": "Wed, Dec 9, 2026",
+   "title": "Semis gained 3.29% while I napped. Wake me at 5.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-09.jpg"
+   ],
+   "video": "t1Zvbp3BUdc"
   },
   {
    "series": "news",
@@ -1513,18 +1528,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-07",
-   "date_label": "Mon, Dec 7, 2026",
-   "title": "Nasdaq down 2.37% is a snooze.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-07.jpg"
-   ],
-   "video": "Q-f2RsCF4ys"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-07",
    "date_label": "Mon, Dec 7, 2026",
@@ -1534,6 +1537,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-07.jpg"
    ],
    "video": "t9xdsu_E2ZI"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-07",
+   "date_label": "Mon, Dec 7, 2026",
+   "title": "Nasdaq down 2.37% is a snooze.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-07.jpg"
+   ],
+   "video": "Q-f2RsCF4ys"
   },
   {
    "series": "animal",

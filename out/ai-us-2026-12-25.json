@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "AI Shopping",
+ "hook": "Shopping AI on Amazon",
+ "hook2": "Outside AI assistants now work with Amazon",
+ "what": "Amazon now lets an outside AI assistant recommend products in chat, though purchases still happen on Amazon.",
+ "points": [
+  "Instinct is the first partner",
+  "Users get product tips in chat",
+  "Shoppers still check out on site"
+ ],
+ "know": "Like a helpful store clerk who points you to an aisle, but you still take the item to the cash register to pay.",
+ "note": "Only available to US users for now, and final purchases and ads stay strictly on Amazon's website.",
+ "end": "Red Denva says: Don't cart away too fast!",
+ "cap_what": "AI shopping on Amazon",
+ "cap_know": "Like a friendly clerk",
+ "cap_note": "US users only",
+ "say_hook": "Today in AI: how outside assistants are starting to work with Amazon.",
+ "say_what": "Amazon now lets an outside AI assistant recommend products directly inside a chat window.",
+ "say_points": "Instinct is the first third-party assistant to connect with the shopping catalog.",
+ "say_know": "It is like a helpful store clerk pointing you to an aisle, but you still pay at the cash register.",
+ "say_note": "This feature is for US users, and all checkouts and ads stay on Amazon.",
+ "q": [
+  [
+   "shopping bag",
+   "store aisle"
+  ],
+  [
+   "online shopping",
+   "computer screen"
+  ],
+  [
+   "store clerk",
+   "customer service"
+  ],
+  [
+   "checkout counter",
+   "shopping cart"
+  ]
+ ],
+ "src": "Digital Trends",
+ "link": "https://www.digitaltrends.com/computing/amazon-allows-ai-assistants-to-shop-on-its-platform/",
+ "title": "You can ask an outside AI bot to shop on Amazon now, but it still can’t hit “buy”",
+ "day": "2026-12-25"
+}
