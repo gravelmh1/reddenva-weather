@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "redo": {},
- "checked": "12:00",
+ "checked": "16:01",
  "items": [
   {
    "s": "wrap",
@@ -32,8 +32,45 @@
    "s": "baby",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "netflix",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
- "manual": {}
+ "manual": {
+  "instagram": [
+   "https://www.instagram.com/reel/DhZxChiIj_7/"
+  ],
+  "threads": [
+   "https://www.threads.com/@reddenva.kr/post/DhZxH29kV6_"
+  ]
+ }
 }
