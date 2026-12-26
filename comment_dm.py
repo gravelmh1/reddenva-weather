@@ -65,9 +65,14 @@ def _page(token):
 def send(token, comment_id, text):
     body = {"recipient": {"comment_id": comment_id}, "message": {"text": text}}
     r = requests.post(f"{publish.ig_base(token)}/{IG_ID}/messages", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=30)
-    if not r.ok and token.startswith("EAA") and _page(token).get("id"):
-        print("인스타 주소로 실패 → 페이지 주소로 다시:", r.status_code, r.text[:150])
-        r = requests.post(f"{publish.FB}/{_PAGE['id']}/messages", json=body, headers={"Authorization": f"Bearer {_PAGE['tok']}"}, timeout=30)
+    if not r.ok and token.startswith("EAA"):
+        print("인스타 주소로 실패:", r.status_code, r.text[:160])
+        if _page(token).get("id"):
+            r = requests.post(f"{publish.FB}/{_PAGE['id']}/messages", json=body, headers={"Authorization": f"Bearer {_PAGE['tok']}"}, timeout=30)
+            print("페이지 주소로:", r.status_code, r.text[:160])
+        if not r.ok:
+            r = requests.post(f"{publish.FB}/me/messages", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=30)
+            print("me 주소로:", r.status_code, r.text[:160])
     return r
 
 
@@ -83,7 +88,17 @@ def main():
             print("댓글 읽기 OK:", len(c.get("data", [])))
         r = requests.get(f"{publish.ig_base(token)}/{IG_ID}/conversations", params={"platform": "instagram", "limit": 1},
                          headers={"Authorization": f"Bearer {token}"}, timeout=30)
-        print("DM 권한(대화 목록 읽기):", r.status_code, r.text[:200])
+        print("DM 권한(대화 목록 읽기):", r.status_code, r.text[:120])
+        H = {"Authorization": f"Bearer {token}"}
+        print("me:", requests.get(f"{publish.FB}/me", params={"fields": "id,name"}, headers=H, timeout=30).text[:200])
+        a_ = requests.get(f"{publish.FB}/me/accounts", params={"fields": "id,name,instagram_business_account"}, headers=H, timeout=30)
+        print("me/accounts:", a_.status_code, a_.text[:300])
+        dbg = requests.get(f"{publish.FB}/debug_token", params={"input_token": token, "access_token": token}, timeout=30)
+        try: print("권한:", ",".join(dbg.json()["data"].get("scopes", [])), "종류:", dbg.json()["data"].get("type"))
+        except Exception: print("debug_token:", dbg.status_code, dbg.text[:150])
+        for mid, name in media[:1]:
+            for c in get(f"{mid}/comments", token, fields="id,text,username,timestamp,from,parent_id", limit=10).get("data", []):
+                print("댓글:", c.get("username"), (c.get("text") or "")[:20], c.get("timestamp"), "parent" if c.get("parent_id") else "")
         return
     done = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else []
     sent = 0
