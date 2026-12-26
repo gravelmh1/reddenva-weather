@@ -97,8 +97,10 @@ def main():
         try: print("권한:", ",".join(dbg.json()["data"].get("scopes", [])), "종류:", dbg.json()["data"].get("type"))
         except Exception: print("debug_token:", dbg.status_code, dbg.text[:150])
         for mid, name in media[:1]:
-            for c in get(f"{mid}/comments", token, fields="id,text,username,timestamp,from,parent_id", limit=10).get("data", []):
-                print("댓글:", c.get("username"), (c.get("text") or "")[:20], c.get("timestamp"), "parent" if c.get("parent_id") else "")
+            print("댓글 수:", get(mid, token, fields="comments_count").get("comments_count"))
+            for c in get(f"{mid}/comments", token, fields="id,text,username,timestamp,hidden,replies{id,text,username,timestamp}", limit=20).get("data", []):
+                print("댓글:", c.get("username"), (c.get("text") or "")[:20], c.get("timestamp"), "숨김" if c.get("hidden") else "")
+                for rr in ((c.get("replies") or {}).get("data") or []): print("  답글:", rr.get("username"), (rr.get("text") or "")[:20], rr.get("timestamp"))
         return
     done = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else []
     sent = 0
