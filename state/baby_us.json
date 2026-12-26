@@ -28,17 +28,17 @@
   "pbv:73288",
   "pbv:40347",
   "pbv:4250",
-  "pbv:67069"
+  "pbv:67069",
+  "pbv:25723"
  ],
  "recent": [
-  "duckling",
   "foal",
   "gosling",
   "baby hedgehog hoglet",
-  "chick baby chicken"
+  "chick baby chicken",
+  "piglet"
  ],
  "recent_groups": [
-  "koala joey",
   "koala joey",
   "dog",
   "chick",
@@ -67,31 +67,32 @@
   "foal",
   "gosling",
   "baby hedgehog hoglet",
-  "chick"
+  "chick",
+  "piglet"
  ],
  "pick": {
-  "week": "us-2026-12-25",
-  "id": "pbv:67069",
-  "artist": "BenjaminNelan",
+  "week": "us-2026-12-26",
+  "id": "pbv:25723",
+  "artist": "machonhead",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.65,
-  "focus_y": 0.58,
-  "name_ko": "병아리",
-  "name_en": "Chick",
+  "focus_x": 0.51,
+  "focus_y": 0.23,
+  "name_ko": "아기 돼지",
+  "name_en": "Piglet",
   "lines_ko": [
-   "엄마 따라 열심히 땅 파는 중.",
-   "작은 발로 바쁘게 움직임."
+   "카메라 향해 호기심 보이는 중.",
+   "똘똘한 눈빛."
   ],
   "lines_en": [
-   "Busy little feet keeping up.",
-   "Learning the ways of the earth."
+   "Checking out the camera lens.",
+   "Bright and curious eyes."
   ],
-  "aside_ko": "귀여워",
+  "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/03/06/67069-521253154_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2019/08/02/25723-352026512_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 15
+  "dur": 14
  }
 }
