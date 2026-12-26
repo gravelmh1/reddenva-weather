@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-26T07:04:55Z",
+ "updated": "2026-12-26T10:14:41Z",
  "categories": [
   {
    "series": "books",
@@ -114,15 +114,15 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-26.jpg"
    ],
-   "video": ""
+   "video": "zRijpJpNaGo"
   },
   {
    "series": "ai",
    "label": "오늘의 AI 지식",
    "date": "2026-12-26",
    "date_label": "2026.12.26 (토)",
-   "title": "오늘의 AI 지식: 키보드 대신 목소리로 🤖",
-   "text": "마치 비서에게 말하듯 목소리로 일처리를 부탁하는 것과 같아요. 컴퓨터가 내 목소리를 알아듣고 알아서 마우스를 움직여 일을 끝내는 원리랍니다.",
+   "title": "오늘의 AI 지식: 더 똑똑해진 AI, 무엇이 달라졌나? 🤖",
+   "text": "어떻게 되는 걸까?: 이 모델은 수많은 전문가가 모인 회의실과 같아요. 질문이 들어오면 전체가 다 움직이는 대신, 라우팅된 전문가 512개 중 8개를 선택하고 공유 전문가 1개를 실행해 빠르게 답을 내놓는 방식을 사용해요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-26-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-26-2.jpg",

@@ -1,49 +1,49 @@
 {
  "ok": true,
- "topic": "음성 제어 AI",
- "hook": "키보드 대신 목소리로",
- "hook2": "글로벌 기업들의 음성 AI 시장 경쟁",
- "what": "최근 오픈AI, 앤트로픽, 메타 등 글로벌 AI 기업들이 음성 명령으로 컴퓨터를 제어하고 문서를 작성하는 다양한 음성 AI 기술을 잇달아 공개했어요. 말 한마디로 복잡한 업무를 처리하며 실시간으로 대화하는 기능이 빠르게 발전하고 있어요.",
+ "topic": "멀티모달 에이전트 모델",
+ "hook": "더 똑똑해진 AI, 무엇이 달라졌나?",
+ "hook2": "앤트그룹의 새로운 인공지능 모델 소식",
+ "what": "앤트그룹이 텍스트, 이미지, 동영상을 처리하는 인공지능 모델 Ling-3.3-flash를 출시했어요. MIT 라이선스로 제공되며 개발자가 직접 다운로드해 자체 호스팅하거나 API를 사용할 수 있어요.",
  "points": [
-  "음성으로 컴퓨터 조작",
-  "실시간 화면 인식 대화",
-  "다양한 언어 지원 확대"
+  "텍스트·이미지·영상 처리",
+  "이전 모델 대비 성능 향상",
+  "개발자 자체 호스팅 및 API 지원"
  ],
- "know": "마치 비서에게 말하듯 목소리로 일처리를 부탁하는 것과 같아요. 컴퓨터가 내 목소리를 알아듣고 알아서 마우스를 움직여 일을 끝내는 원리랍니다.",
- "note": "음성 AI의 대중화를 위해서는 높은 연산 비용과 개인정보 보호, 보안 문제 등을 해결해야 해요.",
- "end": "목소리로 척척 해내니 정말 덴바람이 불어오네요!",
- "cap_what": "목소리로 컴퓨터를",
- "cap_know": "똑똑한 비서처럼",
- "cap_note": "보안과 비용은 주의",
- "say_hook": "오늘의 AI 지식! 목소리로 컴퓨터를 조작하는 AI는 어떻게 일할까요?",
- "say_what": "글로벌 기업들이 음성 명령으로 컴퓨터를 제어하고 문서를 작성하는 새로운 기술들을 공개했어요.",
- "say_points": "음성 명령만으로 컴퓨터를 제어하고 문서까지 작성할 수 있게 되었어요.",
- "say_know": "마치 옆에서 비서가 내 말을 듣고 컴퓨터를 대신 조작해 주는 것과 같아요.",
- "say_note": "편리하지만 아직은 보안 문제나 비용을 함께 살펴봐야 해요.",
+ "know": "어떻게 되는 걸까?: 이 모델은 수많은 전문가가 모인 회의실과 같아요. 질문이 들어오면 전체가 다 움직이는 대신, 라우팅된 전문가 512개 중 8개를 선택하고 공유 전문가 1개를 실행해 빠르게 답을 내놓는 방식을 사용해요.",
+ "note": "알아둘 점: 기본 SGLang 서빙 구성은 141GB급 H200 또는 B200 GPU 8개를 요구하며 체크포인트에는 디스크 공간이 약 567GB 필요해요.",
+ "end": "똑똑한 링-3.3-플래시, 우리 함께 배워볼까요?",
+ "cap_what": "멀티모달 모델 출시",
+ "cap_know": "전문가 혼합 계층",
+ "cap_note": "고성능 장비 필요",
+ "say_hook": "오늘의 AI 지식! 앤트그룹의 새로운 인공지능 모델은 무엇이 달라졌을까요?",
+ "say_what": "앤트그룹이 텍스트와 이미지, 영상을 처리하는 Ling-3.3-flash를 출시했어요. MIT 라이선스로 제공되어 직접 다운로드하거나 API로 쓸 수 있답니다.",
+ "say_points": "가장 흥미로운 점은 이전 모델보다 에이전트 성능과 처리 능력이 향상되었다는 거예요.",
+ "say_know": "마치 회의실에서 필요한 전문가만 골라 빠르게 답을 찾는 것처럼, 전문가 혼합 계층을 통해 효율적으로 작동하는 원리예요.",
+ "say_note": "다만, 기본 SGLang 서빙 구성에는 고성능 GPU와 넉넉한 디스크 공간이 꼭 필요하다는 점을 기억해 주세요.",
  "q": [
   [
-   "microphone",
-   "person speaking",
-   "office worker"
+   "panda",
+   "technology",
+   "digital"
   ],
   [
-   "computer screen",
-   "typing laptop",
-   "software interface"
+   "data",
+   "server",
+   "computer"
   ],
   [
-   "voice recording",
-   "smart assistant",
-   "audio wave"
+   "network",
+   "connection",
+   "process"
   ],
   [
-   "security lock",
-   "digital data",
-   "protection shield"
+   "hardware",
+   "chip",
+   "technology"
   ]
  ],
- "src": "헬로티",
- "link": "https://www.hellot.net/news/article.html?no=117401",
- "title": "키보드 대신 목소리로…빅3의 음성 AI 시장 쟁탈전",
+ "src": "Unite.AI",
+ "link": "https://www.unite.ai/ko/ant-group-releases-ling-3-3-flash-for-multimodal-agentic-workflows/",
+ "title": "Ant Group, 멀티모달 에이전트 워크플로를 위한 Ling-3.3-Flash 출시",
  "day": "2026-12-26"
 }
