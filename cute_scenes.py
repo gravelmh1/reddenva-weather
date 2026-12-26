@@ -1108,11 +1108,23 @@ def pick(d, ko):
     return meta, S
 
 
+def story(d, ko):
+    """형 12/26: 형이 스레드에 쓴 글을 레드덴바 목소리 릴스로 (data/story-kr.json, 한 번만). 장면마다 큰 한마디 + 무료 실제 영상."""
+    day = _day(d, "day"); meta = _m(ko, "story", day, d.get("title") or "레드덴바 이야기", tuple(d.get("sub") or ("레드덴바", "이야기")), d.get("title") or "", pose="a05", mood="light")
+    meta.update(nopop=True)
+    sc = d["scenes"]; q0 = sc[0]["q"]
+    S = [dict(type="title", say="", q=q0, min=2.0)]
+    for x in sc:
+        S.append(dict(type="text", label=x["label"], label_bg=ORANGE_T, cap=x["cap"], body=x["say"], q=x["q"], pose=x.get("pose", "a05"), min=3.4, say=x["say"]))
+    S.append(dict(type="outro", say="고마워요. 앞으로도 재밌는 하루 같이 해요.", q=sc[-1]["q"], min=3.6))
+    return meta, S
+
+
 NAVY_T = (28, 38, 66)
 
 
 HOBBY = {"baby": daily_baby, "puppy": lambda d, ko: animal(d, ko, "puppy"), "facts": lambda d, ko: animal(d, ko, "facts"),
-         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai, "pick": pick,
+         "doc": animal_doc, "babymix": baby_reel, "mood": mood_reel, "netflix": netflix, "books": books, "trip": trip, "news": news, "dart": dart, "weather": weather, "yesno": yesno, "dessert": dessert, "dish": dish, "city": city, "ai": ai, "pick": pick, "story": story,
          "law": lambda d, ko: explainer(d, ko, "law"), "skin": lambda d, ko: explainer(d, ko, "skin")}
 KINDS |= set(HOBBY)
 

@@ -1,0 +1,38 @@
+name: story-reel
+# 형 12/26: 형이 스레드에 쓴 글을 레드덴바 목소리 릴스로 (한 번만). 먼저 samples 브랜치 story/ 에 영상만.
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: 한국 목소리 모델 캐시
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh kr
+      - name: 영상 만들기
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python story.py
+      - name: samples 브랜치 story/ 에 저장
+        run: |
+          mkdir -p /tmp/s; cp reel_out/story-kr* /tmp/s/ 2>/dev/null || true; ls -la /tmp/s
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p story && cp /tmp/s/* story/ && git add -A story && git commit -qm "story sample" && git push -q origin samples && break
+            sleep 8
+          done
