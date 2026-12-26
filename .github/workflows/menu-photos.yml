@@ -1,0 +1,19 @@
+name: menu-photos
+# 블로그 메뉴 버튼 사진 후보 받기 (형 12/25). 한 번만 손으로 돌림.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python tools/menu_photos.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add menu && git commit -m "menu photo candidates" && git pull -q --rebase && git push
