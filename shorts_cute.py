@@ -386,6 +386,93 @@ class Bubble:
 
 
 # ------------------------------------------------------------------ 화면
+def fx_icon(name, t, S=230):
+    """덴바 픽템 특징 그림 (형 12/26 "1·2 넣어"): 직접 그린 도식·화살표가 움직이며 특징을 보여줌. 제품 사진이 아닌 우리 그림."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = S / 2; r = S / 2 - 6
+    d.ellipse([6, 6, S - 6, S - 6], fill=(255, 255, 255, 255), outline=ORANGE + (255,), width=7)
+    N = NAVY + (255,); O = ORANGE + (255,); B = BLUE + (255,); w = 10; k = max(0.0, min(1.0, t / 0.6)); ph = t * 2 * math.pi
+    kind, _, arg = name.partition(":")
+    if kind == "blade":   # 다섯 겹 칼날이 돈다
+        for i in range(5):
+            a = ph * 0.6 + i * 2 * math.pi / 5
+            d.line([c, c, c + 72 * math.cos(a), c + 72 * math.sin(a)], fill=N if i % 2 else O, width=12)
+        d.ellipse([c - 16, c - 16, c + 16, c + 16], fill=N)
+    elif kind == "plug":  # 플러그에 금지선 → 전기·선 없이
+        d.rounded_rectangle([c - 34, c - 20, c + 34, c + 40], 10, fill=N); d.line([c - 16, c - 20, c - 16, c - 52], fill=N, width=12); d.line([c + 16, c - 20, c + 16, c - 52], fill=N, width=12)
+        d.line([c, c + 40, c, c + 70], fill=N, width=10)
+        e = k; d.line([c - 70, c - 70, c - 70 + 140 * e, c - 70 + 140 * e], fill=O, width=14)
+    elif kind == "size":  # 상자와 커지는 화살표
+        g = 40 + 22 * (0.5 + 0.5 * math.sin(ph * 0.8)); d.rounded_rectangle([c - g, c - g + 10, c + g, c + g + 10], 12, outline=N, width=w)
+        d.line([c + g - 10, c - g + 20, c + 70, c - 66], fill=O, width=10); d.polygon([(c + 76, c - 74), (c + 46, c - 70), (c + 72, c - 44)], fill=O)
+    elif kind in ("count", "two", "three"):  # 숫자로 보여주기 (몇 개, 두 가지)
+        txt = {"two": "×2", "three": "×3"}.get(kind) or ("×" + arg)
+        sc = 0.7 + 0.3 * math.sin(min(1, t / 0.5) * math.pi / 2)
+        sp = spr(txt, int((92 if len(txt) <= 3 else 66) * sc), O, "Black", pad=0); im.alpha_composite(sp, (int(c - sp.width / 2), int(c - sp.height / 2)))
+    elif kind == "glass":  # 유리병 + 반짝 지나감
+        d.rounded_rectangle([c - 44, c - 50, c + 44, c + 64], 18, outline=N, width=w); d.rectangle([c - 30, c - 70, c + 30, c - 50], fill=N)
+        x = c - 40 + 80 * ((t * 0.7) % 1); d.line([x, c - 36, x - 14, c + 50], fill=B, width=8)
+    elif kind == "stack":  # 차곡차곡 쌓임
+        for i in range(3):
+            y = c + 46 - i * 40 - max(0, 30 * (1 - min(1, max(0, t - i * 0.25) / 0.35)))
+            d.rounded_rectangle([c - 58, y - 16, c + 58, y + 16], 8, fill=O if i == 1 else N)
+    elif kind == "spray":  # 분무: 점이 퍼짐
+        d.rounded_rectangle([c - 70, c - 10, c - 30, c + 66], 10, fill=N); d.rectangle([c - 60, c - 30, c - 40, c - 10], fill=N)
+        for i in range(9):
+            q = (t * 1.2 + i / 9) % 1; a = (i % 3 - 1) * 0.35; x = c - 26 + 100 * q; y = c - 22 + 100 * q * math.sin(a)
+            rr = 6 + 4 * (1 - q); d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=B)
+    elif kind == "shield":  # 방패 + 체크
+        d.polygon([(c, c - 70), (c + 60, c - 46), (c + 52, c + 24), (c, c + 70), (c - 52, c + 24), (c - 60, c - 46)], fill=N)
+        p1, p2, p3 = (c - 28, c), (c - 6, c + 24), (c + 32, c - 22); e = k
+        d.line([p1, (p1[0] + (p2[0] - p1[0]) * min(1, e * 2), p1[1] + (p2[1] - p1[1]) * min(1, e * 2))], fill=O, width=12)
+        if e > .5: d.line([p2, (p2[0] + (p3[0] - p2[0]) * (e - .5) * 2, p2[1] + (p3[1] - p2[1]) * (e - .5) * 2)], fill=O, width=12)
+    elif kind == "drop":  # 물방울이 떨어져 스며듦
+        y = c - 70 + 90 * ((t * 0.8) % 1); d.polygon([(c, y - 26), (c + 18, y + 4), (c - 18, y + 4)], fill=B); d.ellipse([c - 18, y - 10, c + 18, y + 22], fill=B)
+        d.rounded_rectangle([c - 70, c + 40, c + 70, c + 60], 8, fill=N)
+    elif kind == "wave":  # 센서: 물결이 퍼짐
+        d.ellipse([c - 16, c - 16, c + 16, c + 16], fill=N)
+        for i in range(3):
+            q = (t * 0.8 + i / 3) % 1; rr = 24 + 60 * q; a = int(255 * (1 - q))
+            d.arc([c - rr, c - rr, c + rr, c + rr], 200, 340, fill=ORANGE + (a,), width=9); d.arc([c - rr, c - rr, c + rr, c + rr], 20, 160, fill=ORANGE + (a,), width=9)
+    elif kind == "rotate":  # 도는 화살표 (회전·다시 쓰기)
+        a0 = math.degrees(ph * 0.5)
+        for j in (0, 180):
+            d.arc([c - 62, c - 62, c + 62, c + 62], a0 + j, a0 + j + 140, fill=N if j else O, width=13)
+            a = math.radians(a0 + j + 140); x, y = c + 62 * math.cos(a), c + 62 * math.sin(a); n = a + math.pi / 2
+            d.polygon([(x + 18 * math.cos(n), y + 18 * math.sin(n)), (x + 16 * math.cos(a), y + 16 * math.sin(a)), (x - 16 * math.cos(a), y - 16 * math.sin(a))], fill=N if j else O)
+    elif kind == "temp":  # 온도: 막대가 오르내림
+        for i, col_ in enumerate((O, B)):
+            x = c - 34 + i * 68; hgt = 30 + 60 * (0.5 + 0.5 * math.sin(ph * 0.7 + i * 2))
+            d.rounded_rectangle([x - 16, c - 66, x + 16, c + 50], 14, outline=N, width=6); d.rounded_rectangle([x - 8, c + 44 - hgt, x + 8, c + 44], 8, fill=col_)
+            d.ellipse([x - 22, c + 36, x + 22, c + 76], fill=col_)
+    elif kind == "steam":  # 김이 모락모락
+        d.rounded_rectangle([c - 60, c + 20, c + 60, c + 60], 16, fill=N)
+        for i in range(3):
+            x = c - 34 + i * 34; pts = [(x + 10 * math.sin(ph + yy / 12 + i), c + 10 - yy) for yy in range(0, 80, 6)]
+            d.line(pts, fill=O, width=8)
+    elif kind == "lock":  # 자물쇠가 잠김
+        sh = 16 * (1 - k); d.arc([c - 34, c - 66 - sh, c + 34, c + 2 - sh], 180, 360, fill=N, width=12)
+        d.line([c - 34, c - 32 - sh, c - 34, c - 6], fill=N, width=12); d.line([c + 34, c - 32 - sh, c + 34, c - 6], fill=N, width=12)
+        d.rounded_rectangle([c - 52, c - 10, c + 52, c + 62], 12, fill=O); d.ellipse([c - 9, c + 12, c + 9, c + 30], fill=N)
+    elif kind == "wind":  # 바람을 막는 벽
+        for i in range(3):
+            x = c - 80 + 70 * ((t * 0.9 + i * 0.33) % 1); y = c - 40 + i * 40; d.line([x - 40, y, min(x, c + 10), y], fill=B, width=9)
+        d.rounded_rectangle([c + 14, c - 70, c + 38, c + 70], 10, fill=O)
+    elif kind == "compress":  # 양쪽에서 눌러 납작하게
+        g = 60 - 26 * (0.5 + 0.5 * math.sin(ph * 0.7)); d.rounded_rectangle([c - 50, c - g / 1.2, c + 50, c + g / 1.2], 14, fill=N)
+        for s_ in (-1, 1):
+            y = c + s_ * (g / 1.2 + 30); d.polygon([(c - 22, y - s_ * 0), (c + 22, y), (c, y - s_ * -0 + s_ * -26)], fill=O)
+    elif kind == "star":  # 소재·좋은 점: 반짝이
+        for i, (dx, dy, sz) in enumerate(((0, 0, 58), (-52, -44, 24), (50, 40, 20))):
+            z = sz * (0.8 + 0.25 * math.sin(ph + i)); x, y = c + dx, c + dy
+            d.polygon([(x, y - z), (x + z * .3, y - z * .3), (x + z, y), (x + z * .3, y + z * .3), (x, y + z), (x - z * .3, y + z * .3), (x - z, y), (x - z * .3, y - z * .3)], fill=O if i == 0 else N)
+    else:  # check
+        p1, p2, p3 = (c - 50, c), (c - 14, c + 40), (c + 56, c - 40); e = k
+        d.line([p1, (p1[0] + (p2[0] - p1[0]) * min(1, e * 2), p1[1] + (p2[1] - p1[1]) * min(1, e * 2))], fill=O, width=18)
+        if e > .5: d.line([p2, (p2[0] + (p3[0] - p2[0]) * (e - .5) * 2, p2[1] + (p3[1] - p2[1]) * (e - .5) * 2)], fill=O, width=18)
+    return im
+
+
+
 class Painter:
     def __init__(self, meta, S, card_path):
         self.m, self.S, self.card_path = meta, S, card_path; self.cache = {}; self.ko = meta["ko"]; self.day = meta["day"]
@@ -612,7 +699,9 @@ class Painter:
         P = self._photo_box(("fp", sc["pimg"]), sc["pimg"], 470); pop_in(cv, P, (W - P.width) // 2, 250 + int(5 * math.sin(t * 2)), t, 0.02, 0.3)
         def mk():
             f = 86 if len(sc["cap"]) <= 9 else 72
-            ls = [spr(l, f, NAVY) for l in wrap(ko_clean(sc["cap"]), f, 800)[:2]]
+            mw = 560 if sc.get("icon") else 800   # 오른쪽에 움직이는 그림 자리
+            if sc.get("icon") and len(sc["cap"]) > 7: f = 68
+            ls = [spr(l, f, NAVY) for l in wrap(ko_clean(sc["cap"]), f, mw)[:2]]
             sub = []   # 형 12/23 글 최소화: 설명 문장은 말풍선(목소리)으로만, 카드엔 큰 한마디 + 밑줄
             C = card(920, 150 + sum(x.height - 26 for x in ls) + 30 + sum(x.height - 20 for x in sub) + (40 if sub else 10))
             C.alpha_composite(tag(ko_clean(sc["label"]), ORANGE, 38), (100, 60)); y = 140
@@ -621,6 +710,8 @@ class Painter:
             for x in sub: C.alpha_composite(x, (84, y)); y += x.height - 20
             return C
         C = self.c(("ft", sc["i"]), mk); pop_in(cv, C, 0, 800, t, 0.18)
+        if sc.get("icon") and t > 0.25:   # 형 12/26 "1·2 넣어": 특징을 직접 그린 그림·화살표로 움직여 보여줌
+            ic = fx_icon(sc["icon"], t - 0.25); cv.alpha_composite(ic, (W - 80 - ic.width - 20, 800 + max(20, (C.height - ic.height) // 2)))
 
     def vs(self, cv, t, sc):
         """덴바 픽템 '뭐가 달라서 좋은지': 보통은(회색) → 이건(주황 밑줄) 두 줄 비교."""

@@ -1097,8 +1097,9 @@ def pick(d, ko):
          dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=3.6,
               say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! {d['why']}{josa(d['why'], '이에요', '예요')}.")]
     poses = ["a19", "a12", "a08"]
-    for k, (cap, line) in enumerate(d["feats"][:3]):
-        S.append(dict(type="feat", label=f"특징 {k + 1}", cap=cap, line=line, pimg=d["photo"], q=q[(k + 1) % len(q):] + q[:(k + 1) % len(q)],
+    for k, f in enumerate(d["feats"][:3]):   # f = [큰 한마디, 설명, 그림, 쓰는 장면 검색어] (형 12/26 "1·2 넣어")
+        cap, line = f[0], f[1]; icon = f[2] if len(f) > 2 else "check"; sq = [f[3]] if len(f) > 3 and f[3] else []
+        S.append(dict(type="feat", label=f"특징 {k + 1}", cap=cap, line=line, pimg=d["photo"], icon=icon, q=sq + q[(k + 1) % len(q):] + q[:(k + 1) % len(q)],
                       pose=poses[k], min=3.2, say=_end(line, False)))
     base, this = d["vs"]
     S.append(dict(type="vs", label="뭐가 달라서 좋을까", base_lab="보통은", base=base, this_lab="이건", this=this, pimg=d["photo"], q=q, pose="a05", min=4.4,
