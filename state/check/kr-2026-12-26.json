@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "redo": {},
- "checked": "16:01",
+ "checked": "18:59",
  "items": [
   {
    "s": "wrap",
@@ -62,15 +62,23 @@
    "s": "dessert",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
- "manual": {
-  "instagram": [
-   "https://www.instagram.com/reel/DhZxChiIj_7/"
-  ],
-  "threads": [
-   "https://www.threads.com/@reddenva.kr/post/DhZxH29kV6_"
-  ]
- }
+ "manual": {}
 }
