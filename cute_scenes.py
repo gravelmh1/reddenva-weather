@@ -1085,18 +1085,24 @@ PICK_BAN = {"woman", "girl", "model", "fashion", "sexy", "bikini", "beer", "wine
 
 
 def pick(d, ko):
-    """덴바 픽템 (형 12/25, 16시 주방·19시 리빙): 생활 장면 영상 위에 쿠팡 대표 사진 하나 크게 → 이럴 때 좋아요 → 덴바 팁 → 카드.
-    링크·가격은 영상에 없음. 끝에서 프로필 링크(블로그 덴바 픽템)로 안내. d = data/picks-kr.json 제품 하나 + slot, day, photo."""
+    """덴바 픽템 (형 12/25, 16시 주방·19시 리빙). 형 12/26 "덴바팁은 중요하지않지 저 제품이 뭐가 특징이고 뭐가 달라서 좋은지를 알려줘야지":
+    대표 사진 → 특징 3개(사진 위 + 큰 한마디 주황 밑줄) → 보통은 vs 이건 → 프로필 안내. 특징은 상세페이지 사실을 우리 말로, 사진은 쿠팡 대표 1장.
+    링크·가격은 영상에 없음. d = data/picks-kr.json 제품 하나 + slot, day, photo."""
     day = _day(d, "day"); slot = d["slot"]; sk = {"kitchen": "주방", "living": "리빙"}[slot]
     meta = _m(True, "pick", day, f"덴바 픽템 · {sk}", ("덴바 픽템", sk), d["name"], pose="a05", mood="light")
     meta.update(nopop=True, need=PICK_NEED[slot], ban=PICK_BAN, no_cue=True)   # 끝말은 아래 outro가 프로필 안내를 직접 함
     q = d.get("q") or (["kitchen", "cooking"] if slot == "kitchen" else ["cozy home", "living room"])
     S = [dict(type="title", say="", q=q, min=2.0),
-         dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=4.0,
-              say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! " + _end(d["why"], True)),
-         dict(type="text", label="이럴 때 좋아요", cap=d["use_cap"], body=d["use"], q=q[1:] + q[:1], pose="a19", min=3.6, say=d["use"]),
-         dict(type="text", label="덴바 팁", label_bg=ORANGE_T, cap=d["tip_cap"], body=d["tip"], q=q[2:] + q[:2], pose="a12", min=3.6, say=d["tip"]),
-         dict(type="outro", say="제품 정보는 프로필 링크, 덴바 픽템에 있어요.", q=q, min=4.0)]
+         dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=3.6,
+              say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! {d['why']}{josa(d['why'], '이에요', '예요')}.")]
+    poses = ["a19", "a12", "a08"]
+    for k, (cap, line) in enumerate(d["feats"][:3]):
+        S.append(dict(type="feat", label=f"특징 {k + 1}", cap=cap, line=line, pimg=d["photo"], q=q[(k + 1) % len(q):] + q[:(k + 1) % len(q)],
+                      pose=poses[k], min=3.2, say=_end(line, False)))
+    base, this = d["vs"]
+    S.append(dict(type="vs", label="뭐가 달라서 좋을까", base_lab="보통은", base=base, this_lab="이건", this=this, pimg=d["photo"], q=q, pose="a05", min=4.4,
+                  say=f"{_end(base, False)} {_end(this, False)}"))
+    S.append(dict(type="outro", say="제품 정보는 프로필 링크, 덴바 픽템에 있어요.", q=q, min=4.0))
     return meta, S
 
 

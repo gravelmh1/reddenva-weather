@@ -597,6 +597,49 @@ class Painter:
         bd = self.c(("bkb", sc["i"]), lambda: tag(ko_clean(sc["badge"]), ORANGE, 38)); pop_in(cv, bd, center_x(bd), 270 + C.height - 30, t, 0.35)
         cr = self.c(("bkc", sc["i"]), lambda: spr(sc["credit"], 26, (255, 255, 255), "Bold")); put(cv, cr, (W - cr.width) // 2, 270 + C.height - 30 + bd.height - 4, t, 0.6, 0.3, 10)
 
+    def _photo_box(self, key, path, size):
+        """덴바 픽템: 쿠팡 대표 사진을 흰 둥근 상자에 (그림이 설명을 끈다, 형 12/26)."""
+        def mk():
+            im = Image.open(path).convert("RGB"); im.thumbnail((size - 40, size - 40), Image.LANCZOS)
+            out = Image.new("RGBA", (size + 60, size + 60), (0, 0, 0, 0)); sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+            ImageDraw.Draw(sh).rounded_rectangle([30, 40, 30 + size, 40 + size], 36, fill=(0, 0, 0, 120)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)))
+            ImageDraw.Draw(out).rounded_rectangle([30, 30, 30 + size, 30 + size], 36, fill=(255, 255, 255, 255))
+            out.paste(im, (30 + (size - im.width) // 2, 30 + (size - im.height) // 2)); return out
+        return self.c(key, mk)
+
+    def feat(self, cv, t, sc):
+        """덴바 픽템 특징 하나: 위에 제품 사진, 아래 카드에 '특징 n' 라벨 + 큰 한마디(주황 밑줄) + 짧은 한 줄."""
+        P = self._photo_box(("fp", sc["pimg"]), sc["pimg"], 470); pop_in(cv, P, (W - P.width) // 2, 250 + int(5 * math.sin(t * 2)), t, 0.02, 0.3)
+        def mk():
+            f = 86 if len(sc["cap"]) <= 9 else 72
+            ls = [spr(l, f, NAVY) for l in wrap(ko_clean(sc["cap"]), f, 800)[:2]]
+            sub = []   # 형 12/23 글 최소화: 설명 문장은 말풍선(목소리)으로만, 카드엔 큰 한마디 + 밑줄
+            C = card(920, 150 + sum(x.height - 26 for x in ls) + 30 + sum(x.height - 20 for x in sub) + (40 if sub else 10))
+            C.alpha_composite(tag(ko_clean(sc["label"]), ORANGE, 38), (100, 60)); y = 140
+            for x in ls: C.alpha_composite(x, (84, y)); y += x.height - 26
+            ImageDraw.Draw(C).rounded_rectangle([100, y + 2, 100 + min(720, max(x.width for x in ls) - 32), y + 14], 6, fill=ORANGE + (255,)); y += 30
+            for x in sub: C.alpha_composite(x, (84, y)); y += x.height - 20
+            return C
+        C = self.c(("ft", sc["i"]), mk); pop_in(cv, C, 0, 800, t, 0.18)
+
+    def vs(self, cv, t, sc):
+        """덴바 픽템 '뭐가 달라서 좋은지': 보통은(회색) → 이건(주황 밑줄) 두 줄 비교."""
+        P = self._photo_box(("fp", sc["pimg"]), sc["pimg"], 380); pop_in(cv, P, (W - P.width) // 2, 250, t, 0.02, 0.3)
+        def row(lab, txt, bg, fg, ul):
+            tg = tag(lab, bg, 36); ls = [spr(l, 50, fg) for l in wrap(ko_clean(txt), 50, 780)[:2]]
+            h = tg.height + 8 + sum(x.height - 22 for x in ls) + (20 if ul else 0)
+            R = Image.new("RGBA", (920, h), (0, 0, 0, 0)); R.alpha_composite(tg, (100, 0)); y = tg.height + 4
+            for x in ls: R.alpha_composite(x, (84, y)); y += x.height - 22
+            if ul: ImageDraw.Draw(R).rounded_rectangle([100, y + 2, 100 + min(720, max(x.width for x in ls) - 32), y + 12], 5, fill=ORANGE + (255,))
+            return R
+        A = self.c(("va", sc["i"]), lambda: row(sc["base_lab"], sc["base"], (150, 156, 170), SOFT, False))
+        B = self.c(("vb", sc["i"]), lambda: row(sc["this_lab"], re.sub(r"^이건\s*", "", sc["this"]), ORANGE, NAVY, True))
+        C = self.c(("vc", sc["i"]), lambda: (lambda c: (c.alpha_composite(tag(ko_clean(sc["label"]), NAVY, 40), (100, 50)), c)[1])(card(920, 150 + A.height + 40 + B.height + 40)))
+        y0 = 700; pop_in(cv, C, 0, y0, t, 0.12)
+        if t < 0.3: return
+        put(cv, A, 0, y0 + 140, t, 0.3, 0.3, 16)
+        put(cv, B, 0, y0 + 140 + A.height + 40, t, 1.1, 0.35, 20)
+
     def text(self, cv, t, sc):
         """라벨 + 짧은 글(최대 5줄)."""
         if sc.get("cap"):   # 형 12/23 "휙휙 넘기니 그림·영상으로 사로잡고 글 최소화": 라벨 + 큰 글씨 한마디만, 나머지는 목소리로

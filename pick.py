@@ -33,7 +33,8 @@ def choose(slot, items, day):
 
 
 def caption(p, slot):
-    return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n"
+    pts = "".join(f"✔️ {c}\n" for c, _ in (p.get("feats") or [])[:3])
+    return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}"
             f"제품 정보는 프로필 링크 → 덴바 픽템에 있어요.\n\n#덴바픽템 #살림템 #{'주방템' if slot == 'kitchen' else '리빙템'} #레드덴바\n\n{DISCLOSURE}")
 
 
