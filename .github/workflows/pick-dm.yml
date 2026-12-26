@@ -1,0 +1,23 @@
+name: pick-dm
+# 형 12/26 "둘 다 해": 덴바 픽템 릴스에 '링크' 댓글 → 그 제품 쿠팡 링크를 DM으로 (comment_dm.py)
+on:
+  workflow_dispatch:
+    inputs:
+      probe: { description: "권한만 확인 (아무것도 안 보냄)", type: boolean, default: true }
+concurrency: { group: pick-dm, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  dm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          python comment_dm.py ${{ inputs.probe != false && github.event_name == 'workflow_dispatch' && inputs.probe && '--probe' || '' }}
+          [ -f state/pick_dm_kr.json ] && bash tools/git_sync.sh kr "kr pick dm" state/pick_dm_kr.json || true
