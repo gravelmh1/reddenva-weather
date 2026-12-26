@@ -1097,10 +1097,10 @@ def pick(d, ko):
               say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! {d['why']}{josa(d['why'], '이에요', '예요')}.")]
     poses = ["a19", "a12", "a08"]
     for k, (cap, line) in enumerate(d["feats"][:3]):
-        S.append(dict(type="feat", label=f"특징 {k + 1}", cap=cap, line=line, photo=d["photo"], q=q[(k + 1) % len(q):] + q[:(k + 1) % len(q)],
+        S.append(dict(type="feat", label=f"특징 {k + 1}", cap=cap, line=line, pimg=d["photo"], q=q[(k + 1) % len(q):] + q[:(k + 1) % len(q)],
                       pose=poses[k], min=3.2, say=_end(line, False)))
     base, this = d["vs"]
-    S.append(dict(type="vs", label="뭐가 달라서 좋을까", base_lab="보통은", base=base, this_lab="이건", this=this, photo=d["photo"], q=q, pose="a05", min=4.4,
+    S.append(dict(type="vs", label="뭐가 달라서 좋을까", base_lab="보통은", base=base, this_lab="이건", this=this, pimg=d["photo"], q=q, pose="a05", min=4.4,
                   say=f"{_end(base, False)} {_end(this, False)}"))
     S.append(dict(type="outro", say="제품 정보는 프로필 링크, 덴바 픽템에 있어요.", q=q, min=4.0))
     return meta, S

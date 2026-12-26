@@ -609,7 +609,7 @@ class Painter:
 
     def feat(self, cv, t, sc):
         """덴바 픽템 특징 하나: 위에 제품 사진, 아래 카드에 '특징 n' 라벨 + 큰 한마디(주황 밑줄) + 짧은 한 줄."""
-        P = self._photo_box(("fp", sc["photo"]), sc["photo"], 470); pop_in(cv, P, (W - P.width) // 2, 250 + int(5 * math.sin(t * 2)), t, 0.02, 0.3)
+        P = self._photo_box(("fp", sc["pimg"]), sc["pimg"], 470); pop_in(cv, P, (W - P.width) // 2, 250 + int(5 * math.sin(t * 2)), t, 0.02, 0.3)
         def mk():
             f = 86 if len(sc["cap"]) <= 9 else 72
             ls = [spr(l, f, NAVY) for l in wrap(ko_clean(sc["cap"]), f, 800)[:2]]
@@ -624,7 +624,7 @@ class Painter:
 
     def vs(self, cv, t, sc):
         """덴바 픽템 '뭐가 달라서 좋은지': 보통은(회색) → 이건(주황 밑줄) 두 줄 비교."""
-        P = self._photo_box(("fp", sc["photo"]), sc["photo"], 380); pop_in(cv, P, (W - P.width) // 2, 250, t, 0.02, 0.3)
+        P = self._photo_box(("fp", sc["pimg"]), sc["pimg"], 380); pop_in(cv, P, (W - P.width) // 2, 250, t, 0.02, 0.3)
         def row(lab, txt, bg, fg, ul):
             tg = tag(lab, bg, 36); ls = [spr(l, 50, fg) for l in wrap(ko_clean(txt), 50, 780)[:2]]
             h = tg.height + 8 + sum(x.height - 22 for x in ls) + (20 if ul else 0)
