@@ -28,14 +28,15 @@
   "pbv:126212",
   "pbv:110098",
   "pbv:180810",
-  "pbv:74844"
+  "pbv:74844",
+  "pbv:156928"
  ],
  "recent": [
-  "kitten",
   "baby elephant calf",
   "alpaca cria",
   "foal",
-  "baby rabbit"
+  "baby rabbit",
+  "lamb"
  ],
  "recent_groups": [
   "dog",
@@ -66,31 +67,32 @@
   "baby elephant calf",
   "alpaca cria",
   "foal",
-  "rabbit"
+  "rabbit",
+  "lamb"
  ],
  "pick": {
-  "week": "kr-2026-12-26",
-  "id": "pbv:74844",
-  "artist": "FinjaM",
+  "week": "kr-2026-12-27",
+  "id": "pbv:156928",
+  "artist": "Matthias_Groeneveld",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.65,
-  "focus_y": 0.55,
-  "name_ko": "아기 토끼",
-  "name_en": "Baby bunny",
+  "focus_x": 0.73,
+  "focus_y": 0.62,
+  "name_ko": "아기 양",
+  "name_en": "Lamb",
   "lines_ko": [
-   "풀숲 사이로 고개 내밈.",
-   "호기심 가득한 눈빛."
+   "엄마 곁에서 눈 감고 쉬는 중.",
+   "세상에서 가장 편안한 시간."
   ],
   "lines_en": [
-   "Peeking through the green leaves.",
-   "Eyes full of gentle curiosity."
+   "Resting peacefully by mom's side.",
+   "The coziest nap in the world."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/05/22/74844-553838463_small.mp4",
-  "vw": 1920,
-  "vh": 1080,
-  "dur": 30
+  "video": "https://cdn.pixabay.com/video/2023/03/31/156928-813735457_large.mp4",
+  "vw": 1080,
+  "vh": 1920,
+  "dur": 24
  }
 }
