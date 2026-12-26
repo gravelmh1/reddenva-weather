@@ -472,7 +472,7 @@ def _upload(paths):
     return urls
 
 
-CUTE_KINDS = {"deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "law", "skin", "weather", "mood", "yesno", "dessert", "dish", "city", "ai"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
+CUTE_KINDS = {"pick", "deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "law", "skin", "weather", "mood", "yesno", "dessert", "dish", "city", "ai"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)
 
 
 def cute(kind, region, stem, limit=480):

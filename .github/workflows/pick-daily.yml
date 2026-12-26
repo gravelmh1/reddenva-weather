@@ -1,0 +1,140 @@
+name: pick-daily
+# 덴바 픽템 릴스 (형 12/25 "만들어"): 매일 16시(한국) 주방 픽, 19시(한국) 리빙 픽. 한국만 (미국은 Walmart Creator 승인 뒤).
+# 깨우는 쪽: 13시 요일 시리즈(post-kr weekly) → 주방, 마감 시각 실행(post-kr close) → 리빙(+주방 빠졌으면). 아래 예약은 예비.
+# 영상엔 링크·가격 없음. Instagram 릴스 + YouTube Shorts + Threads(카드). 같은 날 두 번 올리지 않음(state/kr_ig_pick_{slot}.txt).
+on:
+  schedule:
+    - cron: "35 6 * * *"    # 한국 15:35 KST → 주방 (예비)
+    - cron: "35 9 * * *"    # 한국 18:35 KST → 리빙 (예비)
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "kitchen(16시 주방) / living(19시 리빙)"
+        type: choice
+        options: [kitchen, living]
+        default: kitchen
+      dry_run:
+        description: "테스트만 하기 (체크하면 영상만 만들고 게시하지 않아요)"
+        type: boolean
+        default: true
+      wait:
+        description: "제 시각(16시/19시)까지 기다렸다 올리기 (다른 실행이 깨울 때 켬)"
+        type: boolean
+        default: false
+      pick:
+        description: "제품 지정 (비우면 차례대로, 예: chopper)"
+        type: string
+        default: ""
+permissions:
+  contents: write
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+      PICK: ${{ inputs.pick }}
+      REGION: kr
+    concurrency:
+      group: pick-daily-${{ inputs.slot || github.event.schedule }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
+        id: go
+        run: |
+          git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- state || echo "최신 기록 못 받음 → 받아 둔 기록으로 판단"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime as dt, os, sys
+          from zoneinfo import ZoneInfo
+          now = dt.datetime.now(ZoneInfo("Asia/Seoul"))
+          sched = "${{ github.event_name }}" == "schedule"
+          slot = ("kitchen" if now.hour < 17 else "living") if sched else "${{ inputs.slot }}"
+          hour = {"kitchen": 16, "living": 19}[slot]
+          open(os.environ["GITHUB_ENV"], "a").write(f"SLOT={slot}\nHOUR={hour}\n")
+          sf = f"state/kr_ig_pick_{slot}.txt"; done = os.path.exists(sf) and open(sf).read().strip() == now.date().isoformat()
+          kick = "${{ inputs.wait }}" == "true"
+          in_time = hour - 4 <= now.hour <= hour + 2   # 기다릴 수 있는 시간 안 (4시간 전 ~ 2시간 늦게까지)
+          ok = bool(os.environ.get("DRY")) or (not done and (in_time if (sched or kick) else True))
+          print("run=" + ("true" if ok else "false"))
+          print(slot, now.isoformat(), "이미 올림" if done else "", "→ 실행" if ok else "→ 건너뜀", file=sys.stderr)
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.go.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: 준비
+        if: steps.go.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          pip install -r requirements.txt
+      - name: 한국 목소리 모델 캐시
+        if: steps.go.outputs.run == 'true'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.supertonic
+          key: supertonic3-aafc6e3
+      - name: 목소리·음악 도구 준비
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 8
+        run: bash tools/cute_setup.sh kr
+      - name: 오늘의 덴바 픽템 고르고 영상 만들기 (Pixabay 생활 영상 + 쿠팡 대표 사진)
+        if: steps.go.outputs.run == 'true'
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: python pick.py --slot $SLOT ${DRY:+--dry-run} ${PICK:+--pick $PICK}
+      - uses: actions/upload-artifact@v4
+        if: steps.go.outputs.run == 'true' && env.DRY == '1'
+        with:
+          name: pick-${{ env.SLOT }}
+          path: |
+            reel_out/*.mp4
+            reel_out/*.jpg
+            out/pick_*.jpg
+      - name: 기록 저장 (카드·고른 제품)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        run: bash tools/git_sync.sh kr "kr pick $SLOT ready" out state
+      - name: 제 시각까지 기다리기
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          WAIT: ${{ github.event_name == 'schedule' && 'true' || inputs.wait }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, time
+          from zoneinfo import ZoneInfo
+          now = dt.datetime.now(ZoneInfo("Asia/Seoul")); h = int(os.environ["HOUR"])
+          wait = (now.replace(hour=h, minute=0, second=0, microsecond=0) - now).total_seconds()
+          print(f"{now:%H:%M:%S} → {max(0, wait):.0f}초 기다림"); time.sleep(max(0, min(wait, 14400 if os.environ.get("WAIT") == "true" else 0)))
+          PY
+      - name: Instagram 게시 (릴스)
+        if: steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+        run: |
+          bash tools/git_sync.sh kr
+          python ig_post.py --region kr --slot pick_$SLOT
+          bash tools/git_sync.sh kr "kr pick $SLOT instagram posted" state
+      - name: Threads 게시 (카드)
+        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        env:
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+        run: |
+          bash tools/git_sync.sh kr
+          python threads_post.py --region kr --kind pick_$SLOT-
+          bash tools/git_sync.sh kr "kr pick $SLOT threads posted" state
+      - name: YouTube Shorts 게시 (같은 영상)
+        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+        run: |
+          bash tools/git_sync.sh kr
+          python yt_post.py --region kr --slot pick_$SLOT
+          bash tools/git_sync.sh kr "kr pick $SLOT youtube posted" state
