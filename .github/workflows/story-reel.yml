@@ -24,9 +24,10 @@ jobs:
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          pip install -q imageio-ffmpeg
           python story.py --post && python ig_post.py --region kr --slot story
       - name: (올리기) 같은 영상 유튜브 쇼츠
-        if: ${{ !cancelled() && inputs.post }}
+        if: ${{ success() && inputs.post }}
         continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
