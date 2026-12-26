@@ -87,14 +87,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python pick.py --slot $SLOT ${DRY:+--dry-run} ${PICK:+--pick $PICK}
-      - uses: actions/upload-artifact@v4
+      - name: (테스트) samples 브랜치 pick/ 에 영상·카드 저장
         if: steps.go.outputs.run == 'true' && env.DRY == '1'
-        with:
-          name: pick-${{ env.SLOT }}
-          path: |
-            reel_out/*.mp4
-            reel_out/*.jpg
-            out/pick_*.jpg
+        run: |
+          mkdir -p /tmp/s && cp reel_out/pick_*.mp4 reel_out/pick_*.jpg out/pick_*.jpg /tmp/s/ 2>/dev/null; ls -la /tmp/s
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p pick && cp /tmp/s/* pick/ && git add -A pick && git commit -qm "pick samples" && git push -q origin samples && break
+            sleep 8
+          done
       - name: 기록 저장 (카드·고른 제품)
         if: steps.go.outputs.run == 'true' && env.DRY != '1'
         run: bash tools/git_sync.sh kr "kr pick $SLOT ready" out state
