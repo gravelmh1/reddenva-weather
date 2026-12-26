@@ -614,7 +614,7 @@ class Painter:
             f = 86 if len(sc["cap"]) <= 9 else 72
             ls = [spr(l, f, NAVY) for l in wrap(ko_clean(sc["cap"]), f, 800)[:2]]
             sub = []   # 형 12/23 글 최소화: 설명 문장은 말풍선(목소리)으로만, 카드엔 큰 한마디 + 밑줄
-            C = card(920, 150 + sum(x.height - 26 for x in ls) + 30 + sum(x.height - 20 for x in sub) + 40)
+            C = card(920, 150 + sum(x.height - 26 for x in ls) + 30 + sum(x.height - 20 for x in sub) + (40 if sub else 10))
             C.alpha_composite(tag(ko_clean(sc["label"]), ORANGE, 38), (100, 60)); y = 140
             for x in ls: C.alpha_composite(x, (84, y)); y += x.height - 26
             ImageDraw.Draw(C).rounded_rectangle([100, y + 2, 100 + min(720, max(x.width for x in ls) - 32), y + 14], 6, fill=ORANGE + (255,)); y += 30
