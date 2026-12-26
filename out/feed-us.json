@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-26T21:03:22Z",
+ "updated": "2026-12-26T21:06:48Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-26.jpg"
    ],
    "video": "H-OSXygyoS4"
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-26",
+   "date_label": "Sat, Dec 26, 2026",
+   "title": "Today's dessert: Gingerbread Cookies 🍰",
+   "text": "December smells like ginger and cinnamon. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-26.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "netflix",
