@@ -111,7 +111,7 @@ SPEC = {
     "ko": """{
  "ok": 자료에 이 내용이 분명히 있으면 true, 아니면 false,
  "topic": "주제 키워드 10자 이내",
- "hook": "표지 큰 질문 한 줄 16자 이내, 물음표로 끝냄. 보는 사람 고민이나 흔한 생각을 건드리게, 날짜·요일 넣지 말 것 (예: 세안 후 바로 토너 바르죠?)",
+ "hook": "표지 큰 질문 한 줄 18자 이내, 물음표로 끝냄. 스크롤하던 사람이 멈추게: 궁금증, 의외의 사실, 흔한 생각 뒤집기. 보는 사람 고민이나 흔한 생각을 건드리게, 날짜·요일 넣지 말 것 (예: 세안 후 바로 토너 바르죠?)",
  "hook2": "표지 작은 줄 20자 이내",
  "what": "WHAT 칸: 2문장 65자 이내, ~어요 체, 자료에 있는 사실만",
  "points": ["핵심 3개, 각 16자 이내 짧은 명사형, what 반복 금지"],
@@ -132,7 +132,7 @@ SPEC = {
     "en": """{
  "ok": true if the SOURCE clearly supports this, else false,
  "topic": "topic keyword max 20 chars",
- "hook": "cover question max 18 chars (2-4 short words), ends with ?, pokes a worry or a common belief, no dates or weekdays",
+ "hook": "cover question max 34 chars that makes a scroller stop (curiosity gap, surprising fact from the story, or a common belief turned around), ends with ?, pokes a worry or a common belief, no dates or weekdays",
  "hook2": "cover small line max 36 chars",
  "what": "WHAT box: 2 sentences max 110 chars, only facts in the SOURCE",
  "points": ["3 key points, each max 28 chars (hard limit), do not repeat what"],
