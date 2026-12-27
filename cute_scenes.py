@@ -1173,28 +1173,76 @@ def footage(kind, d, ko, S):
         if not S[i].get("photo") and not S[i].get("clip") and q: S[i]["q"] = q
 
 
-def hook_for(kind, d, ko, meta):
-    """형 12/27 '이렇게 바꿔': 첫 화면 가운데 큰 줄 = 보는 사람 고민을 건드리는 질문 한 줄. 시리즈 제목은 위에 작게.
-    날짜·요일·가격·'꿀템' 없음. None이면 예전 표지 그대로."""
-    def g(k, en): return k if ko else en  # 형 12/27 '영어 질문 짧게 해': 영어는 18자 안팎 → 표지 글씨 크게
+AI_HOOK_KINDS = {"netflix", "books", "trip", "city", "dish", "dessert", "baby", "babymix", "puppy", "doc", "facts", "mood"}
+
+
+def ai_hook(kind, ko, meta, S):
+    """형 12/27 '질문이 사람들 끌어모으는 질문이 아닌데': 영상 내용으로 Gemini가 스크롤 멈추게 하는 질문 한 줄. 실패하면 None(아래 기본 문구)."""
+    import json, requests
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: return None
+    bits = [str(meta.get("sub") or "")]
+    for sc in S or []:
+        for k in ("name", "line", "body", "say", "title"):
+            v = sc.get(k) if isinstance(sc, dict) else None
+            if isinstance(v, str) and v.strip(): bits.append(v.strip())
+    text = " / ".join(dict.fromkeys(bits))[:1800]
+    if ko:
+        prompt = ("세로 짧은 영상의 첫 화면(표지)에 크게 들어갈 질문 한 줄을 써 줘. 목표는 스크롤하던 사람이 멈추는 것.\n"
+                  "방법: 궁금증 남기기, 영상 속 의외의 구체적 사실, 흔한 생각 뒤집기 중 하나. 영상 내용에 있는 사실만 쓰고 지어내지 마.\n"
+                  "8~18자, 자연스러운 말투, 물음표로 끝. 날짜·요일·가격·'꿀템' 금지, 낚시성 거짓말 금지.\n"
+                  "좋은 예: 치즈케이크를 일부러 태운다고?, 이 사슴 손바닥만 하다고?, 김치찌개에 설탕 넣어요?\n"
+                  "나쁜 예(밋밋함): 저녁 메뉴 고민돼요?, 이거 알고 있었어요?\n\n"
+                  f"시리즈: {meta.get('series')}\n영상 내용: {text}\n\n" + 'JSON만: {"hook": "..."}')
+    else:
+        prompt = ("Write the big cover question for a vertical short video. Goal: make a scrolling viewer stop.\n"
+                  "Use one of: a curiosity gap, a surprising specific fact from the video, or a common belief turned around. Use ONLY facts in the video text, never invent.\n"
+                  "Natural spoken American English, 3-7 words, max 34 characters, ends with '?'. No dates, weekdays, prices, clickbait lies.\n"
+                  "Good: Why burn a cheesecake on purpose?, A deer the size of your hand?, Sugar in chili? Really?\n"
+                  "Bad (flat): What's for dinner?, Did you know this?\n\n"
+                  f"Series: {meta.get('series')}\nVideo text: {text}\n\n" + 'Return ONLY JSON: {"hook": "..."}')
+    try:
+        from books import models
+        for m in models(key)[:3]:
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key}, timeout=40,
+                                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}})
+                if not r.ok: continue
+                h = json.loads(re.sub(r"^```json|```$", "", r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip()).get("hook", "").strip()
+                lo, hi = (6, 20) if ko else (10, 36)
+                if h.endswith("?") and lo <= len(h) <= hi and "꿀템" not in h and not re.search(r"\d+\s*(원|달러)|\$\d", h):
+                    print("  첫 화면 질문(Gemini):", h); return h
+                print("  첫 화면 질문 버림:", h)
+            except Exception as e: print("  첫 화면 질문 Gemini:", m, type(e).__name__)
+    except Exception as e: print("  첫 화면 질문 건너뜀:", type(e).__name__, e)
+    return None
+
+
+def hook_for(kind, d, ko, meta, S=None):
+    """형 12/27 '이렇게 바꿔': 첫 화면 가운데 큰 줄 = 보는 사람이 멈추게 하는 질문 한 줄. 시리즈 제목은 위에 작게.
+    날짜·요일·가격·'꿀템' 없음. None이면 예전 표지 그대로. 생활 시리즈는 영상 내용으로 Gemini가 쓰고, 안 되면 아래 기본 문구."""
+    def g(k, en): return k if ko else en
     if kind == "pick": return d.get("hook") or f"{d['name']}, 써 봤어요?"
     if kind in ("ai", "law", "skin"): return d.get("hook")
     if kind == "story": return d.get("hook")
+    if kind in AI_HOOK_KINDS:
+        h = ai_hook(kind, ko, meta, S)
+        if h: return h
     sub = meta.get("sub") or ""
-    return {"netflix": g("오늘 밤 뭐 볼지 고민돼요?", "Nothing to watch?"),
-            "books": g("책 한 권, 1분 만에 아는 척할까요?", "Read it in 1 minute?"),
-            "trip": g("주말에 어디 갈지 고민돼요?", "No weekend plans?"),
-            "city": g(f"{sub}, 가 본 적 있어요?", "Ever been here?"),
-            "dish": g("저녁 메뉴 또 고민돼요?", "What's for dinner?"),
-            "dessert": g(f"{sub}, 집에서 될까요?", "Bake this at home?"),
-            "baby": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
-            "babymix": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
-            "puppy": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
-            "doc": g("이 동물, 어디서 살까요?", "Where does it live?"),
-            "facts": g("이거 알고 있었어요?", "Did you know?"),
+    return {"netflix": g("다들 이거 보는 이유가 뭘까요?", "Why is everyone watching this?"),
+            "books": g("요즘 다들 이 책 읽는 이유?", "Why is everyone reading this?"),
+            "trip": g("이번 주말, 여기 어때요?", "Where to go this weekend?"),
+            "city": g(f"{sub}, 가 본 적 있어요?", f"Ever been to {sub.title()}?"),
+            "dish": g(f"{sub}, 생각보다 쉽다고?", f"{sub.title()}: easier than you think?"),
+            "dessert": g(f"{sub}, 집에서 된다고?", f"{sub.title()} at home? Really?"),
+            "baby": g("이 귀여움, 견딜 수 있어요?", "Can you handle this cuteness?"),
+            "babymix": g("이 귀여움, 견딜 수 있어요?", "Can you handle this cuteness?"),
+            "puppy": g("이 귀여움, 견딜 수 있어요?", "Can you handle this cuteness?"),
+            "doc": g("이 동물, 본 적 있어요?", "Ever seen this animal?"),
+            "facts": g("이거 알면 상식왕?", "Bet you didn't know this?"),
             "mood": g("잠깐 쉬어 갈래요?", "Need a calm minute?"),
-            "morning": g("오늘 시장, 한눈에 볼까요?", "Market in a minute?"),
-            "deriv": g("이번 주 선물옵션, 뭐가 달라졌을까요?", "Futures this week?")}.get(kind)
+            "morning": g("오늘 시장, 한눈에 볼까요?", "Today's market at a glance?"),
+            "deriv": g("이번 주 선물옵션, 뭐가 달라졌을까요?", "What moved in futures this week?")}.get(kind)
 
 
 def build(kind, region, d):
@@ -1205,7 +1253,7 @@ def build(kind, region, d):
     else:
         meta, S = BUILD[(region, kind)](d)
     try:
-        h = hook_for(kind, d, region == "kr", meta)
+        h = hook_for(kind, d, region == "kr", meta, S)
         if h: meta["hook"] = h.strip() if region == "kr" else h.strip().upper()
     except Exception as e: print("첫 화면 질문 건너뜀:", type(e).__name__, e)
     return meta, S

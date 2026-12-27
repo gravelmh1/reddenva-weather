@@ -67,7 +67,7 @@ Return ONLY JSON: {{"ids":[6 numbers, best first]}}
 SPEC_KO = """{
  "ok": 원문에 이 소식이 분명히 있으면 true, 아니면 false,
  "topic": "주제 키워드 10자 이내, 회사·제품 이름 말고 기술·개념 (예: 실시간 통역 AI, 음성 대화 AI)",
- "hook": "표지 큰 질문 한 줄 16자 이내, 물음표로 끝냄. 보는 사람 고민이나 흔한 생각을 건드리는 질문, 회사·제품 이름 넣지 말 것 (예: AI한테 비밀 말해도 될까요?, AI는 왜 말을 지어낼까요?)",
+ "hook": "표지 큰 질문 한 줄 18자 이내, 물음표로 끝냄. 스크롤하던 사람이 멈추게: 궁금증, 의외의 사실, 흔한 생각 뒤집기. 보는 사람 고민이나 흔한 생각을 건드리는 질문, 회사·제품 이름 넣지 말 것 (예: AI한테 비밀 말해도 될까요?, AI는 왜 말을 지어낼까요?)",
  "hook2": "표지 작은 줄 20자 이내, 오늘 소식을 중립적으로 한 줄",
  "what": "오늘의 소식: 2문장 65자 이내, ~어요 체, 기자처럼 중립적으로 사실만. '공개했어요' 정도는 OK, 감탄·홍보 표현 금지",
  "points": ["알아두면 좋은 사실 3개, 각 16자 이내, 짧은 명사형. 원문 사실. 모델 번호·벤치마크·순위 금지, what 반복 금지"],
@@ -88,7 +88,7 @@ SPEC_KO = """{
 SPEC_EN = """{
  "ok": true if the article clearly supports this story, else false,
  "topic": "topic keyword max 20 chars: the technology or idea, NOT a company/product name (e.g. Live translation AI)",
- "hook": "cover question max 18 chars (2-4 short words), ends with ?, pokes a worry or a common belief, no company or product name (e.g. Tell AI secrets?, Why does AI lie?)",
+ "hook": "cover question max 34 chars that makes a scroller stop (curiosity gap, surprising fact from the story, or a common belief turned around), ends with ?, pokes a worry or a common belief, no company or product name (e.g. Your AI chats aren't private?, Why does AI make things up?)",
  "hook2": "cover small line max 36 chars: today's news in neutral words",
  "what": "Today's news: 2 sentences max 110 chars, neutral like a reporter, facts only, no hype or praise",
  "points": ["3 good-to-know facts, each max 28 chars (hard limit), facts from the article, no model numbers/benchmarks, do not repeat what"],

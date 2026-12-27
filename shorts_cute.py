@@ -572,15 +572,15 @@ class Painter:
         h = self.m["hook"]; Wb = 920; mw = Wb - 100; key = self.m.get("key")
         tg = fit_tag(self.m["series"], 44, mw)
         # 형 12/27 '글자가 너무 작지않아?': 격자에서도 읽히게 — 여백 줄이고 최대 세 줄까지 나눠 가장 크게 (위 줄 남색, 마지막 줄 주황)
-        ws = h.split(); CAP = 180; best = {}
-        for n in range(1, min(3, len(ws)) + 1):
+        ws = h.split(); CAP = 200; best = {}
+        for n in range(1, min(4, len(ws)) + 1):  # 형 12/27 '폰트를 키우면될듯': 네 줄까지
             for cuts in itertools.combinations(range(1, len(ws)), n - 1):
                 ix = (0,) + cuts + (len(ws),)
                 ls = [" ".join(ws[ix[i]:ix[i + 1]]) for i in range(n)]
                 sz = min([CAP] + [_max_size(l, mw, CAP) for l in ls])
                 if sz > best.get(n, (0, None))[0]: best[n] = (sz, ls)
         top = max(v[0] for v in best.values())
-        n = min(k for k, v in best.items() if v[0] >= top * 0.9)  # 거의 같은 크기면 줄 수 적게
+        n = min(k for k, v in best.items() if v[0] >= top * 0.95)  # 거의 같은 크기면 줄 수 적게
         sz, ls = best[n]
         rows = [spr(l, sz, ORANGE if i == len(ls) - 1 else NAVY, big=True) for i, l in enumerate(ls)]
         gap = 20
