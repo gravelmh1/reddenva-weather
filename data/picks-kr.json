@@ -1114,6 +1114,376 @@
     "party",
     "celebration"
    ]
+  },
+  {
+   "key": "lintremover",
+   "name": "보풀제거기",
+   "full": "필립스 보풀제거기, GC-026, 블루",
+   "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/489027555375394-c847365d-ce52-429b-8d27-e734d1a55990.jpg",
+   "url": "https://link.coupang.com/a/jOFXYZuKIK",
+   "why": "니트 보풀을 깎아 주는 보풀제거기",
+   "feats": [
+    [
+     "보풀만 깎기",
+     "망 아래 칼날이 보풀만 잘라내요",
+     "blade",
+     "sweater knit"
+    ],
+    [
+     "모아 담는 통",
+     "깎은 보풀이 통에 모여요",
+     "stack",
+     "laundry clothes"
+    ],
+    [
+     "옷 새것처럼",
+     "니트, 담요를 깔끔하게 정리해요",
+     "star",
+     "folded clothes"
+    ]
+   ],
+   "vs": [
+    "손으로 떼면 오래 걸리고 옷이 늘어나요",
+    "문지르기만 하면 보풀이 깎여요"
+   ],
+   "q": [
+    "sweater",
+    "clothes",
+    "laundry"
+   ]
+  },
+  {
+   "key": "steamer",
+   "name": "스탠드 스팀다리미",
+   "full": "홈플래닛 핸디형 스탠드 스팀다리미, MW-801",
+   "img": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/56392909729820-4eac864e-b5a5-498a-bfa2-ff4ec0ab10e1.png",
+   "url": "https://link.coupang.com/a/jOFX0Se2QC",
+   "why": "걸어 둔 채 주름을 펴는 스팀다리미",
+   "feats": [
+    [
+     "걸어 두고 다림질",
+     "옷걸이에 건 채 스팀으로 펴요",
+     "steam",
+     "clothes hanger"
+    ],
+    [
+     "다림판 필요 없음",
+     "판을 펴지 않아도 돼요",
+     "check",
+     "shirt"
+    ],
+    [
+     "빠른 준비",
+     "물만 채우면 금방 김이 나요",
+     "drop",
+     "steam iron"
+    ]
+   ],
+   "vs": [
+    "다리미는 판을 펴고 눕혀서 해야 해요",
+    "걸어 둔 채로 쓱 펴요"
+   ],
+   "q": [
+    "clothes",
+    "shirt",
+    "laundry"
+   ]
+  },
+  {
+   "key": "vacuum",
+   "name": "진공포장기",
+   "full": "위즈웰 스마트 진공포장기 WH6010W + 진공포장비닐 10p",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6f7c/b77a3e67b11b24405d66a1327af4eee1e613f144970f4d0bf00fcca37166.jpg",
+   "url": "https://link.coupang.com/a/jOFX4hqBCC",
+   "why": "공기를 빼고 밀봉하는 진공포장기",
+   "feats": [
+    [
+     "공기 빼고 밀봉",
+     "봉투 속 공기를 빼고 붙여요",
+     "compress",
+     "food storage"
+    ],
+    [
+     "비닐 같이 와요",
+     "진공포장 비닐이 함께 들어 있어요",
+     "stack",
+     "plastic bag food"
+    ],
+    [
+     "오래 신선하게",
+     "고기, 채소를 오래 보관해요",
+     "shield",
+     "fresh vegetables"
+    ]
+   ],
+   "vs": [
+    "지퍼백은 공기가 남아요",
+    "공기를 쭉 빼서 붙여요"
+   ],
+   "q": [
+    "food",
+    "kitchen",
+    "meat"
+   ]
+  },
+  {
+   "key": "icemaker",
+   "name": "미니 제빙기",
+   "full": "쿠쿠 포터블 제빙기, CIM-AS09M10S",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2348881132754-3d2aa323-f783-44c2-b838-bf0d5706ecd0.jpg",
+   "url": "https://link.coupang.com/a/jOFX59rn9E",
+   "why": "집에서 얼음을 바로 만드는 제빙기",
+   "feats": [
+    [
+     "물 붓고 얼음",
+     "물만 부으면 얼음이 나와요",
+     "drop",
+     "ice cubes"
+    ],
+    [
+     "얼음틀 필요 없음",
+     "냉동실 얼음틀을 안 써도 돼요",
+     "check",
+     "iced drink"
+    ],
+    [
+     "들고 다니는 크기",
+     "캠핑에도 들고 가기 좋아요",
+     "size",
+     "camping"
+    ]
+   ],
+   "vs": [
+    "얼음틀은 몇 시간 기다려야 해요",
+    "금방 얼음이 나와요"
+   ],
+   "q": [
+    "ice",
+    "drink",
+    "summer"
+   ]
+  },
+  {
+   "key": "handvac",
+   "name": "미니 핸디 청소기",
+   "full": "클래파 DC모터 다용도 미니 핸디형 무선청소기, 그레이, BVC-H10",
+   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3639/ea5fa8ffecb7dd80693a5e90db3c6a8a0ec430028ea7158871c126419a09.jpg",
+   "url": "https://link.coupang.com/a/jOFX8bpLs4",
+   "why": "손에 들고 바로 쓰는 무선 청소기",
+   "feats": [
+    [
+     "선 없이 바로",
+     "충전해 두고 꺼내 쓰면 돼요",
+     "plug",
+     "cleaning"
+    ],
+    [
+     "손에 쏙",
+     "한 손으로 들고 구석까지 닿아요",
+     "size",
+     "car interior"
+    ],
+    [
+     "여러 곳에",
+     "책상, 차, 소파 틈까지 써요",
+     "three",
+     "sofa living room"
+    ]
+   ],
+   "vs": [
+    "큰 청소기는 꺼내고 선 꽂기 번거로워요",
+    "들자마자 바로 빨아들여요"
+   ],
+   "q": [
+    "cleaning",
+    "home",
+    "car"
+   ]
+  },
+  {
+   "key": "yogurt",
+   "name": "요거트메이커",
+   "full": "로이첸 요거트 데이 요거트메이커, 핑크, 1개",
+   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/16950998622068994-257162bb-c991-4afe-9b74-991c483e9bce.jpg",
+   "url": "https://link.coupang.com/a/jOFYarSS0i",
+   "why": "집에서 요거트를 만드는 기계",
+   "feats": [
+    [
+     "우유로 요거트",
+     "우유와 유산균만 넣으면 돼요",
+     "temp",
+     "yogurt"
+    ],
+    [
+     "온도 맞춰 발효",
+     "알맞은 온도로 두고 기다려요",
+     "temp",
+     "milk"
+    ],
+    [
+     "간단한 아침",
+     "만들어 두고 아침에 꺼내 먹어요",
+     "star",
+     "breakfast bowl"
+    ]
+   ],
+   "vs": [
+    "사 먹으면 매번 사러 가야 해요",
+    "집에서 원하는 만큼 만들어요"
+   ],
+   "q": [
+    "yogurt",
+    "breakfast",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "coffeegrind",
+   "name": "전동 커피 그라인더",
+   "full": "위즈웰 커피 그라인더 WSG-9100, 단품, 1개",
+   "img": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fde8/6a678938952a8da9c24082c570af3beb213dd99e3d477a733b8b37837079.jpg",
+   "url": "https://link.coupang.com/a/jOFYcYWUdU",
+   "why": "원두를 바로 갈아 주는 그라인더",
+   "feats": [
+    [
+     "버튼 한 번에",
+     "누르면 원두가 갈려요",
+     "rotate",
+     "coffee beans"
+    ],
+    [
+     "갓 간 향",
+     "마시기 직전에 갈아 향이 살아요",
+     "wind",
+     "coffee aroma"
+    ],
+    [
+     "작은 크기",
+     "주방 한쪽에 두기 좋아요",
+     "size",
+     "kitchen coffee"
+    ]
+   ],
+   "vs": [
+    "손으로 갈면 팔이 아파요",
+    "버튼만 누르면 금방 갈려요"
+   ],
+   "q": [
+    "coffee",
+    "kitchen",
+    "morning"
+   ]
+  },
+  {
+   "key": "popcorn",
+   "name": "에어팝 팝콘메이커",
+   "full": "키친아트 에어팝 팝콘메이커, PK-219JT (레드)",
+   "img": "https://t4c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/78791684891068-81b8a6e7-d505-41d1-bb67-84f5e30ab7b5.jpg",
+   "url": "https://link.coupang.com/a/jOFYgvaUOi",
+   "why": "기름 없이 바람으로 튀기는 팝콘메이커",
+   "feats": [
+    [
+     "기름 없이",
+     "뜨거운 바람으로 옥수수를 튀겨요",
+     "wind",
+     "popcorn"
+    ],
+    [
+     "금방 완성",
+     "넣고 잠깐 기다리면 돼요",
+     "check",
+     "movie night"
+    ],
+    [
+     "가볍게 간식",
+     "영화 볼 때 간식으로 좋아요",
+     "star",
+     "family movie"
+    ]
+   ],
+   "vs": [
+    "냄비 팝콘은 기름이 튀어요",
+    "바람으로 깔끔하게 튀겨요"
+   ],
+   "q": [
+    "popcorn",
+    "movie",
+    "snack"
+   ]
+  },
+  {
+   "key": "minirice",
+   "name": "미니 전기밥솥",
+   "full": "제벤 디지털 마카롱 밥솥 2~3인용, EURO-RM300K, 민트",
+   "img": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/rs_quotation_api/jxqbysbp/f0d81cb039404d66904c473e9be9aca7.jpg",
+   "url": "https://link.coupang.com/a/jOFYjNGMzk",
+   "why": "2~3인용 작은 전기밥솥",
+   "feats": [
+    [
+     "2~3인용",
+     "적은 양을 짓기 좋아요",
+     "size",
+     "rice bowl"
+    ],
+    [
+     "디지털 버튼",
+     "버튼으로 쉽게 맞춰요",
+     "check",
+     "cooking rice"
+    ],
+    [
+     "작은 주방에",
+     "공간을 덜 차지해요",
+     "size",
+     "small kitchen"
+    ]
+   ],
+   "vs": [
+    "큰 밥솥은 적게 지으면 맛이 덜해요",
+    "딱 먹을 만큼 지어요"
+   ],
+   "q": [
+    "rice",
+    "kitchen",
+    "dinner"
+   ]
+  },
+  {
+   "key": "multipot",
+   "name": "멀티 포트",
+   "full": "키친아트 라팔 뉴 멀티 포트 1.7, KP-1007FT",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/90998389245211-a39b62ca-5374-4c5b-9890-f7c549ed20bb.jpg",
+   "url": "https://link.coupang.com/a/jOFYlDWrSK",
+   "why": "끓이고 데우는 다용도 전기 포트",
+   "feats": [
+    [
+     "라면도 한 번에",
+     "물 끓이고 바로 조리해요",
+     "steam",
+     "noodles"
+    ],
+    [
+     "하나로 여러 요리",
+     "끓이기, 데우기에 두루 써요",
+     "three",
+     "cooking pot"
+    ],
+    [
+     "어디서나",
+     "전기만 있으면 쓸 수 있어요",
+     "plug",
+     "dorm room"
+    ]
+   ],
+   "vs": [
+    "가스레인지가 없으면 조리하기 어려워요",
+    "콘센트만 있으면 바로 조리해요"
+   ],
+   "q": [
+    "cooking",
+    "noodles",
+    "kitchen"
+   ]
   }
  ]
 }
