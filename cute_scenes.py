@@ -1176,25 +1176,25 @@ def footage(kind, d, ko, S):
 def hook_for(kind, d, ko, meta):
     """형 12/27 '이렇게 바꿔': 첫 화면 가운데 큰 줄 = 보는 사람 고민을 건드리는 질문 한 줄. 시리즈 제목은 위에 작게.
     날짜·요일·가격·'꿀템' 없음. None이면 예전 표지 그대로."""
-    def g(k, en): return k if ko else en
+    def g(k, en): return k if ko else en  # 형 12/27 '영어 질문 짧게 해': 영어는 18자 안팎 → 표지 글씨 크게
     if kind == "pick": return d.get("hook") or f"{d['name']}, 써 봤어요?"
     if kind in ("ai", "law", "skin"): return d.get("hook")
     if kind == "story": return d.get("hook")
     sub = meta.get("sub") or ""
-    return {"netflix": g("오늘 밤 뭐 볼지 고민돼요?", "Can't decide what to watch tonight?"),
-            "books": g("책 한 권, 1분 만에 아는 척할까요?", "Sound like you read it in a minute?"),
-            "trip": g("주말에 어디 갈지 고민돼요?", "No weekend plans yet?"),
-            "city": g(f"{sub}, 가 본 적 있어요?", f"Ever been to {sub.title()}?"),
-            "dish": g("저녁 메뉴 또 고민돼요?", "Stuck on what to make for dinner?"),
-            "dessert": g(f"{sub}, 집에서 될까요?", f"Can you make {sub.title()} at home?"),
-            "baby": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
-            "babymix": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
-            "puppy": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
-            "doc": g("이 동물, 어디서 살까요?", "Where does this animal live?"),
-            "facts": g("이거 알고 있었어요?", "Did you know this?"),
+    return {"netflix": g("오늘 밤 뭐 볼지 고민돼요?", "Nothing to watch?"),
+            "books": g("책 한 권, 1분 만에 아는 척할까요?", "Read it in 1 minute?"),
+            "trip": g("주말에 어디 갈지 고민돼요?", "No weekend plans?"),
+            "city": g(f"{sub}, 가 본 적 있어요?", "Ever been here?"),
+            "dish": g("저녁 메뉴 또 고민돼요?", "What's for dinner?"),
+            "dessert": g(f"{sub}, 집에서 될까요?", "Bake this at home?"),
+            "baby": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
+            "babymix": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
+            "puppy": g("이렇게 작은 아기, 본 적 있어요?", "How tiny is this?"),
+            "doc": g("이 동물, 어디서 살까요?", "Where does it live?"),
+            "facts": g("이거 알고 있었어요?", "Did you know?"),
             "mood": g("잠깐 쉬어 갈래요?", "Need a calm minute?"),
-            "morning": g("오늘 시장, 한눈에 볼까요?", "Today's market at a glance?"),
-            "deriv": g("이번 주 선물옵션, 뭐가 달라졌을까요?", "What moved in futures this week?")}.get(kind)
+            "morning": g("오늘 시장, 한눈에 볼까요?", "Market in a minute?"),
+            "deriv": g("이번 주 선물옵션, 뭐가 달라졌을까요?", "Futures this week?")}.get(kind)
 
 
 def build(kind, region, d):
