@@ -35,7 +35,7 @@ def choose(slot, items, day):
 def caption(p, slot):
     pts = "".join(f"✔️ {f[0]}\n" for f in (p.get("feats") or [])[:3])
     return (f"덴바 픽템 · {SLOT_KO[slot]}: {p['name']} 🛒\n{p['why']}\n{pts}"
-            f"💬 댓글에 '링크'라고 남기면 DM으로 보내드려요.\n\n#덴바픽템 #살림템 #{ {'kitchen': '주방템', 'living': '리빙템', 'gadget': '아이디어가전'}[slot] } #레드덴바\n\n{DISCLOSURE}")
+            f"🔗 제품 정보는 프로필 링크 → 덴바 픽템에서 볼 수 있어요.\n\n#덴바픽템 #살림템 #{ {'kitchen': '주방템', 'living': '리빙템', 'gadget': '아이디어가전'}[slot] } #레드덴바\n\n{DISCLOSURE}")
 
 
 def threads_caption(p, slot):
