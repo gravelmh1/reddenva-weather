@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-27T04:03:01Z",
+ "updated": "2026-12-27T04:06:11Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-27.jpg"
    ],
    "video": "GLqDFXpIK00"
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-27",
+   "date_label": "2026.12.27 (일)",
+   "title": "오늘의 디저트: 블루베리 머핀 🍰",
+   "text": "아침에도 간식으로도 좋은 머핀이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-27.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "netflix",
