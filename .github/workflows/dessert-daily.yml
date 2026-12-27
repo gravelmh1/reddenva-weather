@@ -123,7 +123,7 @@ jobs:
           python ig_post.py --region $REGION --slot dessert
           bash tools/git_sync.sh $REGION "$REGION dessert instagram posted" state
       - name: Threads 게시 (레시피 카드)
-        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
@@ -132,7 +132,7 @@ jobs:
           python threads_post.py --region $REGION --kind dessert-
           bash tools/git_sync.sh $REGION "$REGION dessert threads posted" state
       - name: YouTube Shorts 게시 (같은 영상, 연결 전엔 건너뜀)
-        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         continue-on-error: true
         timeout-minutes: 15
         env:

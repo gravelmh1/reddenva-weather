@@ -153,7 +153,7 @@ jobs:
           python ig_post.py --region $REGION --slot baby
           bash tools/git_sync.sh $REGION "$REGION baby instagram posted" state
       - name: Threads 게시
-        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
@@ -163,7 +163,7 @@ jobs:
           # 12/18 PT: 게시는 됐는데 같은 시각 다른 시리즈가 먼저 올려서 기록 push가 한 번에 거절 → 단계 실패. 이제 재시도하고, 실패해도 게시 단계를 실패로 만들지 않음
           bash tools/git_sync.sh $REGION "$REGION baby threads posted" state
       - name: YouTube Shorts 게시 (릴스 영상 그대로, 연결 전엔 건너뜀)
-        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         continue-on-error: true
         timeout-minutes: 15
         env:
