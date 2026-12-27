@@ -1,0 +1,118 @@
+{
+ "region": "us",
+ "kind": "ahead",
+ "title": "Week Ahead",
+ "kicker": "WEEK AHEAD",
+ "sub": "Dec 28 – Jan 3 · New York time",
+ "mood": "flat",
+ "pose": "a05",
+ "facts": {
+  "Fri": "NYSE closed (New Year's Day)"
+ },
+ "sections": [
+  {
+   "type": "week",
+   "title": "Day by day · LA weather",
+   "days": [
+    {
+     "date": "2026-12-28",
+     "wx": {
+      "sky": "Rain",
+      "icon": "rain",
+      "hi": 71,
+      "lo": 51,
+      "rain": 71
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-29",
+     "wx": {
+      "sky": "Rain",
+      "icon": "rain",
+      "hi": 61,
+      "lo": 52,
+      "rain": 71
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-30",
+     "wx": {
+      "sky": "Rain",
+      "icon": "rain",
+      "hi": 62,
+      "lo": 58,
+      "rain": 95
+     },
+     "ev": []
+    },
+    {
+     "date": "2026-12-31",
+     "wx": {
+      "sky": "Rain",
+      "icon": "rain",
+      "hi": 63,
+      "lo": 58,
+      "rain": 97
+     },
+     "ev": []
+    },
+    {
+     "date": "2027-01-01",
+     "wx": {
+      "sky": "Storms",
+      "icon": "storm",
+      "hi": 62,
+      "lo": 52,
+      "rain": 96
+     },
+     "ev": [
+      {
+       "t": "",
+       "n": "NYSE closed (New Year's Day)",
+       "k": "hol",
+       "r": 11
+      }
+     ]
+    },
+    {
+     "date": "2027-01-02",
+     "wx": {
+      "sky": "Some clouds",
+      "icon": "part",
+      "hi": 61,
+      "lo": 50,
+      "rain": 39
+     },
+     "ev": []
+    },
+    {
+     "date": "2027-01-03",
+     "wx": {
+      "sky": "Cloudy",
+      "icon": "cloud",
+      "hi": 62,
+      "lo": 52,
+      "rain": 19
+     },
+     "ev": []
+    }
+   ]
+  }
+ ],
+ "hook": {
+  "kicker": "Week ahead",
+  "lines": [
+   "Fri [[acc:NYSE closed (New Year's Day)]]"
+  ]
+ },
+ "foot": "Source: Nasdaq economic & earnings calendars, Open-Meteo · times ET",
+ "wx": null,
+ "comment": "NYSE closed on Fri for New Year's Day.",
+ "news": [],
+ "day": "2026-12-27",
+ "handle": "@reddenva.us",
+ "made": "2026-12-27T06:32:51.180538-08:00",
+ "hot": []
+}
