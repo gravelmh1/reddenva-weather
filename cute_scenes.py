@@ -1091,7 +1091,7 @@ def pick(d, ko):
     링크·가격은 영상에 없음. d = data/picks-kr.json 제품 하나 + slot, day, photo."""
     day = _day(d, "day"); slot = d["slot"]; sk = {"kitchen": "주방", "living": "리빙", "gadget": "아이디어 가전"}[slot]
     meta = _m(True, "pick", day, f"덴바 픽템 · {sk}", ("덴바 픽템", sk), d["name"], pose="a05", mood="light")
-    meta.update(nopop=True, need=PICK_NEED[slot], ban=PICK_BAN, no_cue=True)   # 끝말은 아래 outro가 프로필 안내를 직접 함
+    meta.update(nopop=True, need=PICK_NEED[slot], ban=PICK_BAN, no_cue=True, cover_photo=d["photo"])   # 형 12/27: 첫 화면 = 제품 사진 + 질문   # 끝말은 아래 outro가 프로필 안내를 직접 함
     q = d.get("q") or (["kitchen", "cooking"] if slot == "kitchen" else ["cozy home", "living room"])
     S = [dict(type="title", say="", q=q, min=2.0),
          dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=3.6,
@@ -1173,10 +1173,39 @@ def footage(kind, d, ko, S):
         if not S[i].get("photo") and not S[i].get("clip") and q: S[i]["q"] = q
 
 
+def hook_for(kind, d, ko, meta):
+    """형 12/27 '이렇게 바꿔': 첫 화면 가운데 큰 줄 = 보는 사람 고민을 건드리는 질문 한 줄. 시리즈 제목은 위에 작게.
+    날짜·요일·가격·'꿀템' 없음. None이면 예전 표지 그대로."""
+    def g(k, en): return k if ko else en
+    if kind == "pick": return d.get("hook") or f"{d['name']}, 써 봤어요?"
+    if kind in ("ai", "law", "skin"): return d.get("hook")
+    if kind == "story": return d.get("hook")
+    sub = meta.get("sub") or ""
+    return {"netflix": g("오늘 밤 뭐 볼지 고민돼요?", "Can't decide what to watch tonight?"),
+            "books": g("책 한 권, 1분 만에 아는 척할까요?", "Sound like you read it in a minute?"),
+            "trip": g("주말에 어디 갈지 고민돼요?", "No weekend plans yet?"),
+            "city": g(f"{sub}, 가 본 적 있어요?", f"Ever been to {sub.title()}?"),
+            "dish": g("저녁 메뉴 또 고민돼요?", "Stuck on what to make for dinner?"),
+            "dessert": g(f"{sub}, 집에서 될까요?", f"Can you make {sub.title()} at home?"),
+            "baby": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
+            "babymix": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
+            "puppy": g("이렇게 작은 아기, 본 적 있어요?", "Ever seen a baby this tiny?"),
+            "doc": g("이 동물, 어디서 살까요?", "Where does this animal live?"),
+            "facts": g("이거 알고 있었어요?", "Did you know this?"),
+            "mood": g("잠깐 쉬어 갈래요?", "Need a calm minute?"),
+            "morning": g("오늘 시장, 한눈에 볼까요?", "Today's market at a glance?"),
+            "deriv": g("이번 주 선물옵션, 뭐가 달라졌을까요?", "What moved in futures this week?")}.get(kind)
+
+
 def build(kind, region, d):
     if kind in HOBBY:
         meta, S = HOBBY[kind](d, region == "kr")
         try: footage(kind, d, region == "kr", S)
         except Exception as e: print("영상 검색어 실패(기본 검색어로):", type(e).__name__, e)
-        return meta, S
-    return BUILD[(region, kind)](d)
+    else:
+        meta, S = BUILD[(region, kind)](d)
+    try:
+        h = hook_for(kind, d, region == "kr", meta)
+        if h: meta["hook"] = h.strip() if region == "kr" else h.strip().upper()
+    except Exception as e: print("첫 화면 질문 건너뜀:", type(e).__name__, e)
+    return meta, S

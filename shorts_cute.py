@@ -109,6 +109,13 @@ def card(w, h, r=46, fill=CREAM):
     return im
 
 
+def fit_tag(text, size, maxw, bg=NAVY):
+    while True:
+        t = tag(text, bg, size)
+        if t.width <= maxw or size <= 26: return t
+        size -= 2
+
+
 def tag(text, bg=ORANGE, size=40, fg=(255, 255, 255)):
     text = ko_clean(text); f = TF(text, size, "Black"); d0 = ImageDraw.Draw(Image.new("L", (1, 1))); l, t, r, b = d0.textbbox((0, 0), text, font=f)
     px, py = int(size * .55), int(size * .32); w, h = int(r - l) + px * 2, int(b - t) + py * 2
@@ -511,7 +518,8 @@ class Painter:
         cv.alpha_composite(self.c("tdim", lambda: Image.new("RGBA", (W, H), (20, 14, 10, 40))))
         # 12/11 형: 박스는 아래쪽 3분의 1. 아래 끝 y 1580 = 격자(3:4, y 240~1680) 안 + 릴스 캡션(아래 ~320px) 위.
         # 폭 920, 왼쪽 정렬(x 40~960) → 오른쪽 좋아요·댓글 버튼 줄(x 960~) 안 가림
-        C = self.c("tcard", self._title_box); y0 = 1580 + 40 - C.height; cv.alpha_composite(C, (0, y0))
+        C = self.c("tcard", self._hook_box if self.m.get("hook") else self._title_box); y0 = 1580 + 40 - C.height
+        self._cover_photo(cv, y0); cv.alpha_composite(C, (0, y0))
         st = self.c("tst", lambda: sticker(self.m["pose"], 220))
         if st: cv.alpha_composite(st, (40 + 920 - st.width + 10, y0 + 40 - st.height + 60 + int(5 * math.sin(t * 3.2))))
 
@@ -519,7 +527,8 @@ class Painter:
 
     def yt_cover(self, cv):
         """유튜브 쇼츠 섬네일 (형 12/12): 인스타 표지와 같은 자리·크기의 제목 박스, 날짜 아이콘 없이 주제 제목 두 줄."""
-        C = self._yt_box(); y0 = 1580 + 40 - C.height; cv.alpha_composite(C, (0, y0))
+        C = self._hook_box() if self.m.get("hook") else self._yt_box(); y0 = 1580 + 40 - C.height
+        self._cover_photo(cv, y0); cv.alpha_composite(C, (0, y0))
         st = sticker(self.m["pose"], 220)
         if st: cv.alpha_composite(st, (40 + 920 - st.width + 10, y0 + 40 - st.height + 60))
 
@@ -547,6 +556,41 @@ class Painter:
         _, rows, hh = best
         C = card(Wb, Hb, 54, CREAM); y = 40 + (Hb - hh) // 2 - 16
         for x in rows: C.alpha_composite(x, (40 + (Wb - x.width) // 2, y)); y += x.height - gap
+        return C
+
+    def _cover_photo(self, cv, y0):
+        """형 12/27: 덴바 픽템 첫 화면 = 제품 사진(쿠팡 대표 사진)을 질문 박스 바로 위에."""
+        p = self.m.get("cover_photo")
+        if not p or not os.path.exists(p): return
+        try:
+            P = self._photo_box(("cvp", p), p, 700); cv.alpha_composite(P, ((W - P.width) // 2, max(250, y0 + 40 - P.height + 16)))
+        except Exception as e: print("첫 화면 제품 사진 건너뜀:", e)
+
+    def _hook_box(self):
+        """형 12/27 '이렇게 바꿔': 시리즈 제목은 위에 작은 남색 이름표, 가운데 큰 글씨 = 질문 한 줄(길면 두 줄: 남색 → 주황).
+        자리·폭은 예전 제목 박스와 같음(아래 끝 y 1580, 폭 920) → 표지 검사·인스타 격자 그대로. 날짜 아이콘 없음."""
+        h = self.m["hook"]; Wb = 920; mw = Wb - 150; key = self.m.get("key")
+        tg = fit_tag(self.m["series"], 40, mw)
+        ws = h.split()
+        one = min(150, _max_size(h, mw, 150))
+        if one >= 120 or len(ws) < 2:
+            rows = [spr(h, one, ORANGE, big=True)]
+        else:
+            cut = min(range(1, len(ws)), key=lambda k: max(len(" ".join(ws[:k])), len(" ".join(ws[k:]))))
+            a, b = " ".join(ws[:cut]), " ".join(ws[cut:])
+            sz = min(150, _max_size(a, mw, 150), _max_size(b, mw, 150))
+            rows = [spr(a, sz, NAVY, big=True), spr(b, sz, ORANGE, big=True)]
+        gap = 20
+        th = sum(r.height - gap for r in rows) + gap
+        Hb = max(470, 46 + tg.height + 4 + th + 34 + (120 if key else 0))
+        C = card(Wb, Hb, 54, title_fill(self.day)); y = 40 + 46
+        C.alpha_composite(tg, (40 + 60, y)); y += tg.height + 4
+        if not key: y += max(0, (Hb - 46 - tg.height - 4 - th - 40) // 2)
+        for r in rows: C.alpha_composite(r, (40 + 60 - 16, y)); y += r.height - gap
+        if key:
+            lab = spr(key[0], 66, NAVY, "Black"); pp = pct_pill(key[1], 66)
+            x = 40 + (Wb - (lab.width - 32 + 20 + pp.width)) // 2; yk = 40 + Hb - 40 - pp.height
+            C.alpha_composite(lab, (x - 16, yk - 16 + (pp.height - lab.height + 32) // 2)); C.alpha_composite(pp, (x + lab.width - 32 + 20, yk))
         return C
 
     def _title_box(self):
@@ -626,7 +670,8 @@ class Painter:
 
     def hook(self, cv, t, sc):
         """12/12 시안: 첫 0초부터 동물 영상 화면 가득. 날짜 아이콘+시리즈 제목은 왼쪽 위에 작게, 1초 뒤 사라짐 (영상 안 가리게)."""
-        a = 1.0 if t < 1.0 else max(0.0, 1 - (t - 1.0) / 0.3)
+        hold = 2.0 if self.m.get("hook") else 1.0   # 형 12/27: 질문 한 줄이 있으면 2초 (첫 화면 2초 규칙)
+        a = 1.0 if t < hold else max(0.0, 1 - (t - hold) / 0.3)
         if a <= 0: return
         def mk():
             L = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
@@ -635,6 +680,9 @@ class Painter:
             else: x = 60
             t1 = tag(self.m["series"], ORANGE, 40); L.alpha_composite(t1, (x, 104))
             t2 = spr(self.m["sub"], 32, (255, 255, 255)); L.alpha_composite(t2, (x - 16 + 8, 104 + t1.height + 2))
+            if self.m.get("hook"):
+                L2 = Image.new("RGBA", (W, 520), (0, 0, 0, 0)); L2.alpha_composite(L, (0, 0))
+                hq = fit_tag(self.m["hook"], 64, W - 120, ORANGE); L2.alpha_composite(hq, (60, 104 + t1.height + 70)); return L2
             return L
         L = self.c("hookL", mk); cv.alpha_composite(L if a >= 1 else with_alpha(L, a), (0, 0))
 
