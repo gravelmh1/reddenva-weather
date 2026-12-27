@@ -1,9 +1,4 @@
 {
- "mood-2026-12-20": {
-  "instagram": "https://www.instagram.com/reel/DhKUuvHuyAA/",
-  "threads": "https://www.threads.com/@reddenva.kr/post/DhKU8eLRWta",
-  "youtube": "https://youtube.com/shorts/UWIbxtZ_D4w"
- },
  "dish-2026-12-20": {
   "instagram": "https://www.instagram.com/reel/DhKbH1ShXj-/",
   "threads": "https://www.threads.com/@reddenva.kr/post/DhKbOOkkYuM",
@@ -275,5 +270,8 @@
  },
  "netflix-2026-12-27": {
   "threads": "https://www.threads.com/@reddenva.kr/post/DhcB4eYDLyx"
+ },
+ "dessert-2026-12-27": {
+  "instagram": "https://www.instagram.com/reel/DhcIFzHhaXs/"
  }
 }
