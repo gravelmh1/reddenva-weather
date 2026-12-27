@@ -130,7 +130,8 @@ def fit_threads(text: str, limit: int = 500) -> str:
 
 
 def th_thank(region: str, post_id: str) -> bool:
-    """형 12/26: 스레드 글에도 우리 계정으로 감사 댓글 하나 (인스타와 같은 말). 실패해도 게시는 그대로 (권한 없으면 경고만)."""
+    """형 12/26 "스레드엔 땡큐하지말자 스크롤너무 길어진다" → 꺼 둠 (어디서 불러도 아무것도 안 함)."""
+    print("스레드 감사 댓글 꺼 둠 (형 12/26)"); return False
     try:
         uid, token = os.environ[f"THREADS_USER_ID_{region.upper()}"], os.environ[f"THREADS_TOKEN_{region.upper()}"]
         h = {"Authorization": f"Bearer {token}"}
