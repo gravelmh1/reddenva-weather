@@ -7,14 +7,17 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 
 
-def main():
+TZ = {"kr": "Asia/Seoul", "us": "America/Los_Angeles"}
+
+
+def main(region="kr"):
     import reel, reel_data
-    d = json.load(open(os.path.join(ROOT, "data/story-kr.json"), encoding="utf-8"))
-    day = dt.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
+    d = json.load(open(os.path.join(ROOT, f"data/story-{region}.json"), encoding="utf-8"))
+    day = dt.datetime.now(ZoneInfo(TZ[region])).date().isoformat()
     d["day"] = day; os.makedirs("reel_out", exist_ok=True)
-    reel_data.save("story", "kr", d)
-    stem = "reel_out/story-kr"
-    if not reel.cute("story", "kr", stem) or not os.path.exists(stem + ".mp4"):
+    reel_data.save("story", region, d)
+    stem = f"reel_out/story-{region}"
+    if not reel.cute("story", region, stem) or not os.path.exists(stem + ".mp4"):
         sys.exit("영상 못 만듦")
     print("만듦:", stem + ".mp4")
 
@@ -22,7 +25,7 @@ def main():
 def prep_post(region="kr"):
     """형 12/26 "올려": 형이 확인한 샘플 영상 그대로 (다시 만들지 않음)."""
     import requests, reel
-    day = dt.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat(); os.makedirs("reel_out", exist_ok=True); os.makedirs("out", exist_ok=True)
+    day = dt.datetime.now(ZoneInfo(TZ[region])).date().isoformat(); os.makedirs("reel_out", exist_ok=True); os.makedirs("out", exist_ok=True)
     raw = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/samples/story"
     paths = []
     for ext in ("mp4", "jpg"):
@@ -37,4 +40,5 @@ def prep_post(region="kr"):
 
 
 if __name__ == "__main__":
-    prep_post() if "--post" in sys.argv else main()
+    rg = "us" if "us" in sys.argv[1:] else "kr"
+    prep_post(rg) if "--post" in sys.argv else main(rg)

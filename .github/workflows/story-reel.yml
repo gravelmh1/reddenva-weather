@@ -7,6 +7,9 @@ on:
         description: "true = 형이 확인한 샘플을 한국 인스타·유튜브에 올림"
         type: boolean
         default: false
+      region:
+        description: "kr 또는 us"
+        default: "kr"
 permissions: { contents: write }
 jobs:
   make:
@@ -22,10 +25,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
         run: |
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           pip install -q imageio-ffmpeg
-          python story.py --post && python ig_post.py --region kr --slot story
+          python story.py --post ${{ inputs.region }} && python ig_post.py --region ${{ inputs.region }} --slot story
       - name: (올리기) 같은 영상 유튜브 쇼츠
         if: ${{ success() && inputs.post }}
         continue-on-error: true
@@ -33,10 +37,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
-        run: python yt_post.py --region kr --slot story
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: python yt_post.py --region ${{ inputs.region }} --slot story
       - name: (올리기) 기록 저장
         if: ${{ !cancelled() && inputs.post }}
-        run: bash tools/git_sync.sh kr "kr story posted" state
+        run: bash tools/git_sync.sh ${{ inputs.region }} "${{ inputs.region }} story posted" state
       - name: 한국 목소리 모델 캐시
         if: ${{ !inputs.post }}
         continue-on-error: true
@@ -47,18 +52,18 @@ jobs:
       - name: 목소리·음악 도구 준비
         if: ${{ !inputs.post }}
         timeout-minutes: 8
-        run: bash tools/cute_setup.sh kr
+        run: bash tools/cute_setup.sh ${{ inputs.region || 'kr' }}
       - name: 영상 만들기
         if: ${{ !inputs.post }}
         timeout-minutes: 20
         env:
           GH_TOKEN: ${{ github.token }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: python story.py
+        run: python story.py ${{ inputs.region || 'kr' }}
       - name: samples 브랜치 story/ 에 저장
         if: ${{ !inputs.post }}
         run: |
-          mkdir -p /tmp/s; cp reel_out/story-kr* /tmp/s/ 2>/dev/null || true; ls -la /tmp/s
+          mkdir -p /tmp/s; cp reel_out/story-* /tmp/s/ 2>/dev/null || true; ls -la /tmp/s
           git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4; do
             git fetch -q origin samples; git checkout -q -f -B samples origin/samples

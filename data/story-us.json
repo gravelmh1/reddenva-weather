@@ -1,0 +1,17 @@
+{
+ "_how": "형 12/26: 미국판 이야기 릴스 (한국·작은 사업 언급 없음, 리빙 채널, 6번에 요리). cap = 화면 큰 한마디, say = 레드덴바 말, q = 장면 무료 영상 검색어",
+ "title": "Why Red Denva went living",
+ "sub": ["Red Denva", "Story"],
+ "outro": "Thanks for watching. Let's have a fun day together.",
+ "caption": "15 years in finance, and why Red Denva went living 🏡\nThe market is always right. Still learning.\n\n#reddenva #homeliving #easyrecipes #dailylife",
+ "scenes": [
+  {"label": "Red Denva's story", "cap": "15 years in finance", "say": "I spent 15 years at an investment firm.", "q": ["stock market screen", "office city"], "pose": "a05"},
+  {"label": "Back in 2020", "cap": "Hooked on finance YouTube", "say": "Working from home, I got hooked on finance YouTube and binge-watched everything.", "q": ["watching laptop home", "working from home"], "pose": "a19"},
+  {"label": "So I made a channel", "cap": "The finance channel flop", "say": "I thought everyone loved investing, so I made a finance channel. I only got scam trading-signal accounts.", "q": ["stock chart", "trading screen"], "pose": "a12"},
+  {"label": "A new direction", "cap": "For my wife and daughter", "say": "So I posted my wife's favorite recipes and the cute animals my daughter loves.", "q": ["cooking family", "cute puppy"], "pose": "a08"},
+  {"label": "The surprise", "cap": "Recipes got shared", "say": "Lots of people saved and shared the recipes. They just don't follow. Ha.", "q": ["recipe cooking", "kitchen cooking"], "pose": "a17"},
+  {"label": "Red Denva today", "cap": "Living · recipes · fun", "say": "Now it's everyday living, easy recipes and fun stuff.", "q": ["cozy living room", "home cooking"], "pose": "a05"},
+  {"label": "For investors", "cap": "The morning brief stays", "say": "The morning brief still tracks memory chip prices and GPU rental rates.", "q": ["computer chip", "server room"], "pose": "a12"},
+  {"label": "Still learning", "cap": "The market is right", "say": "Amazon links are next. Not enough followers yet, but I'm working on it. The market is always right.", "q": ["city sunrise", "sunrise skyline"], "pose": "a19"}
+ ]
+}
