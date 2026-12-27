@@ -1,0 +1,24 @@
+name: threads-text
+# 형 12/26: 형이 승인한 글을 스레드에 글만으로 (한 번만)
+on:
+  workflow_dispatch:
+    inputs:
+      region: { default: "us" }
+permissions: { contents: write }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: 스레드 게시
+        env:
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          python threads_text.py ${{ inputs.region }}
+          bash tools/git_sync.sh ${{ inputs.region }} "threads story posted" state
