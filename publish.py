@@ -129,6 +129,24 @@ def fit_threads(text: str, limit: int = 500) -> str:
     return out if len(out) <= limit else out[: limit - 1].rstrip() + "…"
 
 
+def th_thank(region: str, post_id: str) -> bool:
+    """형 12/26: 스레드 글에도 우리 계정으로 감사 댓글 하나 (인스타와 같은 말). 실패해도 게시는 그대로 (권한 없으면 경고만)."""
+    try:
+        uid, token = os.environ[f"THREADS_USER_ID_{region.upper()}"], os.environ[f"THREADS_TOKEN_{region.upper()}"]
+        h = {"Authorization": f"Bearer {token}"}
+        c = requests.post(f"{TH}/{uid}/threads", data={"media_type": "TEXT", "text": THANKS[region], "reply_to_id": post_id}, headers=h, timeout=30)
+        if c.ok:
+            time.sleep(5)
+            p = requests.post(f"{TH}/{uid}/threads_publish", data={"creation_id": c.json()["id"]}, headers=h, timeout=30)
+            if p.ok:
+                print("스레드 감사 댓글 달았음:", p.json().get("id")); return True
+            c = p
+        print(f"::warning::스레드 감사 댓글 실패 {c.status_code}: {c.text[:300]}")
+    except Exception as e:
+        print("::warning::스레드 감사 댓글 실패:", e)
+    return False
+
+
 def threads(region: str, image_url: str, text: str) -> str:
     uid, token = os.environ[f"THREADS_USER_ID_{region.upper()}"], os.environ[f"THREADS_TOKEN_{region.upper()}"]
     c = _post(f"{TH}/{uid}/threads", {"media_type": "IMAGE", "image_url": image_url, "text": fit_threads(text)}, token)["id"]
