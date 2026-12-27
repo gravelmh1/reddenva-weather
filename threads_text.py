@@ -29,8 +29,19 @@ def thank_only(rg):
     if publish.th_thank(rg, pid): os.makedirs("state", exist_ok=True); open(tf, "w").write(pid + "\n")
 
 
+def delete_thank(rg, rid):
+    """형 12/26 "그것도 지워": 이야기 글에 단 우리 감사 댓글 하나만 지움 (우리 계정 글이고 글이 'Thank you🧡'일 때만)."""
+    import publish
+    token = os.environ[f"THREADS_TOKEN_{rg.upper()}"].strip(); h = {"Authorization": f"Bearer {token}"}
+    me = requests.get(f"{TH}/me", params={"fields": "username"}, headers=h, timeout=30).json()
+    m = requests.get(f"{TH}/{rid}", params={"fields": "id,text,username"}, headers=h, timeout=30).json()
+    if m.get("username") != me.get("username") or (m.get("text") or "").strip() != publish.THANKS[rg]: sys.exit(f"지울 댓글이 아님: {m}")
+    r = requests.delete(f"{TH}/{rid}", headers=h, timeout=30); print("지움" if r.ok else f"못 지움 {r.status_code}: {r.text[:300]}"); r.raise_for_status()
+
+
 def main():
     rg = sys.argv[1]
+    if "--delete" in sys.argv: return delete_thank(rg, sys.argv[sys.argv.index("--delete") + 1])
     if "--thank" in sys.argv: return thank_only(rg)
     sf = f"state/threads_story_{rg}.txt"
     if os.path.exists(sf): sys.exit("이미 올림: " + open(sf).read())
