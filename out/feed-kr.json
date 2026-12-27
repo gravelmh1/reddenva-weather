@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-27T10:28:32Z",
+ "updated": "2026-12-27T22:04:12Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "모닝 브리프",
+   "date": "2026-12-28",
+   "date_label": "2026.12.28 (월)",
+   "title": "크리스마스 휴장인데 눈까지 오네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "animal",
    "label": "오늘의 아기 동물",
    "date": "2026-12-27",
@@ -129,7 +141,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-27-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-27-4.jpg"
    ],
-   "video": ""
+   "video": "b9ZKYk2rAlc"
   },
   {
    "series": "netflix",
