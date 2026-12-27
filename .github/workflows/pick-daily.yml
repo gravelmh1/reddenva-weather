@@ -129,7 +129,7 @@ jobs:
           python ig_post.py --region kr --slot pick_$SLOT
           bash tools/git_sync.sh kr "kr pick $SLOT instagram posted" state
       - name: Threads 게시 (카드)
-        if: always() && steps.go.outputs.run == 'true' && env.DRY != '1'
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         env:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
         run: |
@@ -137,7 +137,7 @@ jobs:
           python threads_post.py --region kr --kind pick_$SLOT-
           bash tools/git_sync.sh kr "kr pick $SLOT threads posted" state
       - name: YouTube Shorts 게시 (같은 영상)
-        if: ${{ always() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
+        if: ${{ !cancelled() && steps.go.outputs.run == 'true' && env.DRY != '1' }}
         continue-on-error: true
         timeout-minutes: 15
         env:
