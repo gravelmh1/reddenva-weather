@@ -1,8 +1,39 @@
 {
  "date": "2026-12-27",
  "redo": {},
- "checked": "06:50",
- "items": [],
+ "checked": "11:48",
+ "items": [
+  {
+   "s": "ahead",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ahead",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ahead",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
