@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "Google Antigravity AI",
+ "hook": "Google's Antigravity AI",
+ "hook2": "New tool completes tasks",
+ "what": "Google's Antigravity tool plans and completes multi-step work tasks like spreadsheets and website wireframes from a single request.",
+ "points": [
+  "Handles local and cloud files",
+  "Connects with office tools",
+  "Runs remotely from phones"
+ ],
+ "know": "Like a digital assistant that takes a grocery list, plans the route, shops, and bags the items by itself.",
+ "note": "Designate a computer folder as a project to avoid operating on the entire computer and risking important files.",
+ "end": "Time to panda-monium of tasks!",
+ "cap_what": "AI completes full tasks",
+ "cap_know": "Like a personal helper",
+ "cap_note": "Designate project folder",
+ "say_hook": "Today in AI: how does Google's Antigravity tool plan and complete multi-step work?",
+ "say_what": "Antigravity can plan and complete entire work tasks from a single request.",
+ "say_points": "It handles files, connects with office apps, and runs remotely from your phone.",
+ "say_know": "It works like a helper that takes a list, plans the route, and finishes the job alone.",
+ "say_note": "Designate a computer folder as a project first to protect your important files.",
+ "q": [
+  [
+   "office desk",
+   "computer screen"
+  ],
+  [
+   "typing hands",
+   "desk work"
+  ],
+  [
+   "office worker",
+   "writing notes"
+  ],
+  [
+   "computer files",
+   "desk setup"
+  ]
+ ],
+ "src": "BigGo Finance",
+ "link": "https://finance.biggo.com/news/19ade3d2-355f-41f4-9ee0-5f7a0729a5ef",
+ "title": "Google's \"Antigravity\": From Document Creation to Website Building, AI Agents Are Reshaping Workflows",
+ "day": "2026-12-26"
+}
