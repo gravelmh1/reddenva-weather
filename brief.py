@@ -310,7 +310,13 @@ def drams(now):
 
 
 def gpu(now):
-    j = get("https://gpu-index.semianalysis.com/api/public-data").json()
+    # 12/28 07:03 KST 서버가 잠깐 502 → GPU 칸이 통째로 빠짐(형 "gpu가 왜빠졌어?"). 몇 분 더 기다리며 다시 시도.
+    for i, wait in enumerate((0, 20, 40, 60)):
+        time.sleep(wait)
+        try: j = get("https://gpu-index.semianalysis.com/api/public-data").json(); break
+        except Exception as e:
+            print("  GPU 지수 다시 시도:", type(e).__name__, e)
+            if i == 3: raise
     rows = [(parsedate_to_datetime(r["date"]).date(), r) for r in j["index"]]
     rows = [x for x in rows if x[0] <= now.astimezone(dt.timezone.utc).date()]
     out = []
