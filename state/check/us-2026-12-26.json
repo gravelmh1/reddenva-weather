@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "redo": {},
- "checked": "16:50",
+ "checked": "23:00",
  "items": [
   {
    "s": "wrap",
@@ -62,8 +62,43 @@
    "s": "dessert",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
- "manual": {}
+ "manual": {
+  "threads": [
+   "https://www.threads.com/@reddenva.us/post/DhbvGLokZYb"
+  ]
+ }
 }
