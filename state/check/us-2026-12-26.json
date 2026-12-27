@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "redo": {},
- "checked": "23:16",
+ "checked": "23:59",
  "items": [
   {
    "s": "wrap",
@@ -76,8 +76,7 @@
   {
    "s": "dish",
    "pf": "youtube",
-   "st": "missing",
-   "note": "유튜브만 빠짐 (인스타·Threads는 정상)"
+   "st": "ok"
   },
   {
    "s": "ai",
