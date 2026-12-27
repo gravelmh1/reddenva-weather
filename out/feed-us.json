@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-27T21:07:08Z",
+ "updated": "2026-12-27T21:09:38Z",
  "categories": [
   {
    "series": "books",
@@ -105,6 +105,18 @@
    "video": ""
   },
   {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-27",
+   "date_label": "Sun, Dec 27, 2026",
+   "title": "What's for dinner? Crispy Fried Chicken 🍳",
+   "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-27.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "netflix",
    "label": "Netflix",
    "date": "2026-12-27",
@@ -114,7 +126,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-us-2026-12-27.jpg"
    ],
-   "video": ""
+   "video": "RgJjBhynAjM"
   },
   {
    "series": "brief",
@@ -448,18 +460,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-23",
-   "date_label": "Wed, Dec 23, 2026",
-   "title": "Semis dropped 2.91%. That is all.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
-   ],
-   "video": "8WSN5383lTM"
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-23",
    "date_label": "Wed, Dec 23, 2026",
@@ -469,6 +469,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-23.jpg"
    ],
    "video": "J_IM-5n8W94"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-23",
+   "date_label": "Wed, Dec 23, 2026",
+   "title": "Semis dropped 2.91%. That is all.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-23.jpg"
+   ],
+   "video": "8WSN5383lTM"
   },
   {
    "series": "law",
@@ -900,18 +912,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-18",
-   "date_label": "Fri, Dec 18, 2026",
-   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
-   ],
-   "video": "V9KpfHsl3ZI"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-18",
    "date_label": "Fri, Dec 18, 2026",
@@ -921,6 +921,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-18.jpg"
    ],
    "video": "MhpjI0ALXrw"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-18",
+   "date_label": "Fri, Dec 18, 2026",
+   "title": "Nasdaq jumped 1.92%. My tree is too loud today.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-18.jpg"
+   ],
+   "video": "V9KpfHsl3ZI"
   },
   {
    "series": "animal",
@@ -1000,18 +1012,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-17",
-   "date_label": "Thu, Dec 17, 2026",
-   "title": "SOX up 8.65%. Wake me when it hits 9%.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
-   ],
-   "video": "i51-4I54wxo"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-17",
    "date_label": "Thu, Dec 17, 2026",
@@ -1021,6 +1021,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-17.jpg"
    ],
    "video": "kMi4HfTP12U"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-17",
+   "date_label": "Thu, Dec 17, 2026",
+   "title": "SOX up 8.65%. Wake me when it hits 9%.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-17.jpg"
+   ],
+   "video": "i51-4I54wxo"
   },
   {
    "series": "coin",
@@ -1084,18 +1096,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-16",
-   "date_label": "Wed, Dec 16, 2026",
-   "title": "Nasdaq 100 futures up 2.48%, somehow.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
-   ],
-   "video": "fDGwfTMszh4"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-16",
    "date_label": "Wed, Dec 16, 2026",
@@ -1105,6 +1105,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-16.jpg"
    ],
    "video": "Js--xN4fFU0"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-16",
+   "date_label": "Wed, Dec 16, 2026",
+   "title": "Nasdaq 100 futures up 2.48%, somehow.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-16.jpg"
+   ],
+   "video": "fDGwfTMszh4"
   },
   {
    "series": "news",
@@ -1422,18 +1434,6 @@
   },
   {
    "series": "brief",
-   "label": "Morning Brief",
-   "date": "2026-12-11",
-   "date_label": "Fri, Dec 11, 2026",
-   "title": "Basically flat. Even the market looks sleepy.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
-   ],
-   "video": "PB_Azf_aLb4"
-  },
-  {
-   "series": "brief",
    "label": "Closing Brief",
    "date": "2026-12-11",
    "date_label": "Fri, Dec 11, 2026",
@@ -1443,6 +1443,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-11.jpg"
    ],
    "video": "NRb8U54bSHA"
+  },
+  {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-11",
+   "date_label": "Fri, Dec 11, 2026",
+   "title": "Basically flat. Even the market looks sleepy.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-11.jpg"
+   ],
+   "video": "PB_Azf_aLb4"
   },
   {
    "series": "animal",
@@ -1603,18 +1615,6 @@
   },
   {
    "series": "brief",
-   "label": "Closing Brief",
-   "date": "2026-12-08",
-   "date_label": "Tue, Dec 8, 2026",
-   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
-   "text": "",
-   "images": [
-    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
-   ],
-   "video": "OY-Gw8ziHCU"
-  },
-  {
-   "series": "brief",
    "label": "Morning Brief",
    "date": "2026-12-08",
    "date_label": "Tue, Dec 8, 2026",
@@ -1624,6 +1624,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-08.jpg"
    ],
    "video": "38gmameZp80"
+  },
+  {
+   "series": "brief",
+   "label": "Closing Brief",
+   "date": "2026-12-08",
+   "date_label": "Tue, Dec 8, 2026",
+   "title": "Comm up 1.69% while materials dragged. I am going back to sleep.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/close-us-2026-12-08.jpg"
+   ],
+   "video": "OY-Gw8ziHCU"
   },
   {
    "series": "books",
