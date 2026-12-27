@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-27T14:49:23Z",
+ "updated": "2026-12-27T14:52:45Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-27",
+   "date_label": "Sun, Dec 27, 2026",
+   "title": "Today's baby animal: Koala joey",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-27.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "brief",
    "label": "Week Ahead",
