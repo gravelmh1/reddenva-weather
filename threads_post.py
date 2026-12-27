@@ -2,7 +2,7 @@
 - 토큰으로 사용자 ID를 직접 조회하므로 THREADS_USER_ID 비밀값이 필요 없다.
 - state/{region}_threads.txt 에 오늘 날짜가 있으면 중복 게시하지 않는다.
 """
-import argparse, datetime as dt, json, os, sys
+import argparse, datetime as dt, json, os, sys, time
 from zoneinfo import ZoneInfo
 import requests
 import publish, weather
@@ -50,6 +50,7 @@ def main():
         else:
             pid = publish.threads(a.region, meta["image_url"], meta["caption"])
         print(f"Threads 게시 완료: @{me.get('username')} {pid}")
+        time.sleep(5); publish.th_thank(a.region, pid)
     except BaseException:
         _claim.release(sf, day, prev); raise
     import links; links.save(a.region, f"{a.kind.rstrip('-') or 'weather'}-{day}", "threads", pid)

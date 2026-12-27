@@ -15,8 +15,24 @@ def post(uid, token, text, reply_to=None):
     return p.json()["id"]
 
 
+def thank_only(rg):
+    """이미 올린 이야기 글에 감사 댓글만 (한 번)."""
+    import publish
+    token = os.environ[f"THREADS_TOKEN_{rg.upper()}"].strip(); h = {"Authorization": f"Bearer {token}"}
+    me = requests.get(f"{TH}/me", params={"fields": "id"}, headers=h, timeout=30).json(); os.environ[f"THREADS_USER_ID_{rg.upper()}"] = me["id"]
+    head = json.load(open(f"data/threads-story-{rg}.json", encoding="utf-8"))["parts"][0][:40]
+    got = requests.get(f"{TH}/me/threads", params={"fields": "id,text", "limit": 10}, headers=h, timeout=30).json().get("data", [])
+    pid = next((x["id"] for x in got if (x.get("text") or "").startswith(head)), None)
+    if not pid: sys.exit("이야기 글을 못 찾음")
+    tf = f"state/threads_story_{rg}_thank.txt"
+    if os.path.exists(tf): sys.exit("감사 댓글 이미 달았음")
+    if publish.th_thank(rg, pid): os.makedirs("state", exist_ok=True); open(tf, "w").write(pid + "\n")
+
+
 def main():
-    rg = sys.argv[1]; sf = f"state/threads_story_{rg}.txt"
+    rg = sys.argv[1]
+    if "--thank" in sys.argv: return thank_only(rg)
+    sf = f"state/threads_story_{rg}.txt"
     if os.path.exists(sf): sys.exit("이미 올림: " + open(sf).read())
     token = os.environ[f"THREADS_TOKEN_{rg.upper()}"].strip(); h = {"Authorization": f"Bearer {token}"}
     me = requests.get(f"{TH}/me", params={"fields": "id,username"}, headers=h, timeout=30); me.raise_for_status(); me = me.json()
