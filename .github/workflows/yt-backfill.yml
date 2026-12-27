@@ -1,5 +1,5 @@
 name: yt-backfill
-# 놓친 YouTube 쇼츠 올리기 (예: 유튜브 연결 전에 지나간 릴스). 손으로 실행. 같은 영상은 두 번 안 올림.
+# 놓친 YouTube 쇼츠 올리기 (예: 유튜브 연결 전에 지나간 릴스). daily-check가 유튜브만 빠졌을 때 자동으로 깨움(12/27), 손으로도 실행 가능. 같은 영상은 두 번 안 올림.
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
       thumbs: {description: "섬네일만 바꾸기: kind:영상ID 목록 (예: wrap:abc123) 또는 all(밀린 것 전부). 비우면 올리기", type: string, default: ""}
 permissions:
   contents: write
-concurrency: {group: yt-backfill, cancel-in-progress: false}
+concurrency: {group: "yt-backfill-${{ inputs.region }}-${{ inputs.items }}", cancel-in-progress: false}
 jobs:
   bf:
     runs-on: ubuntu-latest

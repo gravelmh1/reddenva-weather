@@ -146,8 +146,14 @@ def check(region, now, redo=True):
             # 인스타는 됐는데 Threads만 빠짐 → Threads만 다시
             k = "" if it["s"] == "weather" else ("mood-" if it["s"] == "mood" else f"{it['s']}-")
             wf, inp = ("mood-weekend.yml", {"region": region, "dry_run": "false", "threads_only": "true"}) if it["s"] == "mood" else ("threads-redo.yml", {"region": region, "kind": k})
-        elif it["pf"] == "youtube" and not wf.startswith("post-") and not ig_miss:
-            it["note"] = "유튜브만 빠짐 (인스타·Threads는 정상)"; continue
+        elif it["pf"] == "youtube" and not ig_miss:
+            # 유튜브만 빠짐 → 이미 만든 같은 영상을 쇼츠로만 (12/27, 미국 12/26 요리 쇼츠 누락)
+            kind = WEEKLY[day.weekday()] if it["s"] == "weekly" else it["s"]
+            if made(kind, region, D):
+                if running(wf): it["note"] = "게시 실행 중 (기다리는 중)"; continue
+                wf, inp = "yt-backfill.yml", {"region": region, "items": f"{kind}:{it['lab']}", "date": D}
+            elif not wf.startswith("post-"):
+                it["note"] = "유튜브만 빠졌는데 그날 영상을 못 찾음 (인스타·Threads는 정상)"; continue
         elif it["pf"] == "instagram" and not wf.startswith("post-") and sum(x["s"] == it["s"] and x["st"] == "missing" for x in items) == 1 and made(it["s"], region, D):
             # 영상은 이미 만들어져 쇼츠·Threads에 나갔는데 인스타만 빠짐 → 새로 만들지 않고 같은 영상을 릴스로
             if running(wf): it["note"] = "게시 실행 중 (기다리는 중)"; continue
@@ -161,10 +167,10 @@ def check(region, now, redo=True):
             continue
         if not redo: continue
         if late and not late_ok(region, real, day, wf, json.loads(inp), its): continue
-        if running(wf):
+        if wf != "yt-backfill.yml" and running(wf):   # 쇼츠 올리기는 시리즈마다 따로 돌아도 됨
             for it in its: it["note"] = "게시 실행 중 (기다리는 중)"
             continue
-        ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late and wf != "ig-redo-reel.yml" else {})})
+        ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late and wf not in ("ig-redo-reel.yml", "yt-backfill.yml") else {})})
         st["redo"][key] = {"at": ("다음 날 " if day < real.date() else "") + real.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
         for it in its: it["note"] = "재게시 실행함" if ok else "재게시 실행 실패"
     # 형이 직접 올린 게시물(12/17 산타 영상 등)은 점검·재게시 판단에서 뺌 — 보고에도 '중복 확인'이 아니라 '형 게시물'로만
@@ -197,7 +203,7 @@ def back_hours(real, day):
 def late_ok(region, real, day, wf, inp, its):
     """지난 시각의 것을 그 날짜인 것처럼 다시 올려도 되나.
     오늘분 예정 시각이 가까우면 안 함: '오늘 올렸음' 기록은 날짜 하나뿐이라, 오늘분을 올린 뒤 어제분을 올리면 기록이 어제로 돌아가 오늘분이 두 번 올라감."""
-    if wf == "ig-redo-reel.yml": return (real.date() - day).days <= 1   # 만들어 둔 영상 그대로라 시각과 상관없음
+    if wf in ("ig-redo-reel.yml", "yt-backfill.yml"): return (real.date() - day).days <= 1   # 만들어 둔 영상 그대로라 시각과 상관없음
     if wf not in LATE_WF and not (wf.startswith("post-") and inp.get("slot") == "weekly"): return False
     if day == real.date(): return True
     if (real.date() - day).days > 1: return False

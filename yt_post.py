@@ -42,6 +42,23 @@ def make_description(caption: str) -> str:
     return (d + "\n\n#Shorts")[:4900]
 
 
+def fetch_video(url: str, path: str) -> str:
+    """Release에서 영상 받기. GitHub 일시 오류(12/26 미국 요리: 502 한 번에 쇼츠가 빠짐)는 네 번까지 다시 시도."""
+    import time
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    for i in range(4):
+        try:
+            with requests.get(url, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with open(path, "wb") as f:
+                    for c in r.iter_content(1 << 20): f.write(c)
+            return path
+        except requests.RequestException as e:
+            code = getattr(getattr(e, "response", None), "status_code", 0)
+            if i == 3 or (400 <= code < 500 and code != 429): raise
+            print(f"영상 받기 실패({code or type(e).__name__}) → 다시 시도 {i + 1}"); time.sleep(10 * (i + 1))
+
+
 def upload(token: str, path: str, title: str, desc: str, lang: str, tags: list, cat: str = "22") -> str:
     body = {"snippet": {"title": title, "description": desc, "tags": tags[:20], "categoryId": cat,
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
@@ -184,12 +201,7 @@ def main():
     if not _claim.claim(sf, day):
         print("YouTube: 다른 실행이 오늘 이 카드를 이미 올렸거나 올리는 중. 건너뜀"); return
     try:
-        os.makedirs("reel_out", exist_ok=True)
-        path = f"reel_out/yt-{a.region}.mp4"
-        with requests.get(v["video_url"], stream=True, timeout=120) as r:
-            r.raise_for_status()
-            with open(path, "wb") as f:
-                for c in r.iter_content(1 << 20): f.write(c)
+        path = fetch_video(v["video_url"], f"reel_out/yt-{a.region}.mp4")
         cap = meta.get("caption", "")
         cap = re.sub(r"💬 댓글에 '링크'[^\n]*", "제품 정보는 프로필 링크 → 덴바 픽템에 있어요.", cap)   # 덴바 픽템: 댓글 DM은 인스타만 (12/26)
         # 형 12/7: 구독자 늘리기 → 시리즈 이름·날짜·검색어 제목, 링크·재생목록 설명, 시리즈 재생목록
