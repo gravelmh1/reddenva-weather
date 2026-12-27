@@ -1,0 +1,26 @@
+name: pick-carousel
+# 형 12/27: 덴바 픽템 인스타 넘겨 보는 카드 샘플 (게시 안 함). samples 브랜치 carousel/ 에 저장.
+on:
+  workflow_dispatch:
+    inputs:
+      slot: { default: "gadget" }
+      key: { default: "eggcooker" }
+permissions: { contents: write }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python pick_carousel.py ${{ inputs.slot }} ${{ inputs.key }} /tmp/s
+      - name: samples 브랜치 carousel/ 에 저장
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin samples; git checkout -q -f -B samples origin/samples
+            mkdir -p carousel && cp /tmp/s/* carousel/ && git add -A carousel && git commit -qm "carousel sample" && git push -q origin samples && break
+            sleep 8
+          done
