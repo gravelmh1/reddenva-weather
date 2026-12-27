@@ -50,7 +50,7 @@ def main():
         else:
             pid = publish.threads(a.region, meta["image_url"], meta["caption"])
         print(f"Threads 게시 완료: @{me.get('username')} {pid}")
-        time.sleep(5); publish.th_thank(a.region, pid)
+        # 형 12/26 "스레드엔 땡큐하지말자 스크롤너무 길어진다" → 스레드 감사 댓글 안 함
     except BaseException:
         _claim.release(sf, day, prev); raise
     import links; links.save(a.region, f"{a.kind.rstrip('-') or 'weather'}-{day}", "threads", pid)
