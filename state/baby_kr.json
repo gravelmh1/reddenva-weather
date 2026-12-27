@@ -29,17 +29,17 @@
   "pbv:110098",
   "pbv:180810",
   "pbv:74844",
-  "pbv:156928"
+  "pbv:156928",
+  "pbv:174105"
  ],
  "recent": [
-  "baby elephant calf",
   "alpaca cria",
   "foal",
   "baby rabbit",
-  "lamb"
+  "lamb",
+  "calf highland cattle"
  ],
  "recent_groups": [
-  "dog",
   "dog",
   "rabbit",
   "cow",
@@ -68,31 +68,32 @@
   "alpaca cria",
   "foal",
   "rabbit",
-  "lamb"
+  "lamb",
+  "cow"
  ],
  "pick": {
-  "week": "kr-2026-12-27",
-  "id": "pbv:156928",
-  "artist": "Matthias_Groeneveld",
+  "week": "kr-2026-12-28",
+  "id": "pbv:174105",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.73,
-  "focus_y": 0.62,
-  "name_ko": "아기 양",
-  "name_en": "Lamb",
+  "focus_x": 0.62,
+  "focus_y": 0.58,
+  "name_ko": "아기 소",
+  "name_en": "Highland calf",
   "lines_ko": [
-   "엄마 곁에서 눈 감고 쉬는 중.",
-   "세상에서 가장 편안한 시간."
+   "엄마 품에 살짝 기대어 서 있음.",
+   "세상에서 제일 든든한 쉼터."
   ],
   "lines_en": [
-   "Resting peacefully by mom's side.",
-   "The coziest nap in the world."
+   "Standing close to mom for safety.",
+   "The coziest spot in the pasture."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/03/31/156928-813735457_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 24
+  "aside_ko": "부럽다",
+  "aside_en": "Jealous",
+  "video": "https://cdn.pixabay.com/video/2023/08/01/174105-850740019_small.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 22
  }
 }
