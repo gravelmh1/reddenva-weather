@@ -1264,40 +1264,40 @@
    ]
   },
   {
-   "key": "handvac2",
-   "name": "미니 핸디 청소기",
-   "full": "클래파 DC모터 다용도 미니 핸디형 무선청소기, 그레이, BVC-H10",
-   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3639/ea5fa8ffecb7dd80693a5e90db3c6a8a0ec430028ea7158871c126419a09.jpg",
-   "url": "https://link.coupang.com/a/jOFX8bpLs4",
-   "why": "손에 들고 바로 쓰는 무선 청소기",
+   "key": "toaster",
+   "name": "2구 토스터",
+   "full": "필립스 토스터기 데일리 컬렉션 시리즈 화이트, HD2582/00",
+   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/246529836762993-64aee9ac-0113-46ea-9b60-632050243e0c.jpg",
+   "url": "https://link.coupang.com/a/jOGOPjz6ES",
+   "why": "식빵을 바삭하게 굽는 토스터",
    "feats": [
     [
-     "선 없이 바로",
-     "충전해 두고 꺼내 쓰면 돼요",
-     "plug",
-     "cleaning"
+     "식빵 두 장 한 번에",
+     "두 칸에 넣고 레버만 내리면 돼요",
+     "two",
+     "toast bread"
     ],
     [
-     "손에 쏙",
-     "한 손으로 들고 구석까지 닿아요",
-     "size",
-     "car interior"
+     "굽기 조절",
+     "다이얼로 바삭함 정도를 맞춰요",
+     "temp",
+     "toast breakfast"
     ],
     [
-     "여러 곳에",
-     "책상, 차, 소파 틈까지 써요",
-     "three",
-     "sofa living room"
+     "다 되면 톡",
+     "다 구워지면 빵이 위로 올라와요",
+     "check",
+     "morning breakfast"
     ]
    ],
    "vs": [
-    "큰 청소기는 꺼내고 선 꽂기 번거로워요",
-    "들자마자 바로 빨아들여요"
+    "프라이팬에 구우면 계속 봐야 해요",
+    "넣어 두면 알아서 구워져요"
    ],
    "q": [
-    "cleaning",
-    "home",
-    "car"
+    "toast",
+    "breakfast",
+    "kitchen"
    ]
   },
   {
