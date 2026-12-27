@@ -29,17 +29,17 @@
   "pbv:40347",
   "pbv:4250",
   "pbv:67069",
-  "pbv:25723"
+  "pbv:25723",
+  "pbv:109716"
  ],
  "recent": [
-  "foal",
   "gosling",
   "baby hedgehog hoglet",
   "chick baby chicken",
-  "piglet"
+  "piglet",
+  "koala joey"
  ],
  "recent_groups": [
-  "koala joey",
   "dog",
   "chick",
   "dog",
@@ -68,31 +68,32 @@
   "gosling",
   "baby hedgehog hoglet",
   "chick",
-  "piglet"
+  "piglet",
+  "koala joey"
  ],
  "pick": {
-  "week": "us-2026-12-26",
-  "id": "pbv:25723",
-  "artist": "machonhead",
+  "week": "us-2026-12-27",
+  "id": "pbv:109716",
+  "artist": "azharkhandeena",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.51,
-  "focus_y": 0.23,
-  "name_ko": "아기 돼지",
-  "name_en": "Piglet",
+  "focus_x": 0.45,
+  "focus_y": 0.35,
+  "name_ko": "아기 코알라",
+  "name_en": "Koala joey",
   "lines_ko": [
-   "카메라 향해 호기심 보이는 중.",
-   "똘똘한 눈빛."
+   "나무에 기대어 쉬는 중.",
+   "나뭇가지가 제일 편함."
   ],
   "lines_en": [
-   "Checking out the camera lens.",
-   "Bright and curious eyes."
+   "Resting comfortably on a branch.",
+   "Finding the best spot to nap."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2019/08/02/25723-352026512_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/03/05/109716-685086306_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 14
+  "dur": 25
  }
 }
