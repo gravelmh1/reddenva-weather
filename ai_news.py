@@ -88,7 +88,7 @@ SPEC_KO = """{
 SPEC_EN = """{
  "ok": true if the article clearly supports this story, else false,
  "topic": "topic keyword max 20 chars: the technology or idea, NOT a company/product name (e.g. Live translation AI)",
- "hook": "cover question max 30 chars, ends with ?, pokes a worry or a common belief, no company or product name (e.g. Is it safe to tell AI secrets?)",
+ "hook": "cover question max 18 chars (2-4 short words), ends with ?, pokes a worry or a common belief, no company or product name (e.g. Tell AI secrets?, Why does AI lie?)",
  "hook2": "cover small line max 36 chars: today's news in neutral words",
  "what": "Today's news: 2 sentences max 110 chars, neutral like a reporter, facts only, no hype or praise",
  "points": ["3 good-to-know facts, each max 28 chars (hard limit), facts from the article, no model numbers/benchmarks, do not repeat what"],
