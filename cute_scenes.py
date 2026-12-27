@@ -1116,7 +1116,7 @@ def story(d, ko):
     S = [dict(type="title", say="", q=q0, min=2.0)]
     for x in sc:
         S.append(dict(type="text", label=x["label"], label_bg=ORANGE_T, cap=x["cap"], body=x["say"], q=x["q"], pose=x.get("pose", "a05"), min=3.4, say=x["say"]))
-    S.append(dict(type="outro", say="고마워요. 앞으로도 재밌는 하루 같이 해요.", q=sc[-1]["q"], min=3.6))
+    S.append(dict(type="outro", say=d.get("outro") or ("고마워요. 앞으로도 재밌는 하루 같이 해요." if ko else "Thanks for watching. Let's have a fun day together."), q=sc[-1]["q"], min=3.6))
     return meta, S
 
 
