@@ -2,7 +2,7 @@
 - 토큰으로 사용자 ID를 직접 조회하므로 THREADS_USER_ID 비밀값이 필요 없다.
 - state/{region}_threads.txt 에 오늘 날짜가 있으면 중복 게시하지 않는다.
 """
-import argparse, datetime as dt, json, os, sys, time
+import argparse, datetime as dt, json, os, re, sys, time
 from zoneinfo import ZoneInfo
 import requests
 import publish, weather
@@ -43,6 +43,8 @@ def main():
                 pid = publish.threads_video(a.region, meta["video_url"], meta["caption"])
             except Exception as e:
                 print("Threads 영상 실패 → 표지 그림으로 대신:", e)
+        if not pid:   # 형 12/27 "스레드에 이문구는 필요없잖아": 그림 한 장(카드)엔 레시피가 이미 보임 → 영상 끝 안내 문구 뺌
+            meta["caption"] = re.sub(r"\s*(레시피는 마지막 장면에!|레시피는 영상 끝에 있어요\.?|Full recipe at the end!)", "", meta["caption"])
         if pid:
             pass
         elif meta.get("image_url2"):
