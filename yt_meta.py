@@ -155,14 +155,17 @@ KW = {
 SUFFIX = {"dessert": {"kr": "레시피", "us": "Recipe"}, "dish": {"kr": "레시피", "us": "Recipe"}}
 
 
+SUBJ_FIX = {"butter baste": "steak", "버터 끼얹기": "스테이크"}  # 섬네일 큰 줄이 요리 이름이 아닌 것
+
+
 def _clean_subj(subj, region):
     subj = re.sub(r"[^\w\s가-힣'&-]", "", subj or "").strip()
     if region == "us":
         subj = re.sub(r"^BABY\s+", "", subj, flags=re.I)
-        subj = subj.lower() if subj.isupper() else subj
+        subj = subj.lower()
     else:
         subj = re.sub(r"^아기\s*", "", subj)
-    return subj
+    return SUBJ_FIX.get(subj, subj)
 
 
 def seo_extras(kind, region, subj):
