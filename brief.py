@@ -343,11 +343,13 @@ def last_gpu():
                 r = find(v)
                 if r: return r
     fs = [f for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "*.json")) if re.search(r"\d{4}-\d{2}-\d{2}", f)]
-    for f in sorted(fs, key=lambda f: re.search(r"\d{4}-\d{2}-\d{2}", f).group(0), reverse=True):
+    best, bf = [], ""
+    for f in fs:  # 파일 날짜가 아니라 GPU 값 자체의 날짜가 가장 최근인 것 (12/26 카드끼리도 12/25·12/26 값이 섞여 있음)
         try: g = find(json.load(open(f, encoding="utf-8")))
         except Exception: continue
-        if g: print("  GPU: 지난 카드 값 사용", os.path.basename(f), g[0].get("date")); return g
-    return []
+        if g and (g[0].get("date") or "") > (best[0].get("date") or "" if best else ""): best, bf = g, f
+    if best: print("  GPU: 지난 카드 값 사용", os.path.basename(bf), best[0].get("date"))
+    return best
 
 
 def chips(now, ko, kind="morning"):
