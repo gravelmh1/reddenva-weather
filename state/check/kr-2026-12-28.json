@@ -11,7 +11,7 @@
    ]
   }
  },
- "checked": "16:01",
+ "checked": "22:27",
  "items": [
   {
    "s": "morning",
@@ -61,20 +61,47 @@
   {
    "s": "dessert",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
