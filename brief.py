@@ -330,12 +330,38 @@ def gpu(now):
     return out
 
 
+def last_gpu():
+    """12/27~28 SemiAnalysis GPU 지수 서버가 계속 502 → GPU 칸이 통째로 빠짐(형 '또 안나갔어').
+    그럴 땐 저장소에 남은 지난 카드(out/*.json)에서 가장 최근 GPU 값을 찾아 그 날짜 기준으로 보여 준다."""
+    import glob, json
+    def find(o):
+        if isinstance(o, dict):
+            if o.get("type") == "chips" and o.get("gpu"): return o["gpu"]
+            o = list(o.values())
+        if isinstance(o, list):
+            for v in o:
+                r = find(v)
+                if r: return r
+    fs = [f for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "*.json")) if re.search(r"\d{4}-\d{2}-\d{2}", f)]
+    for f in sorted(fs, key=lambda f: re.search(r"\d{4}-\d{2}-\d{2}", f).group(0), reverse=True):
+        try: g = find(json.load(open(f, encoding="utf-8")))
+        except Exception: continue
+        if g: print("  GPU: 지난 카드 값 사용", os.path.basename(f), g[0].get("date")); return g
+    return []
+
+
 def chips(now, ko, kind="morning"):
     if kind != "morning": return None  # 반도체 현물가·GPU는 모닝 브리프에만
     dr = (safe(drams, now) or [])[:1]  # D램은 DDR5 하나만
     gp = safe(gpu, now) or []
+    old = False
+    if not gp: gp = last_gpu(); old = bool(gp)
     if not dr and not gp: return None
-    return {"type": "chips", "title": "반도체 현물가" if ko else "Chip spot prices", "small": ("DRAMeXchange · " if dr else "") + "SemiAnalysis GPU Index",
+    src = "SemiAnalysis GPU Index"
+    if old:
+        d = gp[0].get("date") or ""
+        if d: m, dd = int(d[5:7]), int(d[8:10]); src += f" · {m}/{dd} 기준" if ko else f" · as of {m}/{dd}"
+    return {"type": "chips", "title": "반도체 현물가" if ko else "Chip spot prices", "small": ("DRAMeXchange · " if dr else "") + src,
             "dram": dr, "gpu": gp}
 
 
