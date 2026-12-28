@@ -1,7 +1,17 @@
 {
  "date": "2026-12-28",
- "redo": {},
- "checked": "08:55",
+ "redo": {
+  "dessert-daily.yml:{\"dry_run\": \"false\", \"region\": \"kr\"}": {
+   "at": "15:35",
+   "ok": true,
+   "what": [
+    "디저트 Threads",
+    "디저트 유튜브",
+    "디저트 인스타"
+   ]
+  }
+ },
+ "checked": "15:35",
  "items": [
   {
    "s": "morning",
@@ -17,6 +27,54 @@
    "s": "morning",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "books",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
   }
  ],
  "stray": {},
