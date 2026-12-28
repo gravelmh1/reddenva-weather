@@ -53,7 +53,7 @@ jobs:
           if [ "${{ inputs.slot }}" = "weather" ] || [ "${{ inputs.slot }}" = "weekly" ] || [ "${{ inputs.slot }}" = "morning" ] || [ "${{ inputs.slot }}" = "close" ] || [ "${{ inputs.slot }}" = "wrap" ] || [ "${{ inputs.slot }}" = "ahead" ]; then echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"; else python post_slot.py us >> "$GITHUB_OUTPUT"; fi
           cat "$GITHUB_OUTPUT"
       - name: 아침 경제(형 개인용) 확실히 만들기 — GitHub 새벽 예약이 빠지는 날 대비 (형 12/7)
-        if: ${{ !inputs.dry_run && steps.slot.outputs.slot == 'weather' }}
+        if: ${{ !inputs.dry_run && (steps.slot.outputs.slot == 'weather' || steps.slot.outputs.slot == 'morning') }}  # 12/28 예약이 통째로 빠짐(형 '아침 뉴스 왜 안 나왔어') → 모닝 브리프 때도 깨움
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST repos/${{ github.repository }}/actions/workflows/morning-me.yml/dispatches -f ref=main || true
