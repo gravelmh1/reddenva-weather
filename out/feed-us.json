@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-28T14:36:19Z",
+ "updated": "2026-12-28T14:39:41Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-28",
+   "date_label": "Mon, Dec 28, 2026",
+   "title": "Today's baby animal: Baby goat",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "brief",
    "label": "Morning Brief",
