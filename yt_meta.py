@@ -108,14 +108,22 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "",
     import yt_topic
     if ident is None: ident = yt_topic.ident_from_post(kind, {"caption": caption})
     tp = yt_topic.topic(kind, region, ident, day) if s else None
+    kws, kw_line, suffix = seo_extras(kind, region, (tp or {}).get("thumb", ("", ""))[1] if tp else "")
     if tp:
-        t = tp["title"]; t = t if len(t) <= 100 - len(tag_line) else t[:100 - len(tag_line) - 1].rstrip(" ,·:|(") + "…"
+        t = tp["title"]
+        if suffix and suffix.lower() not in t.lower() and len(t) + len(suffix) + 14 <= 100 - len(tag_line):
+            sj = _clean_subj(tp["thumb"][1], region)
+            if region == "us": t = f"{t} | {suffix}"
+            else: t = f"{t} {suffix}" if sj and t.rstrip(" 🎄🍪").endswith(sj) else f"{t} | {sj} {suffix}".replace("|  ", "| ")
+        t = t if len(t) <= 100 - len(tag_line) else t[:100 - len(tag_line) - 1].rstrip(" ,·:|(") + "…"
         title = t + tag_line
     hashtags = []
     for t in [main_tag, "Shorts", BRAND_TAG[region]] + cap_tags:
         if t.lower() not in {h.lower() for h in hashtags}:
             hashtags.append(t)
     lines = ([tp["title"], ""] if tp else []) + [hook]
+    if kw_line:
+        lines += ["", "🔎 " + kw_line]
     if about:
         lines += ["", about]
     # 형 12/23: 쇼츠 설명란 링크는 눌리지 않음 → 링크 줄 대신 "프로필에 링크" 한 줄 (링크는 채널 프로필·링크 페이지에)
@@ -123,11 +131,47 @@ def build(kind: str, region: str, caption: str, day: str, playlist_id: str = "",
     lines += ["", " ".join("#" + h.replace(" ", "") for h in hashtags[:8])]
     desc = re.sub(r"[<>]", "", "\n".join(lines))[:4900]
     tags, total = [], 0
-    for t in cap_tags + extra + [name, "Red Denva", "레드덴바" if region == "kr" else "RedDenva", "Shorts"]:
+    for t in kws + cap_tags + extra + [name, "Red Denva", "레드덴바" if region == "kr" else "RedDenva", "Shorts"]:
         t = t.replace("<", "").replace(">", "").strip()
         if t and t.lower() not in {x.lower() for x in tags} and total + len(t) + 3 < 480:
             tags.append(t); total += len(t) + 3
     return {"title": title, "description": desc, "tags": tags, "categoryId": cat, "series": name, "topic": tp}
+
+
+# ---------- 검색어 (형 12/28 "유튜브에서 더 잘 검색되게") ----------
+# 사람들이 실제로 검색하는 말: "버터 쿠키 레시피", "baby koala", "오사카 여행". 주인공(subject)은 yt_topic 섬네일 큰 줄.
+KW = {
+    "dessert": {"kr": ("{s} 레시피", "{s} 만들기", "홈베이킹"), "us": ("{s} recipe", "how to make {s}", "easy baking")},
+    "dish": {"kr": ("{s} 레시피", "{s} 만드는 법", "집밥"), "us": ("{s} recipe", "how to make {s}", "easy dinner")},
+    "baby": {"kr": ("아기 {s}", "귀여운 {s}", "귀여운 동물"), "us": ("baby {s}", "cute {s}", "cute baby animals")},
+    "puppy": {"kr": ("아기 {s}", "귀여운 {s}"), "us": ("baby {s}", "cute {s}")},
+    "facts": {"kr": ("{s} 상식", "{s} 신기한 사실"), "us": ("{s} facts", "fun facts about {s}")},
+    "city": {"kr": ("{s} 여행", "{s} 가볼만한곳", "{s} 여행 브이로그"), "us": ("{s} travel", "things to do in {s}", "{s} travel guide")},
+    "trip": {"kr": ("{s}", "서울 가볼만한곳", "주말 나들이"), "us": ("{s}", "things to do in LA", "LA weekend")},
+    "netflix": {"kr": ("{s}", "{s} 줄거리", "넷플릭스 추천"), "us": ("{s}", "{s} review", "what to watch on Netflix")},
+    "books": {"kr": ("{s}", "{s} 줄거리", "책 추천"), "us": ("{s}", "{s} summary", "book recommendations")},
+    "mood": {"kr": ("{s}", "힐링 영상"), "us": ("{s}", "relaxing video")},
+}
+SUFFIX = {"dessert": {"kr": "레시피", "us": "Recipe"}, "dish": {"kr": "레시피", "us": "Recipe"}}
+
+
+def _clean_subj(subj, region):
+    subj = re.sub(r"[^\w\s가-힣'&-]", "", subj or "").strip()
+    if region == "us":
+        subj = re.sub(r"^BABY\s+", "", subj, flags=re.I)
+        subj = subj.lower() if subj.isupper() else subj
+    else:
+        subj = re.sub(r"^아기\s*", "", subj)
+    return subj
+
+
+def seo_extras(kind, region, subj):
+    """(검색 태그들, 설명 한 줄, 제목 꼬리말) — 주인공 이름이 있으면 그걸로 검색어를 만든다."""
+    subj = _clean_subj(subj, region)
+    kws = [k.format(s=subj).strip() for k in KW.get(kind, {}).get(region, ()) if subj or "{s}" not in k]
+    kws = [k for k in dict.fromkeys(kws) if k]
+    line = " · ".join(kws)
+    return kws, line, SUFFIX.get(kind, {}).get(region, "")
 
 
 # ---------- 재생목록 ----------

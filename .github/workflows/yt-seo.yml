@@ -1,0 +1,30 @@
+name: yt-seo
+# 형 12/28: 이미 올린 쇼츠의 제목·설명·태그를 검색 잘 되게 (영상은 그대로). 손으로만 실행.
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "바꿀 내용만 보기"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 제목·설명·태그 다듬기 (KR, US)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+        run: |
+          python yt_seo_update.py --region kr ${{ inputs.dry && '--dry' || '' }} || true
+          python yt_seo_update.py --region us ${{ inputs.dry && '--dry' || '' }} || true
