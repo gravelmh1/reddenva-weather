@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-27T22:09:27Z",
+ "updated": "2026-12-28T04:02:45Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "books",
+   "label": "이번 주 책",
+   "date": "2026-12-28",
+   "date_label": "2026.12.28 (월)",
+   "title": "지난주 한국소설 베스트 3위 《빵충 사육 준수 사항》 김혜영",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "animal",
    "label": "오늘의 아기 동물",
    "date": "2026-12-28",
@@ -90,7 +102,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "HU_ftFRj_pw"
   },
   {
    "series": "brief",
@@ -102,7 +114,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "hLBqKcGJPUg"
   },
   {
    "series": "animal",
