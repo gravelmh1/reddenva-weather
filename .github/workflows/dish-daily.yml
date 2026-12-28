@@ -99,6 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 표지 질문 (없으면 기본 문구)
         run: python dish.py --region $REGION ${DRY:+--dry-run} ${PICK:+--pick $PICK}
       - uses: actions/upload-artifact@v4
         if: steps.go.outputs.run == 'true' && env.DRY == '1'
