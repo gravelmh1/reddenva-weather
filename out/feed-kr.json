@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-28T04:02:45Z",
+ "updated": "2026-12-28T11:45:04Z",
  "categories": [
   {
    "series": "books",
@@ -90,7 +90,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-kr-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "Cpltb9CVu2M"
   },
   {
    "series": "animal",
@@ -103,6 +103,21 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-28.jpg"
    ],
    "video": "HU_ftFRj_pw"
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-28",
+   "date_label": "2026.12.28 (월)",
+   "title": "오늘의 AI 지식: 질문하기도 전에 AI가 먼저 말을 건다고요? 🤖",
+   "text": "비서가 주인이 시키지 않아도 알아서 할 일을 찾아 서류를 정리해 주는 것처럼, 능동형 기술은 AI가 먼저 상황을 살피고 필요한 행동을 스스로 찾아내는 방식이에요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-4.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "brief",
