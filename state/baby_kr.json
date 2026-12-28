@@ -30,17 +30,17 @@
   "pbv:180810",
   "pbv:74844",
   "pbv:156928",
-  "pbv:174105"
+  "pbv:174105",
+  "pbv:83227"
  ],
  "recent": [
-  "alpaca cria",
   "foal",
   "baby rabbit",
   "lamb",
-  "calf highland cattle"
+  "calf highland cattle",
+  "duckling"
  ],
  "recent_groups": [
-  "dog",
   "rabbit",
   "cow",
   "lamb",
@@ -69,31 +69,32 @@
   "foal",
   "rabbit",
   "lamb",
-  "cow"
+  "cow",
+  "duckling"
  ],
  "pick": {
-  "week": "kr-2026-12-28",
-  "id": "pbv:174105",
+  "week": "kr-2026-12-29",
+  "id": "pbv:83227",
   "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.62,
-  "focus_y": 0.58,
-  "name_ko": "아기 소",
-  "name_en": "Highland calf",
+  "focus_x": 0.6,
+  "focus_y": 0.55,
+  "name_ko": "아기 오리",
+  "name_en": "Duckling",
   "lines_ko": [
-   "엄마 품에 살짝 기대어 서 있음.",
-   "세상에서 제일 든든한 쉼터."
+   "잔잔한 물결 가르며 헤엄치는 중.",
+   "작은 발로 바쁘게 나아가는 모습."
   ],
   "lines_en": [
-   "Standing close to mom for safety.",
-   "The coziest spot in the pasture."
+   "Paddling smoothly across the water.",
+   "Making tiny waves with big dreams."
   ],
-  "aside_ko": "부럽다",
-  "aside_en": "Jealous",
-  "video": "https://cdn.pixabay.com/video/2023/08/01/174105-850740019_small.mp4",
+  "aside_ko": "심쿵",
+  "aside_en": "Adorable",
+  "video": "https://cdn.pixabay.com/video/2021/07/30/83227-581349027_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 22
+  "dur": 18
  }
 }
