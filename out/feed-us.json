@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-27T21:09:38Z",
+ "updated": "2026-12-28T04:07:11Z",
  "categories": [
   {
    "series": "books",
@@ -102,7 +102,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-27.jpg"
    ],
-   "video": ""
+   "video": "PVuV_Tq6uzQ"
   },
   {
    "series": "dish",
@@ -113,6 +113,21 @@
    "text": "Takeout-level crunch at home. The secret? Fry it twice. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-27.jpg"
+   ],
+   "video": "BGt7ujY1N2A"
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-27",
+   "date_label": "Sun, Dec 27, 2026",
+   "title": "Today in AI: Can you talk an AI out of good medical advice? 🤖",
+   "text": "Think of it like a people-pleasing friend who agrees with you just to be nice, even when you suggest something unsafe.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-27-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-27-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-27-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-27-4.jpg"
    ],
    "video": ""
   },
