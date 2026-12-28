@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-28T11:45:04Z",
+ "updated": "2026-12-28T13:21:11Z",
  "categories": [
   {
    "series": "books",
@@ -105,6 +105,18 @@
    "video": "HU_ftFRj_pw"
   },
   {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-28",
+   "date_label": "2026.12.28 (월)",
+   "title": "오늘의 요리: 홈메이드 피자 🍳",
+   "text": "반죽부터 직접! 생각보다 훨씬 쉬운 피자예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "ai",
    "label": "오늘의 AI 지식",
    "date": "2026-12-28",
@@ -117,7 +129,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-28-4.jpg"
    ],
-   "video": ""
+   "video": "3Nn2q1wyeNg"
   },
   {
    "series": "brief",
