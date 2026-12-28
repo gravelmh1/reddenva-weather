@@ -20,8 +20,12 @@ def subject(kind, region, title):
             for th, ti in ((thk, tik), (the, tie)):
                 if ti and t.startswith(ti.split(" |")[0].strip()): return th[1]
     if kind in ("baby", "puppy"):
-        m = re.match(r"^Baby ([A-Za-z][A-Za-z ]+?)(?:\s+(?:Instant|Is|Are|Will|Can|Just|Says|Mood|Cuteness|Overload|Alert)\b|[^A-Za-z ]|$)", t) or re.search(r"아기 ([가-힣]+)", t)
-        if m: return m.group(1).strip()
+        m = re.search(r"아기 ([가-힣]+)", t)
+        if m: return m.group(1)
+        en = re.sub(r"[^A-Za-z ]", " ", t)
+        en = re.split(r"\b(?:Too Cute|Instant Mood|Pure Cuteness|Cuteness Overload|Mood Boost|Is|Are|Will|Can|Just|Says)\b", en)[0]
+        en = re.sub(r"^\s*Baby\s+", "", en).strip()
+        if 0 < len(en.split()) <= 3: return en
     return ""
 
 
