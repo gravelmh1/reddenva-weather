@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-28T14:39:41Z",
+ "updated": "2026-12-28T21:04:30Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "books",
+   "label": "Book of the week",
+   "date": "2026-12-28",
+   "date_label": "Mon, Dec 28, 2026",
+   "title": "Last week's #7 on the NYT Hardcover Fiction list: Theo Of Golden by Allen Levi",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/books-us-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "animal",
    "label": "Today's baby animal",
    "date": "2026-12-28",
@@ -90,7 +102,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "fPjh0L4yQhE"
   },
   {
    "series": "brief",
@@ -102,7 +114,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "coBYLlNqTyc"
   },
   {
    "series": "animal",
