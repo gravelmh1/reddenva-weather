@@ -104,7 +104,7 @@ if(D.check){const C=D.check;h.push(C.ok?`<section class="chk ok"><b>게시 점�
 if(D.hero&&D.hero.spark&&D.hero.spark.length>5) h.push(`<section><h2>${rich(D.hero.title)}</h2><p class="cap">${esc(D.hero.cap)}</p><div class="fig" id="hero"></div></section>`);
 h.push(`<section><h2>숫자판</h2><p class="cap">${esc(D.board_cap)}</p><div class="board">${D.board.map((q,i)=>`<div class="q"><i>${esc(q.name)}</i>${q.text?`<b class="${cls(q.pct)}">${esc(q.text)}</b>`:''}<em class="${cls(q.em!=null?q.sign:q.pct)}">${q.em!=null?esc(q.em):pct(q.pct)}</em><div class="mc" id="mc${i}"></div></div>`).join('')}</div></section>`);
 if(D.chips){const c=D.chips;
- h.push(`<section><h2>${rich(c.title)}</h2><p class="cap">DRAMeXchange 현물 · SemiAnalysis GPU 지수 · 최근 3개월</p><div class="chips">`+
+ h.push(`<section><h2>${rich(c.title)}</h2><p class="cap">DRAMeXchange 현물 · ${esc(c.src||'SemiAnalysis GPU 지수')} · 최근 3개월</p><div class="chips">`+
  (c.dram?`<div class="chip"><div class="t">DDR5 16Gb 현물</div><div class="v">$${num(c.dram.last,2)}</div><div class="d"><span class="${cls(c.dram.pct)}">하루 ${pct(c.dram.pct)}</span>${c.dram.w1!=null?`<span class="${cls(c.dram.w1)}">1주 ${pct(c.dram.w1)}</span>`:''}${c.dram.m1!=null?`<span class="${cls(c.dram.m1)}">1달 ${pct(c.dram.m1)}</span>`:''}</div><div class="fig sm" id="dram"></div></div>`:'')+
  (c.gpu.length?`<div class="chip"><div class="t">GPU 시간당 임대료</div><div class="v">${c.gpu.map(g=>`$${num(g.last,2)} <small>${esc(g.name)}</small>`).join(' · ')}</div><div class="d">${c.gpu.map(g=>g.w1!=null?`<span class="${cls(g.w1)}">${esc(g.name)} 1주 ${pct(g.w1)}</span>`:'').join('')}</div><div class="fig sm" id="gpu"></div></div>`:'')+
  `</div>${c.note?`<p class="note">${rich(c.note)}</p>`:''}</section>`);}
@@ -119,7 +119,7 @@ h.push(`<section><h2>우리 동네 (LA · 샌개브리얼 밸리)</h2><div class
  ((L.biz||[]).length?`<div class="lc"><div class="k">사장님이 알아둘 것</div><h3>${rich(L.biz_title||'')}</h3><ul>${L.biz.map(x=>`<li>${rich(x.text)}${src(x.url)}</li>`).join('')}</ul></div>`:'')+
  `</div></section>`);
 if((D.cal||[]).length) h.push(`<section><h2>오늘·다음 일정 (LA 시간)</h2><dl class="cal">${D.cal.map(e=>`<dt>${esc(e.when)}</dt><dd>${esc(e.what)}${e.note?` <small>${esc(e.note)}</small>`:''}</dd>`).join('')}</dl></section>`);
-h.push(`<footer><p>${esc(D.made)} 자동 작성 · 시세 Yahoo Finance·네이버 증권·DRAMeXchange·SemiAnalysis, 날씨 Open-Meteo, 뉴스 Google 뉴스 · 매수·매도 의견은 담지 않아요</p></footer>`);
+h.push(`<footer><p>${esc(D.made)} 자동 작성 · 시세 Yahoo Finance·네이버 증권·DRAMeXchange·${esc((D.chips&&D.chips.src)||'SemiAnalysis')}, 날씨 Open-Meteo, 뉴스 Google 뉴스 · 매수·매도 의견은 담지 않아요</p></footer>`);
 $('#app').innerHTML=h.join('');
 
 function line(el,series,opt={}){

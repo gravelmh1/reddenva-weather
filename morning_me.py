@@ -205,7 +205,7 @@ def main():
          "lede": w.get("lede", ""), "hero": hk,
          "board_cap": f"한국 = {kd.month}/{kd.day} 마감 · 미국 = {us_d[5:].replace('-', '/') if us_d else ''} 마감 · 환율·유가·금·코인 = 지금 · 차트 = 최근 3개월 일봉 (빨강 오른 날·파랑 내린 날)" if kd else "",
          "board": bd,
-         "chips": ({"title": w.get("chips_title") or "반도체 현물가", "note": w.get("chips_note", ""), "dram": dram, "gpu": gpus} if dram or gpus else None),
+         "chips": ({"title": w.get("chips_title") or "반도체 현물가", "note": w.get("chips_note", ""), "dram": dram, "gpu": gpus, "src": (ch.get("small") or "").replace("DRAMeXchange · ", "")} if dram or gpus else None),
          "us_news": us_news, "kr_news": kr_news, "wx": wx,
          "local": {"news": lx(w.get("local_news"))[:2], "events_title": w.get("events_title"), "events": lx(w.get("events"))[:5], "biz_title": w.get("biz_title"), "biz": lx(w.get("biz"))[:3]},
          "cal": safe(calendar, now) or [], "made": f"{now:%-m/%-d %H:%M} LA",
