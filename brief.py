@@ -311,17 +311,33 @@ def drams(now):
 
 def gpu(now):
     # 12/28 07:03 KST 서버가 잠깐 502 → GPU 칸이 통째로 빠짐(형 "gpu가 왜빠졌어?"). 몇 분 더 기다리며 다시 시도.
-    for i, wait in enumerate((0, 20, 40, 60)):
+    for i, wait in enumerate((0, 20)):  # 대체 자료(Compute Screener)가 있어서 짧게
         time.sleep(wait)
         try: j = get("https://gpu-index.semianalysis.com/api/public-data").json(); break
         except Exception as e:
             print("  GPU 지수 다시 시도:", type(e).__name__, e)
-            if i == 3: raise
+            if i == 1: raise
     rows = [(parsedate_to_datetime(r["date"]).date(), r) for r in j["index"]]
     rows = [x for x in rows if x[0] <= now.astimezone(dt.timezone.utc).date()]
     out = []
     for key, name in (("h100", "H100"), ("b200", "B200"), ("a100", "A100")):
         ser = [(k, r[key]) for k, r in rows if r.get(key)]
+        if len(ser) < 3: continue
+        d = ser[-1][0]; win = [v for k, v in ser if k > d - dt.timedelta(days=92)]
+        q = mk(name, ser[-1][1], ser[-2][1], d, win, "$", 2)
+        q.update(w1=chg_n(ser, d, 7), m1=chg_n(ser, d, 30), since=(d - dt.timedelta(days=91)).isoformat(), per="/hr")
+        out.append(q)
+    return out
+
+
+def gpu_cs(now, j=None):
+    """대체 자료: Compute Screener 일일 GPU 임대가 지수 (CC BY 4.0, 출처 표시 필요). SemiAnalysis가 안 될 때만 (형 12/28 '다른 사이트엔 없어?').
+    값 기준이 SemiAnalysis와 달라서 등락·그래프는 이 자료 안에서만 계산."""
+    j = j or get("https://computescreener.com/data/series.json").json()
+    today = now.astimezone(dt.timezone.utc).date(); out = []
+    for key, name in (("H100", "H100"), ("B200", "B200"), ("A100", "A100")):
+        ser = sorted((dt.date.fromisoformat(e["d"]), float(e["v"])) for e in (j.get(key) or []) if e.get("v") is not None and e.get("d"))
+        ser = [x for x in ser if x[0] <= today]
         if len(ser) < 3: continue
         d = ser[-1][0]; win = [v for k, v in ser if k > d - dt.timedelta(days=92)]
         q = mk(name, ser[-1][1], ser[-2][1], d, win, "$", 2)
@@ -356,10 +372,12 @@ def chips(now, ko, kind="morning"):
     if kind != "morning": return None  # 반도체 현물가·GPU는 모닝 브리프에만
     dr = (safe(drams, now) or [])[:1]  # D램은 DDR5 하나만
     gp = safe(gpu, now) or []
-    old = False
+    old = False; src = "SemiAnalysis GPU Index"
+    if not gp:
+        gp = safe(gpu_cs, now) or []
+        if gp: src = "Compute Screener (CC BY 4.0)"
     if not gp: gp = last_gpu(); old = bool(gp)
     if not dr and not gp: return None
-    src = "SemiAnalysis GPU Index"
     if old:
         d = gp[0].get("date") or ""
         if d: m, dd = int(d[5:7]), int(d[8:10]); src += f" · {m}/{dd} 기준" if ko else f" · as of {m}/{dd}"
