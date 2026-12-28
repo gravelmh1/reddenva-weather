@@ -132,7 +132,7 @@ SPEC = {
     "en": """{
  "ok": true if the SOURCE clearly supports this, else false,
  "topic": "topic keyword max 20 chars",
- "hook": "cover question max 34 chars that makes a scroller stop (curiosity gap, surprising fact from the story, or a common belief turned around), ends with ?, pokes a worry or a common belief, no dates or weekdays",
+ "hook": "cover question max 24 chars that makes a scroller stop (curiosity gap, surprising fact from the story, or a common belief turned around), ends with ?, pokes a worry or a common belief, no dates or weekdays",
  "hook2": "cover small line max 36 chars",
  "what": "WHAT box: 2 sentences max 110 chars, only facts in the SOURCE",
  "points": ["3 key points, each max 28 chars (hard limit), do not repeat what"],

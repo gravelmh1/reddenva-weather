@@ -569,27 +569,25 @@ class Painter:
     def _hook_box(self):
         """형 12/27 '이렇게 바꿔': 시리즈 제목은 위에 작은 남색 이름표, 가운데 큰 글씨 = 질문 한 줄(길면 두 줄: 남색 → 주황).
         자리·폭은 예전 제목 박스와 같음(아래 끝 y 1580, 폭 920) → 표지 검사·인스타 격자 그대로. 날짜 아이콘 없음."""
-        h = self.m["hook"]; Wb = 920; mw = Wb - 100; key = self.m.get("key")
-        tg = fit_tag(self.m["series"], 44, mw)
-        # 형 12/27 '글자가 너무 작지않아?': 격자에서도 읽히게 — 여백 줄이고 최대 세 줄까지 나눠 가장 크게 (위 줄 남색, 마지막 줄 주황)
-        ws = h.split(); CAP = 200; best = {}
-        for n in range(1, min(4, len(ws)) + 1):  # 형 12/27 '폰트를 키우면될듯': 네 줄까지
-            for cuts in itertools.combinations(range(1, len(ws)), n - 1):
-                ix = (0,) + cuts + (len(ws),)
-                ls = [" ".join(ws[ix[i]:ix[i + 1]]) for i in range(n)]
-                sz = min([CAP] + [_max_size(l, mw, CAP) for l in ls])
-                if sz > best.get(n, (0, None))[0]: best[n] = (sz, ls)
-        top = max(v[0] for v in best.values())
-        n = min(k for k, v in best.items() if v[0] >= top * 0.95)  # 거의 같은 크기면 줄 수 적게
-        sz, ls = best[n]
-        rows = [spr(l, sz, ORANGE if i == len(ls) - 1 else NAVY, big=True) for i, l in enumerate(ls)]
+        h = self.m["hook"]; Wb = 920; mw = Wb - 150; key = self.m.get("key")
+        tg = fit_tag(self.m["series"], 40, mw)
+        # 형 12/28 '글자가너무커' / '질문을해도 아래있는거정도로햐': 12/27 처음 크기로 되돌림 — 한 줄(크면) 또는 두 줄(남색 → 주황), 최대 150
+        ws = h.split()
+        one = min(150, _max_size(h, mw, 150))
+        if one >= 120 or len(ws) < 2:
+            rows = [spr(h, one, ORANGE, big=True)]
+        else:
+            cut = min(range(1, len(ws)), key=lambda k: max(len(" ".join(ws[:k])), len(" ".join(ws[k:]))))
+            a, b = " ".join(ws[:cut]), " ".join(ws[cut:])
+            sz = min(150, _max_size(a, mw, 150), _max_size(b, mw, 150))
+            rows = [spr(a, sz, NAVY, big=True), spr(b, sz, ORANGE, big=True)]
         gap = 20
         th = sum(r.height - gap for r in rows) + gap
         Hb = max(470, 46 + tg.height + 4 + th + 34 + (120 if key else 0))
         C = card(Wb, Hb, 54, title_fill(self.day)); y = 40 + 46
-        C.alpha_composite(tg, (40 + 50, y)); y += tg.height + 4
+        C.alpha_composite(tg, (40 + 60, y)); y += tg.height + 4
         if not key: y += max(0, (Hb - 46 - tg.height - 4 - th - 40) // 2)
-        for r in rows: C.alpha_composite(r, (40 + 50 - 16, y)); y += r.height - gap
+        for r in rows: C.alpha_composite(r, (40 + 60 - 16, y)); y += r.height - gap
         if key:
             lab = spr(key[0], 66, NAVY, "Black"); pp = pct_pill(key[1], 66)
             x = 40 + (Wb - (lab.width - 32 + 20 + pp.width)) // 2; yk = 40 + Hb - 40 - pp.height

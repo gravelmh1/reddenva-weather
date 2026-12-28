@@ -1197,8 +1197,8 @@ def ai_hook(kind, ko, meta, S):
     else:
         prompt = ("Write the big cover question for a vertical short video. Goal: make a scrolling viewer stop.\n"
                   "Use one of: a curiosity gap, a surprising specific fact from the video, or a common belief turned around. Use ONLY facts in the video text, never invent.\n"
-                  "Natural spoken American English, 3-7 words, max 34 characters, ends with '?'. No dates, weekdays, prices, clickbait lies.\n"
-                  "Good: Why burn a cheesecake on purpose?, A deer the size of your hand?, Sugar in chili? Really?\n"
+                  "Natural spoken American English, 3-5 words, max 24 characters, ends with '?'. No dates, weekdays, prices, clickbait lies.\n"
+                  "Good: Burnt on purpose?, A deer this small?, Sugar in chili?\n"
                   "Bad (flat): What's for dinner?, Did you know this?\n\n"
                   f"Series: {meta.get('series')}\nVideo text: {text}\n\n" + 'Return ONLY JSON: {"hook": "..."}')
     try:
@@ -1209,7 +1209,7 @@ def ai_hook(kind, ko, meta, S):
                                   json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}})
                 if not r.ok: continue
                 h = json.loads(re.sub(r"^```json|```$", "", r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip()).get("hook", "").strip()
-                lo, hi = (6, 20) if ko else (10, 36)
+                lo, hi = (6, 20) if ko else (8, 26)  # 형 12/28 표지 글씨 예전 크기 → 영어는 짧게
                 if h.endswith("?") and lo <= len(h) <= hi and "꿀템" not in h and not re.search(r"\d+\s*(원|달러)|\$\d", h):
                     print("  첫 화면 질문(Gemini):", h); return h
                 print("  첫 화면 질문 버림:", h)
