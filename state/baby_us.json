@@ -30,17 +30,17 @@
   "pbv:4250",
   "pbv:67069",
   "pbv:25723",
-  "pbv:109716"
+  "pbv:109716",
+  "pbv:129011"
  ],
  "recent": [
-  "gosling",
   "baby hedgehog hoglet",
   "chick baby chicken",
   "piglet",
-  "koala joey"
+  "koala joey",
+  "baby goat kid"
  ],
  "recent_groups": [
-  "dog",
   "chick",
   "dog",
   "fawn deer",
@@ -69,31 +69,32 @@
   "baby hedgehog hoglet",
   "chick",
   "piglet",
-  "koala joey"
+  "koala joey",
+  "goat"
  ],
  "pick": {
-  "week": "us-2026-12-27",
-  "id": "pbv:109716",
-  "artist": "azharkhandeena",
+  "week": "us-2026-12-28",
+  "id": "pbv:129011",
+  "artist": "MabelAmber",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.45,
-  "focus_y": 0.35,
-  "name_ko": "아기 코알라",
-  "name_en": "Koala joey",
+  "focus_x": 0.46,
+  "focus_y": 0.48,
+  "name_ko": "아기 염소",
+  "name_en": "Baby goat",
   "lines_ko": [
-   "나무에 기대어 쉬는 중.",
-   "나뭇가지가 제일 편함."
+   "초원 위에서 의젓하게 서 있음.",
+   "바람을 느끼는 중."
   ],
   "lines_en": [
-   "Resting comfortably on a branch.",
-   "Finding the best spot to nap."
+   "Standing proudly on the meadow.",
+   "Enjoying the gentle breeze."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/03/05/109716-685086306_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2022/08/24/129011-742902184_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 25
+  "dur": 14
  }
 }
