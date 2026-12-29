@@ -1095,7 +1095,7 @@ def pick(d, ko):
     q = d.get("q") or (["kitchen", "cooking"] if slot == "kitchen" else ["cozy home", "living room"])
     S = [dict(type="title", say="", q=q, min=2.0),
          dict(type="bookcover", cover=d["photo"], badge=d["name"], credit="이미지: 쿠팡", q=q, pose="a05", min=3.6,
-              say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! {d['why']}{josa(d['why'], '이에요', '예요')}.")]
+              say=f"오늘의 덴바 픽템은 {josa(d['name'], '이에요', '예요')}! {josa(d['why'], '이에요', '예요')}.")]
     poses = ["a19", "a12", "a08"]
     for k, f in enumerate(d["feats"][:3]):   # f = [큰 한마디, 설명, 그림, 쓰는 장면 검색어] (형 12/26 "1·2 넣어")
         cap, line = f[0], f[1]; icon = f[2] if len(f) > 2 else "check"; sq = [f[3]] if len(f) > 3 and f[3] else []
