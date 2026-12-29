@@ -916,8 +916,8 @@
   "end_ko": "작은 떡 하나가 주는 확실한 행복 배당금이에요.",
   "end_en": "A bowl that pays guaranteed dividends in pure comfort.",
   "q_hero": [
-   "korean food",
    "tteokbokki",
+   "korean food",
    "spicy rice cakes"
   ],
   "q_ing": [
@@ -1021,8 +1021,8 @@
   "end_ko": "생크림 한 방울 없이도 최고급 크리미함이에요.",
   "end_en": "Zero cream added, maximum creamy returns.",
   "q_hero": [
-   "pasta",
    "carbonara",
+   "pasta",
    "spaghetti carbonara"
   ],
   "q_ing": [
@@ -1122,9 +1122,9 @@
   "end_ko": "작은 버터 한 조각이 아침의 삶의 질을 확 올려줘요.",
   "end_en": "A high-yielding breakfast investment in pure morning joy.",
   "q_hero": [
-   "breakfast",
    "french toast",
-   "french toast syrup"
+   "french toast syrup",
+   "breakfast"
   ],
   "q_ing": [
    "french toast ingredients",
@@ -1335,9 +1335,9 @@
   "end_ko": "한 입 베어 물면 멕시코 여행 부럽지 않은 가성비예요.",
   "end_en": "A flavorful taco night yields priceless dinner happiness.",
   "q_hero": [
-   "mexican food",
    "tacos",
-   "beef tacos"
+   "beef tacos",
+   "mexican food"
   ],
   "q_ing": [
    "tortilla ingredients",
@@ -1543,9 +1543,9 @@
   "end_ko": "냉장고 속 자투리 재료로 만드는 최고의 가성비 요리예요.",
   "end_en": "Pantry leftovers converted into pure golden comfort.",
   "q_hero": [
+   "omurice",
    "egg dish",
-   "omelet rice",
-   "omurice"
+   "omelet rice"
   ],
   "q_ing": [
    "eggs bowl",
@@ -1652,9 +1652,9 @@
   "end_ko": "바게트 한 조각 푹 찍어 먹으면 행복 배당 완료!",
   "end_en": "Dip that warm bread for guaranteed delicious returns.",
   "q_hero": [
+   "gambas",
    "garlic shrimp",
-   "tapas",
-   "gambas"
+   "tapas"
   ],
   "q_ing": [
    "raw shrimp",
@@ -1761,9 +1761,9 @@
   "end_ko": "밥 한 공기 순식간에 비우는 확실한 수익률!",
   "end_en": "A plateful of comfort with guaranteed high yields.",
   "q_hero": [
+   "bulgogi",
    "korean beef",
-   "barbecue",
-   "bulgogi"
+   "barbecue"
   ],
   "q_ing": [
    "sliced beef",
@@ -1866,8 +1866,8 @@
   "end_ko": "눈과 입이 모두 즐거운 브런치 투자 대성공!",
   "end_en": "A beautiful skillet brunch that pays instant dividends.",
   "q_hero": [
-   "skillet",
    "shakshuka",
+   "skillet",
    "poached eggs"
   ],
   "q_ing": [
@@ -1971,8 +1971,8 @@
   "end_ko": "알록달록 색감만큼 풍성한 만족도를 안겨줘요.",
   "end_en": "Vibrant colors and rich flavor with massive payout.",
   "q_hero": [
-   "korean dish",
    "japchae",
+   "korean dish",
    "glass noodles"
   ],
   "q_ing": [
@@ -2078,8 +2078,8 @@
   "end_en": "One warm bowl pays maximum comfort dividends.",
   "q_hero": [
    "cheese pasta",
-   "macaroni",
-   "mac and cheese"
+   "mac and cheese",
+   "macaroni"
   ],
   "q_ing": [
    "cheddar cheese",
@@ -2389,8 +2389,8 @@
   "end_ko": "소소한 재료로 누리는 고수익 홈파티예요.",
   "end_en": "Small effort, massive party dividend.",
   "q_hero": [
-   "mexican food",
    "guacamole",
+   "mexican food",
    "avocado dip"
   ],
   "q_ing": [
@@ -2493,8 +2493,8 @@
   "end_en": "A steaming bowl with pure compound comfort.",
   "q_hero": [
    "tomato soup",
-   "comfort food",
-   "creamy soup"
+   "creamy soup",
+   "comfort food"
   ],
   "q_ing": [
    "canned tomatoes",

@@ -1396,9 +1396,9 @@
   "end_ko": "적은 노력으로 얻는 확실한 행복 배당금!",
   "end_en": "Maximum flavor dividend for minimum effort.",
   "q_hero": [
-   "italian dessert",
    "tiramisu",
-   "tiramisu dessert"
+   "tiramisu dessert",
+   "italian dessert"
   ],
   "q_ing": [
    "mascarpone",
@@ -1502,9 +1502,9 @@
   "end_ko": "작고 알찬 우량주 같은 티타임 한 접시!",
   "end_en": "A small, reliable blue-chip snack for tea time.",
   "q_hero": [
-   "french pastry",
    "madeleine",
-   "madeleines"
+   "madeleines",
+   "french pastry"
   ],
   "q_ing": [
    "baking ingredients",
@@ -1604,8 +1604,8 @@
   "end_ko": "설탕 껍질 깨지는 소리에 스트레스 전량 매도 완료!",
   "end_en": "Cashed out all stress with one crunchy tap.",
   "q_hero": [
-   "custard",
    "creme brulee",
+   "custard",
    "creme brulee dessert"
   ],
   "q_ing": [
@@ -1720,9 +1720,9 @@
   "end_ko": "달콤하게 말아 올린 롤처럼 오늘도 흑자 마감이에요.",
   "end_en": "A sweet spiral of gains for the soul.",
   "q_hero": [
-   "pastry",
    "cinnamon rolls",
-   "cinnamon bun"
+   "cinnamon bun",
+   "pastry"
   ],
   "q_ing": [
    "baking ingredients",
@@ -1825,9 +1825,9 @@
   "end_ko": "고소한 버터 풍미로 기분 좋게 배당 완료.",
   "end_en": "Fresh buttery dividends right out of the oven.",
   "q_hero": [
-   "pastry",
    "scones",
-   "scone"
+   "scone",
+   "pastry"
   ],
   "q_ing": [
    "baking ingredients",
@@ -2031,9 +2031,9 @@
   "end_ko": "황금빛 타르트처럼 내 자산도 노릇하게 불어나는 중.",
   "end_en": "A golden return fresh out of the oven.",
   "q_hero": [
-   "custard tart",
    "portuguese egg tart",
-   "eggtart"
+   "eggtart",
+   "custard tart"
   ],
   "q_ing": [
    "egg yolk",
@@ -2139,8 +2139,8 @@
   "end_ko": "긴 숙성 끝에 찾아온 확실한 달콤한 수익.",
   "end_en": "Patience paid off with pure caramelized gold.",
   "q_hero": [
-   "french pastry",
    "canele",
+   "french pastry",
    "cannele bordelais"
   ],
   "q_ing": [
