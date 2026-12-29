@@ -458,9 +458,14 @@ def _upload(paths):
         assets += got
         if len(got) < 100: break
     cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=21)
-    for a in assets:  # 오래된 것·같은 이름 정리
-        if dt.datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cut or a["name"] in [os.path.basename(p) for p in paths]:
-            gh("DELETE", f"{api}/releases/assets/{a['id']}")
+    names = [os.path.basename(p) for p in paths]
+    gone = [a for a in assets if dt.datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cut or a["name"] in names]
+    # 12/29: 릴리스 하나에 파일 1000개가 한도라 꽉 차면 모든 영상 업로드가 422로 실패 → 오래된 것부터 지워 900개 아래로 유지
+    left = sorted((a for a in assets if a not in gone), key=lambda a: a["created_at"])
+    over = len(left) + len(paths) - 900
+    if over > 0: gone += left[:over]
+    for a in gone:  # 오래된 것·같은 이름 정리
+        gh("DELETE", f"{api}/releases/assets/{a['id']}")
     for p in paths:  # 형 12/7: 어떤 경로로 만들었든 무음 릴스는 올리지 않음
         if p.endswith(".mp4"): bgm.require_audio(p)
     urls = []
