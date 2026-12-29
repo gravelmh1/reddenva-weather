@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-29T05:23:02Z",
+ "updated": "2026-12-29T14:34:22Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "Morning Brief",
+   "date": "2026-12-29",
+   "date_label": "Tue, Dec 29, 2026",
+   "title": "Nasdaq down -0.38%. Wake me at three.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-us-2026-12-29.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "books",
    "label": "Book of the week",
    "date": "2026-12-28",
@@ -114,7 +126,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-28.jpg"
    ],
-   "video": ""
+   "video": "MSlucOJpvCk"
   },
   {
    "series": "dish",
