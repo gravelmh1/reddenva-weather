@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-29T04:02:58Z",
+ "updated": "2026-12-29T07:02:05Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-29.jpg"
    ],
    "video": "tnacbQP-HA0"
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-29",
+   "date_label": "2026.12.29 (화)",
+   "title": "오늘의 요리: 알리오 올리오 🍳",
+   "text": "마늘, 올리브유, 면. 재료 셋이면 끝나는 파스타예요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-29.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "brief",
