@@ -23,9 +23,18 @@
    "what": [
     "13시 요일 시리즈 인스타"
    ]
+  },
+  "ai-daily.yml:{\"dry_run\": \"false\", \"region\": \"us\"}:late": {
+   "at": "다음 날 01:37",
+   "ok": true,
+   "what": [
+    "AI 지식 Threads",
+    "AI 지식 유튜브",
+    "AI 지식 인스타"
+   ]
   }
  },
- "checked": "23:01",
+ "checked": "23:59",
  "items": [
   {
    "s": "morning",
@@ -61,7 +70,7 @@
    "s": "weekly",
    "pf": "instagram",
    "st": "missing",
-   "note": "재게시 실행함"
+   "note": "재게시 해봤지만 아직 없음"
   },
   {
    "s": "weekly",
@@ -107,19 +116,19 @@
    "s": "ai",
    "pf": "instagram",
    "st": "missing",
-   "note": "게시 실행 중 (기다리는 중)"
+   "note": "재게시 실행함"
   },
   {
    "s": "ai",
    "pf": "threads",
    "st": "missing",
-   "note": "게시 실행 중 (기다리는 중)"
+   "note": "재게시 실행함"
   },
   {
    "s": "ai",
    "pf": "youtube",
    "st": "missing",
-   "note": "게시 실행 중 (기다리는 중)"
+   "note": "재게시 실행함"
   }
  ],
  "stray": {},
