@@ -66,7 +66,8 @@ def render(kind, d, img, out):
     from shorts_video import sticker
     PH = 1010   # 사진 높이. 휴대폰 두 줄 화면에서도 음식이 먼저 보이게 위 2/3
     im = Image.new("RGBA", (W, H), CREAM + (255,))
-    im.paste(ImageOps.fit(img.convert("RGB"), (W, PH), Image.LANCZOS), (0, 0))
+    cy = 0.7 if kind != "city" and img.height > img.width * 1.2 else 0.5   # 세로 음식 사진은 음식이 아래쪽에 있는 경우가 많다
+    im.paste(ImageOps.fit(img.convert("RGB"), (W, PH), Image.LANCZOS, centering=(0.5, cy)), (0, 0))
     dr = ImageDraw.Draw(im); dr.rectangle([0, PH, W, PH + 10], fill=ORANGE + (255,))
     city = kind == "city"
     info = d.get("info_en", ""); easy = "EASY " if info.startswith("Easy") else ""
