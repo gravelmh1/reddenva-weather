@@ -59,10 +59,10 @@ SERIES = {
 }
 
 LINKS = {
-    "kr": [("📊 마켓 브리프", "https://red-denva-market-brief-kr.vercel.app/"),
+    "kr": [("📰 블로그 레드덴바 데일리", "https://kr.reddenva.com/"),
            ("📸 Instagram", "https://www.instagram.com/reddenva.kr/"),
            ("🧵 Threads", "https://www.threads.com/@reddenva.kr")],
-    "us": [("📊 Market Brief", "https://red-denva-market-brief.vercel.app/"),
+    "us": [("📰 Blog: Red Denva Daily", "https://reddenva.com/"),
            ("📸 Instagram", "https://www.instagram.com/reddenva.us/"),
            ("🧵 Threads", "https://www.threads.com/@reddenva.us")],
 }
