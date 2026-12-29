@@ -70,3 +70,8 @@ pip install -r requirements.txt
 python run.py --region kr --mock rain --dry-run     # 가짜 예보로 카드만 만들기
 ```
 시나리오: `kr_mild`, `rain`, `cold`, `us_warm`, `hot`
+
+## 핀터레스트 세로 핀 (12/29)
+- `pin_card.py` → `pins/{dessert,dish,city}-{key}.jpg` (1000x1500, 미국판만). `fresh-refill.yml`이 새 메뉴·도시가 생기면 없는 것만 만든다.
+- 사진은 `data/pin_photos.json`에 고른 Pixabay 번호, 없으면 태그로 자동 선택, 맞는 게 없으면 안 만듦.
+- 핀으로 올리는 건 블로그 저장소의 `dist/pins*.xml` 피드 (핀터레스트가 읽어 감).
