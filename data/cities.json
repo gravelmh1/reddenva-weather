@@ -2541,6 +2541,183 @@
     "columbia gorge"
    ],
    "end_en": "Bring a rain jacket. Just in case!"
+  },
+  "losangeles": {
+   "name_en": "Los Angeles",
+   "where_en": "WEST COAST",
+   "season": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "line_en": "The city of golden sunshine and movie dreams.",
+   "say_en": "The city of golden sunshine and movie dreams.",
+   "q_hero": [
+    "los angeles skyline",
+    "los angeles aerial",
+    "california"
+   ],
+   "spots": [
+    {
+     "name_en": "Santa Monica Pier",
+     "en": "Historic wooden pier with a solar Ferris wheel over the ocean.",
+     "say_en": "Catch ocean breezes and ride the pier ferris wheel.",
+     "q": [
+      "santa monica pier",
+      "santa monica ferris wheel",
+      "california coast",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Griffith Observatory",
+     "en": "Sitting high on Mount Hollywood with epic views of the LA basin.",
+     "say_en": "Look out over the entire city and see the Hollywood Sign.",
+     "q": [
+      "hollywood sign",
+      "los angeles",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Venice Beach",
+     "en": "Famous boardwalk packed with street performers and coastal energy.",
+     "say_en": "Stroll the boardwalk and soak in classic beach vibes.",
+     "q": [
+      "california beach",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "los angeles traffic",
+    "los angeles palm trees",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Transit",
+     "Renting a car makes exploring easier"
+    ],
+    [
+     "Weather",
+     "Sunny and mild most of the year"
+    ],
+    [
+     "Must eat",
+     "Street tacos and smash burgers"
+    ]
+   ],
+   "know_say_en": "Rent a car and treat yourself to street tacos.",
+   "q_end": [
+    "sunset boulevard",
+    "los angeles palm trees",
+    "city",
+    "travel"
+   ],
+   "end_en": "Don't forget your sunglasses, superstar!",
+   "ban": [
+    "snow",
+    "winter",
+    "rain",
+    "fog",
+    "london",
+    "chicago"
+   ],
+   "auto": "2026-12-29"
+  },
+  "atlanta": {
+   "name_en": "Atlanta",
+   "where_en": "SOUTHEAST",
+   "season": [
+    3,
+    4,
+    5,
+    9,
+    10
+   ],
+   "line_en": "The lush forest city of southern culture and soul.",
+   "say_en": "The lush forest city of southern culture and soul.",
+   "q_hero": [
+    "atlanta skyline",
+    "downtown atlanta aerial",
+    "atlanta"
+   ],
+   "spots": [
+    {
+     "name_en": "Centennial Olympic Park",
+     "en": "22-acre downtown greenspace built for the 1996 Olympic Games.",
+     "say_en": "Cool off by the fountains right in the heart of downtown.",
+     "q": [
+      "atlanta park",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Atlanta BeltLine",
+     "en": "Former rail corridor transformed into multi-use trails and public art.",
+     "say_en": "Walk or bike the scenic trail filled with colorful murals.",
+     "q": [
+      "atlanta",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Ponce City Market",
+     "en": "Historic brick warehouse turned into a trendy market hall.",
+     "say_en": "Climb to the rooftop for games and great city skyline views.",
+     "q": [
+      "market hall",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "atlanta skyline night",
+    "atlanta",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Airport",
+     "One of the world's busiest air hubs"
+    ],
+    [
+     "Tree canopy",
+     "Often called the City in a Forest"
+    ],
+    [
+     "Must eat",
+     "Hot fried chicken with warm peach cobbler"
+    ]
+   ],
+   "know_say_en": "Save room for crisp fried chicken and sweet peach cobbler.",
+   "q_end": [
+    "atlanta skyline night",
+    "atlanta traffic",
+    "city",
+    "travel"
+   ],
+   "end_en": "Sweet as a Georgia peach. You'll love every bite!",
+   "ban": [
+    "snow",
+    "desert",
+    "cactus",
+    "canyon",
+    "tundra"
+   ],
+   "auto": "2026-12-29"
   }
  }
 }
