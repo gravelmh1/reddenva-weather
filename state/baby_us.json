@@ -31,14 +31,15 @@
   "pbv:67069",
   "pbv:25723",
   "pbv:109716",
-  "pbv:129011"
+  "pbv:129011",
+  "pbv:267194"
  ],
  "recent": [
-  "baby hedgehog hoglet",
   "chick baby chicken",
   "piglet",
   "koala joey",
-  "baby goat kid"
+  "baby goat kid",
+  "kangaroo joey"
  ],
  "recent_groups": [
   "chick",
@@ -70,31 +71,32 @@
   "chick",
   "piglet",
   "koala joey",
-  "goat"
+  "goat",
+  "kangaroo joey"
  ],
  "pick": {
-  "week": "us-2026-12-28",
-  "id": "pbv:129011",
-  "artist": "MabelAmber",
+  "week": "us-2026-12-29",
+  "id": "pbv:267194",
+  "artist": "DinhAn_TB",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.46,
-  "focus_y": 0.48,
-  "name_ko": "아기 염소",
-  "name_en": "Baby goat",
+  "focus_x": 0.57,
+  "focus_y": 350,
+  "name_ko": "아기 캥거루",
+  "name_en": "Kangaroo joey",
   "lines_ko": [
-   "초원 위에서 의젓하게 서 있음.",
-   "바람을 느끼는 중."
+   "엄마 품에서 세상 구경 중.",
+   "두 손 모아 의젓한 자세."
   ],
   "lines_en": [
-   "Standing proudly on the meadow.",
-   "Enjoying the gentle breeze."
+   "Looking around from mother.",
+   "Hands together so politely."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2022/08/24/129011-742902184_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2025/03/24/267194_large.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 14
+  "dur": 12
  }
 }
