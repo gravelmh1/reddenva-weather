@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-29T21:11:03Z",
+ "updated": "2026-12-29T21:12:03Z",
  "categories": [
   {
    "series": "books",
@@ -101,6 +101,18 @@
    "text": "Chewy, delicate, and beautifully French. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-29.jpg"
+   ],
+   "video": ""
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2026-12-29",
+   "date_label": "Tue, Dec 29, 2026",
+   "title": "What's for dinner? Rich Japanese Curry 🍳",
+   "text": "Caramelized onions and savory spices simmered into comfort food. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-29.jpg"
    ],
    "video": ""
   },
