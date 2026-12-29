@@ -99,7 +99,7 @@ def blog(r):
     try:
         team = os.environ.get("VERCEL_TEAM_ID", "team_kRxsnSSQoEzdzc2H0u9bVLl8")
         H = {"Authorization": f"Bearer {tok}"}
-        since, until = (TODAY - dt.timedelta(days=60)).isoformat() + "T08:00:00Z", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        since, until = (TODAY - dt.timedelta(days=29)).isoformat() + "T08:00:00Z"   # Vercel free plan: last 31 days only, dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         api = "https://api.vercel.com/v1/query/web-analytics/visits/aggregate"
         j = S.get(api, headers=H, timeout=30, params={"projectId": project, "teamId": team, "by": "day", "since": since, "until": until, "limit": 100})
         if j.status_code != 200:
