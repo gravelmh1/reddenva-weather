@@ -1304,5 +1304,852 @@
    "eggs",
    "sugar"
   ]
+ },
+ "tiramisu": {
+  "ko": "노오븐 티라미수",
+  "en": "Classic Tiramisu",
+  "season": [],
+  "info_ko": "쉬움 · 25분 + 냉장 4시간 · 6인분",
+  "info_en": "Easy · 25 min + 4 hr chill · serves 6",
+  "why_ko": "오븐 없이 카페 분위기 내기 딱 좋죠.",
+  "why_en": "No oven needed for pure cafe vibes.",
+  "ing_ko": [
+   "마스카포네 250g",
+   "생크림 200ml",
+   "설탕 50g",
+   "레이디핑거 쿠키 14개",
+   "에스프레소 150ml (식힌 것)",
+   "코코아가루 적당량"
+  ],
+  "ing_en": [
+   "1 cup mascarpone cheese",
+   "3/4 cup heavy cream",
+   "1/4 cup sugar",
+   "14 ladyfingers",
+   "2/3 cup cooled espresso",
+   "unsweetened cocoa powder"
+  ],
+  "ing_say_ko": "마스카포네 치즈, 생크림, 설탕, 레이디핑거, 커피, 코코아가루면 끝나요.",
+  "ing_say_en": "Mascarpone, heavy cream, sugar, ladyfingers, espresso, and cocoa powder.",
+  "steps": [
+   {
+    "lab_ko": "1  크림 휘핑",
+    "ko": "마스카포네와 설탕을 풀고, 단단히 올린 생크림을 부드럽게 섞기.",
+    "say_ko": "치즈와 설탕을 풀고 생크림을 올려서 부드럽게 섞어요.",
+    "lab_en": "1  WHIP CREAM",
+    "en": "Beat mascarpone and sugar, then gently fold in whipped heavy cream.",
+    "say_en": "Beat mascarpone with sugar, then fold in soft whipped cream.",
+    "speak_en": "Beat mascarpone with sugar, then fold in soft whipped cream.",
+    "q": [
+     "whisking cream",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  커피 적시기",
+    "ko": "레이디핑거 쿠키를 식힌 에스프레소에 1초씩 살짝 적시기.",
+    "say_ko": "쿠키를 진한 커피에 1초만 퐁당 담갔다 꺼내요.",
+    "lab_en": "2  COFFEE DIP",
+    "en": "Quickly dip each ladyfinger into cooled espresso for just one second.",
+    "say_en": "Quickly dip each cookie into cooled espresso for one second.",
+    "speak_en": "Quickly dip each cookie into cooled espresso for one second.",
+    "q": [
+     "espresso coffee",
+     "coffee",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  층층이 쌓기",
+    "ko": "용기 바닥에 쿠키를 깔고 크림을 듬뿍 덮기. 한 번 더 반복.",
+    "say_ko": "용기에 쿠키 깔고 크림 얹고, 한 번 더 반복해요.",
+    "lab_en": "3  ASSEMBLE",
+    "en": "Layer soaked cookies in a dish, spread half the cream, and repeat.",
+    "say_en": "Line cookies in a dish and spread the cream. Repeat once.",
+    "speak_en": "Line cookies in a dish and spread the cream. Repeat once.",
+    "q": [
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  굳히고 가루 솔솔",
+    "ko": "냉장실에서 4시간 굳힌 뒤 코코아가루를 듬뿍 뿌려 완성.",
+    "say_ko": "냉장실에서 4시간 굳히고 코코아가루를 솔솔 뿌려요.",
+    "lab_en": "4  CHILL & DUST",
+    "en": "Chill 4 hours in the fridge, then dust cocoa powder over the top.",
+    "say_en": "Chill for four hours, then dust cocoa powder generously.",
+    "speak_en": "Chill for four hours, then dust cocoa powder generously.",
+    "q": [
+     "cocoa powder",
+     "dessert",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 쿠키를 너무 오래 담그면 시트가 질척해져요.",
+  "tip_en": "Tip: a fast one-second dip keeps the cookies from getting soggy.",
+  "end_ko": "적은 노력으로 얻는 확실한 행복 배당금!",
+  "end_en": "Maximum flavor dividend for minimum effort.",
+  "q_hero": [
+   "italian dessert",
+   "tiramisu",
+   "tiramisu dessert"
+  ],
+  "q_ing": [
+   "mascarpone",
+   "coffee beans",
+   "baking ingredients",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "madeleine": {
+  "ko": "배꼽 쏙 마들렌",
+  "en": "Classic Madeleines",
+  "season": [],
+  "info_ko": "쉬움 · 20분 + 반죽 휴지 1시간 · 12개",
+  "info_en": "Easy · 20 min + 1 hr chill · makes 12",
+  "why_ko": "조개 모양에 봉긋 솟은 배꼽, 홍차랑 찰떡이에요.",
+  "why_en": "Buttery little shells that pair naturally with hot tea.",
+  "ing_ko": [
+   "박력분 100g",
+   "버터 100g (녹인 것)",
+   "설탕 90g",
+   "달걀 2개",
+   "베이킹파우더 3g",
+   "레몬 제스트 약간"
+  ],
+  "ing_en": [
+   "3/4 cup cake flour",
+   "1/2 cup melted butter",
+   "1/2 cup sugar",
+   "2 eggs",
+   "3/4 tsp baking powder",
+   "zest of half a lemon"
+  ],
+  "ing_say_ko": "밀가루, 녹인 버터, 설탕, 달걀, 베이킹파우더, 레몬 제스트예요.",
+  "ing_say_en": "Flour, melted butter, sugar, eggs, baking powder, and fresh lemon zest.",
+  "steps": [
+   {
+    "lab_ko": "1  달걀 설탕 풀기",
+    "ko": "달걀과 설탕을 볼에 넣고 서걱거림이 없을 때까지 저어주기.",
+    "say_ko": "달걀에 설탕을 넣고 가볍게 풀어줘요.",
+    "lab_en": "1  WHISK",
+    "en": "Whisk eggs and sugar together in a bowl until smooth.",
+    "say_en": "Whisk eggs and sugar until pale and smoothly blended.",
+    "speak_en": "Whisk eggs and sugar until pale and smoothly blended.",
+    "q": [
+     "mixing batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  가루와 버터 섞기",
+    "ko": "체 친 가루를 섞고, 미지근하게 녹인 버터를 부어 매끈하게 반죽.",
+    "say_ko": "가루를 체 쳐 넣고, 녹인 버터를 부어 부드럽게 섞어요.",
+    "lab_en": "2  FOLD",
+    "en": "Sift in flour and baking powder, then fold in warm melted butter.",
+    "say_en": "Fold dry ingredients in, then mix in warm melted butter.",
+    "speak_en": "Fold dry ingredients in, then mix in warm melted butter.",
+    "q": [
+     "melted butter",
+     "batter mixing",
+     "baking bowl",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  냉장 휴지",
+    "ko": "볼에 랩을 씌워 냉장실에서 최소 1시간 차갑게 굳히기.",
+    "say_ko": "랩을 씌워 냉장실에서 1시간 차갑게 쉬게 해요.",
+    "lab_en": "3  CHILL",
+    "en": "Cover the batter and rest it in the fridge for at least 1 hour.",
+    "say_en": "Cover and chill batter in the fridge for an hour.",
+    "speak_en": "Cover and chill batter in the fridge for an hour.",
+    "q": [
+     "baking prep",
+     "kitchen",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  팬닝하고 굽기",
+    "ko": "틀에 80% 짜 넣고 190도 오븐에서 10~12분 굽기.",
+    "say_ko": "조개 틀에 반죽을 채우고 190도에서 10분 구워요.",
+    "lab_en": "4  BAKE",
+    "en": "Pipe batter into molds and bake at 375°F for 10 to 12 minutes.",
+    "say_en": "Fill molds and bake at 375 for ten to twelve minutes.",
+    "speak_en": "Fill molds and bake at three seventy-five for ten to twelve minutes.",
+    "q": [
+     "pastry",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 차가운 반죽이 뜨거운 오븐을 만나야 배꼽이 높게 솟아요.",
+  "tip_en": "Tip: chilling the batter creates that signature tall center bump.",
+  "end_ko": "작고 알찬 우량주 같은 티타임 한 접시!",
+  "end_en": "A small, reliable blue-chip snack for tea time.",
+  "q_hero": [
+   "french pastry",
+   "madeleine",
+   "madeleines"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "butter",
+   "eggs",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "cremebrulee": {
+  "ko": "바삭 크렘 브륄레",
+  "en": "Crème Brûlée",
+  "season": [],
+  "info_ko": "보통 · 45분 + 냉장 2시간 · 4인분",
+  "info_en": "Medium · 45 min + 2 hr chill · serves 4",
+  "why_ko": "숟가락으로 톡 깨 먹는 캐러멜 설탕이 짜릿하죠.",
+  "why_en": "Nothing beats cracking through crisp golden caramel.",
+  "ing_ko": [
+   "생크림 400ml",
+   "달걀노른자 4개",
+   "설탕 50g",
+   "바닐라익스트랙 1작은술",
+   "토핑용 설탕 4작은술"
+  ],
+  "ing_en": [
+   "1 3/4 cups heavy cream",
+   "4 egg yolks",
+   "1/4 cup sugar",
+   "1 tsp vanilla extract",
+   "4 tsp sugar for torching"
+  ],
+  "ing_say_ko": "생크림, 달걀노른자, 설탕, 바닐라면 홈카페 디저트 완성이에요.",
+  "ing_say_en": "Heavy cream, egg yolks, sugar, vanilla, and extra sugar for caramel.",
+  "steps": [
+   {
+    "lab_ko": "1  생크림 데우기",
+    "ko": "생크림에 바닐라를 넣고 가장자리가 살짝 끓을 때까지만 데우기.",
+    "say_ko": "생크림에 바닐라를 넣고 따뜻하게 데워줘요.",
+    "lab_en": "1  WARM CREAM",
+    "en": "Heat cream and vanilla in a saucepan until warm and steaming.",
+    "say_en": "Warm heavy cream and vanilla until steam begins to rise.",
+    "speak_en": "Warm heavy cream and vanilla until steam begins to rise.",
+    "q": [
+     "vanilla cream",
+     "cooking saucepan",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  노른자 섞기",
+    "ko": "노른자와 설탕을 풀고, 따뜻한 크림을 조금씩 부어가며 섞기.",
+    "say_ko": "노른자에 설탕을 섞고 따뜻한 크림을 살살 부어요.",
+    "lab_en": "2  WHISK CUSTARD",
+    "en": "Whisk yolks with sugar, then slowly stream in the warm cream.",
+    "say_en": "Whisk yolks and sugar, then gently stream warm cream in.",
+    "speak_en": "Whisk yolks and sugar, then gently stream warm cream in.",
+    "q": [
+     "custard",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  중탕으로 굽기",
+    "ko": "용기에 붓고 따뜻한 물을 채운 팬에서 150도로 35분 굽기.",
+    "say_ko": "용기에 담고 팬에 물을 부어 150도에서 35분 구워요.",
+    "lab_en": "3  WATER BATH",
+    "en": "Pour into ramekins and bake in a water bath at 300°F for 35 min.",
+    "say_en": "Pour into ramekins and bake in a water bath thirty-five minutes.",
+    "speak_en": "Pour into ramekins and bake in a water bath at three hundred for thirty-five minutes.",
+    "q": [
+     "baking custard",
+     "oven baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  식히고 토치질",
+    "ko": "차갑게 식힌 뒤 설탕을 뿌려 토치로 바삭하게 캐러멜화.",
+    "say_ko": "냉장고에서 차갑게 식힌 뒤 설탕을 뿌려 토치로 그을려요.",
+    "lab_en": "4  TORCH & SERVE",
+    "en": "Chill completely, scatter sugar on top, and torch until crisp brown.",
+    "say_en": "Chill cold, sprinkle sugar, and torch until crisp and golden.",
+    "speak_en": "Chill cold, sprinkle sugar, and torch until crisp and golden.",
+    "q": [
+     "dessert",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽 표면의 거품을 숟가락으로 걷어내면 표면이 비단결처럼 나와요.",
+  "tip_en": "Tip: skim off bubbles on top before baking for a silky surface.",
+  "end_ko": "설탕 껍질 깨지는 소리에 스트레스 전량 매도 완료!",
+  "end_en": "Cashed out all stress with one crunchy tap.",
+  "q_hero": [
+   "custard",
+   "creme brulee",
+   "creme brulee dessert"
+  ],
+  "q_ing": [
+   "egg yolks",
+   "heavy cream",
+   "baking ingredients",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "cinnamonroll": {
+  "ko": "시나몬 롤",
+  "en": "Cinnamon Rolls",
+  "season": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "info_ko": "보통 · 40분 + 발효 1시간 · 8개",
+  "info_en": "Medium · 40 min + 1 hr rise · makes 8",
+  "why_ko": "온 집안에 퍼지는 달콤한 시나몬 향.",
+  "why_en": "Sweet cinnamon warmth filling the whole kitchen.",
+  "ing_ko": [
+   "강력분 300g",
+   "따뜻한 우유 140ml",
+   "무염버터 40g (실온)",
+   "설탕 30g",
+   "드라이이스트 5g",
+   "흑설탕 60g",
+   "계피가루 1큰술",
+   "크림치즈 60g",
+   "슈가파우더 40g"
+  ],
+  "ing_en": [
+   "2 1/2 cups bread flour",
+   "1/2 cup warm milk",
+   "3 Tbsp butter, soft",
+   "2 Tbsp sugar",
+   "1 1/2 tsp instant yeast",
+   "1/3 cup brown sugar",
+   "1 Tbsp cinnamon",
+   "2 oz cream cheese",
+   "1/3 cup powdered sugar"
+  ],
+  "ing_say_ko": "밀가루, 우유, 버터, 이스트에 계피와 흑설탕, 프로스팅용 크림치즈예요.",
+  "ing_say_en": "Bread flour, warm milk, butter, yeast, cinnamon, brown sugar, and cream cheese.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽과 1차 발효",
+    "ko": "가루 재료와 우유, 버터를 치대 매끈하게 만들기. 따뜻한 곳에서 1시간 발효.",
+    "say_ko": "재료를 치대어 매끈한 반죽을 만들고, 한 시간 부풀려요.",
+    "lab_en": "1  KNEAD & RISE",
+    "en": "Knead dough until smooth. Cover and let rise in a warm spot for 1 hour.",
+    "say_en": "Knead until smooth, then let it rise in a warm spot for an hour.",
+    "q": [
+     "kneading dough",
+     "dough",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  펴서 채우기",
+    "ko": "반죽을 넓게 밀고 녹인 버터, 흑설탕, 계피가루를 골고루 솔솔.",
+    "say_ko": "넓게 밀어 편 반죽 위에 버터를 바르고 계피 설탕을 뿌려요.",
+    "lab_en": "2  ROLL & FILL",
+    "en": "Roll dough into a rectangle, brush with butter, sprinkle cinnamon sugar.",
+    "say_en": "Roll it flat, brush with butter, and spread that cinnamon sugar.",
+    "q": [
+     "rolling dough",
+     "cinnamon sugar",
+     "pastry",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  말고 썰기",
+    "ko": "돌돌 말아준 뒤 일정한 크기로 썰어 팬에 담고 20분 쉬기.",
+    "say_ko": "김밥처럼 단단하게 말아서 자른 뒤 팬에 가지런히 놓아요.",
+    "lab_en": "3  SLICE & PROOF",
+    "en": "Roll tightly into a log, slice into 8 pieces, and proof for 20 minutes.",
+    "say_en": "Roll into a log, cut into rounds, and let them rest in the pan.",
+    "q": [
+     "baking prep",
+     "pastry",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  굽고 프로스팅",
+    "ko": "180도 오븐에서 20분 굽기. 따뜻할 때 크림치즈 프로스팅 얹기.",
+    "say_ko": "180도에서 노릇하게 굽고, 따뜻할 때 달콤한 크림치즈를 발라요.",
+    "lab_en": "4  BAKE & FROST",
+    "en": "Bake at 350°F for 20 minutes. Spread sweet cream cheese over the top.",
+    "say_en": "Bake for twenty minutes, then frost while still warm.",
+    "speak_en": "Bake at three fifty for twenty minutes, then frost while still warm.",
+    "q": [
+     "fresh pastries",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 실로 교차해 자르면 반죽이 납작해지지 않아요.",
+  "tip_en": "Tip: use sewing thread or dental floss to slice without squishing.",
+  "end_ko": "달콤하게 말아 올린 롤처럼 오늘도 흑자 마감이에요.",
+  "end_en": "A sweet spiral of gains for the soul.",
+  "q_hero": [
+   "pastry",
+   "cinnamon rolls",
+   "cinnamon bun"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "cinnamon",
+   "flour",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "scone": {
+  "ko": "버터 스콘",
+  "en": "Classic Butter Scones",
+  "season": [],
+  "info_ko": "쉬움 · 25분 + 반죽 휴지 30분 · 6개",
+  "info_en": "Easy · 25 min + 30 min chill · makes 6",
+  "why_ko": "겉은 바삭하고 속은 포슬포슬한 티타임 단짝.",
+  "why_en": "Crumbly outside, tender inside, perfect for afternoon tea.",
+  "ing_ko": [
+   "박력분 200g",
+   "차가운 무염버터 60g",
+   "설탕 30g",
+   "베이킹파우더 6g",
+   "우유 70ml",
+   "소금 2g",
+   "달걀 1개 (겉면 칠용)"
+  ],
+  "ing_en": [
+   "1 1/2 cups pastry flour",
+   "1/4 cup cold butter",
+   "2 Tbsp sugar",
+   "1 1/2 tsp baking powder",
+   "1/4 cup milk",
+   "1/4 tsp salt",
+   "1 egg for wash"
+  ],
+  "ing_say_ko": "차가운 버터와 밀가루, 베이킹파우더, 설탕과 차가운 우유예요.",
+  "ing_say_en": "Cold butter, flour, baking powder, sugar, and cold milk.",
+  "steps": [
+   {
+    "lab_ko": "1  버터 쪼개기",
+    "ko": "가루 재료에 깍둑썬 차가운 버터를 넣고 콩알 크기로 잘게 다지기.",
+    "say_ko": "가루에 차가운 버터를 넣고 모래알처럼 잘게 쪼개 주세요.",
+    "lab_en": "1  CUT BUTTER",
+    "en": "Combine dry ingredients with cold butter cubes. Cut until pea-sized.",
+    "say_en": "Toss cold butter into the dry mix and cut into small crumbs.",
+    "q": [
+     "baking flour",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  반죽 뭉치기",
+    "ko": "차가운 우유를 붓고 주걱으로 자르듯 섞어 한 덩어리로 뭉치기.",
+    "say_ko": "차가운 우유를 붓고 가볍게 뭉쳐요. 너무 치대지 않는 게 포인트예요.",
+    "lab_en": "2  BRING TOGETHER",
+    "en": "Pour in cold milk and gently fold until just combined into a ball.",
+    "say_en": "Add cold milk and gently bring it together into a dough.",
+    "q": [
+     "dough mixing",
+     "pastry dough",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  모양 썰기",
+    "ko": "반죽을 2.5cm 두께로 누르고 6등분 세모 모양으로 자르기.",
+    "say_ko": "도톰하게 누른 뒤 피자처럼 여섯 조각으로 잘라요.",
+    "lab_en": "3  SHAPE & CUT",
+    "en": "Pat into a 1-inch thick circle, slice into six triangle wedges.",
+    "say_en": "Pat the dough thick and slice into wedges.",
+    "q": [
+     "pastry cutting",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  노릇하게 굽기",
+    "ko": "윗면에 달걀물을 바르고 190도 오븐에서 15~18분 굽기.",
+    "say_ko": "달걀물을 바르고 190도에서 15분 구워내면 노릇노릇 완성!",
+    "lab_en": "4  BAKE",
+    "en": "Brush with egg wash. Bake at 375°F for 15 to 18 minutes until golden.",
+    "say_en": "Brush tops with egg wash and bake until golden brown.",
+    "speak_en": "Brush with egg wash, bake at three seventy-five for fifteen minutes.",
+    "q": [
+     "pastry",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 버터가 녹지 않아야 결이 살아 바삭해요.",
+  "tip_en": "Tip: keep butter super cold for sky-high flaky layers.",
+  "end_ko": "고소한 버터 풍미로 기분 좋게 배당 완료.",
+  "end_en": "Fresh buttery dividends right out of the oven.",
+  "q_hero": [
+   "pastry",
+   "scones",
+   "scone"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "butter",
+   "flour",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "macaron": {
+  "ko": "바닐라 마카롱",
+  "en": "Vanilla Macarons",
+  "season": [],
+  "info_ko": "고급 · 40분 + 표면 건조 30분 · 15개",
+  "info_en": "Advanced · 40 min + 30 min dry · makes 15",
+  "why_ko": "달콤하고 쫀득한 프렌치 디저트의 꽃.",
+  "why_en": "Chewy, delicate, and beautifully French.",
+  "ing_ko": [
+   "아몬드가루 100g",
+   "슈가파우더 100g",
+   "달걀흰자 75g",
+   "설탕 70g",
+   "버터크림 120g",
+   "바닐라빈 익스트랙 1작은술"
+  ],
+  "ing_en": [
+   "1 cup almond flour",
+   "3/4 cup powdered sugar",
+   "2 egg whites",
+   "1/3 cup sugar",
+   "1/2 cup buttercream",
+   "1 tsp vanilla extract"
+  ],
+  "ing_say_ko": "아몬드가루, 슈가파우더, 달걀흰자, 설탕과 부드러운 버터크림이에요.",
+  "ing_say_en": "Almond flour, powdered sugar, egg whites, sugar, and rich buttercream.",
+  "steps": [
+   {
+    "lab_ko": "1  단단한 머랭 치기",
+    "ko": "달걀흰자에 설탕을 세 번 나누어 넣으며 뾰족한 뿔이 서는 머랭 만들기.",
+    "say_ko": "흰자에 설탕을 나눠 넣으며 단단하고 윤기 나는 머랭을 올려요.",
+    "lab_en": "1  WHIP MERINGUE",
+    "en": "Whip egg whites with sugar added in batches until stiff glossy peaks form.",
+    "say_en": "Beat egg whites and sugar until you get stiff, glossy peaks.",
+    "q": [
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  마카로나주",
+    "ko": "체 친 가루를 머랭에 넣고 벽에 문지르며 계단처럼 흐르도록 섞기.",
+    "say_ko": "체 친 아몬드가루를 섞고, 반죽이 리본처럼 부드럽게 흐르게 맞춰요.",
+    "lab_en": "2  MACARONAGE",
+    "en": "Fold sifted almond mix into meringue until it flows like thick ribbon.",
+    "say_en": "Fold almond flour in gently until the batter flows like ribbon.",
+    "q": [
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  짜고 말리기",
+    "ko": "동글동글 짜 준 뒤, 만졌을 때 묻어나지 않을 때까지 30분 말리기.",
+    "say_ko": "동글게 짜고 판을 탕탕 친 뒤, 손에 묻지 않을 때까지 말려요.",
+    "lab_en": "3  PIPE & DRY",
+    "en": "Pipe rounds onto a baking sheet, tap the pan, dry 30 minutes until matte.",
+    "say_en": "Pipe small rounds, tap the tray, and let the tops dry.",
+    "q": [
+     "pastry",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  굽고 크림 채우기",
+    "ko": "150도에서 14분 굽고 완전히 식힌 뒤 바닐라 크림 샌드하기.",
+    "say_ko": "150도에서 구워 식힌 다음, 향긋한 바닐라 크림을 샌드해요.",
+    "lab_en": "4  BAKE & FILL",
+    "en": "Bake at 300°F for 14 minutes. Cool completely, then pipe vanilla cream.",
+    "say_en": "Bake fourteen minutes, cool completely, and fill with vanilla cream.",
+    "speak_en": "Bake at three hundred for fourteen minutes, cool, and fill.",
+    "q": [
+     "macarons",
+     "french pastry",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 표면이 매끈하게 마른 뒤 구워야 프릴이 예쁘게 올라와요.",
+  "tip_en": "Tip: dry until a light skin forms so pretty ruffled feet appear.",
+  "end_ko": "삐에가 완벽하게 터졌으니 이번 거래도 대성공!",
+  "end_en": "Perfect little feet, high return on effort.",
+  "q_hero": [
+   "macaron",
+   "baking",
+   "french macarons"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "meringue",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "eggtart": {
+  "ko": "포르투갈 에그타르트",
+  "en": "Portuguese Egg Tart",
+  "season": [],
+  "info_ko": "보통 · 40분 · 12개",
+  "info_en": "Medium · 40 min · makes 12",
+  "why_ko": "바삭한 페이스트리 안에 사르르 녹는 커스터드 크림.",
+  "why_en": "Flaky puff pastry cradling creamy, caramelized custard.",
+  "ing_ko": [
+   "냉동 파이시트 2장",
+   "노른자 4개",
+   "생크림 200ml",
+   "우유 150ml",
+   "설탕 70g",
+   "옥수수전분 1큰술",
+   "바닐라 익스트랙 1작은술"
+  ],
+  "ing_en": [
+   "2 sheets puff pastry",
+   "4 egg yolks",
+   "3/4 cup heavy cream",
+   "2/3 cup milk",
+   "1/3 cup sugar",
+   "1 Tbsp cornstarch",
+   "1 tsp vanilla extract"
+  ],
+  "ing_say_ko": "파이 시트와 노른자, 생크림, 우유, 설탕, 전분만 있으면 돼요.",
+  "ing_say_en": "Puff pastry, egg yolks, cream, milk, sugar, and cornstarch.",
+  "steps": [
+   {
+    "lab_ko": "1  파이 깔기",
+    "ko": "파이시트를 돌돌 말아 12등분하고 머핀 틀에 꾹꾹 펴 깔기.",
+    "say_ko": "파이 반죽을 잘라 머핀 틀에 엄지로 꾹꾹 펴요.",
+    "lab_en": "1  PRESS PASTRY",
+    "en": "Roll pastry sheets, slice into 12 disks, and press into muffin cups.",
+    "say_en": "Roll the pastry, slice it up, and press into muffin cups.",
+    "q": [
+     "puff pastry",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  필링 섞기",
+    "ko": "노른자, 설탕, 생크림, 우유, 전분을 냄비에서 따뜻하게 풀기.",
+    "say_ko": "노른자와 생크림, 우유를 고루 섞어 은은하게 데워요.",
+    "lab_en": "2  MAKE CUSTARD",
+    "en": "Whisk yolks, sugar, cream, milk, and starch over gentle heat.",
+    "say_en": "Whisk the yolks, cream, milk, and sugar over low heat.",
+    "q": [
+     "custard",
+     "cooking pot",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  틀에 붓기",
+    "ko": "체에 거른 커스터드를 파이 틀에 80% 정도 채우기.",
+    "say_ko": "체에 거른 부드러운 필링을 틀에 80퍼센트 채워요.",
+    "lab_en": "3  FILL CRUSTS",
+    "en": "Strain custard mixture and pour into each crust about 80% full.",
+    "say_en": "Strain the cream and fill each little pastry cup.",
+    "q": [
+     "egg tart",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  센 불에 굽기",
+    "ko": "230도 오븐에서 15~18분. 윗면이 거뭇하게 그을리면 완성.",
+    "say_ko": "230도에서 노릇하게 그을릴 때까지 구워내면 완성!",
+    "lab_en": "4  HIGH-HEAT BAKE",
+    "en": "Bake at 450°F for 15 to 18 minutes until nicely blistered.",
+    "say_en": "Bake hot until the tops get pretty charred spots.",
+    "speak_en": "Bake at four fifty, fifteen to eighteen minutes until nicely charred.",
+    "q": [
+     "egg tart",
+     "pastry",
+     "custard tart",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 높은 온도에서 단시간 구워야 윗면이 예쁘게 그을려요.",
+  "tip_en": "Tip: blast with high heat to get those signature blistered spots.",
+  "end_ko": "황금빛 타르트처럼 내 자산도 노릇하게 불어나는 중.",
+  "end_en": "A golden return fresh out of the oven.",
+  "q_hero": [
+   "custard tart",
+   "portuguese egg tart",
+   "eggtart"
+  ],
+  "q_ing": [
+   "egg yolk",
+   "heavy cream",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
+ },
+ "cannele": {
+  "ko": "바닐라 까눌레",
+  "en": "Vanilla Canele",
+  "season": [],
+  "info_ko": "어려움 · 50분 + 반죽 숙성 24시간 · 8개",
+  "info_en": "Hard · 50 min + 24 hr rest · makes 8",
+  "why_ko": "겉은 캐러멜처럼 바삭하고 속은 촉촉한 프랑스 구움과자.",
+  "why_en": "Caramelized crunchy exterior with a soft custard center.",
+  "ing_ko": [
+   "우유 500ml",
+   "버터 30g",
+   "바닐라빈 1개",
+   "설탕 180g",
+   "밀가루 100g",
+   "달걀 1개",
+   "노른자 2개",
+   "럼주 2큰술"
+  ],
+  "ing_en": [
+   "2 cups milk",
+   "2 Tbsp butter",
+   "1 vanilla bean",
+   "3/4 cup sugar",
+   "3/4 cup flour",
+   "1 egg",
+   "2 egg yolks",
+   "2 Tbsp dark rum"
+  ],
+  "ing_say_ko": "우유, 버터, 바닐라빈, 설탕, 밀가루, 달걀, 럼주를 준비해요.",
+  "ing_say_en": "Milk, butter, vanilla bean, sugar, flour, eggs, and dark rum.",
+  "steps": [
+   {
+    "lab_ko": "1  바닐라 우유 끓이기",
+    "ko": "우유에 버터, 바닐라빈을 넣고 데운 뒤 한 김 식히기.",
+    "say_ko": "우유와 버터, 바닐라빈을 데워서 향을 우려내요.",
+    "lab_en": "1  INFUSE MILK",
+    "en": "Warm milk with butter and scraped vanilla bean, then cool.",
+    "say_en": "Warm the milk with butter and vanilla, then let it cool.",
+    "q": [
+     "boiling milk",
+     "butter",
+     "cooking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  반죽하고 숙성하기",
+    "ko": "설탕, 밀가루, 달걀에 우유와 럼을 섞고 냉장고에서 하루 숙성.",
+    "say_ko": "가루와 달걀을 우유에 섞고 하루 동안 숙성해요.",
+    "lab_en": "2  MIX & REST",
+    "en": "Whisk sugar, flour, eggs with milk and rum. Chill 24 hours.",
+    "say_en": "Whisk everything together, then rest the batter for a full day.",
+    "q": [
+     "batter",
+     "mixing bowl",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  틀에 붓기",
+    "ko": "버터 바른 까눌레 틀에 차가운 반죽을 85% 채우기.",
+    "say_ko": "버터 칠한 틀에 반죽을 조심스레 채워 주세요.",
+    "lab_en": "3  FILL MOLDS",
+    "en": "Grease canele molds with butter and fill 85% with batter.",
+    "say_en": "Butter the molds well and pour in the chilled batter.",
+    "q": [
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  진하게 굽기",
+    "ko": "220도에서 20분 굽고, 190도로 낮춰 35분 더 굽기.",
+    "say_ko": "220도에서 굽다가 온도를 낮춰 속까지 짙게 구워요.",
+    "lab_en": "4  DEEP BAKE",
+    "en": "Bake at 425°F for 20 minutes, then 375°F for 35 minutes.",
+    "say_en": "Bake hot first, then lower heat until deep chestnut brown.",
+    "speak_en": "Bake at four twenty-five for twenty minutes, then three seventy-five for thirty-five minutes.",
+    "q": [
+     "french pastry",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 최소 하루는 푹 재워야 기공이 예쁘게 생겨요.",
+  "tip_en": "Tip: resting the batter overnight creates that perfect honeycomb texture.",
+  "end_ko": "긴 숙성 끝에 찾아온 확실한 달콤한 수익.",
+  "end_en": "Patience paid off with pure caramelized gold.",
+  "q_hero": [
+   "french pastry",
+   "canele",
+   "cannele bordelais"
+  ],
+  "q_ing": [
+   "milk",
+   "vanilla bean",
+   "eggs",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-29"
  }
 }

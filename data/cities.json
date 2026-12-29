@@ -1505,6 +1505,259 @@
     "singer",
     "fox"
    ]
+  },
+  "vienna": {
+   "name_ko": "비엔나",
+   "where_ko": "오스트리아",
+   "season": [
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "음악과 우아한 카페가 있는 도시",
+   "say_ko": "골목마다 클래식 선율이 흐르는 도시예요.",
+   "q_hero": [
+    "vienna",
+    "vienna austria",
+    "schonbrunn palace"
+   ],
+   "spots": [
+    {
+     "name_ko": "쇤브룬 궁전",
+     "ko": "노란빛 합스부르크 여름 궁전. 뒤편 언덕 글로리에테 전망이 일품.",
+     "say_ko": "정원 언덕에 오르면 궁전과 도시가 다 보여요.",
+     "q": [
+      "vienna palace",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "성 슈테판 대성당",
+     "ko": "화려한 모자이크 지붕이 돋보이는 비엔나의 심장 같은 성당.",
+     "say_ko": "웅장한 고딕 양식 지붕이 한눈에 들어와요.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "벨베데레 궁전",
+     "ko": "클림트의 대표작 '키스'를 직접 마주하는 황금빛 미술관.",
+     "say_ko": "클림트의 진짜 명작을 만날 수 있는 곳이에요.",
+     "q": [
+      "belvedere palace",
+      "belvedere vienna",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "vienna cafe",
+    "sachertorte",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 13시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "달콤한 자허토르테와 멜랑주 커피"
+    ]
+   ],
+   "know_say_ko": "클래식한 카페에서 달콤한 초콜릿 케이크 한 입 어때요?",
+   "q_end": [
+    "vienna street",
+    "vienna tram",
+    "city",
+    "travel"
+   ],
+   "end_ko": "은은한 커피 향과 클래식 속에 푹 빠져보세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-29"
+  },
+  "vancouver": {
+   "name_ko": "밴쿠버",
+   "where_ko": "캐나다",
+   "season": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "line_ko": "바다와 숲이 품은 맑고 푸른 도시",
+   "say_ko": "도심과 대자연이 완벽하게 어우러진 곳이에요.",
+   "q_hero": [
+    "vancouver",
+    "vancouver skyline",
+    "stanley park"
+   ],
+   "spots": [
+    {
+     "name_ko": "스탠리 파크",
+     "ko": "도심 속 거대한 원시림. 자전거 타고 해안 도로를 달리기 좋아요.",
+     "say_ko": "자전거를 빌려 바닷바람 맞으며 한 바퀴 돌아보세요.",
+     "q": [
+      "stanley park",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "개스타운 증기시계",
+     "ko": "15분마다 하얀 증기를 뿜으며 소리를 내는 고풍스러운 명물 시계.",
+     "say_ko": "벽돌길을 걷다 보면 증기를 뿜는 시계를 만나요.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "그랜빌 아일랜드",
+     "ko": "공장 지대에서 활기찬 예술 시장으로 변신한 먹거리 천국.",
+     "say_ko": "신선한 과일과 해산물 간식이 가득한 마켓이에요.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "vancouver",
+    "salmon",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 10시간"
+    ],
+    [
+     "시차",
+     "서울보다 17시간 늦어요 (여름 16시간)"
+    ],
+    [
+     "꼭 먹기",
+     "신선한 연어 요리와 푸틴"
+    ]
+   ],
+   "know_say_ko": "항구 도시답게 살살 녹는 연어 요리는 필수예요.",
+   "q_end": [
+    "vancouver sunset",
+    "stanley park",
+    "city",
+    "travel"
+   ],
+   "end_ko": "푸른 바다와 숲에서 제대로 힐링하고 가세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-29"
+  },
+  "florence": {
+   "name_ko": "피렌체",
+   "where_ko": "이탈리아",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "붉은 지붕 아래 꽃피운 르네상스의 도시",
+   "say_ko": "도시 전체가 거대한 야외 박물관 같아요.",
+   "q_hero": [
+    "florence",
+    "florence italy",
+    "florence duomo"
+   ],
+   "spots": [
+    {
+     "name_ko": "두오모 대성당",
+     "ko": "붉은 돔 쿠폴라가 상징인 성당. 꼭대기에 오르면 피렌체가 한눈에.",
+     "say_ko": "쿠폴라에 오르면 붉은 지붕 풍경이 낭만적으로 펼쳐져요.",
+     "q": [
+      "florence cathedral",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "베키오 다리",
+     "ko": "아르노강에서 가장 오래된 다리. 금세공 상점들이 늘어서 있어요.",
+     "say_ko": "해 질 무렵 다리 위에서 보는 노을이 정말 아름다워요.",
+     "q": [
+      "ponte vecchio",
+      "arno river",
+      "florence bridge",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "미켈란젤로 언덕",
+     "ko": "도시 전체를 붉게 물들이는 환상적인 일몰을 볼 수 있는 곳.",
+     "say_ko": "피렌체 전경과 석양을 감상하기 제일 좋은 언덕이에요.",
+     "q": [
+      "florence panorama",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "florence street",
+    "bistecca alla fiorentina",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "로마 직항 후 기차로 약 1시간 30분"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "두툼한 티본스테이크"
+    ]
+   ],
+   "know_say_ko": "숯불 향 가득한 티본스테이크는 놓칠 수 없어요.",
+   "q_end": [
+    "piazzale michelangelo",
+    "florence view",
+    "city",
+    "travel"
+   ],
+   "end_ko": "노을빛 피렌체 전경은 평생 잊지 못할 추억이 될 거예요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-29"
   }
  },
  "us": {
@@ -2716,6 +2969,90 @@
     "cactus",
     "canyon",
     "tundra"
+   ],
+   "auto": "2026-12-29"
+  },
+  "neworleans": {
+   "name_en": "New Orleans",
+   "where_en": "THE SOUTH",
+   "season": [
+    2,
+    3,
+    4,
+    10,
+    11
+   ],
+   "line_en": "The soulful birthplace of jazz and incredible food.",
+   "say_en": "Where music fills the streets day and night.",
+   "q_hero": [
+    "new orleans",
+    "french quarter",
+    "new orleans streetcar"
+   ],
+   "spots": [
+    {
+     "name_en": "French Quarter",
+     "en": "Historic streets with wrought-iron balconies and lively brass bands.",
+     "say_en": "Listen to brass bands along the historic French Quarter.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Jackson Square",
+     "en": "An open plaza facing Saint Louis Cathedral with local street painters.",
+     "say_en": "Stop by Jackson Square to watch painters and artists at work.",
+     "q": [
+      "new orleans",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Garden District",
+     "en": "Stately southern mansions shaded by giant oak trees and quiet avenues.",
+     "say_en": "Take a stroll under grand oak trees in the Garden District.",
+     "q": [
+      "garden district",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "new orleans night",
+    "french quarter",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to MSY, about 3.5 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Hot beignets covered in powdered sugar"
+    ]
+   ],
+   "know_say_en": "Start your morning with warm beignets and chicory coffee.",
+   "q_end": [
+    "french quarter night",
+    "new orleans jazz",
+    "city",
+    "travel"
+   ],
+   "end_en": "Bring your appetite and let the good times roll!",
+   "ban": [
+    "snow",
+    "winter",
+    "mountains",
+    "desert"
    ],
    "auto": "2026-12-29"
   }

@@ -819,5 +819,1901 @@
    "kimchi",
    "pork"
   ]
+ },
+ "tteokbokki": {
+  "ko": "국물 떡볶이",
+  "en": "Classic Tteokbokki",
+  "regions": [
+   "kr"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "매콤달콤한 국물에 쫄깃한 떡, 언제 먹어도 질리지 않아요.",
+  "why_en": "Sweet, spicy broth with chewy rice cakes. Pure comfort food.",
+  "ing_ko": [
+   "떡볶이 떡 300g",
+   "어묵 2장",
+   "대파 1대",
+   "고추장 2큰술",
+   "고춧가루 1큰술",
+   "설탕 2큰술",
+   "진간장 1큰술",
+   "물 500ml"
+  ],
+  "ing_en": [
+   "10 oz rice cakes",
+   "2 sheets fish cake",
+   "1 scallion",
+   "2 tbsp gochujang",
+   "1 tbsp chili powder",
+   "2 tbsp sugar",
+   "1 tbsp soy sauce",
+   "2 cups water"
+  ],
+  "ing_say_ko": "떡, 어묵, 대파랑 기본 양념장만 있으면 끝나요.",
+  "ing_say_en": "Rice cakes, fish cakes, scallions, and a few pantry sauces.",
+  "steps": [
+   {
+    "lab_ko": "1  끓이기",
+    "ko": "냄비에 물, 고추장, 고춧가루, 설탕, 간장을 넣고 끓이기.",
+    "say_ko": "물에 고추장과 양념들을 풀고 먼저 보글보글 끓여요.",
+    "lab_en": "1  BOIL",
+    "en": "Bring water, gochujang, chili powder, sugar, and soy sauce to a boil.",
+    "say_en": "Stir the sauces into the water and bring it to a gentle boil.",
+    "q": [
+     "boiling broth",
+     "cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  떡 넣기",
+    "ko": "국물이 끓으면 떡을 넣고 중불에서 3분간 익히기.",
+    "say_ko": "국물이 끓어오르면 씻은 떡을 넣고 살짝 익혀줘요.",
+    "lab_en": "2  ADD RICE CAKES",
+    "en": "Add rice cakes to the bubbling broth and simmer for 3 minutes.",
+    "say_en": "Slide in the rice cakes and let them simmer for about three minutes.",
+    "q": [
+     "tteokbokki cooking",
+     "simmering",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  어묵과 파",
+    "ko": "먹기 좋게 썬 어묵과 큼직한 대파를 넣고 졸이기.",
+    "say_ko": "썰어둔 어묵이랑 큼직한 대파도 듬뿍 넣어주세요.",
+    "lab_en": "3  ADD TOPPINGS",
+    "en": "Add sliced fish cakes and scallions, then simmer down.",
+    "say_en": "Toss in the sliced fish cakes and scallions to build deep flavor.",
+    "q": [
+     "tteokbokki",
+     "korean cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  완성",
+    "ko": "국물이 자작해지면 불을 끄고 그릇에 담아내기.",
+    "say_ko": "국물이 걸쭉해지면 완성! 국물과 함께 숟가락으로 떠먹어요.",
+    "lab_en": "4  FINISH",
+    "en": "Once the sauce thickens, turn off heat and serve.",
+    "say_en": "When the sauce gets glossy and thick, dish it up and enjoy!",
+    "q": [
+     "tteokbokki",
+     "spicy food",
+     "korean street food",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 대파를 넉넉히 넣어야 국물 감칠맛이 살아나요.",
+  "tip_en": "Tip: lots of scallions give the broth its signature sweetness.",
+  "end_ko": "작은 떡 하나가 주는 확실한 행복 배당금이에요.",
+  "end_en": "A bowl that pays guaranteed dividends in pure comfort.",
+  "q_hero": [
+   "korean food",
+   "tteokbokki",
+   "spicy rice cakes"
+  ],
+  "q_ing": [
+   "tteokbokki ingredients",
+   "rice cakes",
+   "fish cakes",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "carbonara": {
+  "ko": "정통 까르보나라",
+  "en": "Classic Carbonara",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 20분 · 2인분",
+  "info_en": "Medium · 20 min · serves 2",
+  "why_ko": "생크림 없이 계란과 치즈로만 만드는 진짜 이탈리아 맛이에요.",
+  "why_en": "No heavy cream, just eggs, cheese, and cured pork. Pure magic.",
+  "ing_ko": [
+   "스파게티 200g",
+   "베이컨 또는 판체타 100g",
+   "달걀 노른자 3개 (전란 1개)",
+   "파르미지아노 치즈 40g",
+   "통후추 넉넉히",
+   "소금"
+  ],
+  "ing_en": [
+   "7 oz spaghetti",
+   "3.5 oz bacon or pancetta",
+   "3 egg yolks plus 1 whole egg",
+   "1/2 cup grated parmesan",
+   "Black pepper",
+   "Salt"
+  ],
+  "ing_say_ko": "스파게티, 베이컨, 달걀, 치즈, 후추면 완벽해요.",
+  "ing_say_en": "Spaghetti, bacon, eggs, grated cheese, and lots of pepper.",
+  "steps": [
+   {
+    "lab_ko": "1  소스 준비",
+    "ko": "볼에 달걀과 갈아둔 치즈, 후추를 듬뿍 넣고 잘 섞기.",
+    "say_ko": "볼에 달걀, 치즈, 후추를 넣고 걸쭉하게 풀어둬요.",
+    "lab_en": "1  EGG MIX",
+    "en": "Whisk eggs, grated cheese, and plenty of pepper in a bowl.",
+    "say_en": "Whisk the eggs, cheese, and cracked pepper into a thick paste.",
+    "q": [
+     "egg yolk bowl",
+     "parmesan cheese",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  베이컨 굽기",
+    "ko": "팬에 베이컨을 중약불로 바삭하게 볶고 기름 내기.",
+    "say_ko": "기름 없이 팬에 베이컨을 바삭바삭하게 볶아줘요.",
+    "lab_en": "2  CRISP BACON",
+    "en": "Cook bacon on medium-low until crisp, rendering fat.",
+    "say_en": "Brown the bacon until crisp and aromatic over medium-low heat.",
+    "q": [
+     "crispy bacon",
+     "frying bacon",
+     "sizzling pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  면 합치기",
+    "ko": "삶은 면과 면수 반 국자를 베이컨 기름 팬에 넣고 볶기.",
+    "say_ko": "알맞게 삶은 면과 면수를 넣고 베이컨 기름과 버무려요.",
+    "lab_en": "3  ADD PASTA",
+    "en": "Add boiled pasta and a splash of pasta water to the bacon.",
+    "say_en": "Toss the hot pasta into the bacon pan with a splash of water.",
+    "q": [
+     "pasta pan",
+     "cooking pasta",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  크림화",
+    "ko": "불을 완전히 끄고 계란 소스를 부어 잔열로 빠르게 섞기.",
+    "say_ko": "불을 끄고 계란물을 부어 빠르게 저어주면 완성이에요!",
+    "lab_en": "4  EMULSIFY",
+    "en": "Kill the heat, pour in egg mix, and stir fast to coat.",
+    "say_en": "Turn off the heat, stir in the egg sauce fast until silky smooth!",
+    "q": [
+     "plating pasta",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 불을 끄고 비벼야 계란이 스크램블 되지 않아요.",
+  "tip_en": "Tip: remove pan from heat before adding eggs so they stay silky.",
+  "end_ko": "생크림 한 방울 없이도 최고급 크리미함이에요.",
+  "end_en": "Zero cream added, maximum creamy returns.",
+  "q_hero": [
+   "pasta",
+   "carbonara",
+   "spaghetti carbonara"
+  ],
+  "q_ing": [
+   "carbonara ingredients",
+   "pasta eggs",
+   "cheese bacon",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "frenchtoast": {
+  "ko": "퐁신 프렌치 토스트",
+  "en": "Fluffy French Toast",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "두툼한 식빵에 달걀물 듬뿍 머금은 부드러운 아침 단짝이에요.",
+  "why_en": "Thick bread soaked in custard, browned in golden butter.",
+  "ing_ko": [
+   "통식빵 2조각 (두껍게)",
+   "달걀 2개",
+   "우유 100ml",
+   "설탕 1큰술",
+   "버터 1큰술",
+   "시나몬 가루 조금"
+  ],
+  "ing_en": [
+   "2 thick brioche slices",
+   "2 eggs",
+   "1/2 cup milk",
+   "1 tbsp sugar",
+   "1 tbsp butter",
+   "Pinch of cinnamon"
+  ],
+  "ing_say_ko": "도톰한 식빵, 달걀, 우유, 버터와 달콤한 시럽만 챙겨요.",
+  "ing_say_en": "Thick bread, eggs, milk, butter, and maple syrup.",
+  "steps": [
+   {
+    "lab_ko": "1  달걀물 풀기",
+    "ko": "달걀, 우유, 설탕, 시나몬 가루를 고루 섞어 넓은 접시에 붓기.",
+    "say_ko": "달걀과 우유, 설탕을 잘 섞어 달콤한 달걀물을 만들어요.",
+    "lab_en": "1  MAKE CUSTARD",
+    "en": "Whisk eggs, milk, sugar, and cinnamon in a shallow bowl.",
+    "say_en": "Whisk eggs, milk, and sugar together in a wide dish.",
+    "q": [
+     "egg wash",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  적시기",
+    "ko": "도톰한 식빵을 달걀물에 넣고 양면을 1분씩 푹 적시기.",
+    "say_ko": "식빵 속까지 촉촉해지도록 양면을 푹 담가둬요.",
+    "lab_en": "2  SOAK BREAD",
+    "en": "Soak thick bread slices for about a minute on each side.",
+    "say_en": "Let the bread soak up that sweet custard on both sides.",
+    "q": [
+     "toast preparation",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  버터에 굽기",
+    "ko": "팬에 버터를 녹이고 약불에서 빵의 겉면을 노릇노릇 굽기.",
+    "say_ko": "약한 불에 버터를 두르고, 빵을 앞뒤로 노릇하게 구워요.",
+    "lab_en": "3  PAN FRY",
+    "en": "Melt butter on low heat and cook bread until golden on both sides.",
+    "say_en": "Melt butter in a skillet and cook slowly until rich golden brown.",
+    "q": [
+     "butter pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  토핑 올리기",
+    "ko": "접시에 담고 버터 한 조각과 메이플 시럽을 듬뿍 뿌리기.",
+    "say_ko": "버터 한 조각 얹고 시럽을 둘러주면 카페 브런치 완성!",
+    "lab_en": "4  TOP AND SERVE",
+    "en": "Plate with a pat of butter and a generous drizzle of syrup.",
+    "say_en": "Top with fresh butter, pour over warm maple syrup, and enjoy!",
+    "q": [
+     "breakfast plate",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 약불에서 뚜껑을 살짝 덮어 구우면 속까지 수플레처럼 익어요.",
+  "tip_en": "Tip: cook on gentle heat so the center turns fluffy like custard.",
+  "end_ko": "작은 버터 한 조각이 아침의 삶의 질을 확 올려줘요.",
+  "end_en": "A high-yielding breakfast investment in pure morning joy.",
+  "q_hero": [
+   "breakfast",
+   "french toast",
+   "french toast syrup"
+  ],
+  "q_ing": [
+   "french toast ingredients",
+   "bread eggs milk",
+   "butter",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "curry": {
+  "ko": "진한 일본식 카레",
+  "en": "Rich Japanese Curry",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 30분 · 3인분",
+  "info_en": "Easy · 30 min · serves 3",
+  "why_ko": "양파를 푹 볶아 깊은 단맛을 낸 든든한 한 그릇 요리예요.",
+  "why_en": "Caramelized onions and savory spices simmered into comfort food.",
+  "ing_ko": [
+   "고형 카레 4조각",
+   "소고기 또는 돼지고기 200g",
+   "양파 2개",
+   "감자 1개",
+   "당근 반 개",
+   "버터 1큰술",
+   "물 600ml"
+  ],
+  "ing_en": [
+   "4 cubes curry roux",
+   "7 oz beef or pork",
+   "2 onions, sliced",
+   "1 potato, diced",
+   "1/2 carrot, diced",
+   "1 tbsp butter",
+   "2.5 cups water"
+  ],
+  "ing_say_ko": "양파, 고기, 감자, 당근, 그리고 카레 조각만 준비하세요.",
+  "ing_say_en": "Onions, meat, potatoes, carrots, and your favorite curry roux.",
+  "steps": [
+   {
+    "lab_ko": "1  양파 볶기",
+    "ko": "냄비에 버터를 두르고 채 썬 양파를 갈색이 될 때까지 볶기.",
+    "say_ko": "버터에 양파를 달달 볶아서 달콤한 갈색으로 만들어요.",
+    "lab_en": "1  CARAMELIZE",
+    "en": "Melt butter in a pot and cook onions until deeply browned.",
+    "say_en": "Sauté the sliced onions in butter until soft and caramelized.",
+    "q": [
+     "cooking onions",
+     "pot cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  재료 볶기",
+    "ko": "고기, 감자, 당근을 넣고 겉면이 익을 때까지 함께 볶기.",
+    "say_ko": "고기와 깍둑썬 채소들을 넣고 센 불에 한 번 볶아줍니다.",
+    "lab_en": "2  BROWN MEAT",
+    "en": "Add meat, potato, and carrot, searing until meat is browned.",
+    "say_en": "Toss in the meat, diced potatoes, and carrots, cooking until seared.",
+    "q": [
+     "cooking vegetables",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  끓이기",
+    "ko": "물을 붓고 끓으면 불을 줄여 감자가 익을 때까지 15분 끓이기.",
+    "say_ko": "물을 붓고 보글보글 끓여 채소들을 부드럽게 익혀요.",
+    "lab_en": "3  SIMMER",
+    "en": "Pour in water, bring to a boil, then simmer 15 minutes.",
+    "say_en": "Pour in water and simmer until the potatoes are tender.",
+    "q": [
+     "stew boiling",
+     "simmering soup",
+     "cooking pot",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  카레 풀기",
+    "ko": "불을 끄고 카레 조각을 풀어 녹인 뒤, 약불로 3분 더 저어 완성.",
+    "say_ko": "불 끄고 카레를 넣어 잘 녹인 뒤, 살짝만 더 끓여주면 끝!",
+    "lab_en": "4  ADD ROUX",
+    "en": "Turn off heat, melt in curry roux, then stir on low for 3 minutes.",
+    "say_en": "Cut the heat, stir in the curry cubes until silky, and simmer briefly!",
+    "q": [
+     "curry pot",
+     "curry sauce",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 양파를 충분히 갈색으로 볶아야 카레 풍미가 깊어져요.",
+  "tip_en": "Tip: browning the onions patiently is the secret to deep flavor.",
+  "end_ko": "하루 지나면 맛이 두 배로 늘어나는 최고의 복리 요리예요.",
+  "end_en": "Tastes even better tomorrow—the true definition of compound interest.",
+  "q_hero": [
+   "curry",
+   "curry rice",
+   "japanese curry"
+  ],
+  "q_ing": [
+   "curry ingredients",
+   "curry roux",
+   "diced vegetables",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "pancakes": {
+  "ko": "폭신 팬케이크",
+  "en": "Fluffy Pancakes",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "주말 아침을 특별하게 만들어 주는 마법 같은 팬케이크예요.",
+  "why_en": "A warm stack of fluffy pancakes makes any morning feel like a weekend.",
+  "ing_ko": [
+   "밀가루 1컵",
+   "베이킹파우더 1작은술",
+   "우유 3/4컵",
+   "달걀 1개",
+   "설탕 2큰술",
+   "버터 약간"
+  ],
+  "ing_en": [
+   "1 cup flour",
+   "1 tsp baking powder",
+   "3/4 cup milk",
+   "1 egg",
+   "2 tbsp sugar",
+   "Butter for cooking"
+  ],
+  "ing_say_ko": "밀가루, 우유, 달걀, 버터. 집에 있는 재료로 바로 만들어요.",
+  "ing_say_en": "Flour, milk, egg, and butter. Basic pantry staples make magic.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽",
+    "ko": "볼에 가루 재료와 우유, 달걀을 넣고 가볍게 섞기.",
+    "say_ko": "볼에 가루 재료와 우유, 달걀을 넣고 가볍게 섞어 주세요.",
+    "lab_en": "1  MIX",
+    "en": "Whisk dry ingredients with milk and egg until just combined.",
+    "say_en": "Whisk the dry ingredients with milk and egg until just combined.",
+    "q": [
+     "pancake batter",
+     "whisk bowl",
+     "baking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  굽기",
+    "ko": "달군 팬에 버터를 두르고 반죽을 한 국자 올리기.",
+    "say_ko": "약불로 달군 팬에 버터를 녹이고 반죽을 올려요.",
+    "lab_en": "2  POUR",
+    "en": "Melt butter in a skillet over low heat and pour in the batter.",
+    "say_en": "Melt butter in a pan over low heat and pour the batter.",
+    "q": [
+     "pancake pan",
+     "skillet batter",
+     "cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  뒤집기",
+    "ko": "기포가 퐁퐁 올라오면 싹 뒤집어 1분 더 굽기.",
+    "say_ko": "표면에 기포가 퐁퐁 올라오면 싹 뒤집어 줘요.",
+    "lab_en": "3  FLIP",
+    "en": "Flip when bubbles pop on top, then cook 1 minute more.",
+    "say_en": "Flip once you see bubbles popping, and cook one more minute.",
+    "q": [
+     "spatula pan",
+     "cooking pancake",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  토핑",
+    "ko": "버터 한 조각과 메이플 시럽을 듬뿍 뿌려 완성.",
+    "say_ko": "버터 한 조각 올리고 시럽을 주르륵 뿌려요!",
+    "lab_en": "4  SERVE",
+    "en": "Top with a pat of butter and drizzle warm syrup.",
+    "say_en": "Top with butter and pour plenty of maple syrup!",
+    "q": [
+     "syrup pancake",
+     "breakfast",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 너무 많이 섞지 않아야 푹신하게 부풀어요.",
+  "tip_en": "Tip: do not overmix the batter to keep them light and airy.",
+  "end_ko": "작은 버터 한 조각으로 아침의 행복 지수가 훌쩍 뛰어요.",
+  "end_en": "Small butter investment, massive morning dividends.",
+  "q_hero": [
+   "pancake",
+   "breakfast food",
+   "stack pancakes"
+  ],
+  "q_ing": [
+   "flour milk",
+   "egg bowl",
+   "baking ingredients",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "tacos": {
+  "ko": "소고기 타코",
+  "en": "Beef Tacos",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "바삭한 토르티야 속에 육즙 가득 고기와 신선한 채소를 담았어요.",
+  "why_en": "Crispy tortillas loaded with seasoned meat and crunchy greens.",
+  "ing_ko": [
+   "다진 소고기 200g",
+   "토르티야 4장",
+   "양파 반 개",
+   "토마토 1개",
+   "양상추 약간",
+   "타코 시즈닝 1큰술"
+  ],
+  "ing_en": [
+   "7 oz ground beef",
+   "4 small tortillas",
+   "1/2 onion, chopped",
+   "1 tomato, diced",
+   "Shredded lettuce",
+   "1 tbsp taco seasoning"
+  ],
+  "ing_say_ko": "소고기, 토르티야, 토마토, 양파. 취향껏 싸 먹기 딱 좋아요.",
+  "ing_say_en": "Beef, tortillas, tomato, and onion. Perfect for building your own.",
+  "steps": [
+   {
+    "lab_ko": "1  채소",
+    "ko": "토마토와 양파는 잘게 썰고 양상추는 가늘게 채 썰기.",
+    "say_ko": "토마토와 양파는 깍둑썰기하고 양상추는 채 썰어 둡니다.",
+    "lab_en": "1  CHOP",
+    "en": "Dice the tomato and onion, then finely shred the lettuce.",
+    "say_en": "Dice the tomato and onion, and shred the lettuce.",
+    "q": [
+     "chopping vegetables",
+     "cutting board",
+     "fresh vegetables",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  볶기",
+    "ko": "팬에 소고기를 볶다가 시즈닝을 넣고 수분 날리기.",
+    "say_ko": "팬에 소고기를 볶다가 타코 가루를 넣고 졸여 줘요.",
+    "lab_en": "2  BEEF",
+    "en": "Brown the ground beef in a pan, add seasoning, and simmer.",
+    "say_en": "Brown the ground beef, stir in seasoning, and let it simmer.",
+    "q": [
+     "ground beef pan",
+     "frying meat",
+     "cooking meat",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  데우기",
+    "ko": "마른 팬에 토르티야를 앞뒤로 노릇하게 살짝 굽기.",
+    "say_ko": "마른 팬에 토르티야를 따뜻하고 노릇하게 구워 줍니다.",
+    "lab_en": "3  WARM",
+    "en": "Warm the tortillas in a dry pan until lightly toasted.",
+    "say_en": "Warm each tortilla in a dry skillet until slightly toasted.",
+    "q": [
+     "mexican food",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  담기",
+    "ko": "토르티야 위에 고기와 신선한 채소를 소복이 올리기.",
+    "say_ko": "토르티야에 고기랑 신선한 채소를 가득 얹어 드세요!",
+    "lab_en": "4  ASSEMBLE",
+    "en": "Fill each tortilla with meat and top with fresh vegetables.",
+    "say_en": "Fill each tortilla with seasoned meat and crisp toppings!",
+    "q": [
+     "taco plate",
+     "mexican meal",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 라임즙을 살짝 뿌려주면 풍미가 훨씬 살아나요.",
+  "tip_en": "Tip: a squeeze of fresh lime juice elevates every single bite.",
+  "end_ko": "한 입 베어 물면 멕시코 여행 부럽지 않은 가성비예요.",
+  "end_en": "A flavorful taco night yields priceless dinner happiness.",
+  "q_hero": [
+   "mexican food",
+   "tacos",
+   "beef tacos"
+  ],
+  "q_ing": [
+   "tortilla ingredients",
+   "ground beef vegetable",
+   "taco prep",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "carbonaratteok": {
+  "ko": "크림 까르보나라 떡볶이",
+  "en": "Cream Carbonara Tteokbokki",
+  "regions": [
+   "kr"
+  ],
+  "info_ko": "보통 · 20분 · 2인분",
+  "info_en": "Medium · 20 min · serves 2",
+  "why_ko": "쫄깃한 떡과 고소하고 부드러운 크림소스의 완벽한 만남이에요.",
+  "why_en": "Chewy rice cakes coated in rich, velvety garlic cream sauce.",
+  "ing_ko": [
+   "떡볶이 떡 300g",
+   "베이컨 4줄",
+   "생크림 1컵",
+   "우유 1/2컵",
+   "다진 마늘 1큰술",
+   "파마산 치즈가루"
+  ],
+  "ing_en": [
+   "10 oz rice cakes",
+   "4 bacon strips",
+   "1 cup heavy cream",
+   "1/2 cup milk",
+   "1 tbsp minced garlic",
+   "Parmesan cheese"
+  ],
+  "ing_say_ko": "떡, 베이컨, 생크림, 우유. 부드럽고 고소한 조합이에요.",
+  "ing_say_en": "Rice cakes, bacon, cream, and milk. Rich and velvety.",
+  "steps": [
+   {
+    "lab_ko": "1  불리기",
+    "ko": "떡을 찬물에 10분간 담가 부드럽게 불려두기.",
+    "say_ko": "떡은 찬물에 십 분 정도 담가 부드럽게 해 두세요.",
+    "lab_en": "1  SOAK",
+    "en": "Soak the rice cakes in cold water for 10 minutes.",
+    "say_en": "Soak the rice cakes in cold water for about ten minutes.",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  볶기",
+    "ko": "팬에 베이컨과 다진 마늘을 넣고 바삭하게 볶기.",
+    "say_ko": "팬에 잘게 썬 베이컨과 마늘을 넣고 노릇하게 볶아요.",
+    "lab_en": "2  BACON",
+    "en": "Fry chopped bacon and minced garlic in a pan until crisp.",
+    "say_en": "Fry the bacon and garlic over medium heat until fragrant.",
+    "q": [
+     "frying bacon",
+     "bacon pan",
+     "garlic oil",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  끓이기",
+    "ko": "생크림과 우유, 떡을 넣고 중불에서 걸쭉하게 끓이기.",
+    "say_ko": "생크림, 우유, 떡을 넣고 걸쭉해질 때까지 끓여요.",
+    "lab_en": "3  SIMMER",
+    "en": "Pour in cream and milk, add rice cakes, and simmer thick.",
+    "say_en": "Pour in the cream, milk, and rice cakes, simmering until thick.",
+    "q": [
+     "creamy pan",
+     "boiling sauce",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  완성",
+    "ko": "치즈가루와 후추를 톡톡 뿌려 고소하게 버무리기.",
+    "say_ko": "파마산 치즈랑 후추를 톡톡 뿌려 마무리해 주세요.",
+    "lab_en": "4  FINISH",
+    "en": "Stir in parmesan cheese and cracked black pepper to taste.",
+    "say_en": "Stir in grated parmesan and black pepper, and serve hot.",
+    "q": [
+     "parmesan cheese",
+     "black pepper",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 청양고추 반 개를 송송 썰어 넣으면 느끼함이 싹 잡혀요.",
+  "tip_en": "Tip: add a tiny bit of minced chili to cut through the richness.",
+  "end_ko": "부드러운 크림과 쫄깃한 떡은 실패 없는 안전자산이에요.",
+  "end_en": "Rich cream and chewy rice cakes never fail to yield high returns.",
+  "q_hero": [
+   "cream sauce",
+   "tteokbokki",
+   "pasta cream"
+  ],
+  "q_ing": [
+   "bacon cream",
+   "rice cakes",
+   "cooking cream",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "omurice": {
+  "ko": "포근한 오므라이스",
+  "en": "Classic Omurice",
+  "regions": [
+   "kr"
+  ],
+  "info_ko": "보통 · 25분 · 2인분",
+  "info_en": "Medium · 25 min · serves 2",
+  "why_ko": "달콤한 볶음밥 위를 부드러운 달걀 이불로 덮어주는 든든한 한 그릇이에요.",
+  "why_en": "Fluffy, tender egg blanket draped over savory ketchup-fried rice.",
+  "ing_ko": [
+   "밥 2공기",
+   "달걀 3개",
+   "양파 1/2개",
+   "당근 1/4개",
+   "햄 50g",
+   "케첩 3큰술"
+  ],
+  "ing_en": [
+   "2 bowls cooked rice",
+   "3 eggs",
+   "1/2 onion",
+   "1/4 carrot",
+   "2 oz ham, diced",
+   "3 tbsp ketchup"
+  ],
+  "ing_say_ko": "밥, 달걀, 햄, 자투리 채소. 냉장고 파먹기에도 아주 좋아요.",
+  "ing_say_en": "Cooked rice, eggs, ham, and mixed veggies. Simple and classic.",
+  "steps": [
+   {
+    "lab_ko": "1  채소 볶기",
+    "ko": "팬에 다진 햄과 채소를 볶다가 밥과 케첩 넣고 섞기.",
+    "say_ko": "햄과 채소를 볶다가 밥과 케첩을 넣고 고슬고슬 볶아요.",
+    "lab_en": "1  FRIED RICE",
+    "en": "Sauté diced ham and veggies, then toss with rice and ketchup.",
+    "say_en": "Sauté diced ham and vegetables, then stir-fry with rice and ketchup.",
+    "q": [
+     "fried rice pan",
+     "wok cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  밥 모양잡기",
+    "ko": "볶음밥을 그릇에 럭비공 모양으로 단정하게 담아두기.",
+    "say_ko": "볶은 밥을 접시에 타원형으로 예쁘게 모아 담아 둡니다.",
+    "lab_en": "2  SHAPE",
+    "en": "Shape the fried rice into an oval mound on a plate.",
+    "say_en": "Pack the fried rice into an oval mound on your serving plate.",
+    "q": [
+     "rice bowl",
+     "plating rice",
+     "fried rice plate",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  달걀 익히기",
+    "ko": "달걀물을 풀어 팬에서 반숙으로 부드럽게 몽글몽글 익히기.",
+    "say_ko": "달걀물을 팬에 붓고 젓가락으로 저어가며 반숙으로 익혀요.",
+    "lab_en": "3  OMELET",
+    "en": "Pour beaten eggs into a hot pan and stir gently until soft.",
+    "say_en": "Whisk eggs in a hot buttered pan and swirl until softly set.",
+    "q": [
+     "scrambled egg pan",
+     "cooking omelet",
+     "egg skillet",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  덮기",
+    "ko": "밥 위에 달걀 이불을 덮고 케첩을 예쁘게 지그재그 뿌리기.",
+    "say_ko": "밥 위에 부드러운 달걀을 덮고 케첩을 뿌려 완성해요!",
+    "lab_en": "4  DRAPE",
+    "en": "Slide the soft egg sheet over the rice and drizzle ketchup.",
+    "say_en": "Slide the fluffy egg blanket over the rice and drizzle ketchup on top!",
+    "q": [
+     "japanese food",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 달걀은 센 불에서 휘저은 뒤 살짝 덜 익었을 때 불을 꺼요.",
+  "tip_en": "Tip: pull the eggs off heat while still glossy and slightly runny.",
+  "end_ko": "냉장고 속 자투리 재료로 만드는 최고의 가성비 요리예요.",
+  "end_en": "Pantry leftovers converted into pure golden comfort.",
+  "q_hero": [
+   "egg dish",
+   "omelet rice",
+   "omurice"
+  ],
+  "q_ing": [
+   "eggs bowl",
+   "diced vegetables",
+   "rice cooking",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "gambas": {
+  "ko": "감바스 알 아히요",
+  "en": "Gambas al Ajillo",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "통통한 새우와 향긋한 마늘 오일의 환상 조합이에요.",
+  "why_en": "Juicy shrimp sizzling in fragrant garlic-infused olive oil.",
+  "ing_ko": [
+   "칵테일 새우 15마리",
+   "마늘 10쪽 (편 썰기)",
+   "올리브유 1/2컵",
+   "페페론치노 4~5개",
+   "바게트 몇 조각",
+   "소금",
+   "후추"
+  ],
+  "ing_en": [
+   "15 peeled shrimp",
+   "10 garlic cloves, sliced",
+   "1/2 cup olive oil",
+   "4-5 dried chili peppers",
+   "Baguette slices",
+   "Salt",
+   "Black pepper"
+  ],
+  "ing_say_ko": "새우, 마늘, 올리브유, 바게트만 있으면 금방 만들어요.",
+  "ing_say_en": "Just shrimp, sliced garlic, olive oil, and some crusty bread.",
+  "steps": [
+   {
+    "lab_ko": "1  새우 손질",
+    "ko": "새우는 키친타월로 물기를 닦고 소금, 후추 뿌리기.",
+    "say_ko": "새우 물기를 톡톡 닦고 소금과 후추로 밑간해요.",
+    "lab_en": "1  PREP",
+    "en": "Pat shrimp dry and season with salt and pepper.",
+    "say_en": "Pat the shrimp completely dry, then season with salt and pepper.",
+    "q": [
+     "raw shrimp",
+     "kitchen prep",
+     "cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  마늘 기름",
+    "ko": "팬에 올리브유와 마늘을 넣고 약불에서 천천히 끓이기.",
+    "say_ko": "팬에 올리브유와 마늘을 넣고 약한 불에서 은은하게 끓여요.",
+    "lab_en": "2  INFUSE",
+    "en": "Warm olive oil and sliced garlic gently over low heat.",
+    "say_en": "Warm the olive oil and garlic over low heat until fragrant.",
+    "q": [
+     "garlic",
+     "olive oil",
+     "frying pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  새우 익히기",
+    "ko": "마늘 향이 올라오면 페페론치노와 새우 넣고 익히기.",
+    "say_ko": "향이 솔솔 나면 매콤한 고추랑 새우를 넣고 익혀줘요.",
+    "lab_en": "3  SIMMER",
+    "en": "Add chili and shrimp; cook until shrimp turns pink.",
+    "say_en": "Add the chilies and shrimp, simmering until pink and tender.",
+    "q": [
+     "garlic shrimp",
+     "skillet cooking",
+     "pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  완성",
+    "ko": "파슬리를 뿌리고 따뜻한 바게트와 곁들여 내기.",
+    "say_ko": "파슬리 톡톡 뿌려 따뜻한 바게트와 함께 즐겨보세요!",
+    "lab_en": "4  SERVE",
+    "en": "Garnish with parsley and serve hot with crusty bread.",
+    "say_en": "Sprinkle with parsley and serve right away with warm bread!",
+    "q": [
+     "baguette",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 새우 물기를 꼭 닦아야 기름이 튀지 않아요.",
+  "tip_en": "Tip: dry the shrimp completely to prevent oil splatter.",
+  "end_ko": "바게트 한 조각 푹 찍어 먹으면 행복 배당 완료!",
+  "end_en": "Dip that warm bread for guaranteed delicious returns.",
+  "q_hero": [
+   "garlic shrimp",
+   "tapas",
+   "gambas"
+  ],
+  "q_ing": [
+   "raw shrimp",
+   "garlic cloves",
+   "olive oil",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "bulgogi": {
+  "ko": "소불고기",
+  "en": "Beef Bulgogi",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 25분 · 2~3인분",
+  "info_en": "Medium · 25 min · serves 2-3",
+  "why_ko": "달콤 짭조름한 양념이 쏙 밴 한국인의 소울푸드예요.",
+  "why_en": "Thin tender beef glazed in a sweet, savory soy marinade.",
+  "ing_ko": [
+   "소고기 불고기용 300g",
+   "양파 1/2개",
+   "대파 1대",
+   "간장 3큰술",
+   "설탕 1.5큰술",
+   "다진 마늘 1큰술",
+   "참기름 1큰술"
+  ],
+  "ing_en": [
+   "10 oz thinly sliced beef",
+   "1/2 onion, sliced",
+   "1 scallion, sliced",
+   "3 tbsp soy sauce",
+   "1.5 tbsp sugar",
+   "1 tbsp minced garlic",
+   "1 tbsp sesame oil"
+  ],
+  "ing_say_ko": "얇은 소고기에 양파, 파, 그리고 맛있는 간장 양념이에요.",
+  "ing_say_en": "Thinly sliced beef, onion, scallions, and a sweet soy sauce.",
+  "steps": [
+   {
+    "lab_ko": "1  양념 만들기",
+    "ko": "간장, 설탕, 다진 마늘, 참기름을 섞어 양념 만들기.",
+    "say_ko": "간장, 설탕, 마늘, 참기름을 골고루 섞어주세요.",
+    "lab_en": "1  SAUCE",
+    "en": "Mix soy sauce, sugar, minced garlic, and sesame oil.",
+    "say_en": "Whisk soy sauce, sugar, minced garlic, and sesame oil together.",
+    "q": [
+     "soy sauce",
+     "mixing bowl",
+     "marinade",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  재우기",
+    "ko": "소고기와 썬 채소에 양념장을 넣고 10분간 재우기.",
+    "say_ko": "고기와 채소에 양념을 조물조물 버무려 잠깐 재워둬요.",
+    "lab_en": "2  MARINATE",
+    "en": "Toss beef and vegetables in sauce; rest for 10 minutes.",
+    "say_en": "Toss the beef and veggies in marinade and let rest for ten minutes.",
+    "q": [
+     "raw beef",
+     "vegetables",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  센불에 볶기",
+    "ko": "달군 팬에 센 불로 고기를 빠르게 볶아내기.",
+    "say_ko": "뜨겁게 달군 팬에서 센 불로 빠르게 볶아내요.",
+    "lab_en": "3  STIR-FRY",
+    "en": "Stir-fry in a hot skillet over high heat until browned.",
+    "say_en": "Sear quickly in a hot pan over high heat until browned.",
+    "q": [
+     "frying pan",
+     "cooking meat",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  담아내기",
+    "ko": "통깨를 솔솔 뿌려 따뜻한 밥과 함께 즐기기.",
+    "say_ko": "통깨 솔솔 뿌려서 갓 지은 밥과 맛있게 드세요!",
+    "lab_en": "4  SERVE",
+    "en": "Garnish with sesame seeds and serve with hot rice.",
+    "say_en": "Sprinkle with sesame seeds and enjoy over a bowl of warm rice!",
+    "q": [
+     "bulgogi",
+     "korean food",
+     "rice bowl",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 센 불에 빠르게 볶아야 국물이 생기지 않고 촉촉해요.",
+  "tip_en": "Tip: cook fast over high heat to lock in the savory juices.",
+  "end_ko": "밥 한 공기 순식간에 비우는 확실한 수익률!",
+  "end_en": "A plateful of comfort with guaranteed high yields.",
+  "q_hero": [
+   "korean beef",
+   "barbecue",
+   "bulgogi"
+  ],
+  "q_ing": [
+   "sliced beef",
+   "scallions",
+   "soy sauce",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "shakshuka": {
+  "ko": "에그인헬",
+  "en": "Shakshuka",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "자작한 토마토소스 속 부드러운 반숙 계란의 꿀조합이에요.",
+  "why_en": "Gentle runny eggs bubbling away in rich, spiced tomato sauce.",
+  "ing_ko": [
+   "계란 3개",
+   "토마토 소스 1캔",
+   "양파 1/2개",
+   "소시지 2개",
+   "모차렐라 치즈 50g",
+   "올리브유 1큰술"
+  ],
+  "ing_en": [
+   "3 eggs",
+   "1 can tomato sauce",
+   "1/2 onion, chopped",
+   "2 sausages, sliced",
+   "1/2 cup mozzarella",
+   "1 tbsp olive oil"
+  ],
+  "ing_say_ko": "계란 세 개에 토마토소스, 소시지와 치즈면 충분해요.",
+  "ing_say_en": "Just three eggs, tomato sauce, sausage, and melty mozzarella.",
+  "steps": [
+   {
+    "lab_ko": "1  채소 볶기",
+    "ko": "팬에 올리브유를 두르고 썬 양파와 소시지 볶기.",
+    "say_ko": "팬에 기름을 두르고 양파와 소시지를 노릇하게 볶아요.",
+    "lab_en": "1  SAUTÉ",
+    "en": "Sauté chopped onions and sausage slices in olive oil.",
+    "say_en": "Sauté the diced onion and sausage slices until golden.",
+    "q": [
+     "chopped onion",
+     "sausage pan",
+     "sautéing",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  소스 끓이기",
+    "ko": "토마토소스를 붓고 중약불에서 보글보글 끓이기.",
+    "say_ko": "토마토소스를 넣고 약한 불에서 뭉근하게 끓여주세요.",
+    "lab_en": "2  SIMMER",
+    "en": "Pour in tomato sauce and simmer gently over medium-low.",
+    "say_en": "Pour in tomato sauce and let it bubble over gentle heat.",
+    "q": [
+     "tomato sauce",
+     "pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  계란 넣기",
+    "ko": "소스에 홈을 파고 계란을 하나씩 조심스레 깨 넣기.",
+    "say_ko": "작은 홈을 만들고 계란을 조심조심 깨 넣어요.",
+    "lab_en": "3  EGGS",
+    "en": "Make small wells in sauce and crack in the eggs.",
+    "say_en": "Make small wells in the sauce and crack the eggs right in.",
+    "q": [
+     "eggs pan",
+     "skillet",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  치즈 녹이기",
+    "ko": "치즈를 뿌리고 뚜껑을 덮어 흰자만 반숙으로 익히기.",
+    "say_ko": "치즈 솔솔 뿌려 뚜껑 덮고 흰자만 살짝 익혀요.",
+    "lab_en": "4  MELT",
+    "en": "Scatter cheese on top, cover, and cook until whites set.",
+    "say_en": "Top with cheese, cover with a lid, and let whites gently set.",
+    "q": [
+     "brunch skillet",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 노른자는 덜 익혀야 빵에 찍어 먹기 딱 좋아요.",
+  "tip_en": "Tip: keep yolks soft and runny so you can dip your bread.",
+  "end_ko": "눈과 입이 모두 즐거운 브런치 투자 대성공!",
+  "end_en": "A beautiful skillet brunch that pays instant dividends.",
+  "q_hero": [
+   "skillet",
+   "shakshuka",
+   "poached eggs"
+  ],
+  "q_ing": [
+   "eggs",
+   "tomato sauce",
+   "sausage",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "japchae": {
+  "ko": "잡채",
+  "en": "Japchae",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 30분 · 3~4인분",
+  "info_en": "Medium · 30 min · serves 3-4",
+  "why_ko": "쫄깃한 당면과 아삭한 채소가 어우러진 잔칫날 단골 요리예요.",
+  "why_en": "Chewy glass noodles tossed with crisp colorful vegetables.",
+  "ing_ko": [
+   "당면 200g",
+   "시금치 1줌",
+   "당근 1/3개",
+   "양파 1/2개",
+   "표고버섯 2개",
+   "간장 4큰술",
+   "참기름 2큰술"
+  ],
+  "ing_en": [
+   "7 oz glass noodles",
+   "1 handful spinach",
+   "1/3 carrot, sliced",
+   "1/2 onion, sliced",
+   "2 shiitake mushrooms",
+   "4 tbsp soy sauce",
+   "2 tbsp sesame oil"
+  ],
+  "ing_say_ko": "당면, 시금치, 당근, 버섯에 고소한 간장 양념이에요.",
+  "ing_say_en": "Glass noodles, spinach, carrots, mushrooms, and savory seasoning.",
+  "steps": [
+   {
+    "lab_ko": "1  면 삶기",
+    "ko": "당면을 7분 삶아 찬물에 헹구고 물기 빼두기.",
+    "say_ko": "당면은 끓는 물에 삶고 찬물에 헹궈서 건져둬요.",
+    "lab_en": "1  BOIL",
+    "en": "Boil glass noodles for 7 minutes, rinse cold, and drain.",
+    "say_en": "Boil noodles until chewy, rinse under cold water, and drain well.",
+    "q": [
+     "boiling water",
+     "strainer",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  채소 볶기",
+    "ko": "채 썬 채소와 버섯을 소금 살짝 쳐서 볶아내기.",
+    "say_ko": "채 썬 양파, 당근, 버섯을 기름에 살짝 볶아내요.",
+    "lab_en": "2  VEGGIES",
+    "en": "Stir-fry sliced veggies and mushrooms with a pinch of salt.",
+    "say_en": "Quickly stir-fry the vegetables with a pinch of salt until crisp.",
+    "q": [
+     "pan cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  면 볶기",
+    "ko": "팬에 간장, 참기름을 두르고 삶은 당면을 볶기.",
+    "say_ko": "팬에 간장과 참기름을 넣고 당면을 윤기 나게 볶아요.",
+    "lab_en": "3  GLAZE",
+    "en": "Toss noodles in pan with soy sauce and sesame oil.",
+    "say_en": "Sauté the noodles with soy sauce and sesame oil until glossy.",
+    "q": [
+     "wok",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  버무리기",
+    "ko": "볶은 채소와 면을 함께 버무려 통깨 뿌리기.",
+    "say_ko": "볶은 재료를 모두 섞고 고소한 통깨를 솔솔 뿌려요!",
+    "lab_en": "4  TOSS",
+    "en": "Mix warm noodles with vegetables and toss with sesame seeds.",
+    "say_en": "Gently combine the noodles and veggies, then sprinkle with sesame seeds!",
+    "q": [
+     "korean food",
+     "noodle bowl",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 삶은 당면을 찬물에 헹궈야 면발이 붇지 않고 탱글해요.",
+  "tip_en": "Tip: rinse the noodles in cold water to keep them wonderfully springy.",
+  "end_ko": "알록달록 색감만큼 풍성한 만족도를 안겨줘요.",
+  "end_en": "Vibrant colors and rich flavor with massive payout.",
+  "q_hero": [
+   "korean dish",
+   "japchae",
+   "glass noodles"
+  ],
+  "q_ing": [
+   "glass noodles",
+   "spinach",
+   "shiitake mushroom",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "macandcheese": {
+  "ko": "맥앤치즈",
+  "en": "Creamy Mac and Cheese",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "꾸덕하고 진한 치즈 소스에 마카로니 듬뿍, 최고의 힐링 푸드예요.",
+  "why_en": "Rich melted cheese hugging tender macaroni. Pure comfort in every bite.",
+  "ing_ko": [
+   "마카로니 150g",
+   "체다치즈 100g",
+   "버터 2큰술",
+   "밀가루 1.5큰술",
+   "우유 1.5컵",
+   "소금·후추"
+  ],
+  "ing_en": [
+   "6 oz macaroni",
+   "1 cup shredded cheddar",
+   "2 tbsp butter",
+   "1.5 tbsp flour",
+   "1.5 cups milk",
+   "Salt and pepper"
+  ],
+  "ing_say_ko": "마카로니, 체다치즈, 버터, 우유. 네 가지만 있으면 끝나요.",
+  "ing_say_en": "Macaroni, cheddar cheese, butter, and milk. That's really all you need.",
+  "steps": [
+   {
+    "lab_ko": "1  삶기",
+    "ko": "끓는 소금물에 마카로니를 7~8분 삶아 건져 두기.",
+    "say_ko": "끓는 물에 소금 넣고 마카로니를 7분 정도 알맞게 삶아 건져요.",
+    "lab_en": "1  BOIL",
+    "en": "Boil macaroni in salted water for 7 to 8 minutes, then drain.",
+    "say_en": "Boil the macaroni in salted water until tender, then drain.",
+    "q": [
+     "macaroni",
+     "boiling pasta",
+     "cooking pasta",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  루 만들기",
+    "ko": "팬에 버터를 녹이고 밀가루를 볶아 고소한 루를 만들기.",
+    "say_ko": "팬에 버터를 녹이고 밀가루를 볶아 고소한 루를 만들어요.",
+    "lab_en": "2  ROUX",
+    "en": "Melt butter in a pan and whisk in flour until bubbly.",
+    "say_en": "Melt the butter in a pan and whisk in flour until bubbly.",
+    "q": [
+     "melting butter",
+     "skillet cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  치즈 녹이기",
+    "ko": "우유를 조금씩 부어가며 끓인 뒤 체다치즈를 넣고 녹이기.",
+    "say_ko": "우유를 부어 끓이다가, 체다치즈를 듬뿍 넣어 부드럽게 녹여요.",
+    "lab_en": "3  CHEESE",
+    "en": "Pour in milk while whisking, then melt in the cheddar cheese.",
+    "say_en": "Pour in the milk while whisking, then melt in the cheddar cheese.",
+    "q": [
+     "cheese sauce",
+     "cheddar cheese",
+     "pouring milk",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  버무리기",
+    "ko": "마카로니를 넣고 골고루 버무린 뒤 소금, 후추 톡톡.",
+    "say_ko": "마카로니를 넣고 잘 버무린 뒤 소금, 후추로 간하면 완성!",
+    "lab_en": "4  TOSS",
+    "en": "Fold in macaroni until coated. Season with salt and pepper.",
+    "say_en": "Fold in the macaroni until coated, season to taste, and serve hot!",
+    "q": [
+     "pasta pan",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 치즈는 불을 끈 상태에서 섞어야 기름이 분리되지 않아요.",
+  "tip_en": "Tip: remove pan from heat before adding cheese for an ultra-smooth sauce.",
+  "end_ko": "작은 마카로니 한 입으로 하루 피로를 싹 청산해 보세요.",
+  "end_en": "One warm bowl pays maximum comfort dividends.",
+  "q_hero": [
+   "cheese pasta",
+   "macaroni",
+   "mac and cheese"
+  ],
+  "q_ing": [
+   "cheddar cheese",
+   "butter milk",
+   "raw pasta",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "chili": {
+  "ko": "비프 칠리",
+  "en": "Classic Beef Chili",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 35분 · 4인분",
+  "info_en": "Medium · 35 min · serves 4",
+  "why_ko": "다진 소고기와 강낭콩에 향신료 듬뿍, 쌀쌀한 날 딱인 스튜예요.",
+  "why_en": "Ground beef, beans, and rich spices simmering into pure warmth.",
+  "ing_ko": [
+   "다진 소고기 300g",
+   "강낭콩 통조림 1캔",
+   "토마토소스 1캔",
+   "양파 반 개",
+   "칠리 파우더 1큰술",
+   "다진 마늘 1큰술"
+  ],
+  "ing_en": [
+   "1 lb ground beef",
+   "1 can kidney beans",
+   "1 can crushed tomatoes",
+   "1/2 onion, diced",
+   "1 tbsp chili powder",
+   "1 tbsp minced garlic"
+  ],
+  "ing_say_ko": "소고기, 강낭콩, 토마토소스에 칠리 파우더만 있으면 돼요.",
+  "ing_say_en": "Ground beef, kidney beans, crushed tomatoes, and warm chili spice.",
+  "steps": [
+   {
+    "lab_ko": "1  고기 볶기",
+    "ko": "냄비에 다진 소고기와 양파, 마늘을 넣고 갈색이 돌 때까지 볶기.",
+    "say_ko": "소고기랑 양파, 마늘을 냄비에 넣고 노릇하게 볶아요.",
+    "lab_en": "1  BROWN",
+    "en": "Brown ground beef with diced onion and garlic in a deep pot.",
+    "say_en": "Brown the ground beef with diced onion and garlic in a pot.",
+    "q": [
+     "ground beef",
+     "cooking meat",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  양념 입히기",
+    "ko": "칠리 파우더와 소금을 넣고 향이 배어들 때까지 1분 볶기.",
+    "say_ko": "칠리 파우더를 넣고 고기에 향이 푹 배도록 볶아 주세요.",
+    "lab_en": "2  SPICE",
+    "en": "Stir in chili powder and salt, cooking for one minute until fragrant.",
+    "say_en": "Stir in the chili powder and salt until wonderfully fragrant.",
+    "q": [
+     "chili spice",
+     "stirring beef",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  끓이기",
+    "ko": "토마토소스와 강낭콩을 넣고 약불로 20분간 뭉근하게 졸이기.",
+    "say_ko": "토마토소스와 강낭콩을 넣고, 약불에서 20분간 뭉근하게 끓여요.",
+    "lab_en": "3  SIMMER",
+    "en": "Add tomatoes and kidney beans. Cover and simmer on low for 20 minutes.",
+    "say_en": "Add the tomatoes and kidney beans, cover, and simmer on low for 20 minutes.",
+    "q": [
+     "simmering chili",
+     "pot stew",
+     "bubbling soup",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  담아내기",
+    "ko": "그릇에 담고 사워크림이나 체다치즈를 취향껏 올리기.",
+    "say_ko": "볼에 담고 사워크림이나 치즈를 올려 따뜻하게 드세요!",
+    "lab_en": "4  SERVE",
+    "en": "Ladle into bowls and top with sour cream or grated cheddar.",
+    "say_en": "Ladle into bowls, top with sour cream or cheddar, and enjoy!",
+    "q": [
+     "chili bowl",
+     "comfort food",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 다음 날 다시 데워 먹으면 풍미가 두 배로 깊어져요.",
+  "tip_en": "Tip: chili tastes even richer the next day after the flavors settle.",
+  "end_ko": "시간을 뭉근하게 투자할수록 더 큰 감동으로 보답해요.",
+  "end_en": "The longer it simmers, the richer your returns.",
+  "q_hero": [
+   "chili",
+   "beef chili",
+   "chili bowl"
+  ],
+  "q_ing": [
+   "kidney beans",
+   "ground beef",
+   "spices tomato",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "grilledcheese": {
+  "ko": "그릴드 치즈 샌드위치",
+  "en": "Classic Grilled Cheese",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 10분 · 1인분",
+  "info_en": "Easy · 10 min · serves 1",
+  "why_ko": "바삭하게 구운 식빵 사이로 치즈가 쭉, 영혼을 달래주는 맛이에요.",
+  "why_en": "Crisp buttery toast outside, glorious gooey melted cheese inside.",
+  "ing_ko": [
+   "식빵 2장",
+   "체다 슬라이스 치즈 2장",
+   "모차렐라 치즈 조금",
+   "버터 2큰술"
+  ],
+  "ing_en": [
+   "2 slices sandwich bread",
+   "2 slices cheddar cheese",
+   "1/4 cup mozzarella",
+   "2 tbsp softened butter"
+  ],
+  "ing_say_ko": "식빵 두 장, 슬라이스 치즈 두 장, 버터만 준비해 주세요.",
+  "ing_say_en": "Two slices of bread, cheddar, a bit of mozzarella, and butter.",
+  "steps": [
+   {
+    "lab_ko": "1  버터 바르기",
+    "ko": "식빵 한쪽 면마다 실온 버터를 가장자리까지 골고루 펴 바르기.",
+    "say_ko": "식빵 바깥면에 버터를 넉넉하고 골고루 펴 발라 주세요.",
+    "lab_en": "1  BUTTER",
+    "en": "Spread softened butter edge-to-edge on one side of each bread slice.",
+    "say_en": "Spread softened butter edge-to-edge across each bread slice.",
+    "q": [
+     "butter bread",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  치즈 올리기",
+    "ko": "팬에 버터 바른 면을 아래로 두고, 치즈를 듬뿍 올린 뒤 덮기.",
+    "say_ko": "버터 바른 면이 바닥으로 가게 놓고, 치즈를 듬뿍 올려 덮어요.",
+    "lab_en": "2  LAYER",
+    "en": "Place bread buttered-side-down in pan, pile on cheese, and top.",
+    "say_en": "Place bread butter-side-down, stack your cheese, and cap it off.",
+    "q": [
+     "cheese sandwich",
+     "bread cheese",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "중약불에 식빵 밑면이 바삭해질 때까지 3~4분 천천히 굽기.",
+    "say_ko": "중약불에서 빵이 노릇노릇해질 때까지 천천히 구워요.",
+    "lab_en": "3  TOAST",
+    "en": "Cook over medium-low heat for 3 to 4 minutes until golden crisp.",
+    "say_en": "Cook on medium-low until the bottom is beautifully golden and crisp.",
+    "q": [
+     "skillet toast",
+     "pan cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  뒤집기",
+    "ko": "조심스럽게 뒤집어 반대쪽도 노릇하게 굽고 대각선으로 자르기.",
+    "say_ko": "뒤집어서 반대쪽도 굽고, 치즈가 다 녹으면 대각선으로 잘라요!",
+    "lab_en": "4  FLIP",
+    "en": "Flip carefully to toast the other side until cheese completely melts.",
+    "say_en": "Flip carefully, toast until melted through, and cut diagonally!",
+    "q": [
+     "grilled cheese",
+     "melted cheese",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 버터 대신 마요네즈를 빵 겉면에 얇게 발라도 아주 바삭해요.",
+  "tip_en": "Tip: a thin swipe of mayonnaise on the outside makes it impossibly crisp.",
+  "end_ko": "단 10분의 투자로 세상에서 제일 바삭한 행복을 만나보세요.",
+  "end_en": "Ten quick minutes yields pure melted gold.",
+  "q_hero": [
+   "grilled cheese",
+   "cheese sandwich",
+   "cheese pull"
+  ],
+  "q_ing": [
+   "bread butter",
+   "sliced cheese",
+   "sandwich ingredients",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "guacamole": {
+  "ko": "수제 과카몰리",
+  "en": "Classic Guacamole",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 10분 · 2~3인분",
+  "info_en": "Easy · 10 min · serves 2-3",
+  "why_ko": "잘 익은 아보카도에 라임 톡, 나초를 멈출 수 없어요.",
+  "why_en": "Ripe avocado, a squeeze of lime, and unstoppable chips.",
+  "ing_ko": [
+   "아보카도 2개",
+   "토마토 반 개",
+   "양파 1/4개",
+   "라임 반 개 즙",
+   "고수 취향껏",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "2 ripe avocados",
+   "1/2 tomato, diced",
+   "1/4 red onion, minced",
+   "Juice of 1/2 lime",
+   "Cilantro to taste",
+   "Pinch of salt"
+  ],
+  "ing_say_ko": "아보카도, 양파, 토마토에 라임 즙만 있으면 끝나요.",
+  "ing_say_en": "Avocado, onion, tomato, and lime juice. That's all it takes.",
+  "steps": [
+   {
+    "lab_ko": "1  으깨기",
+    "ko": "아보카도 과육을 볼에 넣고 포크로 거칠게 으깨기.",
+    "say_ko": "아보카도 과육을 포크로 숭덩숭덩 으깨요.",
+    "lab_en": "1  MASH",
+    "en": "Scoop avocados into a bowl and mash with a fork.",
+    "say_en": "Scoop avocados into a bowl and mash roughly with a fork.",
+    "q": [
+     "avocado",
+     "cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  다지기",
+    "ko": "토마토와 양파는 작게 다져서 볼에 담기.",
+    "say_ko": "토마토랑 양파를 잘게 썰어 넣어 주세요.",
+    "lab_en": "2  CHOP",
+    "en": "Finely dice the tomato and onion, then add to the bowl.",
+    "say_en": "Finely dice the tomato and onion, then add them in.",
+    "q": [
+     "chopping onion",
+     "tomato",
+     "knife",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  간맞추기",
+    "ko": "라임 즙과 소금, 취향껏 고수를 넣고 섞기.",
+    "say_ko": "라임 즙 듬뿍, 소금 한 꼬집 넣고 섞어요.",
+    "lab_en": "3  SEASON",
+    "en": "Squeeze lime juice, add salt, and toss in cilantro.",
+    "say_en": "Squeeze lime juice, add salt, and cilantro to taste.",
+    "q": [
+     "lime squeeze",
+     "guacamole",
+     "mixing bowl",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  즐기기",
+    "ko": "바삭한 나초 칩을 곁들여 바로 찍어 먹기!",
+    "say_ko": "바삭한 나초 칩을 듬뿍 찍어 드세요!",
+    "lab_en": "4  SERVE",
+    "en": "Serve right away with warm, crunchy tortilla chips!",
+    "say_en": "Serve right away with warm tortilla chips and enjoy!",
+    "q": [
+     "appetizer",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 아보카도 씨를 같이 넣어두면 갈변이 덜해요.",
+  "tip_en": "Tip: leave an avocado pit in the bowl to keep it green longer.",
+  "end_ko": "소소한 재료로 누리는 고수익 홈파티예요.",
+  "end_en": "Small effort, massive party dividend.",
+  "q_hero": [
+   "mexican food",
+   "guacamole",
+   "avocado dip"
+  ],
+  "q_ing": [
+   "avocado",
+   "lime",
+   "fresh ingredients",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "tomatosoup": {
+  "ko": "크리미 토마토 수프",
+  "en": "Creamy Tomato Soup",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 25분 · 2~3인분",
+  "info_en": "Easy · 25 min · serves 2-3",
+  "why_ko": "진한 토마토 향에 크림 한 방울, 쌀쌀한 날 최고의 위로예요.",
+  "why_en": "Rich simmered tomatoes and cream for the coziest comfort.",
+  "ing_ko": [
+   "홀토마토 캔 1통 (400g)",
+   "양파 반 개",
+   "마늘 2쪽",
+   "버터 2큰술",
+   "생크림 반 컵",
+   "야채 육수 1컵"
+  ],
+  "ing_en": [
+   "1 can whole tomatoes (14 oz)",
+   "1/2 onion, chopped",
+   "2 garlic cloves",
+   "2 tbsp butter",
+   "1/2 cup heavy cream",
+   "1 cup vegetable broth"
+  ],
+  "ing_say_ko": "토마토 캔, 양파, 버터, 생크림만 끓이면 완성이에요.",
+  "ing_say_en": "Canned tomatoes, onion, butter, and cream are all you need.",
+  "steps": [
+   {
+    "lab_ko": "1  향내기",
+    "ko": "냄비에 버터를 녹이고 다진 양파와 마늘 볶기.",
+    "say_ko": "버터 두른 냄비에 양파와 마늘을 달달 볶아요.",
+    "lab_en": "1  SAUTÉ",
+    "en": "Melt butter in a pot; sauté onions and garlic until soft.",
+    "say_en": "Melt butter in a pot and sauté onion and garlic until soft.",
+    "q": [
+     "butter pot",
+     "cooking soup",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  끓이기",
+    "ko": "토마토와 육수를 붓고 중약불에서 15분간 뭉근히 끓이기.",
+    "say_ko": "토마토와 육수를 붓고 뭉근하게 끓여줍니다.",
+    "lab_en": "2  SIMMER",
+    "en": "Add tomatoes and broth, then simmer gently for 15 minutes.",
+    "say_en": "Pour in tomatoes and broth, then simmer gently for 15 minutes.",
+    "q": [
+     "simmering soup",
+     "tomato soup",
+     "soup pot",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  갈기",
+    "ko": "핸드블렌더로 곱게 갈아 매끄럽게 만들기.",
+    "say_ko": "블렌더로 곱게 갈아서 벨벳처럼 매끄럽게 만들어요.",
+    "lab_en": "3  BLEND",
+    "en": "Puree soup with an immersion blender until velvety smooth.",
+    "say_en": "Blend until completely smooth and velvety.",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  크림 넣기",
+    "ko": "생크림을 두르고 소금 간 맞춘 뒤 따뜻하게 내기.",
+    "say_ko": "생크림을 둘러 섞고 소금으로 간해 드세요!",
+    "lab_en": "4  FINISH",
+    "en": "Stir in cream, season with salt, and ladle into bowls.",
+    "say_en": "Swirl in the cream, salt to taste, and serve warm!",
+    "q": [
+     "warm soup",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 신맛이 강하면 설탕을 반 작은술 톡 넣어보세요.",
+  "tip_en": "Tip: a pinch of sugar balances sharp canned tomato acidity.",
+  "end_ko": "추운 날 마음속 잔고를 든든하게 채워줘요.",
+  "end_en": "A steaming bowl with pure compound comfort.",
+  "q_hero": [
+   "tomato soup",
+   "comfort food",
+   "creamy soup"
+  ],
+  "q_ing": [
+   "canned tomatoes",
+   "onion garlic",
+   "cooking butter",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
+ },
+ "brownies": {
+  "ko": "촉촉 초코 브라우니",
+  "en": "Fudgy Chocolate Brownies",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 35분 · 4인분",
+  "info_en": "Easy · 35 min · serves 4",
+  "why_ko": "겉은 쫀득하고 속은 꾸덕한 홈베이킹의 절대 강자예요.",
+  "why_en": "Crinkly tops and rich fudgy centers in every single square.",
+  "ing_ko": [
+   "다크 초콜릿 150g",
+   "버터 100g",
+   "달걀 2개",
+   "설탕 100g",
+   "중력분 60g",
+   "코코아 파우더 2큰술"
+  ],
+  "ing_en": [
+   "5 oz dark chocolate",
+   "1/2 cup butter",
+   "2 eggs",
+   "1/2 cup sugar",
+   "1/2 cup flour",
+   "2 tbsp cocoa powder"
+  ],
+  "ing_say_ko": "초콜릿, 버터, 달걀, 밀가루를 섞어 오븐에 굽기만 하면 돼요.",
+  "ing_say_en": "Melt chocolate and butter, whisk with eggs, and bake.",
+  "steps": [
+   {
+    "lab_ko": "1  녹이기",
+    "ko": "초콜릿과 버터를 함께 중탕이나 전자레인지로 녹이기.",
+    "say_ko": "초콜릿과 버터를 함께 부드럽게 녹여주세요.",
+    "lab_en": "1  MELT",
+    "en": "Melt dark chocolate and butter together until silky smooth.",
+    "say_en": "Melt the dark chocolate and butter together until silky smooth.",
+    "q": [
+     "melting chocolate",
+     "butter chocolate",
+     "baking bowl",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  거품내기",
+    "ko": "달걀과 설탕을 볼에 넣고 뽀얗게 될 때까지 휘핑하기.",
+    "say_ko": "달걀에 설탕을 넣고 밝은 색이 날 때까지 저어요.",
+    "lab_en": "2  WHISK",
+    "en": "Whisk eggs and sugar together until pale and slightly frothy.",
+    "say_en": "Whisk eggs and sugar together until light and fluffy.",
+    "q": [
+     "mixing batter",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  반죽하기",
+    "ko": "녹인 초콜릿, 밀가루, 코코아를 살살 섞어 틀에 붓기.",
+    "say_ko": "초콜릿과 가루류를 넣고 가볍게 섞어 틀에 부어요.",
+    "lab_en": "3  FOLD",
+    "en": "Fold melted chocolate, flour, and cocoa into the batter.",
+    "say_en": "Gently fold in chocolate and dry ingredients, then pour into a pan.",
+    "q": [
+     "pouring batter",
+     "baking pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "180도 오븐에 20분 굽고 한 김 식혀 썰기.",
+    "say_ko": "180도 오븐에 20분 굽고, 식힌 뒤 네모나게 썰어요!",
+    "lab_en": "4  BAKE",
+    "en": "Bake at 350°F for 20 minutes; cool before slicing into squares.",
+    "say_en": "Bake at 350°F for 20 minutes, then cool and slice into squares!",
+    "q": [
+     "baking brownies",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 완전히 식힌 뒤 썰어야 단면이 깔끔하게 떨어져요.",
+  "tip_en": "Tip: let brownies cool fully before cutting for clean, crisp edges.",
+  "end_ko": "당 충전 한 번에 기분 지수가 상한가를 쳐요.",
+  "end_en": "Instant sweet equity with sky-high sugar yields.",
+  "q_hero": [
+   "chocolate brownie",
+   "brownies",
+   "fudge brownie"
+  ],
+  "q_ing": [
+   "dark chocolate",
+   "cocoa powder",
+   "baking ingredients",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
  }
 }
