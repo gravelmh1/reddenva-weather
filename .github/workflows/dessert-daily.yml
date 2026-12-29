@@ -26,6 +26,10 @@ on:
         description: "디저트 지정 (비우면 자동, 예: gingerbread)"
         type: string
         default: ""
+      back_hours:
+        description: "(재게시용) 몇 시간 전인 것처럼 — 어제분을 자정 넘기거나 다음 날 다시 올릴 때 (예: 24)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -41,6 +45,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+      - name: (재게시용) back_hours 시간 전인 것처럼 — 파이썬에만 적용
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.back_hours != '' }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q faketime
+          LIB=$(dpkg -L libfaketime | grep 'libfaketime.so.1$' | head -1)
+          { echo "LD_PRELOAD=$LIB"; echo "FAKETIME=-${{ inputs.back_hours }}h"; echo "FAKETIME_ONLY_CMDS=python,python3,python3.12"; echo "DONT_FAKE_MONOTONIC=1"; } >> "$GITHUB_ENV"
       - name: 지금 올릴 차례인지 (오늘 아직 안 올렸을 때만)
         id: go
         run: |

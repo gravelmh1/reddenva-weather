@@ -19,8 +19,12 @@ base = f"https://github.com/gravelmh1/reddenva-weather/releases/download/reels/{
 assert requests.head(base + ".mp4", allow_redirects=True, timeout=30).ok, "영상 없음: " + base
 if a.delete_id and not publish.instagram_delete(a.region, a.delete_id):
     raise SystemExit("기존 그림 게시물을 지우지 못함 → 중복 막으려고 릴스 안 올림")
-pid = publish.instagram_reel(a.region, base + ".mp4", base + ".jpg", meta["caption"])
-print("릴스 게시 완료:", pid)
+from ig_post import already_up
+dup = already_up(a.region, os.environ[f"IG_TOKEN_{R}"].strip(), meta["caption"], hours=36)
+if dup:   # 이미 계정에 있음 → 다시 올리면 중복. 기록만 남김
+    print("같은 글이 이미 계정에 있음 → 건너뜀", dup["permalink"]); pid = dup["id"]
+else: pid = publish.instagram_reel(a.region, base + ".mp4", base + ".jpg", meta["caption"])
+print("릴스 게시 완료:" if not dup else "기록:", pid)
 links.save(a.region, f"{a.slot}-{meta['date']}", "instagram", pid)
 # 오늘 올렸다고 기록 → 같은 날 다른 실행이 또 올리지 않게. 지난 날짜 것이면 더 최근 기록을 덮지 않음
 sf = f"state/{a.region}_ig_{a.slot}.txt"; prev = open(sf).read().strip() if os.path.exists(sf) else ""
