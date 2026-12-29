@@ -72,7 +72,7 @@ def ask(kind, region, ex_key, ex, have, n):
     who, fields = spec(kind, region)
     prompt = f"""You write content for "Red Denva", a cute red panda mascot channel, for {who}.
 Suggest {n} NEW {kind}s that are NOT in this list (or any variation of them): {', '.join(sorted(have))}.
-Pick popular, recognizable ones that have plenty of real stock video footage (common words a stock video site would tag).
+Pick popular, recognizable ones that have plenty of real stock video footage (common words a stock video site would tag). The first q_hero word must be the plain common name (like "chili", "cheesecake", "philadelphia").
 Return ONLY a JSON object: {{"<lowercase_ascii_key>": {{...}}, ...}} where each value has EXACTLY the same fields and style as this example ({ex_key}):
 {json.dumps(ex, ensure_ascii=False)}
 Fields: {fields}.
@@ -84,10 +84,12 @@ Rules:
 - end_ko/end_en: a light one-liner, may use a small money/investing pun like the example.
 """
     last = None
-    for m in (models(key)[:4] * 2):
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
-                          json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}}, timeout=120)
-        if not r.ok: last = f"{m} {r.status_code}"; time.sleep(3); continue
+    for m in (models(key)[:6] * 2):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", headers={"x-goog-api-key": key},
+                              json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}}, timeout=240)
+        except requests.RequestException as e: last = f"{m} {type(e).__name__}"; time.sleep(10); continue
+        if not r.ok: last = f"{m} {r.status_code}"; time.sleep(15 if r.status_code in (429, 503) else 3); continue
         try:
             j = json.loads(re.sub(r"^```json|```$", "", r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()).strip())
             if isinstance(j, dict) and j: return j
@@ -123,11 +125,11 @@ def same_shape(ex, v, path=""):
 def fix_q(kind, v, key):
     """장면 검색어마다 영상이 하나라도 있는 말이 남게. 주인공(q_hero)은 그 음식·도시 영상이 3개 이상이어야 통과."""
     gen = {"dish": ["cooking", "kitchen"], "dessert": ["baking", "dessert"], "city": ["city", "travel"]}[kind]
-    hero = [q for q in v.get("q_hero", []) if not q.startswith(("pb:", "px:"))]
-    best = max((pix_count(q, key) for q in hero[:2]), default=0)
-    if best < 3: return f"주인공 영상 부족 ({hero[:2]} → {best})"
+    hero = [q for q in v.get("q_hero", []) if isinstance(q, str) and q.strip() and not q.startswith(("pb:", "px:"))]
+    cnt = {q: pix_count(q, key) for q in hero[:4]}
+    if max(cnt.values(), default=0) < 2: return f"주인공 영상 부족 ({cnt})"
+    v["q_hero"] = sorted(hero[:4], key=lambda q: -min(cnt.get(q, 0), 3))   # 영상 있는 검색어를 앞으로
     def clean(qs): return [q for q in qs if isinstance(q, str) and q.strip() and not q.startswith(("pb:", "px:"))][:4]
-    v["q_hero"] = clean(v["q_hero"])
     for sc in v.get("steps", []) + v.get("spots", []):
         qs = clean(sc.get("q", []))
         sc["q"] = [q for q in qs if pix_count(q, key) > 0][:3] + gen
@@ -138,7 +140,7 @@ def fix_q(kind, v, key):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=list(FILES)); ap.add_argument("region", nargs="?", default="kr")
-    ap.add_argument("--want", type=int, default=14); ap.add_argument("--n", type=int, default=6); ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--want", type=int, default=14); ap.add_argument("--n", type=int, default=4); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     d = load(a.kind); P = pool(a.kind, a.region, d); recent = used_keys(a.kind, a.region)
     fresh = [k for k in P if k not in recent]
@@ -148,7 +150,19 @@ def main():
     allkeys = set(P) | (set(d.get("kr", {})) | set(d.get("us", {})) if a.kind == "city" else {k for k in d if not k.startswith("_")})
     names = {(v.get("ko") or v.get("name_ko") or v.get("en") or v.get("name_en") or k) for k, v in (P.items())} | allkeys
     ex_key = next(iter(P)); ex = P[ex_key]
-    got = ask(a.kind, a.region, ex_key, ex, names, a.n); added = []
+    added = []
+    for _ in range(3):   # 한 번에 조금씩(무료 모델이 긴 답에서 자주 시간 초과), 모자라면 다시
+        if len(fresh) + len(added) >= a.want: break
+        try: got = ask(a.kind, a.region, ex_key, ex, names | set(added), a.n)
+        except Exception as e: print("  Gemini 실패:", e); break
+        added += take(a, d, got, ex, allkeys, pkey)
+    if added and not a.dry_run:
+        json.dump(d, open(os.path.join(ROOT, FILES[a.kind]), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{a.kind} {a.region}: {len(added)}개 추가 {added}")
+
+
+def take(a, d, got, ex, allkeys, pkey):
+    added = []
     for k, v in got.items():
         k = re.sub(r"[^a-z0-9]", "", k.lower())[:20]
         if not k or k in allkeys: print("  건너뜀(이미 있음):", k); continue
@@ -160,9 +174,7 @@ def main():
         v["auto"] = dt.date.today().isoformat()   # 자동으로 채운 것 (형 12/29)
         (d[a.region] if a.kind == "city" else d)[k] = v; allkeys.add(k); added.append(k)
         print("  추가:", k, v.get("ko") or v.get("name_ko") or v.get("name_en"))
-    if added and not a.dry_run:
-        json.dump(d, open(os.path.join(ROOT, FILES[a.kind]), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{a.kind} {a.region}: {len(added)}개 추가 {added}")
+    return added
 
 
 if __name__ == "__main__":

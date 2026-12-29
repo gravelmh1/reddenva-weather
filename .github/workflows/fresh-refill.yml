@@ -5,6 +5,8 @@ name: fresh-refill
 on:
   schedule:
     - cron: "40 2 * * *"    # 한국 11:40 KST (디저트 14시·요리 17시 전), 미국 전날 저녁
+    - cron: "10 10 * * *"   # 한 번 더 (무료 Gemini가 바쁘면 실패할 때가 많음, 채울 게 없으면 바로 끝남)
+    - cron: "10 17 * * *"
   workflow_dispatch:
     inputs:
       want: { description: "아직 안 나온 게 이 수보다 적으면 채움", default: "14" }
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   refill:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
