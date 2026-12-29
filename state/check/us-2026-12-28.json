@@ -16,9 +16,16 @@
     "디저트 유튜브",
     "디저트 인스타"
    ]
+  },
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}:late": {
+   "at": "23:01",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 인스타"
+   ]
   }
  },
- "checked": "17:55",
+ "checked": "23:01",
  "items": [
   {
    "s": "morning",
@@ -69,20 +76,17 @@
   {
    "s": "dessert",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "missing"
   },
   {
    "s": "dessert",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "missing"
   },
   {
    "s": "dessert",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "missing"
   },
   {
    "s": "dish",
@@ -98,6 +102,24 @@
    "s": "dish",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "게시 실행 중 (기다리는 중)"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "missing",
+   "note": "게시 실행 중 (기다리는 중)"
+  },
+  {
+   "s": "ai",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "게시 실행 중 (기다리는 중)"
   }
  ],
  "stray": {},
