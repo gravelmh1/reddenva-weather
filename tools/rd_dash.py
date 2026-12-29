@@ -99,15 +99,18 @@ def blog(r):
     try:
         team = os.environ.get("VERCEL_TEAM_ID", "team_kRxsnSSQoEzdzc2H0u9bVLl8")
         H = {"Authorization": f"Bearer {tok}"}
-        since = (TODAY - dt.timedelta(days=60)).isoformat()
-        j = S.get("https://vercel.com/api/web-analytics/timeseries", headers=H, timeout=30,
-                  params={"projectId": project, "teamId": team, "from": since, "to": TODAY.isoformat(), "environment": "production", "tz": "America/Los_Angeles"})
+        since, until = (TODAY - dt.timedelta(days=60)).isoformat() + "T08:00:00Z", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        api = "https://api.vercel.com/v1/query/web-analytics/visits/aggregate"
+        j = S.get(api, headers=H, timeout=30, params={"projectId": project, "teamId": team, "by": "day", "since": since, "until": until, "limit": 100})
         if j.status_code != 200: raise RuntimeError(f"{j.status_code}")
-        rows = (j.json().get("data") or {}).get("groups", {}).get("all") or j.json().get("data") or []
         days = {}
-        for x in rows:
-            k = (x.get("key") or x.get("timestamp") or "")[:10]
-            if k: days[k] = {"visitors": x.get("devices") or x.get("visitors") or 0, "views": x.get("total") or x.get("pageviews") or 0}
+        for x in j.json().get("data") or []:
+            k = (x.get("timestamp") or "")[:10]
+            if k: days[k] = {"visitors": x.get("visitors") or 0, "views": x.get("pageviews") or 0}
+        ref = S.get(api, headers=H, timeout=30, params={"projectId": project, "teamId": team, "by": "referrerHostname",
+                    "since": (TODAY - dt.timedelta(days=27)).isoformat() + "T08:00:00Z", "until": until, "limit": 8})
+        out["referrers"] = [{"host": x.get("referrerHostname") or "직접 방문", "visitors": x.get("visitors") or 0}
+                            for x in (ref.json().get("data") or [])] if ref.status_code == 200 else []
         out.update(status="ok", days=days); say(f"blog {r}: ok")
     except Exception as e:   # noqa: BLE001
         out.update(status="error", error=str(e)[:30] if isinstance(e, RuntimeError) else type(e).__name__); say(f"blog {r}:", out["error"])
