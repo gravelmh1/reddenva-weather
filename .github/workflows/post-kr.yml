@@ -201,7 +201,7 @@ jobs:
           D=$(TZ=Asia/Seoul date +%F)
           case "${{ steps.slot.outputs.slot }}" in close) SUB=closing/ ;; wrap|ahead) SUB=weekend/ ;; *) SUB= ;; esac
           [ -f out/${{ steps.slot.outputs.slot }}-kr-latest.json ] && grep -q "\"$D\"" out/${{ steps.slot.outputs.slot }}-kr-latest.json || { echo "오늘 카드 없음 → 안 기다림"; exit 0; }
-          URL="https://red-denva-market-brief-kr.vercel.app/briefs/$D/$SUB"
+          URL="https://kr.reddenva.com/briefs/$D/$SUB"
           for i in $(seq 1 8); do   # 12/20: 최대 8분 → 2분 (Actions 시간 절약. 안 뜨면 그냥 게시)
             if curl -fsSL "$URL?t=$(date +%s)" 2>/dev/null | grep -q 'reddenva-weather brief'; then echo "블로그 확인: $URL"; exit 0; fi
             sleep 15
