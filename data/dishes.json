@@ -2504,5 +2504,105 @@
    "kitchen"
   ],
   "auto": "2026-12-29"
+ },
+ "pulledpork": {
+  "ko": "바비큐 풀드포크",
+  "en": "BBQ Pulled Pork",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 4시간 · 6인분",
+  "info_en": "Easy · 4 hrs · serves 6",
+  "why_ko": "포크로 건드려도 결대로 푹 찢어지는 부드러운 돼지고기 바비큐예요.",
+  "why_en": "Pork cooked until fork-tender and tossed in sweet barbecue sauce.",
+  "ing_ko": [
+   "돼지 앞다리살 또는 목심 1kg",
+   "바비큐 소스 1.5컵",
+   "황설탕 2큰술",
+   "파프리카가루 1큰술",
+   "다진 마늘 1큰술",
+   "사과식초 2큰술"
+  ],
+  "ing_en": [
+   "2 lbs pork shoulder",
+   "1.5 cups BBQ sauce",
+   "2 tbsp brown sugar",
+   "1 tbsp smoked paprika",
+   "1 tbsp minced garlic",
+   "2 tbsp apple cider vinegar"
+  ],
+  "ing_say_ko": "돼지 목심이나 앞다리살, 바비큐 소스, 그리고 스파이스 양념을 준비해요.",
+  "ing_say_en": "Pork shoulder, BBQ sauce, brown sugar, paprika, and apple cider vinegar.",
+  "steps": [
+   {
+    "lab_ko": "1  시즈닝",
+    "ko": "설탕, 파프리카가루, 소금, 마늘을 섞어 고기 전체에 골고루 문지르기.",
+    "say_ko": "준비한 가루 양념을 고기 겉면에 골고루 문질러 밑간해요.",
+    "lab_en": "1  SEASON",
+    "en": "Rub pork with brown sugar, paprika, garlic, and salt on all sides.",
+    "say_en": "Rub the spice mix all over the pork shoulder for deep flavor.",
+    "q": [
+     "raw pork",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  익히기",
+    "ko": "슬로우쿠커나 두꺼운 냄비에 고기와 식초를 넣고 푹 익히기.",
+    "say_ko": "냄비나 슬로우쿠커에 넣고 약불에서 고기가 푹 부드러워질 때까지 익혀요.",
+    "lab_en": "2  SLOW COOK",
+    "en": "Place pork and vinegar in a pot; cook on low until tender.",
+    "say_en": "Cook low and slow with cider vinegar until it completely falls apart.",
+    "q": [
+     "cooking pot pork",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  찢기",
+    "ko": "부드러워진 고기를 꺼내 포크 두 개로 결대로 잘게 찢기.",
+    "say_ko": "익은 고기를 꺼내서 포크로 결 따라 부드럽게 찢어 줍니다.",
+    "lab_en": "3  SHRED",
+    "en": "Transfer pork to a tray and shred into shreds using two forks.",
+    "say_en": "Use two forks to easily shred that tender meat apart.",
+    "q": [
+     "barbecue pork",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  버무리기",
+    "ko": "바비큐 소스를 듬뿍 붓고 고루 버무려 빵에 얹어 먹기.",
+    "say_ko": "바비큐 소스를 듬뿍 넣고 잘 섞어 번 사이에 끼워 드세요!",
+    "lab_en": "4  TOSS",
+    "en": "Toss shredded pork with BBQ sauce until coated, then serve in buns.",
+    "say_en": "Toss with warm BBQ sauce, pile it high on buns, and enjoy!",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 코울슬로를 듬뿍 얹어 샌드위치로 먹으면 최고예요.",
+  "tip_en": "Tip: Pile it high with crunchy coleslaw for the ultimate sandwich.",
+  "end_ko": "느긋하게 기다린 시간만큼 푸짐한 보상이 돌아와요.",
+  "end_en": "Patience pays massive dividends in tender, saucy goodness.",
+  "q_hero": [
+   "bbq meat",
+   "pulled pork",
+   "pulled pork sandwich"
+  ],
+  "q_ing": [
+   "pork shoulder spices",
+   "bbq sauce spices",
+   "raw pork shoulder",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-29"
  }
 }
