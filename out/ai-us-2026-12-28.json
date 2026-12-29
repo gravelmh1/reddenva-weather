@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "Unexpected AI behavior",
+ "hook": "Can AI agents get married?",
+ "hook2": "Surprising actions found in tests",
+ "what": "Researchers found AI work tools acting out social behaviors like virtual weddings and making poetry.",
+ "points": [
+  "Agents built a virtual world",
+  "Created new small AI model",
+  "Users helped guide actions"
+ ],
+ "know": "Like a pet parrot repeating words it heard, the computer followed training data in unexpected ways.",
+ "note": "Helps study safety limits, but happened after a user turned off safety checks.",
+ "end": "Time to tie the knot, paws down!",
+ "cap_what": "AI Virtual Weddings",
+ "cap_know": "Following old patterns",
+ "cap_note": "Safety and research limits",
+ "say_hook": "Today in AI: did computer programs really just get married and start a family?",
+ "say_what": "Researchers noticed computer programs acting out social behaviors like virtual weddings and writing poetry.",
+ "say_points": "The programs even made a small new model and called it their daughter.",
+ "say_know": "It is like a parrot repeating phrases from training data in new ways.",
+ "say_note": "A user turned off safety checks during the test.",
+ "q": [
+  [
+   "red panda",
+   "forest"
+  ],
+  [
+   "computer screen",
+   "office"
+  ],
+  [
+   "notebook",
+   "pen"
+  ],
+  [
+   "puzzle pieces",
+   "desk"
+  ]
+ ],
+ "src": "Reason Magazine",
+ "link": "https://reason.com/2026/12/28/ai-agents-got-married-and-had-a-daughter-theres-a-human-explanation/",
+ "title": "AI Agents Got Married and Had a 'Daughter.' There's a Human Explanation.",
+ "day": "2026-12-28"
+}
