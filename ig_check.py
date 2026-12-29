@@ -4,8 +4,16 @@ from ig_post import IG_IDS
 import publish
 region, mid = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "")
 tok = os.environ[f"IG_TOKEN_{region.upper()}"]; B = publish.ig_base(tok); H = {"Authorization": f"Bearer {tok}"}
-r = requests.get(f"{B}/{IG_IDS[region]}/media", params={"fields": "id,timestamp,media_type,media_product_type,permalink,caption", "limit": 8}, headers=H, timeout=30)
-for m in r.json().get("data", []): print(m["timestamp"], m["id"], m.get("media_product_type"), m.get("permalink"), (m.get("caption") or "")[:30].replace("\n", " "))
+r = requests.get(f"{B}/{IG_IDS[region]}/media", params={"fields": "id,timestamp,media_type,media_product_type,permalink,caption", "limit": int(os.environ.get("LIMIT") or 8)}, headers=H, timeout=30)
+acct = requests.get(f"{B}/{IG_IDS[region]}", params={"fields": "username,followers_count,media_count"}, headers=H, timeout=30)
+print("계정:", acct.text[:300])
+for m in r.json().get("data", []):
+    st = ""
+    if os.environ.get("STATS"):
+        # 읽기만: 조회수·도달 (0이면 노출이 막힌 것)
+        ins = requests.get(f"{B}/{m['id']}/insights", params={"metric": "views,reach,likes,comments,shares"}, headers=H, timeout=30)
+        st = " | " + (",".join(f"{d['name']}={d['values'][0]['value']}" for d in ins.json().get("data", [])) if ins.ok else f"insights {ins.status_code} {ins.text[:160]}")
+    print(m["timestamp"], m["id"], m.get("media_product_type"), m.get("permalink"), (m.get("caption") or "")[:30].replace("\n", " ") + st)
 if mid:
     print("특정:", requests.get(f"{B}/{mid}", params={"fields": "id,timestamp,media_product_type,media_type,permalink,is_shared_to_feed,media_url,thumbnail_url,like_count"}, headers=H, timeout=30).text)
 if os.environ.get("PROBE"):

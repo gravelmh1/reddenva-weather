@@ -5,6 +5,7 @@ on:
     inputs:
       region: { type: string, default: kr }
       media_id: { type: string, default: "" }
+      stats: { description: "조회수·도달도 보기 (읽기만)", type: boolean, default: false }
       probe: { description: "게시 없이 컨테이너만 만들어 서버 상태 확인", type: boolean, default: false }
 jobs:
   check:
@@ -21,4 +22,6 @@ jobs:
           THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
           THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
           PROBE: ${{ inputs.probe && '1' || '' }}
+          STATS: ${{ inputs.stats && '1' || '' }}
+          LIMIT: ${{ inputs.stats && '15' || '' }}
         run: python ig_check.py "${{ inputs.region }}" "${{ inputs.media_id }}"
