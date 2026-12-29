@@ -69,8 +69,7 @@
   {
    "s": "weekly",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 해봤지만 아직 없음"
+   "st": "ok"
   },
   {
    "s": "weekly",
@@ -85,17 +84,17 @@
   {
    "s": "dessert",
    "pf": "instagram",
-   "st": "missing"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "threads",
-   "st": "missing"
+   "st": "ok"
   },
   {
    "s": "dessert",
    "pf": "youtube",
-   "st": "missing"
+   "st": "ok"
   },
   {
    "s": "dish",
@@ -115,20 +114,17 @@
   {
    "s": "ai",
    "pf": "instagram",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "ai",
    "pf": "threads",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   },
   {
    "s": "ai",
    "pf": "youtube",
-   "st": "missing",
-   "note": "재게시 실행함"
+   "st": "ok"
   }
  ],
  "stray": {},
