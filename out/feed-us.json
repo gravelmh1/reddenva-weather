@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-29T06:42:16Z",
+ "updated": "2026-12-29T05:23:02Z",
  "categories": [
   {
    "series": "books",
@@ -105,6 +105,18 @@
    "video": "fPjh0L4yQhE"
   },
   {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2026-12-28",
+   "date_label": "Mon, Dec 28, 2026",
+   "title": "Today's dessert: Vanilla Canele 🍰",
+   "text": "Caramelized crunchy exterior with a soft custard center. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-28.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "dish",
    "label": "What's for dinner",
    "date": "2026-12-28",
@@ -129,7 +141,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-28-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-28-4.jpg"
    ],
-   "video": ""
+   "video": "SOibnpDzvko"
   },
   {
    "series": "brief",
