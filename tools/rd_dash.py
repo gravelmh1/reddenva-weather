@@ -102,7 +102,8 @@ def blog(r):
         since, until = (TODAY - dt.timedelta(days=60)).isoformat() + "T08:00:00Z", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         api = "https://api.vercel.com/v1/query/web-analytics/visits/aggregate"
         j = S.get(api, headers=H, timeout=30, params={"projectId": project, "teamId": team, "by": "day", "since": since, "until": until, "limit": 100})
-        if j.status_code != 200: raise RuntimeError(f"{j.status_code}")
+        if j.status_code != 200:
+            say(f"blog {r} detail:", j.text[:200].replace(tok, "***")); raise RuntimeError(f"{j.status_code}")
         days = {}
         for x in j.json().get("data") or []:
             k = (x.get("timestamp") or "")[:10]
