@@ -468,13 +468,14 @@ def _upload(paths):
         gh("DELETE", f"{api}/releases/assets/{a['id']}")
     for p in paths:  # 형 12/7: 어떤 경로로 만들었든 무음 릴스는 올리지 않음
         if p.endswith(".mp4"): bgm.require_audio(p)
-    urls = []
-    for p in paths:
+    urls = {}
+    # 영상(mp4)을 맨 마지막에: 중간에 실패했을 때 '영상은 있는데 표지가 없는' 상태가 남지 않게 (12/29, 다시 깨운 실행이 그 영상을 그대로 써서 인스타가 계속 거절)
+    for p in sorted(paths, key=lambda p: p.endswith(".mp4")):
         ct = "video/mp4" if p.endswith(".mp4") else "application/gzip" if p.endswith(".tgz") else "image/jpeg"
         up = gh("POST", f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets", params={"name": os.path.basename(p)},
                 headers={"Content-Type": ct}, data=open(p, "rb").read())
-        urls.append(up.json()["browser_download_url"])
-    return urls
+        urls[p] = up.json()["browser_download_url"]
+    return [urls[p] for p in paths]
 
 
 CUTE_KINDS = {"pick", "deriv", "morning", "close", "wrap", "ahead", "baby", "puppy", "facts", "netflix", "books", "trip", "news", "dart", "law", "skin", "weather", "mood", "yesno", "dessert", "dish", "city", "ai", "story"}  # 형 12/5 새 컨셉으로 바꾼 시리즈 (cute_scenes.KINDS와 같게)

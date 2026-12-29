@@ -1,7 +1,7 @@
 """매일 게시 점검 (형 12/14: "하루 잘 돌아갔는지 보고하기로 했잖아").
 
 오늘(현지) 올라가야 할 시리즈 목록 ↔ 실제로 올라간 것(state/links-{region}.json 기록 + 인스타·Threads 계정 최근 게시물)을 비교한다.
-- 누락 → 그 시리즈 워크플로를 한 번 다시 깨움(하루 한 번만, 격자 도배 X). 밤에 빠진 것은 다음 날 어제분 점검에서 한 번 더. 다시 깨운 기록은 state/check/{region}-{날짜}.json
+- 누락 → 그 시리즈 워크플로를 다시 깨움(2시간 간격으로 최대 3번. 같은 글 중복은 게시 단계가 막음). 밤에 빠진 것은 다음 날 어제분 점검에서 한 번 더. 다시 깨운 기록은 state/check/{region}-{날짜}.json
 - 인스타에 그림(/p/)으로 올라간 릴스 → 보고만 (API로 지울 수 없어서 형이 앱에서 지운 뒤 재게시)
 - 성과(좋아요 등)는 보지 않음 (형이 원치 않음)
 
@@ -22,8 +22,9 @@ PF = {"instagram": "인스타", "threads": "Threads", "youtube": "유튜브"}
 GRACE = 50          # 예정 시각 + 50분 지나도 없으면 누락
 REDO_UNTIL = 23     # 현지 23시까지는 그냥 재게시, 그 뒤와 다음 날은 back_hours(그 날짜인 것처럼)로
 # 21시 AI 지식처럼 밤에 빠진 것은 그날 점검이 못 잡아서 다음 날 어제분도 점검·재게시 (12/23, 미국 12/22 AI 누락).
-# 브리프는 뺌: 그날 시세로 만들어야 해서 하루 지나 다시 만들면 숫자가 틀림. 디저트·아기 동물은 낮이라 당일에 잡힘.
-LATE_WF = {"ai-daily.yml", "city-daily.yml", "dish-daily.yml", "threads-redo.yml"}
+# 브리프는 뺌: 그날 시세로 만들어야 해서 하루 지나 다시 만들면 숫자가 틀림. 아기 동물은 아침이라 당일에 잡힘.
+LATE_WF = {"ai-daily.yml", "dessert-daily.yml", "city-daily.yml", "dish-daily.yml", "threads-redo.yml"}
+MAX_REDO, REDO_GAP = 3, 2   # 같은 누락은 최대 3번, 2시간 넘게 지나야 다시 (12/29: 보관함이 꽉 찬 동안 한 번 해 보고 포기해서, 고친 뒤에도 4건이 안 올라감)
 START = {"ai-kr": "2026-12-18", "ai-us": "2026-12-17", "city": "2026-12-07", "dessert-kr": "2026-12-07", "dessert-us": "2026-12-06", "dish-us": "2026-12-14", "dish-kr": "2026-12-15"}  # 시작일 전엔 기대하지 않음
 
 
@@ -134,6 +135,7 @@ def check(region, now, redo=True):
             pic = pf == "instagram" and st_ == "ok" and ("/p/" in (u or "") or any(m.get("media_product_type") == "FEED" for m in (seen or [])))
             items.append({"s": s, "pf": pf, "st": "pic" if pic else st_, "act": act, "lab": lab, "due": due})
     # 재게시: 같은 워크플로 한 번만, 그 워크플로가 지금 돌고 있으면 기다림, 인스타 누락인데 계정에 모르는 게시물이 있으면(중복 위험) 인스타는 안 건드림
+    real = dt.datetime.now(TZ[region]); late = day < real.date() or real.hour >= REDO_UNTIL
     acts = {}
     for it in items:
         if it["st"] != "missing": continue
@@ -158,11 +160,17 @@ def check(region, now, redo=True):
             # 영상은 이미 만들어져 쇼츠·Threads에 나갔는데 인스타만 빠짐 → 새로 만들지 않고 같은 영상을 릴스로
             if running(wf): it["note"] = "게시 실행 중 (기다리는 중)"; continue
             wf, inp = "ig-redo-reel.yml", {"region": region, "kind": it["s"], "latest": f"out/{it['s']}-{region}-latest.json", "slot": it["s"]}
+        elif it["pf"] == "instagram" and late and wf.startswith("post-") and (it["s"] == "weekly" or day == real.date()):
+            # 13시 요일 시리즈·브리프: 밤이나 다음 날엔 만들어 둔 그날 영상을 그대로 릴스로 (지난 브리프는 다음 날엔 안 올림)
+            kind = WEEKLY[day.weekday()] if it["s"] == "weekly" else it["s"]
+            if kind and made(kind, region, D):
+                if running(wf): it["note"] = "게시 실행 중 (기다리는 중)"; continue
+                wf, inp = "ig-redo-reel.yml", {"region": region, "kind": kind, "latest": f"out/{kind}-{region}-latest.json", "slot": it["lab"]}
         acts.setdefault((wf, json.dumps(inp, sort_keys=True)), []).append(it)
-    real = dt.datetime.now(TZ[region]); late = day < real.date() or real.hour >= REDO_UNTIL
     for (wf, inp), its in acts.items():
         key = f"{wf}:{inp}" + (":late" if late else "")
-        if key in st["redo"]:
+        old = st["redo"].get(key) or {}
+        if old and not again(old, real):
             for it in its: it["note"] = "재게시 해봤지만 아직 없음"
             continue
         if not redo: continue
@@ -171,7 +179,7 @@ def check(region, now, redo=True):
             for it in its: it["note"] = "게시 실행 중 (기다리는 중)"
             continue
         ok = dispatch(wf, {**json.loads(inp), **({"back_hours": str(back_hours(real, day))} if late and wf not in ("ig-redo-reel.yml", "yt-backfill.yml") else {})})
-        st["redo"][key] = {"at": ("다음 날 " if day < real.date() else "") + real.strftime("%H:%M"), "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
+        st["redo"][key] = {"at": ("다음 날 " if day < real.date() else "") + real.strftime("%H:%M"), "ts": real.isoformat(timespec="minutes"), "n": old.get("n", 1) + 1 if old else 1, "ok": ok, "what": sorted({f"{NAME.get(i['s'], i['s'])} {PF[i['pf']]}" for i in its})}
         for it in its: it["note"] = "재게시 실행함" if ok else "재게시 실행 실패"
     # 형이 직접 올린 게시물(12/17 산타 영상 등)은 점검·재게시 판단에서 뺌 — 보고에도 '중복 확인'이 아니라 '형 게시물'로만
     manual = {}
@@ -185,6 +193,12 @@ def check(region, now, redo=True):
     bad = [i for i in items if i["st"] != "ok"]
     print(region, D, now.strftime("%H:%M"), f"점검 {len(items)}개, 문제 {len(bad)}개", *[f"\n  {i['s']} {i['pf']} {i['st']} {i.get('note', '')}" for i in bad], "\n  모르는 게시물:" if stray else "", stray or "")
     return st
+
+
+def again(old, real):
+    """지난번 재게시로도 안 올라간 것을 지금 또 해 볼 차례인가"""
+    if not old.get("ts") or old.get("n", 1) >= MAX_REDO: return False
+    return real - dt.datetime.fromisoformat(old["ts"]) >= dt.timedelta(hours=REDO_GAP)
 
 
 def made(s, region, D):

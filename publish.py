@@ -55,6 +55,18 @@ def _ig_wait(c: str, token: str):
         time.sleep(5)
 
 
+def url_ok(url: str) -> bool:
+    """주소에 파일이 실제로 있나. 없는 표지 주소를 주면 인스타가 영상까지 오류 2207052로 거절함 (12/29 한국 모닝·미국 책: 보관함이 꽉 차 mp4만 올라가고 표지는 못 올라감)."""
+    for i in range(3):
+        try:
+            r = requests.head(url, allow_redirects=True, timeout=30)
+            if r.ok: return True
+            if r.status_code == 404: return False
+        except requests.RequestException: pass
+        time.sleep(3)
+    return True   # 확인을 못 한 것뿐이면(서버 오류 등) 예전처럼 그대로 넘김
+
+
 def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) -> str:
     """세로 영상을 릴스로. 피드에도 보이게 share_to_feed.
     Instagram 쪽 영상 처리가 가끔 5분을 넘김(12/5 한국 아침 날씨가 그래서 그림으로 올라감) →
@@ -62,7 +74,8 @@ def instagram_reel(region: str, video_url: str, cover_url: str, caption: str) ->
     uid, token = os.environ[f"IG_USER_ID_{region.upper()}"], os.environ[f"IG_TOKEN_{region.upper()}"]
     B = ig_base(token)
     data = {"media_type": "REELS", "video_url": video_url, "caption": caption, "share_to_feed": "true"}
-    if cover_url: data["cover_url"] = cover_url
+    if cover_url and url_ok(cover_url): data["cover_url"] = cover_url
+    elif cover_url: print("::warning::표지 파일이 없음 → 영상 첫 장면을 표지로 씀:", cover_url)
     last = None
     for attempt, minutes in ((1, 12), (2, 10)):
         c = _post(f"{B}/{uid}/media", data, token)["id"]
