@@ -1,0 +1,42 @@
+name: rd-dash
+# 형 12/28: 레드덴바 수익판 (K-Beauty 수익판과 같은 방식). 하루 한 번 유튜브·인스타·스레드(한국·미국) 숫자,
+# 블로그 방문자(VERCEL_TOKEN이 있으면), 수동 값(쿠팡·월마트)을 모아 K뷰티 수익판의 공개키로 잠가 `dash` 브랜치에 올림.
+# 로그에는 어느 쪽이 연결됐는지만 남김(숫자 없음). 페이지: kbeautytopshelf.com/desk-r7k2m9x4/rd/
+on:
+  schedule:
+    - cron: "27 13 * * *"   # LA 5:27 AM (K뷰티 수익판 5:17 다음)
+    - cron: "27 16 * * *"   # 예비 (GitHub 예약이 자주 늦거나 빠짐)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: rd-dash, cancel-in-progress: false }
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt cryptography
+      - env:
+          IG_TOKEN_KR: ${{ secrets.IG_TOKEN_KR }}
+          IG_TOKEN_US: ${{ secrets.IG_TOKEN_US }}
+          THREADS_TOKEN_KR: ${{ secrets.THREADS_TOKEN_KR }}
+          THREADS_TOKEN_US: ${{ secrets.THREADS_TOKEN_US }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_KR: ${{ secrets.YT_REFRESH_KR }}
+          YT_REFRESH_US: ${{ secrets.YT_REFRESH_US }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: python tools/rd_dash.py
+      - name: Publish (one fresh commit on the dash branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/pub && cp out/rd-dash/rd.enc.json /tmp/pub/ && cd /tmp/pub
+          git init -q -b dash
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "red denva board"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dash
+      - run: bash tools/git_sync.sh kr "rd-dash history" state/rd-dash-history.json
