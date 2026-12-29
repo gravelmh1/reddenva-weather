@@ -37,10 +37,10 @@ def queries(kind, k, d):
     return list(dict.fromkeys(qs))
 
 
-def search(S, key, qs, n):
+def search(S, key, qs, n, orient="vertical"):
     seen, out = set(), []
     for q in qs:
-        r = S.get(API, params={"key": key, "q": q[:100], "image_type": "photo", "orientation": "vertical", "safesearch": "true", "per_page": 30, "order": "popular"}, timeout=30); r.raise_for_status()
+        r = S.get(API, params={"key": key, "q": q[:100], "image_type": "photo", "orientation": orient, "safesearch": "true", "per_page": 30, "order": "popular"}, timeout=30); r.raise_for_status()
         for h in r.json().get("hits", []):
             if h["id"] not in seen and not h.get("isAiGenerated"): seen.add(h["id"]); out.append(h)
         if len(out) >= n: break
