@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-29T21:07:22Z",
+ "updated": "2026-12-29T21:11:03Z",
  "categories": [
   {
    "series": "books",
@@ -101,6 +101,18 @@
    "text": "Chewy, delicate, and beautifully French. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-29.jpg"
+   ],
+   "video": ""
+  },
+  {
+   "series": "city",
+   "label": "City of the day",
+   "date": "2026-12-29",
+   "date_label": "Tue, Dec 29, 2026",
+   "title": "City of the day: Boston ✈️",
+   "text": "History on every corner.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/city-us-2026-12-29.jpg"
    ],
    "video": ""
   },
