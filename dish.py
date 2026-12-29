@@ -9,7 +9,7 @@ import argparse, datetime as dt, json, os, random, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RECENT = 21
+RECENT = 90   # 일(형 12/29)
 
 
 def pool(region=None):
@@ -26,10 +26,15 @@ def pick(region, day):
     P = pool(region); mine, other = state(region), state("us" if region == "kr" else "kr")
     if any(x.get("date") == day.isoformat() for x in mine):  # 오늘 이미 고름 → 같은 것
         return next(x["key"] for x in mine if x.get("date") == day.isoformat())
-    n = min(RECENT, max(0, len(P) - 4)); recent = {x["key"] for x in mine[-n:]} | {x["key"] for x in other[-2:]}
+    # 형 12/29 "계속 중복": 90일 안에 나온 건 다시 안 고르고, 한 번도 안 나온 것 먼저. 목록은 tools/fresh_refill.py가 매주 채움.
+    cut = (day - dt.timedelta(days=RECENT)).isoformat(); seen = {x["key"] for x in mine} | {x["key"] for x in other}
+    recent = {x["key"] for x in mine if x.get("date", "") >= cut} | {x["key"] for x in other[-2:]}
     rnd = random.Random(day.toordinal() * (5 if region == "kr" else 7))
-    c = [k for k in P if k not in recent]
-    return rnd.choice(sorted(c or P))
+    for c in ([k for k in P if k not in recent and k not in seen], [k for k in P if k not in recent]):
+        if c: return rnd.choice(sorted(c))
+    last = {}
+    for x in mine: last[x["key"]] = x.get("date", "")
+    return min(sorted(P), key=lambda k: last.get(k, ""))   # 다 90일 안이면 제일 오래전에 나온 것
 
 
 def caption(d, ko):
@@ -58,7 +63,7 @@ def main():
     json.dump(meta, open(f"out/dish-{a.region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"date": meta["date"], "image_url": ku, "video_url": vu, "cover_url": cu}, open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8"))
     st = [x for x in state(a.region) if x.get("date") != meta["date"]] + [{"date": meta["date"], "key": key}]
-    os.makedirs("state", exist_ok=True); json.dump(st[-60:], open(f"state/dish_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    os.makedirs("state", exist_ok=True); json.dump(st[-500:], open(f"state/dish_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("오늘의 요리 준비 완료:", vu)
 
 

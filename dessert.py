@@ -8,7 +8,7 @@ import argparse, datetime as dt, json, os, random, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RECENT = 21   # 3주 안에 나온 디저트는 다시 안 나옴 (목록이 적으면 줄어듦)
+RECENT = 90   # 90일 안에 나온 디저트는 다시 안 나옴 (형 12/29)
 
 
 def pool():
@@ -27,15 +27,20 @@ def pick(region, day):
         return next(x["key"] for x in mine if x.get("date") == day.isoformat())
     seas = [k for k, v in P.items() if day.month in (v.get("season") or [])]
     year = [k for k, v in P.items() if not v.get("season")]
-    n = min(RECENT, max(0, len(P) - 4)); recent = {x["key"] for x in mine[-n:]} | {x["key"] for x in other[-2:]}
+    # 형 12/29 "계속 중복": 90일 안에 나온 건 다시 안 고르고, 한 번도 안 나온 것 먼저. 목록은 tools/fresh_refill.py가 매주 채움.
+    cut = (day - dt.timedelta(days=RECENT)).isoformat(); seen = {x["key"] for x in mine} | {x["key"] for x in other}
+    recent = {x["key"] for x in mine if x.get("date", "") >= cut} | {x["key"] for x in other[-2:]}
     rnd = random.Random(day.toordinal() * (2 if region == "kr" else 3))
-    for cand in (seas, year, list(P)):
-        c = [k for k in cand if k not in recent]
-        if c:
-            # 제철 디저트는 3일에 한 번 정도만 (계속 쿠키만 나오지 않게)
-            if cand is seas and rnd.random() > 0.35: continue
-            return rnd.choice(sorted(c))
-    return rnd.choice(sorted(P))
+    for new_only in (True, False):
+        for cand in (seas, year, list(P)):
+            c = [k for k in cand if k not in recent and (k not in seen or not new_only)]
+            if c:
+                # 제철 디저트는 3일에 한 번 정도만 (계속 쿠키만 나오지 않게)
+                if cand is seas and rnd.random() > 0.35: continue
+                return rnd.choice(sorted(c))
+    last = {}
+    for x in mine: last[x["key"]] = x.get("date", "")
+    return min(sorted(P), key=lambda k: last.get(k, ""))
 
 
 def caption(d, ko):
@@ -64,7 +69,7 @@ def main():
     json.dump(meta, open(f"out/dessert-{a.region}-latest.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump({"date": meta["date"], "image_url": ku, "video_url": vu, "cover_url": cu}, open(f"reel_out/{a.region}-video.json", "w", encoding="utf-8"))
     st = [x for x in state(a.region) if x.get("date") != meta["date"]] + [{"date": meta["date"], "key": key}]
-    os.makedirs("state", exist_ok=True); json.dump(st[-60:], open(f"state/dessert_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    os.makedirs("state", exist_ok=True); json.dump(st[-500:], open(f"state/dessert_{a.region}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print("오늘의 디저트 준비 완료:", vu)
 
 

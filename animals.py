@@ -29,14 +29,19 @@ SUBJECTS = [("golden retriever puppy", "Golden retriever puppy", "아기 골든 
             ("polar bear cub", "Polar bear cub", "아기 북극곰"), ("schnauzer puppy", "Schnauzer puppy", "아기 슈나우저"), ("baby capybara", "Baby capybara", "아기 카피바라"), ("chihuahua puppy", "Chihuahua puppy", "아기 치와와"),
             ("lion cub", "Lion cub", "아기 사자"), ("shih tzu puppy", "Shih tzu puppy", "아기 시추"), ("baby hamster", "Baby hamster", "아기 햄스터"), ("great pyrenees puppy", "Great Pyrenees puppy", "아기 그레이트 피레니즈"),
             ("gosling", "Gosling", "아기 거위"), ("yorkshire terrier puppy", "Yorkie puppy", "아기 요크셔 테리어"), ("baby sloth", "Baby sloth", "아기 나무늘보"), ("german shepherd puppy", "German shepherd puppy", "아기 저먼 셰퍼드"),
-            ("tiger cub", "Tiger cub", "아기 호랑이")]
+            ("tiger cub", "Tiger cub", "아기 호랑이"),
+            # 형 12/29 "동물들도!!!!": 새 동물 더 (영상이 없으면 이 동물은 건너뛰고 다음으로)
+            ("baby giraffe", "Baby giraffe", "아기 기린"), ("zebra foal", "Zebra foal", "아기 얼룩말"), ("baby monkey", "Baby monkey", "아기 원숭이"),
+            ("kangaroo joey", "Kangaroo joey", "아기 캥거루"), ("baby squirrel", "Baby squirrel", "아기 다람쥐"), ("cygnet swan", "Cygnet", "아기 백조"),
+            ("owlet owl", "Owlet", "아기 부엉이"), ("baby turtle", "Baby turtle", "아기 거북"), ("baby gorilla", "Baby gorilla", "아기 고릴라"),
+            ("baby orangutan", "Baby orangutan", "아기 오랑우탄"), ("baby bear cub", "Bear cub", "아기 곰"), ("baby raccoon", "Baby raccoon", "아기 너구리")]
 
 
 # 같은 종류로 묶기: 견종은 전부 "강아지"(Pixabay에선 어차피 "아기 강아지"로 나감), 고양이·소·닭 등도 한 묶음.
 # 12/15 형: "강아지가 여러 번 중복" → 최근 기록을 검색어가 아니라 이 묶음으로 남겨, 같은 동물이 며칠 안에 다시 안 나오게.
 GROUP = {"kitten": "cat", "calf highland cattle": "cow", "calf": "cow", "chick baby chicken": "chick", "chick": "chick",
          "baby rabbit": "rabbit", "bunny": "rabbit", "baby goat kid": "goat", "baby goat": "goat", "penguin chick": "penguin"}
-RECENT_STRICT, RECENT_LOOSE = 14, 5  # 14일 안에 나온 묶음은 먼저 피하고, 영상이 정 없으면 최근 5번만 피함
+RECENT_STRICT, RECENT_LOOSE = 28, 7  # 형 12/29 "동물들도": 최근 28번 안에 나온 묶음은 먼저 피하고(약 한 달), 영상이 정 없으면 최근 7번만 피함
 
 
 def group(q):
@@ -328,7 +333,7 @@ def main():
         new_g = [group(c.get("q", ""))]; ng = name_group(pick.get("name_ko"))
         if ng and ng not in new_g: new_g.append(ng)  # 검색과 실제 동물이 다르면 둘 다 피함
         hist = {"used": (hist.get("used", []) + [c["id"]])[-300:], "recent": (hist.get("recent", []) + [c.get("q", "")])[-5:],
-                "recent_groups": (rg + new_g)[-30:], "pick": pick}
+                "recent_groups": (rg + new_g)[-60:], "pick": pick}
         print("선택:", c["id"], "|", j.get("score"), j.get("why", "")); print(json.dumps(pick, ensure_ascii=False))
     vpath = None
     if pick.get("video"):

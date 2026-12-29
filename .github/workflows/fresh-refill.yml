@@ -1,0 +1,37 @@
+name: fresh-refill
+# 형 12/29 "요리 디저트를 니가 계속 찾아오는게아니야?" / "모든 컨텐츠!": 오늘의 요리·디저트·도시 목록을 매일 점검해
+# 아직 안 나온 게 14개보다 적으면 무료 Gemini로 새 메뉴·도시를 제안받고, Pixabay에 실제 영상이 있는 것만 목록에 추가.
+# 고르는 쪽은 90일 안에 나온 건 다시 안 고르고 한 번도 안 나온 것부터. 공개 저장소라 실행 시간 무료.
+on:
+  schedule:
+    - cron: "40 2 * * *"    # 한국 11:40 KST (디저트 14시·요리 17시 전), 미국 전날 저녁
+  workflow_dispatch:
+    inputs:
+      want: { description: "아직 안 나온 게 이 수보다 적으면 채움", default: "14" }
+permissions:
+  contents: write
+concurrency:
+  group: fresh-refill
+  cancel-in-progress: false
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests
+      - name: 새 요리·디저트·도시 채우기
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          WANT: ${{ inputs.want || '14' }}
+        run: |
+          for job in "dish kr" "dish us" "dessert kr" "city kr" "city us"; do
+            python tools/fresh_refill.py $job --want "$WANT" || echo "::warning::$job 채우기 실패 (기존 목록으로 계속)"
+          done
+      - name: 저장
+        run: |
+          git config user.name "gravelmh1"; git config user.email "gravelmh1@users.noreply.github.com"
+          bash tools/git_sync.sh kr "새 요리·디저트·도시 채움" data/dishes.json data/desserts.json data/cities.json
