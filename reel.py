@@ -451,13 +451,13 @@ def _upload(paths):
     repo = os.environ["GITHUB_REPOSITORY"]; api = f"https://api.github.com/repos/{repo}"
     r = gh("GET", f"{api}/releases/tags/reels")
     if r.status_code == 404:
-        r = gh("POST", f"{api}/releases", json={"tag_name": "reels", "name": "Reels (자동 생성 영상 보관)", "body": "Instagram 릴스 게시용 영상. 3주 지나면 자동 삭제.", "prerelease": True})
+        r = gh("POST", f"{api}/releases", json={"tag_name": "reels", "name": "Reels (자동 생성 영상 보관)", "body": "Instagram 릴스 게시용 영상. 3일 지나면 자동 삭제.", "prerelease": True})
     rel = r.json(); assets = []
     for pg in range(1, 11):  # 100개 넘으면 같은 이름이 안 지워져 422 → 전부 훑기
         got = gh("GET", f"{api}/releases/{rel['id']}/assets", params={"per_page": 100, "page": pg}).json()
         assets += got
         if len(got) < 100: break
-    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=21)
+    cut = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)  # 12/29 형 "지난 영상들 이미 올라간 건 지워도 돼": 3일 지난 건 삭제 (오늘·어제 재게시용만 남김)
     names = [os.path.basename(p) for p in paths]
     gone = [a for a in assets if dt.datetime.fromisoformat(a["created_at"].replace("Z", "+00:00")) < cut or a["name"] in names]
     # 12/29: 릴리스 하나에 파일 1000개가 한도라 꽉 차면 모든 영상 업로드가 422로 실패 → 오래된 것부터 지워 900개 아래로 유지
