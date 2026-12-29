@@ -71,7 +71,7 @@ def ask(kind, region, ex_key, ex, have, n):
     key = os.environ["GEMINI_API_KEY"].strip()
     who, fields = spec(kind, region)
     prompt = f"""You write content for "Red Denva", a cute red panda mascot channel, for {who}.
-Suggest {n} NEW {kind}s that are NOT in this list (or any variation of them): {', '.join(sorted(have))}.
+Suggest {n} NEW {kind}s ({"savory meals only, no desserts or sweets" if kind == "dish" else "sweets and baked goods only" if kind == "dessert" else "cities"}) that are NOT in this list (or any variation of them): {', '.join(sorted(have))}.
 Pick popular, recognizable ones that have plenty of real stock video footage (common words a stock video site would tag). The first q_hero word must be the plain common name (like "chili", "cheesecake", "philadelphia").
 Return ONLY a JSON object: {{"<lowercase_ascii_key>": {{...}}, ...}} where each value has EXACTLY the same fields and style as this example ({ex_key}):
 {json.dumps(ex, ensure_ascii=False)}
@@ -128,7 +128,7 @@ def fix_q(kind, v, key):
     hero = [q for q in v.get("q_hero", []) if isinstance(q, str) and q.strip() and not q.startswith(("pb:", "px:"))]
     cnt = {q: pix_count(q, key) for q in hero[:4]}
     if max(cnt.values(), default=0) < 2: return f"주인공 영상 부족 ({cnt})"
-    v["q_hero"] = sorted(hero[:4], key=lambda q: -min(cnt.get(q, 0), 3))   # 영상 있는 검색어를 앞으로
+    v["q_hero"] = sorted(hero[:4], key=lambda q: -min(cnt.get(q, 0), 2))   # 2개 이상이면 이름 그대로인 검색어(앞쪽) 유지   # 영상 있는 검색어를 앞으로
     def clean(qs): return [q for q in qs if isinstance(q, str) and q.strip() and not q.startswith(("pb:", "px:"))][:4]
     for sc in v.get("steps", []) + v.get("spots", []):
         qs = clean(sc.get("q", []))
@@ -149,6 +149,9 @@ def main():
     pkey = os.environ["PIXABAY_API_KEY"].strip()
     allkeys = set(P) | (set(d.get("kr", {})) | set(d.get("us", {})) if a.kind == "city" else {k for k in d if not k.startswith("_")})
     names = {(v.get("ko") or v.get("name_ko") or v.get("en") or v.get("name_en") or k) for k, v in (P.items())} | allkeys
+    if a.kind in ("dish", "dessert"):   # 요리에 디저트가, 디저트에 요리가 섞이지 않게 (12/29 브라우니·팬케이크가 요리로 들어옴)
+        o = load("dessert" if a.kind == "dish" else "dish"); ok = {k for k in o if not k.startswith("_")}
+        names |= ok | {o[k].get("ko", "") for k in ok} | {o[k].get("en", "") for k in ok}; allkeys |= ok | {k + "s" for k in ok} | {k.rstrip("s") for k in ok}
     ex_key = next(iter(P)); ex = P[ex_key]
     added = []
     for _ in range(3):   # 한 번에 조금씩(무료 모델이 긴 답에서 자주 시간 초과), 모자라면 다시
