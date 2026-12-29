@@ -1,7 +1,24 @@
 {
  "date": "2026-12-28",
- "redo": {},
- "checked": "09:50",
+ "redo": {
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "17:55",
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 인스타"
+   ]
+  },
+  "dessert-daily.yml:{\"dry_run\": \"false\", \"region\": \"us\"}": {
+   "at": "17:55",
+   "ok": true,
+   "what": [
+    "디저트 Threads",
+    "디저트 유튜브",
+    "디저트 인스타"
+   ]
+  }
+ },
+ "checked": "17:55",
  "items": [
   {
    "s": "morning",
@@ -15,6 +32,70 @@
   },
   {
    "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "books",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
    "pf": "youtube",
    "st": "ok"
   }
