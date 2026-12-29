@@ -78,308 +78,384 @@
    "url": "https://link.coupang.com/a/jMvrceEC0O"
   },
   {
-   "key": "steamer",
-   "name": "전자레인지 찜기",
-   "full": "코멧 전자레인지 찜기 550ml + 1200ml 세트, 아이보리, 1세트",
-   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/95377897584443-30a2d55d-b043-4289-af28-ced7d0c1455e.jpg",
-   "why": "전자레인지에 돌리는 찜기 두 개 세트",
-   "hook": "찜 하나에 냄비 꺼내요?",
-   "q": [
-    "steamed eggs",
-    "potato cooking",
-    "kitchen"
-   ],
+   "key": "foodwaste",
+   "name": "음식물 처리기",
+   "full": "미닉스 더 플렌더 PRO 음식물 처리기 가정용, MNFD-120G, 그레이지",
+   "img": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/03/18/12/0/fe96ba38-6a37-4d28-b487-563609bf0a1b.jpg",
+   "url": "https://link.coupang.com/a/jSgLmACb3Q",
+   "why": "음식물 쓰레기를 말리고 갈아 주는 기계",
+   "hook": "음식물 쓰레기, 아직 매일 버리러 가요?",
    "feats": [
     [
-     "전자레인지 전용",
-     "불 없이 전자레인지로 찜 요리를 해요",
-     "steam",
-     "steamed eggs"
-    ],
-    [
-     "두 가지 크기",
-     "550ml 작은 것과 1200ml 큰 것이 같이 와요",
-     "two",
-     "microwave kitchen"
-    ],
-    [
-     "계란찜부터 감자까지",
-     "작은 건 계란찜, 큰 건 감자나 만두에 맞아요",
-     "steam",
-     "potato cooking"
-    ]
-   ],
-   "vs": [
-    "냄비 찜기는 물 끓이고 지켜봐야 해요",
-    "이건 넣고 돌리면 돼서 설거지도 하나예요"
-   ],
-   "url": "https://link.coupang.com/a/jMvrkahSiy"
-  },
-  {
-   "key": "glasslock",
-   "name": "유리 밀폐용기",
-   "full": "글라스락 퍼플에디션 정사각 밀폐용기, 8개, 490ml",
-   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/aefdafc6-9807-4499-976e-0b6cf90fadaa9025459755685289441.png",
-   "why": "같은 크기로 쌓아 쓰는 유리 밀폐용기 8개",
-   "hook": "통에 냄새 배서 버려요?",
-   "q": [
-    "meal prep",
-    "food container",
-    "kitchen"
-   ],
-   "feats": [
-    [
-     "유리 용기",
-     "유리라서 김치 냄새나 카레 색이 덜 배요",
-     "glass",
-     "glass food container"
-    ],
-    [
-     "정사각 490ml",
-     "네모난 모양이라 냉장고에 빈틈없이 쌓여요",
-     "stack",
-     "meal prep containers"
-    ],
-    [
-     "8개 같은 크기",
-     "뚜껑이 모두 같아서 짝 찾기가 쉬워요",
-     "count:8",
-     "meal prep kitchen"
-    ]
-   ],
-   "vs": [
-    "플라스틱 통은 쓰다 보면 냄새와 색이 배요",
-    "이건 유리라 오래 써도 깨끗해 보여요"
-   ],
-   "url": "https://link.coupang.com/a/jMvrsqMK6u"
-  },
-  {
-   "key": "oilspray",
-   "name": "오일 스프레이",
-   "full": "존글로벌 투웨이 오일 스프레이 밀폐 유리병, 470ml, 2개",
-   "img": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/156677b7-dd58-4ada-bd03-10542e62826c3075234195828368465.png",
-   "why": "뿌리기와 따르기가 다 되는 유리 오일병",
-   "hook": "기름, 늘 많이 붓죠?",
-   "q": [
-    "air fryer",
-    "olive oil",
-    "cooking"
-   ],
-   "feats": [
-    [
-     "투웨이",
-     "눌러서 뿌리고, 기울여서 따를 수도 있어요",
-     "spray",
-     "olive oil cooking"
-    ],
-    [
-     "유리병 470ml",
-     "내용물이 보이는 유리병이라 남은 양을 바로 알아요",
-     "glass",
-     "olive oil bottle"
-    ],
-    [
-     "2개 세트",
-     "올리브유, 식용유를 나눠 담기 좋아요",
-     "count:2",
-     "air fryer cooking"
-    ]
-   ],
-   "vs": [
-    "병째 부으면 기름이 한쪽에 몰리고 많이 들어가요",
-    "이건 얇게 뿌려서 골고루, 적게 써요"
-   ],
-   "url": "https://link.coupang.com/a/jMvrAjf56O"
-  },
-  {
-   "key": "trivet",
-   "name": "실리콘 냄비받침",
-   "full": "테이블리즘 실리콘 인덕션 보호 냄비받침, 베이지, 1개",
-   "img": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2690881538253166-c14ba318-db58-4e5d-98f4-331cb55c8998.jpg",
-   "why": "인덕션 위에 까는 실리콘 받침",
-   "hook": "냄비받침 빨기 귀찮죠?",
-   "q": [
-    "hot pot",
-    "dinner table",
-    "kitchen"
-   ],
-   "feats": [
-    [
-     "인덕션 상판 보호",
-     "냄비 밑에 깔아서 상판 긁힘을 막아 줘요",
-     "shield",
-     "induction cooktop"
-    ],
-    [
-     "실리콘 소재",
-     "미끄러지지 않고, 물로 씻어 말리면 끝이에요",
-     "star",
-     "hot pot dinner"
-    ],
-    [
-     "냄비받침 겸용",
-     "식탁에 올리면 뜨거운 냄비 받침이 돼요",
-     "check",
-     "dinner table pot"
-    ]
-   ],
-   "vs": [
-    "천 받침은 국물이 배면 빨아야 해요",
-    "이건 실리콘이라 물로 헹구면 돼요"
-   ],
-   "url": "https://link.coupang.com/a/jMvrIdtlKe"
-  },
-  {
-   "key": "peeler",
-   "name": "멀티 필러",
-   "full": "바겐슈타이거 멀티 스텐 필러, 혼합색상, 1개",
-   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/145447232550808-aa842d59-3e92-4fcd-b524-6caa98f1be9d.jpg",
-   "why": "스테인리스 날로 된 멀티 필러",
-   "hook": "칼로 깎다 속살까지 깎죠?",
-   "q": [
-    "peeling potato",
-    "carrot kitchen",
-    "cooking"
-   ],
-   "feats": [
-    [
-     "스테인리스 날",
-     "녹이 덜 슬고 날이 오래가는 스테인리스예요",
-     "star",
-     "peeling potato"
-    ],
-    [
-     "얇게 벗겨져요",
-     "껍질만 얇게 벗겨서 버리는 부분이 적어요",
+     "건조하고 분쇄",
+     "젖은 음식물을 말리고 잘게 갈아요",
      "blade",
-     "peeling carrot"
+     "food waste"
     ],
     [
-     "여러 채소에",
-     "감자, 당근, 오이 껍질을 한 개로 손질해요",
-     "check",
-     "vegetables kitchen"
+     "양이 확 줄어요",
+     "말리면 부피가 많이 줄어들어요",
+     "compress",
+     "kitchen sink"
+    ],
+    [
+     "냄새 걱정 덜기",
+     "통 안에서 처리해서 냄새가 덜 나요",
+     "wind",
+     "clean kitchen"
     ]
    ],
    "vs": [
-    "칼로 깎으면 속살까지 두껍게 깎여요",
-    "이건 껍질만 얇게 벗겨져요"
+    "음식물은 봉투에 모아 냄새 참으며 자주 버려요",
+    "넣고 돌리면 가루처럼 줄어 가끔만 버려요"
    ],
-   "url": "https://link.coupang.com/a/jMvrPWTQrc"
-  },
-  {
-   "key": "muffin",
-   "name": "실리콘 머핀틀",
-   "full": "아띠래빗 국내제조 쏙쏙 실리콘 머핀틀, 6개",
-   "img": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/397111231387007-a8f749e6-9f31-475c-9f8f-eda4fc536052.jpg",
-   "why": "국내에서 만든 실리콘 머핀틀 6개",
-   "hook": "머핀컵, 한 번 쓰고 버려요?",
    "q": [
-    "muffins baking",
-    "cupcake",
-    "baking"
-   ],
-   "feats": [
-    [
-     "국내 제조",
-     "국내에서 만든 실리콘 틀이에요",
-     "star",
-     "muffins baking"
-    ],
-    [
-     "쏙 빠져요",
-     "말랑한 실리콘이라 눌러 주면 빵이 쏙 빠져요",
-     "check",
-     "cupcake baking"
-    ],
-    [
-     "6개 낱개",
-     "하나씩 따로라 에어프라이어에 원하는 만큼 넣어요",
-     "count:6",
-     "muffins oven"
-    ]
-   ],
-   "vs": [
-    "종이 머핀컵은 한 번 쓰고 버려요",
-    "이건 씻어서 계속 다시 써요"
-   ],
-   "url": "https://link.coupang.com/a/jMvrXptphA"
-  },
-  {
-   "key": "ziplock",
-   "name": "실리콘 지퍼백",
-   "full": "실리팟 프리미엄 실리콘 지퍼백 S + M + L 3종 세트, 라벤더, 1세트",
-   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/114877376364863-d265d66e-9b1e-4a61-9f58-849089e70e0d.jpg",
-   "why": "빨아서 다시 쓰는 실리콘 지퍼백 3종",
-   "hook": "지퍼백, 한 번 쓰고 버려요?",
-   "q": [
-    "freezer food",
-    "meal prep",
-    "kitchen"
-   ],
-   "feats": [
-    [
-     "실리콘 소재",
-     "비닐이 아니라 실리콘이라 씻어서 계속 써요",
-     "rotate",
-     "silicone bag food"
-    ],
-    [
-     "S, M, L 세 크기",
-     "간식부터 고기 소분까지 크기별로 나눠 담아요",
-     "three",
-     "freezer food"
-    ],
-    [
-     "냉동 보관",
-     "소분해서 냉동실에 넣어 두기 좋아요",
-     "lock",
-     "freezer meal prep"
-    ]
-   ],
-   "vs": [
-    "비닐 지퍼백은 한 번 쓰면 쓰레기예요",
-    "이건 빨아서 몇 번이고 다시 써요"
-   ],
-   "url": "https://link.coupang.com/a/jMvuQWCuY0"
-  },
-  {
-   "key": "spicejar",
-   "name": "밀폐 양념통",
-   "full": "수납이야기 BT 밀폐 양념통 6P, 1개, 밀폐 양념통 + 양념통 전용 스푼",
-   "img": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/b738/d475bc6fa63ece8dcbfc7e896a3ce20c2fde795d99e232703430be60d8c9.jpg",
-   "why": "전용 스푼이 같이 오는 밀폐 양념통 6개",
-   "hook": "양념 봉지째 굳히고 있죠?",
-   "q": [
-    "spices kitchen",
-    "kitchen shelf",
+    "kitchen",
+    "clean kitchen",
     "cooking"
-   ],
+   ]
+  },
+  {
+   "key": "blender",
+   "name": "닌자 파워 블렌더",
+   "full": "닌자 디텍트 파워 블렌더 프로, TB201KR",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/02/05/15/0/579b4149-735f-49ed-bc99-c79932be1313.jpg",
+   "url": "https://link.coupang.com/a/jSgLBDOGzc",
+   "why": "재료를 알아서 감지해 갈아 주는 블렌더",
+   "hook": "블렌더가 알아서 시간을 맞춘다고요?",
    "feats": [
     [
-     "밀폐 뚜껑",
-     "뚜껑이 꽉 닫혀서 양념이 덜 눅눅해져요",
-     "lock",
-     "spices jars"
+     "알아서 감지",
+     "넣은 재료를 감지해 속도와 시간을 맞춰요",
+     "star",
+     "smoothie"
     ],
     [
-     "6개 같은 모양",
-     "한 줄로 세우면 양념 자리가 깔끔해요",
-     "stack",
-     "kitchen shelf spices"
+     "얼음도 거뜬",
+     "얼음과 냉동 과일도 곱게 갈아요",
+     "snow",
+     "frozen fruit"
     ],
     [
-     "전용 스푼",
-     "통에 맞는 스푼이 있어서 바로 덜어 써요",
-     "check",
-     "cooking spices"
+     "버튼 한 번",
+     "스무디는 버튼 하나로 끝나요",
+     "rotate",
+     "blender"
     ]
    ],
    "vs": [
-    "봉지째 두면 굳고 흘리기 쉬워요",
-    "이건 통에 담아 스푼으로 깔끔하게 덜어요"
+    "보통 블렌더는 몇 초 돌릴지 내가 정해요",
+    "이건 재료에 맞춰 알아서 멈춰요"
    ],
-   "url": "https://link.coupang.com/a/jMvsdBBxng"
+   "q": [
+    "smoothie",
+    "fruit",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "dishwasher",
+   "name": "미니 식기세척기",
+   "full": "미닉스 미니 식기세척기 PRO 3인용, 오트밀베이지, MNDW-110OB, 고객직접설치",
+   "img": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/b6c7/ad450037e923f5818f9401b33deaac0e60458afb4bcb82045aadd18579c1.jpg",
+   "url": "https://link.coupang.com/a/jSgLQHyioS",
+   "why": "공사 없이 올려 두는 3인용 식기세척기",
+   "hook": "설거지, 공사 없이 맡길 수 있어요?",
+   "feats": [
+    [
+     "직접 설치",
+     "공사 없이 직접 놓고 쓰는 제품이에요",
+     "plug",
+     "kitchen counter"
+    ],
+    [
+     "3인용 크기",
+     "혼자나 둘, 셋 식구에 맞는 크기예요",
+     "size",
+     "dishes"
+    ],
+    [
+     "뜨거운 물 세척",
+     "뜨거운 물로 그릇을 씻어 줘요",
+     "drop",
+     "washing dishes"
+    ]
+   ],
+   "vs": [
+    "큰 식기세척기는 싱크대 공사가 필요해요",
+    "이건 조리대에 올려 두고 바로 써요"
+   ],
+   "q": [
+    "washing dishes",
+    "dishes",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "vacsealer",
+   "name": "스마트 진공포장기",
+   "full": "위즈웰 스마트 진공포장기 WH6010W + 진공포장비닐 10p",
+   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6f7c/b77a3e67b11b24405d66a1327af4eee1e613f144970f4d0bf00fcca37166.jpg",
+   "url": "https://link.coupang.com/a/jSgL5mHaaO",
+   "why": "공기를 빼고 봉투를 붙여 주는 진공포장기",
+   "hook": "고기 냉동할 때 공기 빼고 있어요?",
+   "feats": [
+    [
+     "공기 빼기",
+     "봉투 속 공기를 빨아들여요",
+     "compress",
+     "meat"
+    ],
+    [
+     "열로 밀봉",
+     "봉투 입구를 열로 붙여요",
+     "temp",
+     "food storage"
+    ],
+    [
+     "비닐 같이 와요",
+     "진공포장 비닐 10장이 같이 와요",
+     "stack",
+     "fridge"
+    ]
+   ],
+   "vs": [
+    "지퍼백은 공기가 남아 냉동실에서 성에가 껴요",
+    "공기를 빼고 붙여서 더 오래 보관해요"
+   ],
+   "q": [
+    "meat",
+    "fridge",
+    "kitchen"
+   ]
+  },
+  {
+   "key": "wineopener",
+   "name": "전동 와인오프너",
+   "full": "트레비앙 전동와인오프너 DM-301, 실버, 1개",
+   "img": "https://thumbnail15.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/339657451755641-f2e768fa-dafd-4e8e-a84a-798fcf41119b.jpg",
+   "url": "https://link.coupang.com/a/jSgMjXvLFI",
+   "why": "버튼만 누르면 코르크가 빠지는 오프너",
+   "hook": "와인 따다가 코르크 부러진 적 있죠?",
+   "feats": [
+    [
+     "버튼 하나",
+     "병에 올리고 버튼만 누르면 돼요",
+     "rotate",
+     "wine bottle"
+    ],
+    [
+     "힘 안 들어요",
+     "코르크를 손으로 당기지 않아요",
+     "star",
+     "wine"
+    ],
+    [
+     "깔끔하게",
+     "코르크 부스러기 걱정이 덜해요",
+     "glass",
+     "wine glass"
+    ]
+   ],
+   "vs": [
+    "보통 오프너는 비틀고 힘껏 당겨야 해요",
+    "병에 올리고 버튼만 누르면 끝나요"
+   ],
+   "q": [
+    "wine",
+    "wine glass",
+    "dinner"
+   ]
+  },
+  {
+   "key": "capsule",
+   "name": "캡슐 커피머신",
+   "full": "돌체구스토 지니오S 베이직 캡슐 커피머신, 9784, 화이트",
+   "img": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/339787397775690-151ecbcb-17dc-4c40-9476-4273f441d568.jpg",
+   "url": "https://link.coupang.com/a/jSgMyVhNL2",
+   "why": "캡슐 하나로 커피를 내리는 머신",
+   "hook": "집 커피, 캡슐 하나면 끝나요?",
+   "feats": [
+    [
+     "캡슐 하나",
+     "캡슐을 넣고 버튼만 누르면 돼요",
+     "stack",
+     "coffee capsule"
+    ],
+    [
+     "메뉴가 여러 가지",
+     "캡슐에 따라 라떼, 아메리카노 다 돼요",
+     "cloud",
+     "latte"
+    ],
+    [
+     "작은 크기",
+     "작아서 조리대에 쏙 들어가요",
+     "size",
+     "coffee machine"
+    ]
+   ],
+   "vs": [
+    "원두 커피는 갈고 내리고 치우는 게 일이에요",
+    "캡슐만 바꾸면 매번 같은 맛이에요"
+   ],
+   "q": [
+    "coffee",
+    "coffee machine",
+    "morning"
+   ]
+  },
+  {
+   "key": "thermometer",
+   "name": "3초 고기 온도계",
+   "full": "포원밀리언 3초 탐침 조리용온도계, 1개",
+   "img": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/10835755324416-6498a0bb-7fd1-44ad-816c-4390f0058676.jpg",
+   "url": "https://link.coupang.com/a/jSgMNvS5sW",
+   "why": "찔러 보면 속 온도가 바로 나오는 온도계",
+   "hook": "스테이크, 감으로 굽고 있어요?",
+   "feats": [
+    [
+     "빠른 측정",
+     "탐침을 꽂으면 금방 숫자가 나와요",
+     "temp",
+     "steak"
+    ],
+    [
+     "속까지 정확히",
+     "겉이 아니라 속 온도를 봐요",
+     "star",
+     "grilling"
+    ],
+    [
+     "작고 간편",
+     "서랍에 넣어 두고 꺼내 써요",
+     "size",
+     "kitchen"
+    ]
+   ],
+   "vs": [
+    "보통은 잘라 보거나 감으로 익었는지 봐요",
+    "온도로 보니까 덜 익을 걱정이 없어요"
+   ],
+   "q": [
+    "steak",
+    "grilling",
+    "cooking"
+   ]
+  },
+  {
+   "key": "halfgrill",
+   "name": "반반 전기그릴",
+   "full": "홈플래닛 반반 멀티 전기그릴(개별 온도 조절), AD-SK18",
+   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/c332/7d8838f696200d8dba3a4db312e2435502b64daca2df5a32404bd73adb48.jpg",
+   "url": "https://link.coupang.com/a/jSgM2zEMeq",
+   "why": "양쪽 온도를 따로 맞추는 반반 그릴",
+   "hook": "고기랑 채소, 한 판에 따로 구워요?",
+   "feats": [
+    [
+     "반반 따로",
+     "양쪽 온도를 각각 맞출 수 있어요",
+     "temp",
+     "grilled meat"
+    ],
+    [
+     "한 판에 두 메뉴",
+     "고기와 채소를 한 번에 구워요",
+     "part",
+     "grilled vegetables"
+    ],
+    [
+     "식탁에서 바로",
+     "식탁에 올려 구우면서 먹어요",
+     "plug",
+     "dinner table"
+    ]
+   ],
+   "vs": [
+    "보통 그릴은 온도가 하나라 하나씩 구워요",
+    "반은 센 불, 반은 약한 불로 같이 구워요"
+   ],
+   "q": [
+    "grilled meat",
+    "barbecue",
+    "dinner"
+   ]
+  },
+  {
+   "key": "ovenfryer",
+   "name": "16L 오븐 에어프라이어",
+   "full": "아이닉 대용량 에어프라이어 16L + 7종 조리도구, AO-16LS, 크림화이트",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2980081105188420-b47ae159-e435-4e18-8530-3a613525cae1.jpg",
+   "url": "https://link.coupang.com/a/jSgNi0GJb2",
+   "why": "오븐처럼 큰 16L 에어프라이어",
+   "hook": "통닭이 통째로 들어가는 에어프라이어?",
+   "feats": [
+    [
+     "16L 대용량",
+     "오븐처럼 넉넉한 크기예요",
+     "size",
+     "roast chicken"
+    ],
+    [
+     "조리도구 7종",
+     "꼬치, 바스켓 같은 도구가 같이 와요",
+     "stack",
+     "oven"
+    ],
+    [
+     "기름 없이 바삭",
+     "뜨거운 바람으로 바삭하게 구워요",
+     "wind",
+     "fried chicken"
+    ]
+   ],
+   "vs": [
+    "바구니형 에어프라이어는 한 번에 조금만 들어가요",
+    "선반이 있어 여러 개를 한 번에 구워요"
+   ],
+   "q": [
+    "oven",
+    "roast chicken",
+    "cooking"
+   ]
+  },
+  {
+   "key": "juicer",
+   "name": "콜드프레스 주서",
+   "full": "엔유씨 콜드프레스 주서, NJ-120K, 매트건메탈",
+   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/4974/9738e94e77f5bdb4d7bb7a0bd583e3f99adce33bf56e358e76d4a302a8e3.jpg",
+   "url": "https://link.coupang.com/a/jSgNzjo9Iq",
+   "why": "천천히 눌러 짜는 콜드프레스 착즙기",
+   "hook": "집에서 카페 주스, 어떻게 짜요?",
+   "feats": [
+    [
+     "천천히 눌러 짜요",
+     "빠르게 가는 대신 천천히 눌러 즙을 내요",
+     "compress",
+     "orange juice"
+    ],
+    [
+     "즙만 따로",
+     "주스와 찌꺼기가 따로 나와요",
+     "part",
+     "juice"
+    ],
+    [
+     "과일 채소 다",
+     "과일도 채소도 즙을 낼 수 있어요",
+     "drop",
+     "fruit"
+    ]
+   ],
+   "vs": [
+    "블렌더 주스는 갈아서 걸쭉해요",
+    "눌러 짜서 맑은 즙만 받아요"
+   ],
+   "q": [
+    "orange juice",
+    "fruit",
+    "kitchen"
+   ]
   }
  ],
  "living": [
@@ -460,308 +536,384 @@
    "url": "https://link.coupang.com/a/jMvsvscCvk"
   },
   {
-   "key": "draftseal",
-   "name": "문풍지",
-   "full": "바로문풍지 사계절 우레탄 국내 생산 문풍지 9mm x 18mm x 3m, 3개",
-   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1d11/7844a924324642bec5d84a9d2c9682070032d6d9b2b2f1fd322912fe755b.jpg",
-   "why": "문틈 바람을 막는 우레탄 문풍지",
-   "hook": "문틈 찬바람 느껴져요?",
-   "q": [
-    "window winter",
-    "cozy home",
-    "snow window"
-   ],
+   "key": "roborock",
+   "name": "로보락 로봇청소기",
+   "full": "로보락 로봇청소기 S9 MaxV Ultra(S90VER+EWFD32HRR), 화이트",
+   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2025/02/10/15/4/a2f56ba7-00c9-4596-a9c3-0bf1aa536f3e.jpg",
+   "url": "https://link.coupang.com/a/jSgNN1ZwTQ",
+   "why": "흡입부터 물걸레, 정리까지 하는 로봇청소기",
+   "hook": "청소기를 청소하는 로봇청소기?",
    "feats": [
     [
-     "우레탄 소재",
-     "말랑한 우레탄이 문틈을 꽉 채워요",
-     "wind",
-     "window winter"
+     "먼지+물걸레",
+     "먼지를 빨아들이고 물걸레질도 해요",
+     "rotate",
+     "robot vacuum"
     ],
     [
-     "9mm 두께",
-     "두께가 있어서 틈이 큰 문에도 맞아요",
-     "size",
-     "door home"
+     "스테이션",
+     "돌아오면 스테이션이 뒷정리를 도와요",
+     "stack",
+     "clean floor"
     ],
     [
-     "3m짜리 3개",
-     "문 여러 개에 나눠 붙일 수 있어요",
-     "count:3",
-     "snow window cozy"
-    ]
-   ],
-   "vs": [
-    "얇은 테이프 문풍지는 틈이 다 안 막혀요",
-    "이건 두께감 있게 눌려서 바람을 막아요"
-   ],
-   "url": "https://link.coupang.com/a/jMvsEAcLRY"
-  },
-  {
-   "key": "cablebox",
-   "name": "멀티탭 정리함",
-   "full": "마켓플랜 심플 멀티탭 정리함, 1개, 화이트",
-   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/619e/e75d6f19ddcb6b0b9c37f9b2a8a24c177796302377a250fe0942ce81a3fe.jpg",
-   "why": "멀티탭과 선을 숨기는 정리함",
-   "hook": "멀티탭에 먼지 쌓였죠?",
-   "q": [
-    "living room",
-    "home office",
-    "desk"
-   ],
-   "feats": [
-    [
-     "멀티탭을 쏙",
-     "멀티탭을 통째로 넣고 뚜껑을 닫아요",
-     "lock",
+     "알아서 길 찾기",
+     "집 구조를 익혀서 다녀요",
+     "star",
      "living room"
-    ],
-    [
-     "선 구멍",
-     "옆 구멍으로 필요한 선만 빼서 써요",
-     "check",
-     "home office desk"
-    ],
-    [
-     "깔끔한 화이트",
-     "하얀 상자라 거실, 책상 어디든 어울려요",
-     "star",
-     "clean living room"
     ]
    ],
    "vs": [
-    "밖에 둔 멀티탭은 먼지가 쌓이고 선이 엉켜요",
-    "이건 상자 안에 숨겨서 깔끔하고 먼지도 덜 쌓여요"
+    "보통 로봇청소기는 먼지통을 내가 비워요",
+    "스테이션이 정리를 맡아서 손이 덜 가요"
    ],
-   "url": "https://link.coupang.com/a/jMvsMthCY8"
-  },
-  {
-   "key": "sensorlight",
-   "name": "센서등",
-   "full": "히즈엔 무선 충전식 동작 감지 센서등 자동인식 led 붙이는 조명, 웜옐로우, 1개",
-   "img": "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/909642764174180-3f2c2317-47cf-419d-a0b9-7031aee0ed04.png",
-   "why": "움직이면 켜지는 충전식 붙이는 조명",
-   "hook": "밤에 스위치 더듬어요?",
    "q": [
-    "night light",
-    "hallway night",
-    "bedroom"
-   ],
-   "feats": [
-    [
-     "동작 감지",
-     "사람이 지나가면 저절로 켜지고 꺼져요",
-     "wave",
-     "night hallway"
-    ],
-    [
-     "무선 충전식",
-     "전선이 없어서 충전해서 어디든 써요",
-     "plug",
-     "night light"
-    ],
-    [
-     "붙이는 방식",
-     "공사 없이 신발장, 옷장 안에 붙여요",
-     "check",
-     "bedroom night"
-    ]
-   ],
-   "vs": [
-    "일반 조명은 스위치를 찾아 더듬어야 해요",
-    "이건 지나가기만 하면 알아서 켜져요"
-   ],
-   "url": "https://link.coupang.com/a/jMvsUc6jYW"
-  },
-  {
-   "key": "duster",
-   "name": "양모 먼지털이",
-   "full": "네이쳐리빙 양모 먼지털이개 M, 혼합색상, 1개",
-   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/e4f0/cc3fb540281290c1d9559efc91e02c03a25f0cc55c1faf986d9502d08702.jpg",
-   "why": "양모로 된 먼지털이",
-   "hook": "먼지털이로 먼지 날리죠?",
-   "q": [
-    "cleaning home",
-    "dusting",
+    "robot vacuum",
+    "clean floor",
     "living room"
-   ],
-   "feats": [
-    [
-     "양모 소재",
-     "양모 털이 먼지를 붙잡아서 덜 날려요",
-     "star",
-     "dusting home"
-    ],
-    [
-     "높은 곳까지",
-     "손이 안 닿는 선반 위, 액자 위를 털어요",
-     "size",
-     "cleaning shelves"
-    ],
-    [
-     "M 사이즈",
-     "한 손에 쥐기 편한 중간 크기예요",
-     "check",
-     "living room clean"
-    ]
-   ],
-   "vs": [
-    "깃털 털이는 먼지를 공기 중에 흩날려요",
-    "이건 먼지를 털에 붙여서 모아 와요"
-   ],
-   "url": "https://link.coupang.com/a/jMvs2rhk0O"
+   ]
   },
   {
-   "key": "vacuumbag",
-   "name": "이불 압축팩",
-   "full": "코멧 이불 압축팩, 5개입, 1개",
-   "img": "https://thumbnail7.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/997610570099452-1bf5e072-945e-44ee-882c-59cb3ebdf3fb.jpg",
-   "why": "이불 부피를 줄여 주는 압축팩 5개",
-   "hook": "장롱 한 칸이 이불뿐이죠?",
-   "q": [
-    "blanket bed",
-    "bedroom",
-    "closet"
-   ],
+   "key": "everybot",
+   "name": "에브리봇 물걸레 로봇",
+   "full": "에브리봇 물걸레 로봇청소기 엣지2, RS350, 화이트",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/5096/31978960510b8d4b7753616c3ded4bfd7c8622c9d8a05e7b2ca1c8718e9d.jpg",
+   "url": "https://link.coupang.com/a/jSgN3ck4om",
+   "why": "걸레를 돌리며 바닥을 닦는 물걸레 로봇",
+   "hook": "물걸레질, 로봇한테 맡겨 봤어요?",
    "feats": [
     [
-     "부피를 납작하게",
-     "공기를 빼면 두툼한 이불이 얇아져요",
-     "compress",
-     "blanket bed"
-    ],
-    [
-     "5개입",
-     "계절 이불, 패딩을 여러 개 나눠 담아요",
-     "count:5",
-     "bedroom blankets"
-    ],
-    [
-     "밀봉 보관",
-     "지퍼로 닫아서 먼지와 습기를 덜 타요",
-     "lock",
-     "closet storage"
-    ]
-   ],
-   "vs": [
-    "그냥 개어 두면 장롱 한 칸이 이불로 꽉 차요",
-    "이건 납작하게 줄여서 자리가 남아요"
-   ],
-   "url": "https://link.coupang.com/a/jMvtarmj5E"
-  },
-  {
-   "key": "livingbox",
-   "name": "리빙박스",
-   "full": "가규 국내 제조 모던 라운드 리빙박스, 화이트, M, 2개",
-   "img": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1b3d/43871c2d861a3efb90c32b5e69d315197f56e24a8232792437a32c158fb8.jpg",
-   "why": "국내에서 만든 뚜껑 있는 리빙박스 2개",
-   "hook": "종이 상자, 눅눅해졌죠?",
-   "q": [
-    "storage boxes",
-    "organized closet",
-    "home"
-   ],
-   "feats": [
-    [
-     "국내 제조",
-     "국내에서 만든 리빙박스예요",
-     "star",
-     "storage boxes"
-    ],
-    [
-     "뚜껑 있음",
-     "뚜껑을 덮어 먼지 없이 보관해요",
-     "lock",
-     "organized closet"
-    ],
-    [
-     "라운드 모서리",
-     "모서리가 둥글어서 손이 덜 걸려요",
-     "check",
-     "home storage"
-    ]
-   ],
-   "vs": [
-    "종이 상자는 습기에 눅눅해지고 쌓기 불안해요",
-    "이건 단단하게 쌓아 두고 오래 써요"
-   ],
-   "url": "https://link.coupang.com/a/jMvtkAyqhU"
-  },
-  {
-   "key": "mopcloth",
-   "name": "물걸레 청소포",
-   "full": "케이크린업 물걸레 청소포 30매, 4개",
-   "img": "https://t2a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/d755/cb78be73f96514d7059a86a59df26ce1a59ae58f5c3f68fe38ceef43e200.jpg",
-   "why": "밀대에 끼워 쓰는 물걸레 청소포 120매",
-   "hook": "걸레 빨기 귀찮죠?",
-   "q": [
-    "mopping floor",
-    "cleaning floor",
-    "clean home"
-   ],
-   "feats": [
-    [
-     "물걸레 타입",
-     "물기가 있어서 바닥 얼룩을 닦아 내요",
-     "drop",
+     "회전 물걸레",
+     "걸레 두 개가 돌면서 닦아요",
+     "rotate",
      "mopping floor"
     ],
     [
-     "밀대에 끼우기",
-     "밀대에 끼우면 허리 굽히지 않고 닦아요",
-     "check",
-     "cleaning floor"
+     "구석까지",
+     "벽 쪽 가장자리도 닦도록 만들었어요",
+     "star",
+     "clean floor"
     ],
     [
-     "30매씩 4팩",
-     "120장이라 넉넉하게 써요",
-     "count:120",
-     "clean home floor"
+     "낮은 몸",
+     "낮아서 가구 밑으로 들어가요",
+     "size",
+     "living room"
     ]
    ],
    "vs": [
-    "걸레는 닦고 나서 빨고 말려야 해요",
-    "이건 쓰고 바로 버리면 끝이에요"
+    "손 물걸레는 허리 숙이고 오래 걸려요",
+    "켜 두면 혼자 돌아다니며 닦아요"
    ],
-   "url": "https://link.coupang.com/a/jMvtsLIr3Q"
+   "q": [
+    "mopping floor",
+    "clean floor",
+    "home"
+   ]
   },
   {
-   "key": "handvac",
-   "name": "미니 무선청소기",
-   "full": "클래파 DC모터 다용도 미니 핸디형 무선청소기, 그레이, BVC-H10",
-   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/3639/ea5fa8ffecb7dd80693a5e90db3c6a8a0ec430028ea7158871c126419a09.jpg",
-   "why": "한 손에 드는 DC모터 무선 청소기",
-   "hook": "청소기 꺼내기 귀찮죠?",
-   "q": [
-    "vacuum cleaner",
-    "cleaning sofa",
-    "clean home"
-   ],
+   "key": "codezero",
+   "name": "LG 코드제로 R5",
+   "full": "LG전자 코드제로 R5 로봇청소기 R585WKA, R585WKA1, 카밍베이지",
+   "img": "https://t5a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/327676244500847-9ea9f9ef-20c6-456b-be77-3b9c2c305819.jpg",
+   "url": "https://link.coupang.com/a/jSgOh4Z5eC",
+   "why": "LG가 만든 코드제로 로봇청소기",
+   "hook": "출근한 사이 청소 끝나 있으면?",
    "feats": [
     [
-     "DC모터",
-     "작은 몸체에 DC모터를 넣은 청소기예요",
-     "rotate",
-     "vacuum cleaner"
+     "예약 청소",
+     "정해 둔 시간에 알아서 청소해요",
+     "sun",
+     "robot vacuum"
     ],
     [
-     "무선 핸디형",
-     "선이 없어서 소파 틈, 차 안까지 들고 가요",
+     "앱으로 조절",
+     "휴대폰으로 켜고 끌 수 있어요",
+     "wave",
+     "smartphone"
+    ],
+    [
+     "알아서 충전",
+     "끝나면 충전대로 돌아가요",
      "plug",
-     "cleaning sofa"
-    ],
-    [
-     "미니 사이즈",
-     "선반에 두고 바로 꺼내 쓰기 좋아요",
-     "size",
-     "clean home"
+     "clean floor"
     ]
    ],
    "vs": [
-    "큰 청소기는 꺼내고 선 꽂기가 번거로워요",
-    "이건 집어 들고 바로 빨아들여요"
+    "청소기는 내가 시간 내서 돌려야 해요",
+    "예약해 두면 없는 사이에 끝나 있어요"
    ],
-   "url": "https://link.coupang.com/a/jMvtBdmQBE"
+   "q": [
+    "robot vacuum",
+    "clean floor",
+    "home"
+   ]
+  },
+  {
+   "key": "windowbot",
+   "name": "창문 로봇청소기",
+   "full": "에브리봇 엣지윈도우2 창문 로봇청소기, WS400, 화이트",
+   "img": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2024/11/18/17/4/cc3c3766-ae72-4912-bc34-6abb82c20517.jpg",
+   "url": "https://link.coupang.com/a/jSgOwZH3ls",
+   "why": "유리창에 붙어서 닦는 로봇",
+   "hook": "유리창에 붙어서 혼자 닦는다고요?",
+   "feats": [
+    [
+     "창에 착 붙어요",
+     "유리에 붙어 위아래로 다니며 닦아요",
+     "lock",
+     "window"
+    ],
+    [
+     "높은 곳도",
+     "손 안 닿는 높이까지 올라가요",
+     "size",
+     "window cleaning"
+    ],
+    [
+     "알아서 길 찾기",
+     "가장자리를 감지하며 움직여요",
+     "star",
+     "glass"
+    ]
+   ],
+   "vs": [
+    "유리창은 의자 놓고 팔 뻗어 닦아요",
+    "붙여 두면 로봇이 대신 오르내려요"
+   ],
+   "q": [
+    "window",
+    "window cleaning",
+    "home"
+   ]
+  },
+  {
+   "key": "homecam",
+   "name": "360도 홈캠",
+   "full": "타포 360도 회전형 2K 고화질 스마트 WiFi 홈 카메라 실내용, Tapo C210, 1개",
+   "img": "https://t3c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1763070522583045-0a208164-b0b5-4928-afe5-d7897fe052bc.jpg",
+   "url": "https://link.coupang.com/a/jSgOLVPkt2",
+   "why": "집 안을 휴대폰으로 보는 360도 카메라",
+   "hook": "출근하고 강아지 뭐 하는지 궁금하죠?",
+   "feats": [
+    [
+     "360도 회전",
+     "고개를 돌려 방 전체를 봐요",
+     "rotate",
+     "dog home"
+    ],
+    [
+     "2K 화질",
+     "선명한 화질로 보여 줘요",
+     "star",
+     "living room"
+    ],
+    [
+     "휴대폰으로",
+     "밖에서도 앱으로 바로 봐요",
+     "wave",
+     "smartphone"
+    ]
+   ],
+   "vs": [
+    "집이 궁금하면 가족한테 전화해 물어봐요",
+    "휴대폰 열면 지금 집 안이 보여요"
+   ],
+   "q": [
+    "dog home",
+    "cat",
+    "living room"
+   ]
+  },
+  {
+   "key": "smartbulb",
+   "name": "스마트 컬러 전구",
+   "full": "타포 스마트 Wi-Fi 멀티 컬러 전구 8.7W L530E, 기타색, 1개",
+   "img": "https://t1c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1465412735880251-c690c514-d592-499d-a1c8-8cfeecb5f37c.jpg",
+   "url": "https://link.coupang.com/a/jSgO01rw3o",
+   "why": "휴대폰으로 색을 바꾸는 전구",
+   "hook": "전구 색을 휴대폰으로 바꾼다고요?",
+   "feats": [
+    [
+     "색 바꾸기",
+     "앱에서 원하는 색으로 바꿔요",
+     "sun",
+     "colorful light"
+    ],
+    [
+     "밝기 조절",
+     "밝기를 내 맘대로 줄이고 키워요",
+     "star",
+     "cozy room"
+    ],
+    [
+     "와이파이 연결",
+     "따로 장치 없이 와이파이로 연결해요",
+     "wave",
+     "smartphone"
+    ]
+   ],
+   "vs": [
+    "보통 전구는 켜고 끄는 게 다예요",
+    "분위기에 맞게 색과 밝기를 바꿔요"
+   ],
+   "q": [
+    "cozy room",
+    "colorful light",
+    "home"
+   ]
+  },
+  {
+   "key": "spinmop",
+   "name": "무선 회전 물걸레 청소기",
+   "full": "휴스톰 무선 듀얼스핀 듀얼 라이팅 물걸레 청소기 HS-9000 Series, 혼합색상",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/d74a/9974d2eeda8a15c3f51f05818ab965015993eda47373bf69f989fc222037.jpg",
+   "url": "https://link.coupang.com/a/jSgPf03P2G",
+   "why": "걸레 두 개가 도는 무선 물걸레 청소기",
+   "hook": "걸레가 알아서 돌면 얼마나 편할까요?",
+   "feats": [
+    [
+     "두 걸레가 회전",
+     "걸레 두 개가 돌면서 바닥을 닦아요",
+     "rotate",
+     "mopping floor"
+    ],
+    [
+     "불빛 비추기",
+     "앞을 비춰서 먼지가 잘 보여요",
+     "sun",
+     "clean floor"
+    ],
+    [
+     "선 없이",
+     "무선이라 방마다 끌고 다녀요",
+     "plug",
+     "home"
+    ]
+   ],
+   "vs": [
+    "밀대 걸레는 팔 힘으로 박박 밀어요",
+    "걸레가 돌아서 가볍게 밀기만 해요"
+   ],
+   "q": [
+    "mopping floor",
+    "clean floor",
+    "home"
+   ]
+  },
+  {
+   "key": "purifier",
+   "name": "LG 퓨리케어 360",
+   "full": "LG전자 퓨리케어 360도 Hit 공기청정기 62㎡, AS186HWWA, 화이트",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/02/06/17/2/7d5fa57a-6cd3-4748-8549-ecdd4efbb58d.jpg",
+   "url": "https://link.coupang.com/a/jSgPv3DXX2",
+   "why": "사방에서 공기를 빨아들이는 공기청정기",
+   "hook": "공기청정기, 어디에 둬야 할지 고민이죠?",
+   "feats": [
+    [
+     "360도 흡입",
+     "둘레 전체로 공기를 빨아들여요",
+     "wind",
+     "fresh air"
+    ],
+    [
+     "62㎡ 공간",
+     "넓은 거실도 맡을 수 있어요",
+     "size",
+     "living room"
+    ],
+    [
+     "공기 상태 표시",
+     "공기가 어떤지 불빛으로 보여 줘요",
+     "sun",
+     "home"
+    ]
+   ],
+   "vs": [
+    "앞에서만 빨아들이면 놓는 자리가 중요해요",
+    "둘레 전체로 빨아들여 자리 덜 따져요"
+   ],
+   "q": [
+    "fresh air",
+    "living room",
+    "home"
+   ]
+  },
+  {
+   "key": "steamiron",
+   "name": "무선 스팀다리미",
+   "full": "테팔 무선 프리무브 에어 스팀다리미, FV6550K0, 화이트",
+   "img": "https://t3a.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/6b7b/143c0662bd55fee7a4656f8994a294449c90f33bb62ca30340c93b156a13.jpg",
+   "url": "https://link.coupang.com/a/jSgPKSQXqS",
+   "why": "선 없이 쓰는 테팔 스팀다리미",
+   "hook": "다리미 선 때문에 불편했던 적 있죠?",
+   "feats": [
+    [
+     "선 없는 다리미",
+     "받침에서 데우고 선 없이 다려요",
+     "plug",
+     "ironing"
+    ],
+    [
+     "스팀 분사",
+     "스팀으로 주름을 펴요",
+     "steam",
+     "shirt"
+    ],
+    [
+     "가볍게",
+     "선이 안 걸려 움직임이 자유로워요",
+     "wind",
+     "clothes"
+    ]
+   ],
+   "vs": [
+    "보통 다리미는 선이 옷에 걸려요",
+    "선 없이 다려서 이리저리 편해요"
+   ],
+   "q": [
+    "ironing",
+    "shirt",
+    "clothes"
+   ]
+  },
+  {
+   "key": "bedvac",
+   "name": "UV 침구 무선청소기",
+   "full": "홈리아 BLDC 무선 청소기 + UV C 살균 침구 브러시 + 자동 충전거치대 세트, 화이트, 220BL-PRO",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/09/07/16/2/7e45f8c7-0738-4210-9e05-fc2e9b0252db.jpg",
+   "url": "https://link.coupang.com/a/jSgPZYeoGO",
+   "why": "침구 브러시가 같이 오는 무선 청소기",
+   "hook": "침대 먼지, 마지막으로 언제 털었어요?",
+   "feats": [
+    [
+     "침구 브러시",
+     "UV-C 불빛이 있는 침구용 브러시가 와요",
+     "sun",
+     "bed"
+    ],
+    [
+     "BLDC 모터",
+     "무선 청소기에 BLDC 모터를 썼어요",
+     "wind",
+     "bedroom"
+    ],
+    [
+     "충전 거치대",
+     "세워 두면 거치대에서 충전돼요",
+     "plug",
+     "home"
+    ]
+   ],
+   "vs": [
+    "침구는 털고 햇볕에 말리기 번거로워요",
+    "브러시를 바꿔 끼우고 바로 밀어요"
+   ],
+   "q": [
+    "bed",
+    "bedroom",
+    "home"
+   ]
   }
  ],
  "gadget": [
@@ -877,6 +1029,386 @@
     "kitchen",
     "cooking",
     "vegetables"
+   ]
+  },
+  {
+   "key": "airpodspro",
+   "name": "에어팟 프로 3",
+   "full": "Apple 2025 에어팟 프로 3 USB-C 블루투스 이어폰, MFHP4KH/A, 화이트",
+   "img": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/13880464300917-2f4f4e1b-9bb7-4b73-ba97-0ea444b9e2d9.jpg",
+   "url": "https://link.coupang.com/a/jSgQfgRPoq",
+   "why": "애플의 새 노이즈 캔슬링 이어폰",
+   "hook": "에어팟 프로 3, 뭐가 달라졌을까요?",
+   "feats": [
+    [
+     "노이즈 캔슬링",
+     "주변 소음을 줄여 음악만 들려요",
+     "wave",
+     "headphones"
+    ],
+    [
+     "USB-C 충전",
+     "케이스를 USB-C 선으로 충전해요",
+     "plug",
+     "phone charging"
+    ],
+    [
+     "아이폰과 착",
+     "아이폰 근처에서 열면 바로 연결돼요",
+     "star",
+     "smartphone"
+    ]
+   ],
+   "vs": [
+    "보통 이어폰은 지하철 소음까지 들려요",
+    "소음을 줄여서 작은 소리로도 잘 들려요"
+   ],
+   "q": [
+    "headphones",
+    "music",
+    "city"
+   ]
+  },
+  {
+   "key": "ipad",
+   "name": "아이패드 (A16)",
+   "full": "Apple 2025 아이패드 (A16 모델), 실버, 256GB, Wi-Fi",
+   "img": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/168727120238308-481eaba5-7cd3-49df-80ff-bcf1cbe9e7a3.jpg",
+   "url": "https://link.coupang.com/a/jSgQucNlGS",
+   "why": "A16 칩을 넣은 기본 아이패드",
+   "hook": "아이패드, 기본 모델이면 충분할까요?",
+   "feats": [
+    [
+     "A16 칩",
+     "A16 칩을 넣은 새 기본 모델이에요",
+     "star",
+     "tablet"
+    ],
+    [
+     "256GB",
+     "사진, 영상 넉넉히 담는 256GB예요",
+     "stack",
+     "tablet video"
+    ],
+    [
+     "와이파이 모델",
+     "집, 카페 와이파이로 써요",
+     "wave",
+     "coffee shop"
+    ]
+   ],
+   "vs": [
+    "휴대폰 화면은 영상 보고 공부하기 작아요",
+    "큰 화면으로 보고 쓰고 그려요"
+   ],
+   "q": [
+    "tablet",
+    "coffee shop",
+    "desk"
+   ]
+  },
+  {
+   "key": "applewatch",
+   "name": "애플워치 SE3",
+   "full": "Apple 2026 애플워치 SE3 알루미늄 케이스, 스타라이트, 40mm, GPS, 샌드, S/M",
+   "img": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2026/09/10/5/3/cd1aebdf-b9a8-47e1-9ce0-518afad3f4b7.jpg",
+   "url": "https://link.coupang.com/a/jSgQJJ6Luu",
+   "why": "애플워치 입문용 SE3",
+   "hook": "애플워치, SE로 시작해도 될까요?",
+   "feats": [
+    [
+     "알림을 손목에",
+     "전화, 메시지를 손목에서 확인해요",
+     "wave",
+     "smartwatch"
+    ],
+    [
+     "운동 기록",
+     "걸음과 운동을 기록해요",
+     "star",
+     "running"
+    ],
+    [
+     "40mm 가벼운 크기",
+     "손목이 작아도 부담 없는 40mm예요",
+     "size",
+     "wrist"
+    ]
+   ],
+   "vs": [
+    "알림 올 때마다 휴대폰을 꺼내요",
+    "손목만 보면 바로 확인돼요"
+   ],
+   "q": [
+    "smartwatch",
+    "running",
+    "fitness"
+   ]
+  },
+  {
+   "key": "galaxywatch",
+   "name": "갤럭시워치 8",
+   "full": "삼성전자 갤럭시워치 8 스마트워치 SM-L320N, 실버, 40mm, 블루투스",
+   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/168852404747819-6a803f57-e8ed-407f-a999-3ba02846cf33.jpg",
+   "url": "https://link.coupang.com/a/jSgQYO3VvM",
+   "why": "삼성의 새 스마트워치",
+   "hook": "갤럭시폰 쓰면 워치는 뭐가 좋을까요?",
+   "feats": [
+    [
+     "갤럭시폰과 착",
+     "갤럭시폰과 연결해 알림을 받아요",
+     "wave",
+     "smartwatch"
+    ],
+    [
+     "운동과 수면",
+     "운동과 잠을 기록해요",
+     "star",
+     "sleep"
+    ],
+    [
+     "40mm",
+     "가볍게 차는 40mm 크기예요",
+     "size",
+     "wrist"
+    ]
+   ],
+   "vs": [
+    "휴대폰만 있으면 몸 기록은 놓치기 쉬워요",
+    "차고만 있으면 하루 기록이 남아요"
+   ],
+   "q": [
+    "smartwatch",
+    "fitness",
+    "running"
+   ]
+  },
+  {
+   "key": "buds",
+   "name": "갤럭시 버즈3 FE",
+   "full": "삼성전자 갤럭시 버즈3 FE 블루투스 이어폰, SM-R420N, 블랙",
+   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/168637284916747-6f2d840c-fc2c-4e35-ac63-3df6cc7dd9cc.jpg",
+   "url": "https://link.coupang.com/a/jSgRdKFwPs",
+   "why": "삼성의 가성비 무선 이어폰",
+   "hook": "갤럭시 쓰는데 이어폰은 뭐 쓰세요?",
+   "feats": [
+    [
+     "노이즈 캔슬링",
+     "주변 소리를 줄여 줘요",
+     "wave",
+     "headphones"
+    ],
+    [
+     "갤럭시와 착",
+     "갤럭시폰에서 바로 연결돼요",
+     "star",
+     "smartphone"
+    ],
+    [
+     "작은 케이스",
+     "주머니에 쏙 들어가요",
+     "size",
+     "music"
+    ]
+   ],
+   "vs": [
+    "유선 이어폰은 선이 꼬이고 걸려요",
+    "케이스 열면 바로 연결돼요"
+   ],
+   "q": [
+    "headphones",
+    "music",
+    "city"
+   ]
+  },
+  {
+   "key": "benq",
+   "name": "벤큐 QHD 모니터",
+   "full": "벤큐 QHD 올라운드 모니터, 69cm, GW2790Q(무결점)",
+   "img": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/328906645362641-e329137b-f021-4e4d-9431-bc2f479bd35d.jpg",
+   "url": "https://link.coupang.com/a/jSgRsMEs9c",
+   "why": "눈이 편한 27인치 QHD 모니터",
+   "hook": "노트북 화면만 보고 일하면 목 아프죠?",
+   "feats": [
+    [
+     "QHD 화질",
+     "FHD보다 더 선명한 QHD예요",
+     "star",
+     "computer monitor"
+    ],
+    [
+     "69cm 큰 화면",
+     "27인치라 창 두 개를 띄워요",
+     "size",
+     "office desk"
+    ],
+    [
+     "무결점 제품",
+     "무결점으로 파는 제품이에요",
+     "shield",
+     "home office"
+    ]
+   ],
+   "vs": [
+    "노트북만 쓰면 고개를 숙이고 화면이 작아요",
+    "큰 화면을 눈높이에 두고 일해요"
+   ],
+   "q": [
+    "computer monitor",
+    "office desk",
+    "home office"
+   ]
+  },
+  {
+   "key": "screenbar",
+   "name": "모니터 스크린바",
+   "full": "홈플래닛 LED 모니터 조명 터치식 스크린바, 블랙",
+   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/162502830181035-1a21fc21-ba28-4766-b014-23ffdb407a20.jpg",
+   "url": "https://link.coupang.com/a/jSgRHxpM5c",
+   "why": "모니터 위에 거는 책상 조명",
+   "hook": "모니터 위에 조명을 건다고요?",
+   "feats": [
+    [
+     "모니터에 걸어요",
+     "모니터 위에 올려 두는 조명이에요",
+     "lock",
+     "computer monitor"
+    ],
+    [
+     "책상만 비춰요",
+     "아래 책상 쪽을 비춰요",
+     "sun",
+     "office desk"
+    ],
+    [
+     "터치로 켜기",
+     "손가락 터치로 켜고 조절해요",
+     "star",
+     "night desk"
+    ]
+   ],
+   "vs": [
+    "스탠드는 책상 자리를 차지해요",
+    "모니터에 걸어서 책상이 넓어져요"
+   ],
+   "q": [
+    "office desk",
+    "computer monitor",
+    "night desk"
+   ]
+  },
+  {
+   "key": "magsafe",
+   "name": "맥세이프 슬림 보조배터리",
+   "full": "조이트론 맥세이프 울트라 슬림 보조배터리 C타입, MiniMax100, 블랙",
+   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/26372443595764-db7742a6-2a59-40fc-9833-8ffbcb2f1e82.jpg",
+   "url": "https://link.coupang.com/a/jSgRV9zey4",
+   "why": "폰 뒤에 착 붙는 얇은 보조배터리",
+   "hook": "선 없이 붙이기만 하면 충전돼요?",
+   "feats": [
+    [
+     "자석으로 착",
+     "맥세이프 자석으로 폰 뒤에 붙어요",
+     "lock",
+     "smartphone"
+    ],
+    [
+     "울트라 슬림",
+     "얇아서 붙인 채로 들고 다녀요",
+     "size",
+     "phone charging"
+    ],
+    [
+     "C타입",
+     "USB-C로 배터리를 충전해요",
+     "plug",
+     "travel"
+    ]
+   ],
+   "vs": [
+    "보조배터리는 선을 꽂고 같이 들어야 해요",
+    "폰 뒤에 붙여 두면 끝이에요"
+   ],
+   "q": [
+    "smartphone",
+    "phone charging",
+    "travel"
+   ]
+  },
+  {
+   "key": "smarttag",
+   "name": "갤럭시 스마트태그2",
+   "full": "삼성전자 갤럭시 스마트태그2 위치 추적기 EI-5600, 블랙, 1개",
+   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/492x492ex/image/1025_amir_coupang_oct_80k/8c38/4e3a3ec4928816048da2d5873d575fe0286bbf4052c0965a77e71dc0166a.jpg",
+   "url": "https://link.coupang.com/a/jSgSaLHZqm",
+   "why": "물건 위치를 휴대폰으로 찾는 태그",
+   "hook": "열쇠 어디 뒀는지 또 찾고 있어요?",
+   "feats": [
+    [
+     "위치 찾기",
+     "갤럭시폰 지도에서 위치를 봐요",
+     "star",
+     "keys"
+    ],
+    [
+     "소리 울리기",
+     "가까이 있으면 소리로 찾아요",
+     "wave",
+     "smartphone"
+    ],
+    [
+     "작은 크기",
+     "열쇠고리, 가방에 달아요",
+     "size",
+     "bag"
+    ]
+   ],
+   "vs": [
+    "물건 잃어버리면 기억을 더듬어 찾아요",
+    "휴대폰에서 바로 어디 있는지 봐요"
+   ],
+   "q": [
+    "keys",
+    "bag",
+    "smartphone"
+   ]
+  },
+  {
+   "key": "vmouse",
+   "name": "로지텍 버티컬 마우스",
+   "full": "로지텍 리프트 버티컬 인체공학 무선 블루투스 마우스 LIFT VERTICAL, MR0094, 그래파이트",
+   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/1881409512634153-419bab29-3166-4a9a-9484-6a0849f324ef.jpg",
+   "url": "https://link.coupang.com/a/jSgSplYQay",
+   "why": "손목을 세워 잡는 버티컬 마우스",
+   "hook": "마우스를 세워서 잡는다고요?",
+   "feats": [
+    [
+     "세워 잡는 모양",
+     "악수하듯 손을 세워 잡아요",
+     "rotate",
+     "computer mouse"
+    ],
+    [
+     "무선 블루투스",
+     "선 없이 블루투스로 연결해요",
+     "wave",
+     "office desk"
+    ],
+    [
+     "인체공학",
+     "오래 잡아도 편하게 만들었어요",
+     "star",
+     "home office"
+    ]
+   ],
+   "vs": [
+    "보통 마우스는 손목을 비틀어 엎어 잡아요",
+    "손을 세워서 잡아 손목이 편해요"
+   ],
+   "q": [
+    "computer mouse",
+    "office desk",
+    "home office"
    ]
   },
   {
