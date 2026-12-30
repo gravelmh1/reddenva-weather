@@ -52,7 +52,7 @@ def expected(region, day):
     L.append(("baby", "baby", "10:00", A, own("baby-daily.yml")))
     k = WEEKLY[wd]
     if k:
-        L.append(("weekly", "weekly", "13:00", ("instagram", "youtube") if k != "deriv" else ("instagram",), P("weekly")))
+        L.append(("weekly", "weekly", "13:00", ("youtube",) if k == "netflix" else ("instagram", "youtube") if k != "deriv" else ("instagram",), P("weekly")))  # 형 12/30: 넷플릭스는 인스타 안 올림
         L.append((k, k, "13:00", ("threads",), P("weekly")))
     if D >= START[f"dessert-{region}"]: L.append(("dessert", "dessert", "14:00", A, own("dessert-daily.yml")))
     # 12/25 형 "마감 브리프 없애" → 마감 브리프 점검 안 함
