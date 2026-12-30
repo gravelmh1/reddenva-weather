@@ -1,8 +1,43 @@
 {
  "date": "2026-12-30",
  "redo": {},
- "checked": "07:11",
- "items": [],
+ "checked": "13:25",
+ "items": [
+  {
+   "s": "morning",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "morning",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
  "stray": {},
- "manual": {}
+ "manual": {
+  "threads": [
+   "https://www.threads.com/@reddenva.us/post/DhlmVkTHQZU"
+  ]
+ }
 }
