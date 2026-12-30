@@ -1,0 +1,51 @@
+{
+ "ok": true,
+ "topic": "Sun Protection",
+ "hook": "Sunscreen in winter?",
+ "hook2": "Clouds don't block everything.",
+ "what": "Wear sunscreen even on cloudy or cold days. Apply it to skin not covered by clothing.",
+ "points": [
+  "Clouds let UV rays pass",
+  "Snow and water reflect sun",
+  "Use SPF 30 or higher"
+ ],
+ "know": "Think of clouds like a thin sheer curtain. It hides the sun, but the light still gets through to your skin.",
+ "note": "Don't skip spots just because it's cold. Ask a dermatologist if you have skin concerns.",
+ "end": "Stay bright and sun-safe!",
+ "cap_what": "Wear SPF Every Day",
+ "cap_know": "Like A Sheer Curtain",
+ "cap_note": "Don't Skip Spots",
+ "say_hook": "Yawn... did you know you need sunscreen even when it's cloudy outside?",
+ "say_what": "Put on sunscreen every day, even if it's cold. Cover all your skin.",
+ "say_points": "Clouds and snow can actually bounce more light onto your skin.",
+ "say_know": "Clouds are like a thin curtain; they hide the sun but let light through.",
+ "say_note": "Check with a dermatologist if you have any skin worries.",
+ "q": [
+  [
+   "washing face",
+   "water splash",
+   "sunlight",
+   "cloudy sky"
+  ],
+  [
+   "bathroom sink",
+   "face towel",
+   "sunscreen",
+   "applying lotion"
+  ],
+  [
+   "water drops",
+   "water",
+   "winter landscape",
+   "snow reflection"
+  ],
+  [
+   "hand cream",
+   "lotion",
+   "person smiling",
+   "outdoor park"
+  ]
+ ],
+ "src": "AAD skin care tips",
+ "key": "sunscreen_cloudy"
+}
