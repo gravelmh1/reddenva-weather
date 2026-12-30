@@ -32,14 +32,15 @@
   "pbv:25723",
   "pbv:109716",
   "pbv:129011",
-  "pbv:267194"
+  "pbv:267194",
+  "pbv:146699"
  ],
  "recent": [
-  "chick baby chicken",
   "piglet",
   "koala joey",
   "baby goat kid",
-  "kangaroo joey"
+  "kangaroo joey",
+  "owlet owl"
  ],
  "recent_groups": [
   "chick",
@@ -72,31 +73,32 @@
   "piglet",
   "koala joey",
   "goat",
-  "kangaroo joey"
+  "kangaroo joey",
+  "owlet owl"
  ],
  "pick": {
-  "week": "us-2026-12-29",
-  "id": "pbv:267194",
-  "artist": "DinhAn_TB",
+  "week": "us-2026-12-30",
+  "id": "pbv:146699",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.57,
-  "focus_y": 350,
-  "name_ko": "아기 캥거루",
-  "name_en": "Kangaroo joey",
+  "focus_x": 0.42,
+  "focus_y": 0.28,
+  "name_ko": "아기 부엉이",
+  "name_en": "Owlet",
   "lines_ko": [
-   "엄마 품에서 세상 구경 중.",
-   "두 손 모아 의젓한 자세."
+   "노란 눈 반짝이며 주변 살피는 중.",
+   "호기심 가득한 깃털 요정."
   ],
   "lines_en": [
-   "Looking around from mother.",
-   "Hands together so politely."
+   "Bright yellow eyes watching out.",
+   "Little feathered ball of wonder."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/03/24/267194_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2023/01/16/146699-789804377_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 12
+  "dur": 21
  }
 }
