@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-30T14:35:15Z",
+ "updated": "2026-12-30T14:38:29Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-30",
+   "date_label": "Wed, Dec 30, 2026",
+   "title": "Today's baby animal: Owlet",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-30.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "brief",
    "label": "Morning Brief",
