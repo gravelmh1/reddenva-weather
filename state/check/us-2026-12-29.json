@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
  "redo": {},
- "checked": "15:40",
+ "checked": "22:29",
  "items": [
   {
    "s": "morning",
@@ -49,6 +49,21 @@
    "st": "ok"
   },
   {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
    "s": "city",
    "pf": "instagram",
    "st": "ok"
@@ -60,6 +75,21 @@
   },
   {
    "s": "city",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "ai",
    "pf": "youtube",
    "st": "ok"
   }
