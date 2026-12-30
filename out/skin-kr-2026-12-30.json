@@ -1,0 +1,47 @@
+{
+ "ok": true,
+ "topic": "흐린 날 자외선 차단",
+ "hook": "흐린 날엔 자외선이 없을까요?",
+ "hook2": "구름 낀 날에도 피부는 타요",
+ "what": "옷으로 가리지 않는 피부에 자외선 차단제를 바르세요. 흐린 날이나 추운 날에도 잊지 말고 꼭 챙겨 발라요.",
+ "points": [
+  "흐린 날 자외선 투과",
+  "겨울철 자외선 주의",
+  "반사광으로 노출 증가"
+ ],
+ "know": "구름은 얇은 커튼과 같아요. 햇빛이 커튼을 뚫고 들어오듯 자외선도 구름을 통과해 우리 피부에 닿아요.",
+ "note": "눈이나 모래, 물은 빛을 반사해 자외선을 더 강하게 만들어요. 피부가 계속 불편하면 피부과에 물어보세요.",
+ "end": "오늘도 뽀송하게 지켜줄게요!",
+ "cap_what": "매일 자외선 차단제",
+ "cap_know": "구름은 얇은 커튼",
+ "cap_note": "반사되는 빛 주의",
+ "say_hook": "흐린 날에는 자외선 차단제 안 발라도 괜찮을까요? 사실은 그렇지 않아요.",
+ "say_what": "옷 밖으로 나온 피부에는 자외선 차단제를 꼼꼼히 발라주세요. 날씨가 흐려도 잊지 마세요.",
+ "say_points": "구름을 뚫고 자외선이 최대 80퍼센트까지 들어온대요.",
+ "say_know": "구름은 햇빛을 다 막지 못하는 얇은 커튼 같아요. 그 사이로 자외선이 쏙 들어오는 거죠.",
+ "say_note": "눈이나 모래, 물가에서는 빛이 반사되어 더 강해지니 조심하세요.",
+ "q": [
+  [
+   "washing face",
+   "water splash",
+   "cloudy sky, overcast"
+  ],
+  [
+   "bathroom sink",
+   "face towel",
+   "sunscreen, applying lotion"
+  ],
+  [
+   "water drops",
+   "water",
+   "sunlight, curtain"
+  ],
+  [
+   "hand cream",
+   "lotion",
+   "snow, beach, water reflection"
+  ]
+ ],
+ "src": "미국피부과학회(AAD) 피부 관리 팁",
+ "key": "sunscreen_cloudy"
+}
