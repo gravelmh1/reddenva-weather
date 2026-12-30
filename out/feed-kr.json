@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T04:03:28Z",
+ "updated": "2026-12-30T04:10:20Z",
  "categories": [
   {
    "series": "books",
@@ -106,6 +106,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-30.jpg"
    ],
    "video": "rLyw0pwXDMk"
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2026-12-30",
+   "date_label": "2026.12.30 (수)",
+   "title": "오늘의 요리: 정통 까르보나라 🍳",
+   "text": "생크림 없이 계란과 치즈로만 만드는 진짜 이탈리아 맛이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-30.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "brief",
