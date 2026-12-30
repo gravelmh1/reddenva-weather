@@ -44,6 +44,9 @@ def main():
     if meta.get("date") != day or not meta.get("image_url"):
         print(f"오늘 올릴 카드 없음({meta.get('date')}). 건너뜀"); return
     sf = f"state/{a.region}_ig_{a.slot}.txt"
+    if meta.get("title") == "netflix of the week":  # 형 12/30 "넷플릭스는빼": 인스타 조회수 1~4회라 인스타엔 안 올림 (유튜브·스레드는 그대로)
+        print("Instagram: 넷플릭스 카드는 인스타에 안 올림 (형 12/30). 건너뜀")
+        open(sf, "w").write(day + "\n"); return
     if os.path.exists(sf) and open(sf).read().strip() == day:
         print("Instagram: 오늘 이 시각 카드는 이미 게시함. 건너뜀"); return
     if token.startswith("EAA"):  # 시스템 사용자 토큰: 계정 번호를 직접 지정
