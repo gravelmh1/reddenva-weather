@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-29T22:08:03Z",
+ "updated": "2026-12-30T04:03:28Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,21 @@
  ],
  "items": [
   {
+   "series": "skin",
+   "label": "피부 상식",
+   "date": "2026-12-30",
+   "date_label": "2026.12.30 (수)",
+   "title": "피부 좋아지는 상식: 흐린 날엔 자외선이 없을까요? 🧴",
+   "text": "구름은 얇은 커튼과 같아요. 햇빛이 커튼을 뚫고 들어오듯 자외선도 구름을 통과해 우리 피부에 닿아요. 눈이나 모래, 물은 빛을 반사해 자외선을 더 강하게 만들어요. 피부가 계속 불편하면 피부과에 물어보세요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-4.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "animal",
    "label": "오늘의 아기 동물",
    "date": "2026-12-30",
@@ -90,7 +105,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-30.jpg"
    ],
-   "video": ""
+   "video": "rLyw0pwXDMk"
   },
   {
    "series": "brief",
@@ -102,7 +117,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/morning-kr-2026-12-30.jpg"
    ],
-   "video": ""
+   "video": "4eocanr6Ajs"
   },
   {
    "series": "animal",
