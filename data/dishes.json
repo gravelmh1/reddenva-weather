@@ -2604,5 +2604,222 @@
    "kitchen"
   ],
   "auto": "2026-12-29"
+ },
+ "alfredo": {
+  "ko": "치킨 알프레도",
+  "en": "Chicken Fettuccine Alfredo",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "쉬움 · 20분 · 2인분",
+  "info_en": "Easy · 20 min · serves 2",
+  "why_ko": "고소한 버터와 파르메산 치즈 소스가 닭가슴살과 찰떡이에요.",
+  "why_en": "Silky butter, garlic, and parmesan clinging to tender chicken and pasta.",
+  "ing_ko": [
+   "페투치니 면 200g",
+   "닭가슴살 1장",
+   "버터 3큰술",
+   "다진 마늘 1큰술",
+   "생크림 1컵",
+   "파르메산 치즈 가루 1/2컵",
+   "소금·후추",
+   "올리브유"
+  ],
+  "ing_en": [
+   "7 oz fettuccine",
+   "1 chicken breast, sliced",
+   "3 tbsp butter",
+   "1 tbsp minced garlic",
+   "1 cup heavy cream",
+   "1/2 cup grated parmesan",
+   "Salt & pepper",
+   "Olive oil"
+  ],
+  "ing_say_ko": "페투치니, 닭가슴살, 버터, 생크림, 파르메산 치즈만 챙기세요.",
+  "ing_say_en": "Fettuccine, chicken breast, butter, cream, and plenty of parmesan.",
+  "steps": [
+   {
+    "lab_ko": "1  치킨 굽기",
+    "ko": "팬에 오일을 두르고 소금·후추 친 닭가슴살을 노릇하게 구워 썰기.",
+    "say_ko": "팬에 간을 한 닭가슴살을 노릇노릇하게 구워 썰어 둬요.",
+    "lab_en": "1  SEAR",
+    "en": "Season chicken breast and sear until golden. Slice and set aside.",
+    "say_en": "Season and sear the chicken until golden, then slice it up.",
+    "q": [
+     "chicken breast pan",
+     "cooked chicken",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  면 삶기",
+    "ko": "끓는 소금물에 페투치니 면을 알덴테로 알맞게 삶아내기.",
+    "say_ko": "소금물에 페투치니 면을 쫄깃하게 삶아 건져요.",
+    "lab_en": "2  PASTA",
+    "en": "Boil fettuccine in salted water until al dente. Drain.",
+    "say_en": "Boil the fettuccine in salted water until just al dente.",
+    "q": [
+     "pasta boiling",
+     "boiling water",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  소스 만들기",
+    "ko": "팬에 버터와 마늘을 볶다가 생크림과 치즈를 넣어 녹이기.",
+    "say_ko": "버터와 마늘을 볶고 생크림과 치즈를 넣어 크리미하게 녹여요.",
+    "lab_en": "3  SAUCE",
+    "en": "Melt butter with garlic, then stir in cream and parmesan.",
+    "say_en": "Sauté garlic in butter, then melt in the cream and parmesan.",
+    "q": [
+     "alfredo sauce",
+     "simmering sauce",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  버무리기",
+    "ko": "소스에 면과 치킨을 넣고 골고루 버무려 파슬리 뿌리기.",
+    "say_ko": "소스에 면과 치킨을 넣고 듬뿍 버무려 마무리해요!",
+    "lab_en": "4  TOSS",
+    "en": "Toss pasta and chicken in the sauce until glossy. Serve hot.",
+    "say_en": "Toss the pasta and sliced chicken together until rich and glossy!",
+    "q": [
+     "fettuccine alfredo",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 치즈를 넣을 땐 불을 아주 약하게 줄여야 소스가 뭉치지 않아요.",
+  "tip_en": "Tip: lower the heat before adding parmesan so the sauce stays silky smooth.",
+  "end_ko": "크림과 버터의 만남, 최고의 미각 배당이에요.",
+  "end_en": "Butter and parmesan: guaranteed high returns every single time.",
+  "q_hero": [
+   "pasta",
+   "alfredo",
+   "fettuccine alfredo",
+   "chicken alfredo"
+  ],
+  "q_ing": [
+   "fettuccine",
+   "heavy cream",
+   "parmesan cheese",
+   "chicken breast",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-30"
+ },
+ "lasagna": {
+  "ko": "클래식 라자냐",
+  "en": "Classic Beef Lasagna",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 50분 · 4인분",
+  "info_en": "Medium · 50 min · serves 4",
+  "why_ko": "고기 소스와 치즈가 층층이 쌓여 풍성함이 터지는 파스타예요.",
+  "why_en": "Layers of rich meat sauce, creamy ricotta, and melted mozzarella.",
+  "ing_ko": [
+   "라자냐 면 6장",
+   "다진 소고기 300g",
+   "토마토 소스 2컵",
+   "리코타 치즈 1컵",
+   "모차렐라 치즈 1.5컵",
+   "다진 마늘 1큰술",
+   "올리브유",
+   "소금·후추"
+  ],
+  "ing_en": [
+   "6 lasagna noodles",
+   "2/3 lb ground beef",
+   "2 cups marinara sauce",
+   "1 cup ricotta cheese",
+   "1.5 cups mozzarella, shredded",
+   "1 tbsp minced garlic",
+   "Olive oil",
+   "Salt & pepper"
+  ],
+  "ing_say_ko": "라자냐 면, 다진 소고기, 토마토소스, 리코타와 모차렐라 치즈예요.",
+  "ing_say_en": "Lasagna noodles, ground beef, marinara, ricotta, and mozzarella.",
+  "steps": [
+   {
+    "lab_ko": "1  고기 소스",
+    "ko": "오일에 마늘과 소고기를 볶고 토마토 소스를 넣어 조리기.",
+    "say_ko": "마늘과 소고기를 볶은 뒤 토마토소스를 넣고 자작하게 끓여요.",
+    "lab_en": "1  MEAT SAUCE",
+    "en": "Brown beef and garlic, then simmer with marinara sauce.",
+    "say_en": "Brown the ground beef and garlic, then simmer with marinara.",
+    "q": [
+     "bolognese sauce",
+     "meat sauce pan",
+     "cooking ground beef",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  면 삶기",
+    "ko": "끓는 물에 라자냐 면을 살짝 덜 익게 삶아 물기 빼기.",
+    "say_ko": "라자냐 면을 소금물에 알맞게 삶아 건져 놓아요.",
+    "lab_en": "2  NOODLES",
+    "en": "Boil lasagna noodles until just pliable, then drain flat.",
+    "say_en": "Cook the lasagna sheets until tender, then drain flat.",
+    "q": [
+     "pasta pot",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  층 쌓기",
+    "ko": "용기에 소스, 면, 리코타, 모차렐라 순으로 차곡차곡 쌓기.",
+    "say_ko": "오븐 그릇에 소스, 면, 치즈 순서로 층층이 정성껏 쌓아요.",
+    "lab_en": "3  LAYER",
+    "en": "Layer meat sauce, noodles, ricotta, and mozzarella in a baking dish.",
+    "say_en": "Layer meat sauce, pasta sheets, ricotta, and mozzarella.",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "190도 오븐에 25분간 치즈가 노릇노릇해질 때까지 굽기.",
+    "say_ko": "오븐에 넣고 치즈가 노릇하게 녹아내릴 때까지 구워요!",
+    "lab_en": "4  BAKE",
+    "en": "Bake at 375°F (190°C) for 25 minutes until golden and bubbly.",
+    "say_en": "Bake until bubbly and golden brown on top!",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 오븐에서 꺼내 10분 정도 식힌 뒤 썰어야 층이 무너지지 않아요.",
+  "tip_en": "Tip: let it rest for 10 minutes before slicing so the layers hold neat.",
+  "end_ko": "층층이 쌓인 맛, 복리이자처럼 커지는 행복이에요.",
+  "end_en": "Stacked layers of goodness: that's true compound interest.",
+  "q_hero": [
+   "italian food",
+   "lasagna",
+   "baked lasagna",
+   "lasagna dish"
+  ],
+  "q_ing": [
+   "lasagna noodles",
+   "ricotta cheese",
+   "marinara sauce",
+   "ground beef",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-30"
  }
 }

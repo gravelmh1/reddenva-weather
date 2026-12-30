@@ -1758,6 +1758,360 @@
     "cars"
    ],
    "auto": "2026-12-29"
+  },
+  "berlin": {
+   "name_ko": "베를린",
+   "where_ko": "독일",
+   "season": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "line_ko": "과거와 예술이 자유롭게 숨 쉬는 도시",
+   "say_ko": "자유롭고 힙한 에너지가 넘치는 베를린이에요.",
+   "q_hero": [
+    "brandenburg gate",
+    "berlin",
+    "germany"
+   ],
+   "spots": [
+    {
+     "name_ko": "브란덴부르크 문",
+     "ko": "베를린의 역사를 함께한 상징. 밤에 조명이 켜지면 더 웅장해요.",
+     "say_ko": "브란덴부르크 문 앞에 서면 베를린의 역사가 느껴져요.",
+     "q": [
+      "brandenburg gate night",
+      "brandenburg gate",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "이스트사이드 갤러리",
+     "ko": "남겨진 베를린 장벽 위에 그려진 1km가 넘는 야외 갤러리.",
+     "say_ko": "장벽을 따라 걸으며 알록달록한 그림들을 구경해요.",
+     "q": [
+      "berlin street art",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "박물관 섬",
+     "ko": "슈프레강 위 섬 하나에 세계적인 박물관들이 모여 있어요.",
+     "say_ko": "강변을 산책하며 아름다운 돔 성당과 박물관을 둘러보세요.",
+     "q": [
+      "museum island berlin",
+      "museum island",
+      "berlin cathedral",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "currywurst",
+    "berlin street food",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 또는 경유편 운항"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "소시지와 카레 가루를 얹은 커리부어스트"
+    ]
+   ],
+   "know_say_ko": "길거리에서 파는 따끈한 커리부어스트는 꼭 맛보세요.",
+   "q_end": [
+    "berlin skyline",
+    "berlin sunset",
+    "city",
+    "travel"
+   ],
+   "end_ko": "장벽 너머 펼쳐지는 자유로운 매력에 푹 빠져보세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-30"
+  },
+  "toronto": {
+   "name_ko": "토론토",
+   "where_ko": "캐나다",
+   "season": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "line_ko": "호수와 초고층 빌딩이 어우러진 다채로운 도시",
+   "say_ko": "호수 바람을 맞으며 도시를 즐기기 좋은 토론토예요.",
+   "q_hero": [
+    "cn tower",
+    "toronto skyline",
+    "toronto"
+   ],
+   "spots": [
+    {
+     "name_ko": "CN 타워",
+     "ko": "토론토의 스카이라인을 책임지는 랜드마크. 전망대에서 호수가 한눈에 보여요.",
+     "say_ko": "타워 위에서 내려다보는 온타리오 호수 풍경이 끝내줘요.",
+     "q": [
+      "cn tower toronto",
+      "cn tower",
+      "toronto skyline",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "디스틸러리 디스트릭트",
+     "ko": "붉은 벽돌 양조장을 개조한 감성 가득한 문화 예술 거리.",
+     "say_ko": "옛 벽돌 골목길을 걸으며 카페와 갤러리를 구경해요.",
+     "q": [
+      "toronto street",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "토론토 아일랜드",
+     "ko": "페리를 타고 15분이면 도착. 섬에서 바라보는 도시 전망이 최고예요.",
+     "say_ko": "페리를 타고 섬으로 건너가 그림 같은 도시 풍경을 바라봐요.",
+     "q": [
+      "toronto ferry",
+      "toronto lake",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "poutine",
+    "canadian food",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 13시간"
+    ],
+    [
+     "시차",
+     "서울보다 14시간 늦어요 (여름 13시간)"
+    ],
+    [
+     "꼭 먹기",
+     "바삭한 감자튀김에 그레이비 소스를 얹은 푸틴"
+    ]
+   ],
+   "know_say_ko": "치즈가 쭉 늘어나는 따뜻한 푸틴 한 그릇이면 든든해요.",
+   "q_end": [
+    "toronto skyline night",
+    "toronto night",
+    "city",
+    "travel"
+   ],
+   "end_ko": "호수 너머 반짝이는 도시 불빛에 마음을 투자해보세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-30"
+  },
+  "melbourne": {
+   "name_ko": "멜버른",
+   "where_ko": "호주",
+   "season": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "line_ko": "골목마다 향긋한 커피 향이 가득한 문화 도시",
+   "say_ko": "골목마다 예술과 커피 향이 흐르는 멜버른이에요.",
+   "q_hero": [
+    "melbourne",
+    "australia",
+    "flinders street station"
+   ],
+   "spots": [
+    {
+     "name_ko": "플린더스 스트리트 역",
+     "ko": "노란색 돔과 시계탑이 인상적인 멜버른 만남의 장소.",
+     "say_ko": "고풍스러운 역 앞에서 지나가는 트램을 배경으로 사진을 남겨요.",
+     "q": [
+      "flinders street station",
+      "melbourne street",
+      "melbourne tram",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "호시어 레인",
+     "ko": "드라마 촬영지로도 유명한 골목. 벽면 가득 채운 그래피티가 멋져요.",
+     "say_ko": "알록달록한 그래피티 골목 사이에서 멋진 인생 사진을 찍어보세요.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "야라강",
+     "ko": "도심을 가로지르는 강변 산책로. 해질녘 노을과 야경이 아름다워요.",
+     "say_ko": "해질녘 강변 벤치에 앉아 여유롭게 쉬어가기 좋아요.",
+     "q": [
+      "melbourne river",
+      "melbourne skyline",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "flat white",
+    "melbourne coffee",
+    "coffee cafe",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 10시간 반"
+    ],
+    [
+     "시차",
+     "서울보다 1시간 빨라요 (여름 2시간)"
+    ],
+    [
+     "꼭 먹기",
+     "부드러운 벨벳 거품의 플랫 화이트 커피"
+    ]
+   ],
+   "know_say_ko": "세계적인 커피 도시에서 고소한 플랫 화이트를 꼭 마셔보세요.",
+   "q_end": [
+    "melbourne skyline sunset",
+    "melbourne city",
+    "city",
+    "travel"
+   ],
+   "end_ko": "커피 한 잔에 여행의 여유를 듬뿍 채워보세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-30"
+  },
+  "madrid": {
+   "name_ko": "마드리드",
+   "where_ko": "스페인",
+   "season": [
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "line_ko": "태양과 예술, 밤의 활기가 넘치는 열정의 도시",
+   "say_ko": "스페인의 뜨거운 열정과 예술을 만날 수 있는 마드리드예요.",
+   "q_hero": [
+    "madrid",
+    "spain",
+    "royal palace madrid"
+   ],
+   "spots": [
+    {
+     "name_ko": "마드리드 왕궁",
+     "ko": "유럽에서 손꼽히게 거대한 궁전. 화려한 바로크 양식의 정수예요.",
+     "say_ko": "웅장한 궁전 앞 광장에서 탁 트인 하늘을 감상해 보세요.",
+     "q": [
+      "madrid architecture",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "마요르 광장",
+     "ko": "붉은 건물들이 사방을 감싸고 있는 역사 깊은 광장.",
+     "say_ko": "광장 노천카페에 앉아 햇살을 받으며 여유를 즐기기 좋아요.",
+     "q": [
+      "plaza mayor madrid",
+      "plaza mayor",
+      "madrid square",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_ko": "레티로 공원",
+     "ko": "도심 속 거대한 오아시스. 반짝이는 유리 궁전과 호수가 있어요.",
+     "say_ko": "호수에서 나룻배를 타거나 숲길을 따라 산책하기 딱이에요.",
+     "q": [
+      "madrid park",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "churros",
+    "churros chocolate",
+    "spanish food",
+    "city",
+    "travel"
+   ],
+   "know_ko": [
+    [
+     "비행",
+     "인천에서 직항 약 14시간"
+    ],
+    [
+     "시차",
+     "서울보다 8시간 늦어요 (여름 7시간)"
+    ],
+    [
+     "꼭 먹기",
+     "진한 핫초콜릿에 찍어 먹는 갓 튀긴 추로스"
+    ]
+   ],
+   "know_say_ko": "달콤한 초콜릿에 푹 찍어 먹는 추로스는 최고의 간식이에요.",
+   "q_end": [
+    "madrid sunset",
+    "madrid skyline",
+    "city",
+    "travel"
+   ],
+   "end_ko": "노을빛 광장에서 낭만 가득한 하루를 보내보세요!",
+   "ban": [
+    "highway",
+    "freeway",
+    "traffic",
+    "cars"
+   ],
+   "auto": "2026-12-30"
   }
  },
  "us": {
