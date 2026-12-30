@@ -456,6 +456,272 @@
     "fruit",
     "kitchen"
    ]
+  },
+  {
+   "key": "sodamaker",
+   "name": "탄산수제조기",
+   "full": "딜라이트소다 탄산수제조기, 셰프 화이트",
+   "img": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/0ee0/0ce1e4d0f900da4c40844cb040299c20b2d5d024c8eb28950ea7edfcaff0.jpg",
+   "why": "물 말고 주스, 와인에도 탄산을 넣는 탄산수제조기",
+   "hook": "주스에도 탄산을 넣을 수 있다고요?",
+   "q": [
+    "sparkling water",
+    "lemonade",
+    "drinks"
+   ],
+   "feats": [
+    [
+     "모든 음료에 탄산",
+     "물뿐 아니라 주스, 와인, 콜라에도 탄산을 넣을 수 있어요",
+     "spray",
+     "sparkling drink"
+    ],
+    [
+     "버튼 두 개로 조절",
+     "두 버튼으로 탄산 입자 크기와 강도를 맞춰요",
+     "two",
+     "soda water"
+    ],
+    [
+     "넉넉한 구성",
+     "본체에 탄산 실린더, 1L·0.5L 전용 물병이 함께 와요",
+     "stack",
+     "water bottle"
+    ]
+   ],
+   "vs": [
+    "보통 탄산수제조기는 순수한 물에만 탄산을 넣어요",
+    "이건 주스나 와인에도 바로 넣어요"
+   ],
+   "url": "https://link.coupang.com/a/jURYdGEO4G"
+  },
+  {
+   "key": "creami",
+   "name": "닌자 크리미",
+   "full": "닌자 크리미 아이스크림 메이커, NC300KR",
+   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2596598879385382-18693f1c-0b36-418b-bc9c-3beb85dafb0e.jpg",
+   "why": "얼린 재료를 아이스크림으로 바꿔 주는 디저트 메이커",
+   "hook": "과일 얼려서 아이스크림 되나요?",
+   "q": [
+    "ice cream",
+    "dessert",
+    "frozen fruit"
+   ],
+   "feats": [
+    [
+     "원터치 7가지",
+     "아이스크림, 셔벗, 밀크셰이크, 스무디볼 등 7가지 버튼이 있어요",
+     "star",
+     "ice cream"
+    ],
+    [
+     "얼려서 돌리기",
+     "파인트에 재료를 담아 24시간 얼린 뒤 끼우고 버튼을 눌러요",
+     "rotate",
+     "frozen fruit"
+    ],
+    [
+     "나만의 레시피",
+     "넣을 재료를 직접 골라 나만의 아이스크림을 만들어요",
+     "check",
+     "dessert"
+    ]
+   ],
+   "vs": [
+    "보통은 사 온 아이스크림 맛 중에서 골라요",
+    "이건 넣고 싶은 재료로 직접 만들어요"
+   ],
+   "url": "https://link.coupang.com/a/jURYtIqtsy"
+  },
+  {
+   "key": "standmixer",
+   "name": "오펠 스탠드믹서",
+   "full": "오펠 스탠드믹서 1100W, OFM-1504(레트로 올리브그린)",
+   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/4770552721007526-e233331a-c8c4-4a1b-814f-32f999efb51c.jpg",
+   "why": "거품부터 반죽까지 해 주는 1100W 스탠드믹서",
+   "hook": "빵 반죽, 아직 손으로 치대요?",
+   "q": [
+    "baking",
+    "dough",
+    "kitchen"
+   ],
+   "feats": [
+    [
+     "1100W 모터",
+     "1100W 모터로 반죽까지 힘 있게 돌려요",
+     "star",
+     "baking dough"
+    ],
+    [
+     "날 세 가지",
+     "5.5L 스테인리스 볼에 거품기, 혼합기, 반죽기를 바꿔 끼워요",
+     "three",
+     "mixing bowl"
+    ],
+    [
+     "6단 속도와 터보",
+     "속도를 6단으로 고르고 터보로 잠깐 세게 돌려요",
+     "rotate",
+     "whisk cream"
+    ]
+   ],
+   "vs": [
+    "손 거품기는 팔이 아프고 오래 걸려요",
+    "이건 볼에 넣고 속도만 고르면 돼요"
+   ],
+   "url": "https://link.coupang.com/a/jURYIGUnVA"
+  },
+  {
+   "key": "sousvide",
+   "name": "태리 수비드머신",
+   "full": "태리 수비드머신 WiFi, TS850W",
+   "img": "https://t1a.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2023/05/04/11/3/edb567c7-e9f5-4ec9-9e04-9aa2eaac6951.jpg",
+   "why": "정한 온도로 물에서 천천히 익히는 수비드머신",
+   "hook": "스테이크, 집에서 수비드로 해요?",
+   "q": [
+    "steak",
+    "sous vide",
+    "kitchen"
+   ],
+   "feats": [
+    [
+     "0.5도 정밀 제어",
+     "물 온도를 ±0.5도까지 정밀하게 맞춰요",
+     "temp",
+     "steak"
+    ],
+    [
+     "Wi-Fi 원격 제어",
+     "Wi-Fi로 멀리서도 온도와 시간을 조절해요",
+     "wave",
+     "sous vide cooking"
+    ],
+    [
+     "예약 조리",
+     "원하는 때에 조리가 시작되게 예약해요",
+     "rotate",
+     "steak dinner"
+    ]
+   ],
+   "vs": [
+    "팬에 구우면 겉과 속 익기가 달라져요",
+    "이건 정한 온도의 물에서 고르게 익혀요"
+   ],
+   "url": "https://link.coupang.com/a/jURYXxKoJE"
+  },
+  {
+   "key": "dehydrator",
+   "name": "신일 식품건조기",
+   "full": "신일 6단 디지털 식품건조기, SFD-D250WK",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fdcc/f42d0bf47144e5d940c8be0ef8555da04c368df70c7062e2143eaf7f3382.jpg",
+   "why": "과일, 채소를 말리는 6단 디지털 식품건조기",
+   "hook": "과일칩, 집에서 말려 봤어요?",
+   "q": [
+    "dried fruit",
+    "vegetables",
+    "healthy snack"
+   ],
+   "feats": [
+    [
+     "6단 트레이",
+     "트레이 여섯 칸에 재료를 나눠 한 번에 말려요",
+     "stack",
+     "dried fruit"
+    ],
+    [
+     "높이 조절",
+     "트레이 높이를 바꿔 두꺼운 재료도 넣어요",
+     "size",
+     "vegetables"
+    ],
+    [
+     "48시간 타이머",
+     "온도와 시간을 디지털로 맞추고 최대 48시간까지 설정해요",
+     "temp",
+     "fruit slices"
+    ]
+   ],
+   "vs": [
+    "오븐으로 말리면 계속 지켜봐야 해요",
+    "이건 온도와 시간을 맞춰 두면 알아서 말려요"
+   ],
+   "url": "https://link.coupang.com/a/jURZcgkLU4"
+  },
+  {
+   "key": "espresso",
+   "name": "필립스 라떼고",
+   "full": "필립스 라떼고 3000 시리즈 전자동 에스프레소 커피머신, EP3347/93, 혼합색상",
+   "img": "https://thumbnail6.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/1bf7/43e5ff94e7c2df9b4efed98dfb365de8deb7e59f47ef06514aad20dee4c0.jpg",
+   "why": "원두를 갈아 바로 내리는 전자동 에스프레소 머신",
+   "hook": "원두 커피, 버튼 하나로 될까요?",
+   "q": [
+    "coffee",
+    "espresso",
+    "latte"
+   ],
+   "feats": [
+    [
+     "세라믹 그라인더",
+     "세라믹 그라인더로 원두를 갈고 분쇄도를 12단계로 맞춰요",
+     "blade",
+     "coffee beans"
+    ],
+    [
+     "라떼고 우유 시스템",
+     "튜브 없는 두 부품이라 물에 헹궈 금방 씻어요",
+     "drop",
+     "latte"
+    ],
+    [
+     "아쿠아클린 필터",
+     "필터를 쓰면 석회 제거를 오래 미룰 수 있어요",
+     "shield",
+     "espresso"
+    ]
+   ],
+   "vs": [
+    "캡슐 머신은 캡슐을 계속 사야 해요",
+    "이건 원두를 넣으면 바로 갈아서 내려요"
+   ],
+   "url": "https://link.coupang.com/a/jUR0aVmb9M"
+  },
+  {
+   "key": "speedpot",
+   "name": "쿠쿠 스피드팟",
+   "full": "쿠쿠 스피드팟 멀티쿠커, CMC-A0655FB",
+   "img": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/18fd/46a54bc612d0e4bb23582cf809b3b96bb54104d1f248591dcacb95d7ad6b.png",
+   "why": "재료 넣고 버튼만 누르는 5.7L 멀티쿠커",
+   "hook": "찜, 조림을 한 솥으로 끝낼까요?",
+   "q": [
+    "stew",
+    "family dinner",
+    "cooking"
+   ],
+   "feats": [
+    [
+     "5.7L 대용량",
+     "넉넉한 5.7L 내솥이라 여럿이 먹을 양도 돼요",
+     "size",
+     "family dinner"
+    ],
+    [
+     "버튼으로 끝",
+     "재료를 넣고 메뉴를 고른 뒤 취사 버튼만 눌러요",
+     "check",
+     "stew"
+    ],
+    [
+     "안전 스팀 배출",
+     "김이 안전하게 빠지도록 스팀 배출 기능이 있어요",
+     "steam",
+     "steam cooking"
+    ]
+   ],
+   "vs": [
+    "가스레인지 요리는 불 앞을 지켜야 해요",
+    "이건 재료 넣고 버튼만 누르면 돼요"
+   ],
+   "url": "https://link.coupang.com/a/jUR0q4NnqK"
   }
  ],
  "living": [
@@ -914,6 +1180,82 @@
     "bedroom",
     "home"
    ]
+  },
+  {
+   "key": "smartplug",
+   "name": "타포 스마트 플러그",
+   "full": "타포 미니 스마트 Wi-Fi 플러그, 72mm, 1개",
+   "img": "https://thumbnail1.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/376140708833107-c4f3889b-f2b2-4bde-927c-3487541641cc.jpg",
+   "why": "앱으로 가전을 켜고 끄는 미니 스마트 플러그",
+   "hook": "나가서 전원 끄는 거 깜빡했죠?",
+   "q": [
+    "cozy home",
+    "living room lamp",
+    "home"
+   ],
+   "feats": [
+    [
+     "앱으로 원격 제어",
+     "밖에서도 앱으로 꽂힌 기기를 켜고 꺼요",
+     "wave",
+     "home appliance"
+    ],
+    [
+     "일정과 타이머",
+     "일정과 타이머로 정한 때에 자동으로 켜고 꺼요",
+     "rotate",
+     "living room lamp"
+    ],
+    [
+     "외출 모드",
+     "집에 사람이 있는 것처럼 기기를 켰다 껐다 해요",
+     "lock",
+     "cozy home night"
+    ]
+   ],
+   "vs": [
+    "보통 콘센트는 직접 가서 꺼야 해요",
+    "이건 앱이나 일정으로 알아서 꺼요"
+   ],
+   "url": "https://link.coupang.com/a/jUR2pAqRTU"
+  },
+  {
+   "key": "circulator",
+   "name": "아이리스 서큘레이터",
+   "full": "아이리스 저소음 컴팩트 에어 써큘레이터, PCF-HD15N(블랙)",
+   "img": "https://t2a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/6aab/76558f6697d3f564a2336077e684de8a37356c617400688722900fb10fa2.jpg",
+   "why": "방 안 공기를 돌려 주는 컴팩트 서큘레이터",
+   "hook": "난방 바람, 방에 골고루 도나요?",
+   "q": [
+    "living room",
+    "air circulation",
+    "cozy home"
+   ],
+   "feats": [
+    [
+     "작은 크기",
+     "책상이나 바닥 어디든 두기 좋은 작은 크기예요",
+     "size",
+     "living room"
+    ],
+    [
+     "각도 6단계",
+     "위아래 각도를 6단계로 바꿔 천장 쪽으로도 보내요",
+     "rotate",
+     "air circulation"
+    ],
+    [
+     "바람 3단계",
+     "바람 세기를 세 단계로 골라요",
+     "wind",
+     "fan breeze"
+    ]
+   ],
+   "vs": [
+    "보통 바람은 앉은 사람 쪽으로만 불어요",
+    "이건 각도를 위로 올려 방 공기를 돌려요"
+   ],
+   "url": "https://link.coupang.com/a/jUR1p9Fzl6"
   }
  ],
  "gadget": [
