@@ -32,14 +32,15 @@
   "pbv:156928",
   "pbv:174105",
   "pbv:83227",
-  "pbv:269919"
+  "pbv:269919",
+  "pbv:2776"
  ],
  "recent": [
-  "baby rabbit",
   "lamb",
   "calf highland cattle",
   "duckling",
-  "baby monkey"
+  "baby monkey",
+  "baby squirrel"
  ],
  "recent_groups": [
   "rabbit",
@@ -72,31 +73,32 @@
   "lamb",
   "cow",
   "duckling",
-  "baby monkey"
+  "baby monkey",
+  "baby squirrel"
  ],
  "pick": {
-  "week": "kr-2026-12-30",
-  "id": "pbv:269919",
-  "artist": "fspik",
+  "week": "kr-2026-12-31",
+  "id": "pbv:2776",
+  "artist": "jLasWilson",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.53,
-  "focus_y": 0.48,
-  "name_ko": "아기 원숭이",
-  "name_en": "Baby monkey",
+  "focus_x": 0.58,
+  "focus_y": 0.28,
+  "name_ko": "아기 다람쥐",
+  "name_en": "Baby squirrel",
   "lines_ko": [
-   "작은 손으로 나뭇잎 쥐는 중.",
-   "호기심 가득한 눈빛."
+   "나무 기둥에 살짝 기대어 서 있음.",
+   "호기심 가득한 눈빛으로 세상을 봄."
   ],
   "lines_en": [
-   "Holding a leaf with tiny hands.",
-   "Full of curious little eyes."
+   "Leaning against the tree trunk.",
+   "Looking around with curious eyes."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2025/04/05/269919_large.mp4",
-  "vw": 1080,
-  "vh": 1920,
-  "dur": 17
+  "video": "https://cdn.pixabay.com/video/2016/04/11/2776-162397040_large.mp4",
+  "vw": 1920,
+  "vh": 1080,
+  "dur": 23
  }
 }
