@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "Automated shopping",
+ "hook": "Could AI buy your groceries?",
+ "hook2": "New software aims to shop for you",
+ "what": "Everli is developing infrastructure for personal AI assistants to handle grocery orders, price checks, and delivery.",
+ "points": [
+  "Everli builds AI shopping tech",
+  "Morgan Stanley sees billions in sales",
+  "Payment rules still being set"
+ ],
+ "know": "How does it work?: Like a personal shopper who follows your strict list and budget, the software reads your preferences and clicks buy for you. Based on the article and common retail steps.",
+ "note": "Good to know: Could save time on chores, but wrong purchases and payment rules remain a challenge.",
+ "end": "Time for a nap after shopping, Zzz",
+ "cap_what": "Automated grocery tech",
+ "cap_know": "Like a personal shopper",
+ "cap_note": "Convenience with limits",
+ "say_hook": "Today in AI: could software soon buy your weekly groceries for you?",
+ "say_what": "Everli is developing infrastructure for personal AI assistants to handle grocery orders and price comparisons.",
+ "say_points": "Experts forecast AI shopping could facilitate up to 385 billion dollars in US e-commerce.",
+ "say_know": "Think of it like a personal assistant who strictly follows your grocery list and spending limits.",
+ "say_note": "It could make chores easier, but clear payment rules are still needed.",
+ "q": [
+  [
+   "grocery store",
+   "shopping cart"
+  ],
+  [
+   "computer screen",
+   "online shopping"
+  ],
+  [
+   "cash register",
+   "shopping bags"
+  ],
+  [
+   "person writing",
+   "budget notes"
+  ]
+ ],
+ "src": "Coinpaper",
+ "link": "https://coinpaper.com/41590/ai-agents-could-soon-buy-your-groceries-who-will-control-online-shopping",
+ "title": "AI Agents Could Soon Buy Your Groceries: Who Will Control Online Shopping?",
+ "day": "2026-12-29"
+}
