@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T07:03:22Z",
+ "updated": "2026-12-30T10:55:22Z",
  "categories": [
   {
    "series": "books",
@@ -129,15 +129,15 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-30.jpg"
    ],
-   "video": ""
+   "video": "VvNdiGCmQUg"
   },
   {
    "series": "ai",
    "label": "오늘의 AI 지식",
    "date": "2026-12-30",
    "date_label": "2026.12.30 (수)",
-   "title": "오늘의 AI 지식: 인공지능이 스스로 일해도 안전할까요? 🤖",
-   "text": "마치 운전면허 시험처럼 인공지능이 위험한 행동을 하지 않는지 미리 확인하는 과정이에요. 규칙을 잘 지키는지 확인하는 검사라고 보면 돼요.",
+   "title": "오늘의 AI 지식: 컴퓨터 무작위 수는 가짜일까요? 🤖",
+   "text": "컴퓨터가 만드는 무작위 수는 시작점이 같으면 결과도 같아지는 가짜 수예요. 주사위를 던질 때마다 눈금이 무작위로 나오는 것처럼, 반도체 속에서 매번 달라지는 전기 흐름을 이용해 진짜 무작위 수를 얻는 방식이에요.",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-1.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-2.jpg",
