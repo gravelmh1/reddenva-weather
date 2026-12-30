@@ -29,6 +29,9 @@ def pick(region, day):
     # 형 12/29 "계속 중복": 90일 안에 나온 건 다시 안 고르고, 한 번도 안 나온 것 먼저. 목록은 tools/fresh_refill.py가 매주 채움.
     cut = (day - dt.timedelta(days=RECENT)).isoformat(); seen = {x["key"] for x in mine} | {x["key"] for x in other}
     recent = {x["key"] for x in mine if x.get("date", "") >= cut} | {x["key"] for x in other[-2:]}
+    import weekly_pick
+    wk = weekly_pick.first(f"dish_{region}", day, set(P) - recent)   # 형 12/30: 일요일 조사 추천 먼저 (90일 안에 나온 건 빼고)
+    if wk: return wk
     rnd = random.Random(day.toordinal() * (5 if region == "kr" else 7))
     for c in ([k for k in P if k not in recent and k not in seen], [k for k in P if k not in recent]):
         if c: return rnd.choice(sorted(c))

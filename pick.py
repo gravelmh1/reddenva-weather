@@ -24,6 +24,9 @@ def choose(slot, items, day):
         if x.get("date") == day.isoformat(): return x["key"]   # 오늘 이미 고름 → 같은 것
     used = [x["key"] for x in st]
     keys = [x["key"] for x in items]
+    import weekly_pick
+    wk = weekly_pick.first(slot, day, set(keys) - {x["key"] for x in st[-(len(keys) // 2):]})   # 형 12/30: 일요일 조사 추천 먼저 (최근 절반은 빼고)
+    if wk: return wk
     fresh = [k for k in keys if k not in used]                    # 한 바퀴 다 돌 때까지 안 겹치게
     if fresh: return fresh[0]
     last = {x["key"] for x in st[-(len(keys) // 2):]}             # 한 바퀴 뒤엔 최근 절반 빼고 오래된 순
@@ -53,7 +56,7 @@ def main():
     sys.path.insert(0, ROOT); import pick_card, reel, reel_data
     day = dt.datetime.now(ZoneInfo("Asia/Seoul")).date()
     items = pick_card.load(a.slot)
-    key = a.pick or choose(a.slot, items, day); p = dict(next(x for x in items if x["key"] == key)); print("오늘의 덴바 픽템:", a.slot, day, key, p["name"])
+    key = a.pick or choose(a.slot, items, day); p = dict(next(x for x in items if x["key"] == key)); p["hook"] = __import__("weekly_pick").hook(a.slot, key, day) or p.get("hook"); print("오늘의 덴바 픽템:", a.slot, day, key, p["name"])
     os.makedirs("out", exist_ok=True); os.makedirs("reel_out", exist_ok=True); os.makedirs("reel_in", exist_ok=True)
     ph = pick_card.photo(p["img"], os.path.abspath(f"reel_in/pick-{key}.jpg"))
     card = os.path.abspath(f"out/{kind}-{region}-{day}.jpg"); pick_card.render(a.slot, key, card, ph)
