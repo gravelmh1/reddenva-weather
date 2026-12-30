@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T04:10:20Z",
+ "updated": "2026-12-30T04:13:07Z",
  "categories": [
   {
    "series": "books",
@@ -93,7 +93,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-kr-2026-12-30-4.jpg"
    ],
-   "video": ""
+   "video": "VHNBuyng4e8"
   },
   {
    "series": "animal",
@@ -106,6 +106,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-30.jpg"
    ],
    "video": "rLyw0pwXDMk"
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-30",
+   "date_label": "2026.12.30 (수)",
+   "title": "오늘의 디저트: 시나몬 롤 🍰",
+   "text": "온 집안에 퍼지는 달콤한 시나몬 향. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-30.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "dish",
