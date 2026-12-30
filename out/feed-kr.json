@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T06:12:27Z",
+ "updated": "2026-12-30T07:03:22Z",
  "categories": [
   {
    "series": "books",
@@ -128,6 +128,21 @@
    "text": "생크림 없이 계란과 치즈로만 만드는 진짜 이탈리아 맛이에요. 레시피는 마지막 장면에!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2026-12-30.jpg"
+   ],
+   "video": ""
+  },
+  {
+   "series": "ai",
+   "label": "오늘의 AI 지식",
+   "date": "2026-12-30",
+   "date_label": "2026.12.30 (수)",
+   "title": "오늘의 AI 지식: 인공지능이 스스로 일해도 안전할까요? 🤖",
+   "text": "마치 운전면허 시험처럼 인공지능이 위험한 행동을 하지 않는지 미리 확인하는 과정이에요. 규칙을 잘 지키는지 확인하는 검사라고 보면 돼요.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-kr-2026-12-30-4.jpg"
    ],
    "video": ""
   },
