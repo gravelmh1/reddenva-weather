@@ -1,0 +1,13 @@
+import io,os,sys,requests
+sys.path.insert(0,'.')
+import pin_card as p
+from PIL import Image,ImageDraw,ImageOps
+key=os.environ["PIXABAY_API_KEY"].strip();S=requests.Session()
+hs=p.search(S,key,["lasagna","lasagne","lasagna plate"],40)+p.search(S,key,["lasagna","lasagne"],40,"horizontal")
+hs=[h for h in hs if {"lasagna","lasagne"}&set(p.words(h["tags"]))][:24]
+im=Image.new("RGB",(1800,1640),"white");d=ImageDraw.Draw(im)
+for i,h in enumerate(hs):
+    print(h["id"],h["imageWidth"],h["imageHeight"],h["tags"])
+    t=ImageOps.fit(Image.open(io.BytesIO(S.get(h["webformatURL"],timeout=30).content)).convert("RGB"),(295,380));x,y=i%6*300,i//6*410
+    im.paste(t,(x,y));d.text((x+4,y+384),str(h["id"]),fill="black",font_size=22)
+im.save("cand.jpg")
