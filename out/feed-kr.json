@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T22:03:19Z",
+ "updated": "2026-12-30T22:06:22Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2026-12-31",
+   "date_label": "2026.12.31 (목)",
+   "title": "오늘의 아기 동물: 아기 다람쥐",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-31.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "skin",
    "label": "피부 상식",
