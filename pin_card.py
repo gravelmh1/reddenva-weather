@@ -11,6 +11,7 @@ W, H = 1000, 1500
 FILES = {"dessert": "desserts.json", "dish": "dishes.json"}
 API = "https://pixabay.com/api/"
 SKIPW = {"classic", "homemade", "fluffy", "creamy", "rich", "fudgy", "vanilla", "easy", "crispy", "one", "bowl", "and", "al", "e", "the", "bbq", "pan", "seared", "beef", "korean", "japanese", "portuguese"}
+RAW = {"uncooked", "raw", "dry", "dough"}   # 완성된 요리가 아닌 재료 사진 (12/30 라자냐 핀에 마른 면 사진이 뽑혔음)
 
 
 def js(*p): return json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))
@@ -57,7 +58,8 @@ def photo(S, key, kind, k, d):
     need = {w for w in words(name(kind, d)) if w not in SKIPW} or set(words(name(kind, d)))
     q = queries(kind, k, d)[:2]
     for h in search(S, key, q, 40) + search(S, key, q, 40, "horizontal"):
-        if need <= set(words(h["tags"])) and h["imageWidth"] >= 1000: return h
+        tags = words(h["tags"])
+        if need <= set(tags) and not RAW & set(tags) and h["imageWidth"] >= 1000: return h
     return None
 
 

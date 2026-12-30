@@ -1,5 +1,6 @@
 name: pin-cards
 on: { push: { branches: [claude/project-thread-63mqr5] } }
+permissions: { contents: write }
 jobs:
   c:
     runs-on: ubuntu-latest
@@ -10,5 +11,6 @@ jobs:
       - run: pip install -q pillow requests
       - run: python tools/pin_cand.py
         env: { PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}" }
-      - uses: actions/upload-artifact@v4
-        with: { name: cand, path: cand.jpg }
+      - run: |
+          git config user.name gravelmh1; git config user.email gravelmh1@users.noreply.github.com
+          git add -f cand.jpg; git commit -qm cand; git push -q origin HEAD:claude/project-thread-63mqr5

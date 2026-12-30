@@ -11,3 +11,7 @@ for i,h in enumerate(hs):
     t=ImageOps.fit(Image.open(io.BytesIO(S.get(h["webformatURL"],timeout=30).content)).convert("RGB"),(295,380));x,y=i%6*300,i//6*410
     im.paste(t,(x,y));d.text((x+4,y+384),str(h["id"]),fill="black",font_size=22)
 im.save("cand.jpg")
+
+d=p.js("data","dishes.json")
+for k in ("lasagna","alfredo"):
+    h=p.photo(S,key,"dish",k,d[k]);print("AUTO",k,h and (h["id"],h["tags"]))
