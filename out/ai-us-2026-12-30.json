@@ -1,0 +1,45 @@
+{
+ "ok": true,
+ "topic": "New AI models",
+ "hook": "Can AI now edit single parts?",
+ "hook2": "New tools handle images and music.",
+ "what": "Google released new AI models for coding, music, security, and tasks.",
+ "points": [
+  "New model edits single parts",
+  "Music tool maps track sections",
+  "Agent helps manage schedules"
+ ],
+ "know": "Like a puzzle where you can swap just one piece without redoing the whole thing, the new music tool lets you edit single verses.",
+ "note": "Available to subscribers and partners through various apps and web tools.",
+ "end": "Time to panda-monium of music!",
+ "cap_what": "New AI models released",
+ "cap_know": "Edit single music parts",
+ "cap_note": "Available in apps now",
+ "say_hook": "Today in AI: can computer programs now edit just one part of a song?",
+ "say_what": "Google released a broad set of new AI models for music, security, and everyday tasks.",
+ "say_points": "The new music tool lets creators revise individual verses without starting over.",
+ "say_know": "It works like a puzzle where you swap one piece without redoing the whole thing.",
+ "say_note": "These updates are rolling out to apps and subscribers now.",
+ "q": [
+  [
+   "office",
+   "computer"
+  ],
+  [
+   "music studio",
+   "soundboard"
+  ],
+  [
+   "puzzle pieces",
+   "desk"
+  ],
+  [
+   "software",
+   "screen"
+  ]
+ ],
+ "src": "afaqs!",
+ "link": "https://www.afaqs.com/news/digital/google-closes-2026-with-fresh-ai-models-creative-tools-and-agents-12964752",
+ "title": "Google closes 2026 with fresh AI models, creative tools and agents",
+ "day": "2026-12-30"
+}

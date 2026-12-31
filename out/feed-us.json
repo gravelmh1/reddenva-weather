@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-30T21:10:00Z",
+ "updated": "2026-12-31T04:09:20Z",
  "categories": [
   {
    "series": "books",
@@ -93,7 +93,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-30-3.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/skin-us-2026-12-30-4.jpg"
    ],
-   "video": ""
+   "video": "J1EJnPCknWs"
   },
   {
    "series": "animal",
@@ -117,7 +117,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2026-12-30.jpg"
    ],
-   "video": ""
+   "video": "CyAxgU6vaW8"
   },
   {
    "series": "dish",
@@ -128,6 +128,21 @@
    "text": "Crispy tortillas loaded with seasoned meat and crunchy greens. Full recipe at the end!",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2026-12-30.jpg"
+   ],
+   "video": "fDN8N70HtT8"
+  },
+  {
+   "series": "ai",
+   "label": "Today in AI",
+   "date": "2026-12-30",
+   "date_label": "Wed, Dec 30, 2026",
+   "title": "Today in AI: Can AI now edit single parts? 🤖",
+   "text": "Like a puzzle where you can swap just one piece without redoing the whole thing, the new music tool lets you edit single verses.",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-30-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-30-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-30-3.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/ai-us-2026-12-30-4.jpg"
    ],
    "video": ""
   },
