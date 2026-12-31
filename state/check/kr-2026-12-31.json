@@ -1,7 +1,7 @@
 {
  "date": "2026-12-31",
  "redo": {},
- "checked": "16:00",
+ "checked": "19:56",
  "items": [
   {
    "s": "baby",
@@ -40,6 +40,21 @@
   },
   {
    "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
    "pf": "youtube",
    "st": "ok"
   }
