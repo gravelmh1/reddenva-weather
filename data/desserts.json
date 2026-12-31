@@ -3108,5 +3108,309 @@
    "dessert"
   ],
   "auto": "2026-12-31"
+ },
+ "crepe": {
+  "ko": "달콤한 크레페",
+  "en": "Sweet French Crepes",
+  "season": [],
+  "info_ko": "쉬움 · 25분 + 반죽 휴지 30분 · 8장",
+  "info_en": "Easy · 25 min + 30 min rest · makes 8",
+  "why_ko": "얇고 쫄깃해서 과일이나 잼 어디에나 어울려요.",
+  "why_en": "Thin, buttery edges that wrap around any sweet filling.",
+  "ing_ko": [
+   "밀가루 125g",
+   "달걀 2개",
+   "우유 300ml",
+   "녹인 버터 30g",
+   "설탕 2큰술",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "1 cup flour",
+   "2 eggs",
+   "1 1/4 cups milk",
+   "2 Tbsp melted butter",
+   "2 Tbsp sugar",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "밀가루, 달걀, 우유, 녹인 버터, 설탕, 소금만 있으면 돼요.",
+  "ing_say_en": "Flour, eggs, milk, melted butter, sugar, and a pinch of salt.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 섞기",
+    "ko": "밀가루, 달걀, 우유, 설탕, 소금을 멍울 없이 곱게 풀기.",
+    "say_ko": "볼에 모든 재료를 넣고 덩어리 없이 부드럽게 섞어요.",
+    "lab_en": "1  WHISK",
+    "en": "Whisk flour, eggs, milk, sugar, and salt until smooth.",
+    "say_en": "Whisk everything together until the batter is silky smooth.",
+    "q": [
+     "whisking batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  버터 넣고 휴지",
+    "ko": "녹인 버터를 섞고 냉장고에서 30분간 반죽 쉬게 하기.",
+    "say_ko": "녹인 버터를 넣고 냉장고에서 삼십 분 쉬어 줍니다.",
+    "lab_en": "2  REST",
+    "en": "Stir in melted butter and rest the batter for 30 minutes.",
+    "say_en": "Stir in the melted butter and chill it for thirty minutes.",
+    "q": [
+     "melted butter",
+     "mixing bowl",
+     "batter",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  얇게 부치기",
+    "ko": "달군 팬에 버터를 살짝 두르고 반죽을 얇게 돌려 펴기.",
+    "say_ko": "팬을 달궈 버터를 바르고 반죽을 얇게 둘러요.",
+    "lab_en": "3  SWIRL & COOK",
+    "en": "Butter a hot skillet, pour a ladle of batter, and swirl thin.",
+    "say_en": "Butter a skillet, pour in the batter, and swirl it thin.",
+    "q": [
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  뒤집고 완성",
+    "ko": "가장자리가 들리면 뒤집어 30초 더 굽고 과일 얹기.",
+    "say_ko": "가장자리가 노릇하면 휙 뒤집어 살짝만 더 익혀요.",
+    "lab_en": "4  FLIP & SERVE",
+    "en": "Flip when edges crisp, cook 30 seconds more, and fold.",
+    "say_en": "Flip when edges curl up, cook briefly, and fold with fruit.",
+    "speak_en": "Flip when edges curl up, cook thirty seconds, and fold with fruit.",
+    "q": [
+     "crepe",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 체에 한 번 걸러주면 훨씬 매끄러워요.",
+  "tip_en": "Tip: strain the batter through a sieve for ultra-silky crepes.",
+  "end_ko": "얇게 부쳐도 행복 지수는 두툼하게 올라가요.",
+  "end_en": "Thin margins, but maximum sweet returns.",
+  "q_hero": [
+   "crepe",
+   "crepes",
+   "french crepe"
+  ],
+  "q_ing": [
+   "milk eggs",
+   "butter",
+   "flour",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "souffle": {
+  "ko": "바닐라 수플레",
+  "en": "Vanilla Souffle",
+  "season": [],
+  "info_ko": "보통 · 35분 · 4개",
+  "info_en": "Medium · 35 min · makes 4",
+  "why_ko": "오븐에서 갓 솟아오른 구름 같은 부드러움.",
+  "why_en": "Warm, airy clouds that rise dramatically in the oven.",
+  "ing_ko": [
+   "우유 240ml",
+   "달걀 3개 (노른자·흰자 분리)",
+   "설탕 50g",
+   "밀가루 2큰술",
+   "버터 30g",
+   "바닐라 익스트랙 1작은술"
+  ],
+  "ing_en": [
+   "1 cup milk",
+   "3 eggs, separated",
+   "1/4 cup sugar",
+   "2 Tbsp flour",
+   "2 Tbsp butter",
+   "1 tsp vanilla extract"
+  ],
+  "ing_say_ko": "우유, 달걀, 설탕, 밀가루, 버터, 바닐라를 준비해요. 달걀은 흰자와 노른자를 나눠요.",
+  "ing_say_en": "Milk, eggs separated into yolks and whites, sugar, flour, butter, and vanilla.",
+  "steps": [
+   {
+    "lab_ko": "1  그릇 준비",
+    "ko": "램킨 안쪽에 실온 버터를 바르고 설탕을 골고루 둘러 털기.",
+    "say_ko": "수플레 틀 안쪽에 버터를 위로 바르고 설탕을 둘러요.",
+    "lab_en": "1  PREP RAMEKINS",
+    "en": "Brush ramekins with soft butter upward and coat with sugar.",
+    "say_en": "Brush ramekins with butter upwards and coat with sugar.",
+    "q": [
+     "ramekin",
+     "butter baking",
+     "baking prep",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  베이스 끓이기",
+    "ko": "녹인 버터에 밀가루, 우유를 끓인 뒤 노른자와 바닐라 섞기.",
+    "say_ko": "버터와 밀가루, 따뜻한 우유를 끓이고 노른자를 섞어요.",
+    "lab_en": "2  MAKE BASE",
+    "en": "Cook butter, flour, and milk into a thick paste, then stir in yolks.",
+    "say_en": "Cook butter, flour, and milk until thick, then whisk in the yolks.",
+    "q": [
+     "custard",
+     "cooking sauce",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  머랭 섞기",
+    "ko": "흰자에 설탕을 넣고 뿔이 서게 휘핑한 뒤 반죽에 조심조심 섞기.",
+    "say_ko": "흰자에 설탕을 넣고 단단하게 휘핑해 살살 섞어요.",
+    "lab_en": "3  WHIP MERINGUE",
+    "en": "Beat egg whites with sugar to soft peaks, then gently fold in.",
+    "say_en": "Whip egg whites to glossy peaks, then fold into the base gently.",
+    "q": [
+     "meringue",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  부풀리기",
+    "ko": "틀에 채우고 190도 오븐에서 12~14분간 부풀어 오를 때까지 굽기.",
+    "say_ko": "틀에 붓고 190도 오븐에서 12분에서 14분 구워요.",
+    "lab_en": "4  BAKE HIGH",
+    "en": "Bake at 375°F for 12 to 14 minutes until tall and golden.",
+    "say_en": "Bake twelve to fourteen minutes until puffy and golden.",
+    "speak_en": "Bake at three seventy-five, twelve to fourteen minutes until puffy.",
+    "q": [
+     "baked dessert",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 굽는 동안 오븐 문을 절대 열지 마세요.",
+  "tip_en": "Tip: never open the oven door while they are rising.",
+  "end_ko": "오븐에서 터진 수플레처럼 내 기분도 수직 상승!",
+  "end_en": "Watch your baking portfolio rise straight up.",
+  "q_hero": [
+   "dessert",
+   "souffle",
+   "vanilla souffle"
+  ],
+  "q_ing": [
+   "eggs milk",
+   "ramekin",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "truffles": {
+  "ko": "클래식 생초콜릿",
+  "en": "Chocolate Truffles",
+  "season": [
+   11,
+   12,
+   1,
+   2
+  ],
+  "info_ko": "쉬움 · 20분 + 냉장 2시간 · 20개",
+  "info_en": "Easy · 20 min + 2 hr chill · makes 20",
+  "why_ko": "입안에서 사르르 녹아내리는 진한 초콜릿의 정석.",
+  "why_en": "Rich, velvety ganache dusted in bittersweet cocoa.",
+  "ing_ko": [
+   "다크 초콜릿 200g",
+   "생크림 120ml",
+   "버터 20g (실온)",
+   "코코아가루 3큰술"
+  ],
+  "ing_en": [
+   "7 oz dark chocolate",
+   "1/2 cup heavy cream",
+   "1 1/2 Tbsp butter, soft",
+   "3 Tbsp unsweetened cocoa powder"
+  ],
+  "ing_say_ko": "다크 초콜릿, 생크림, 버터, 코코아가루 딱 네 가지만 있으면 돼요.",
+  "ing_say_en": "Dark chocolate, heavy cream, butter, and unsweetened cocoa powder.",
+  "steps": [
+   {
+    "lab_ko": "1  생크림 데우기",
+    "ko": "생크림을 냄비 가장자리가 바글거릴 때까지만 따뜻하게 데우기.",
+    "say_ko": "생크림을 냄비 가장자리가 끓어오를 때까지 데워요.",
+    "lab_en": "1  HEAT CREAM",
+    "en": "Warm heavy cream in a small pot just until tiny bubbles rim the edge.",
+    "say_en": "Heat the cream gently until tiny bubbles appear around the edge.",
+    "q": [
+     "saucepan cooking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  가나슈 만들기",
+    "ko": "다진 초콜릿에 부어 녹이고, 버터를 넣어 윤기 나게 젓기.",
+    "say_ko": "초콜릿에 붓고 녹인 뒤 버터를 넣어 윤기 나게 섞어요.",
+    "lab_en": "2  MELT GANACHE",
+    "en": "Pour over chopped chocolate, let sit a minute, then stir in soft butter.",
+    "say_en": "Pour over chopped chocolate and stir in the butter until silky.",
+    "q": [
+     "chocolate ganache",
+     "melting chocolate",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  틀에 굳히기",
+    "ko": "사각 틀에 랩을 깔고 평평하게 부어 냉장고에서 2시간 굳히기.",
+    "say_ko": "틀에 붓고 냉장고에서 두 시간 동안 단단하게 굳혀 줍니다.",
+    "lab_en": "3  CHILL FIRM",
+    "en": "Pour into a lined square pan and refrigerate for 2 hours until firm.",
+    "say_en": "Pour into a lined pan and chill for two hours until set.",
+    "q": [
+     "pouring chocolate",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  가루 묻히기",
+    "ko": "따뜻한 칼로 네모나게 자르고 코코아가루를 듬뿍 묻히기.",
+    "say_ko": "칼로 한 입 크기로 자르고 코코아가루를 골고루 묻혀요.",
+    "lab_en": "4  SLICE & DUST",
+    "en": "Cut into neat squares with a warm knife and toss in cocoa powder.",
+    "say_en": "Slice with a warm knife and coat generously in cocoa powder.",
+    "speak_en": "Slice with a warm knife and coat generously in cocoa powder.",
+    "q": [
+     "cocoa powder",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 칼을 따뜻한 물에 데워 닦아가며 자르면 단면이 아주 깔끔해요.",
+  "tip_en": "Tip: wipe the knife warm between slices for sharp, clean edges.",
+  "end_ko": "달콤하게 녹아드는 초콜릿처럼 자산도 스무스하게!",
+  "end_en": "Smooth compound growth in every single bite.",
+  "q_hero": [
+   "chocolate",
+   "truffles",
+   "chocolate truffles"
+  ],
+  "q_ing": [
+   "dark chocolate",
+   "heavy cream",
+   "cocoa powder",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
  }
 }
