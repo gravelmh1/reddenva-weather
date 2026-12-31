@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-30T22:06:22Z",
+ "updated": "2026-12-31T04:05:08Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,19 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-31.jpg"
+   ],
+   "video": "gp5EpxhvvOE"
+  },
+  {
+   "series": "deriv",
+   "label": "파생 브리핑",
+   "date": "2026-12-31",
+   "date_label": "2026.12.31 (목)",
+   "title": "목요일 파생 브리핑 · 12/30(수) 마감 기준",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-31-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/deriv-kr-2026-12-31-2.jpg"
    ],
    "video": ""
   },
