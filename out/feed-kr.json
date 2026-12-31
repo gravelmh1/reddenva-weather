@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-31T22:03:21Z",
+ "updated": "2026-12-31T22:05:01Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2027-01-01",
+   "date_label": "2027.01.01 (금)",
+   "title": "오늘의 아기 동물: 아기 백조",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2027-01-01.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "animal",
    "label": "오늘의 아기 동물",
