@@ -33,14 +33,15 @@
   "pbv:109716",
   "pbv:129011",
   "pbv:267194",
-  "pbv:146699"
+  "pbv:146699",
+  "pbv:80274"
  ],
  "recent": [
-  "piglet",
   "koala joey",
   "baby goat kid",
   "kangaroo joey",
-  "owlet owl"
+  "owlet owl",
+  "zebra foal"
  ],
  "recent_groups": [
   "chick",
@@ -74,31 +75,32 @@
   "koala joey",
   "goat",
   "kangaroo joey",
-  "owlet owl"
+  "owlet owl",
+  "zebra foal"
  ],
  "pick": {
-  "week": "us-2026-12-30",
-  "id": "pbv:146699",
+  "week": "us-2026-12-31",
+  "id": "pbv:80274",
   "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.42,
-  "focus_y": 0.28,
-  "name_ko": "아기 부엉이",
-  "name_en": "Owlet",
+  "focus_x": 0.28,
+  "focus_y": 0.58,
+  "name_ko": "아기 얼룩말",
+  "name_en": "Zebra foal",
   "lines_ko": [
-   "노란 눈 반짝이며 주변 살피는 중.",
-   "호기심 가득한 깃털 요정."
+   "엄마 곁에서 아늑한 오후 보내는 중.",
+   "줄무늬마저 사랑스러운 발걸음."
   ],
   "lines_en": [
-   "Bright yellow eyes watching out.",
-   "Little feathered ball of wonder."
+   "Enjoying a cozy afternoon nearby.",
+   "Every tiny stripe is pure magic."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2023/01/16/146699-789804377_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/07/05/80274-572838316_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 21
+  "dur": 22
  }
 }
