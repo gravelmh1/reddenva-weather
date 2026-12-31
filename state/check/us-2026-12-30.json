@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
  "redo": {},
- "checked": "13:25",
+ "checked": "18:43",
  "items": [
   {
    "s": "morning",
@@ -32,12 +32,53 @@
    "s": "baby",
    "pf": "youtube",
    "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "skin",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "dish",
+   "pf": "youtube",
+   "st": "ok"
   }
  ],
  "stray": {},
- "manual": {
-  "threads": [
-   "https://www.threads.com/@reddenva.us/post/DhlmVkTHQZU"
-  ]
- }
+ "manual": {}
 }

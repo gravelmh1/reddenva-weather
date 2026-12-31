@@ -1,8 +1,24 @@
 {
  "date": "2026-12-31",
  "redo": {},
- "checked": "06:25",
- "items": [],
+ "checked": "11:43",
+ "items": [
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
