@@ -2482,5 +2482,631 @@
    "dessert"
   ],
   "auto": "2026-12-31"
+ },
+ "pecanpie": {
+  "ko": "클래식 피칸파이",
+  "en": "Classic Pecan Pie",
+  "season": [
+   10,
+   11,
+   12
+  ],
+  "info_ko": "쉬움 · 20분 + 굽기 50분 · 8조각",
+  "info_en": "Easy · 20 min + 50 min bake · 8 slices",
+  "why_ko": "고소한 피칸이 듬뿍 박힌 쫀득한 필링은 가을 겨울의 선물이에요.",
+  "why_en": "Toasted pecans nestled in rich caramel custard taste like holiday comfort.",
+  "ing_ko": [
+   "파이 생지 1장 (9인치)",
+   "피칸 200g",
+   "흑설탕 100g",
+   "물엿이나 옥수수시럽 180ml",
+   "녹인 버터 60g",
+   "달걀 3개",
+   "바닐라 익스트랙 1작은술",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "1 unbaked pie crust (9-inch)",
+   "2 cups pecans",
+   "1/2 cup brown sugar",
+   "3/4 cup corn syrup or honey",
+   "1/4 cup melted butter",
+   "3 eggs",
+   "1 tsp vanilla extract",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "파이 생지, 피칸, 흑설탕, 시럽, 녹인 버터, 달걀, 바닐라예요.",
+  "ing_say_en": "Pie crust, pecans, brown sugar, corn syrup, melted butter, three eggs, and vanilla.",
+  "steps": [
+   {
+    "lab_ko": "1  필링 섞기",
+    "ko": "볼에 달걀, 흑설탕, 시럽, 녹인 버터, 바닐라, 소금을 넣고 고루 섞기.",
+    "say_ko": "달걀에 흑설탕, 시럽, 녹인 버터, 바닐라를 넣고 잘 저어 줘요.",
+    "lab_en": "1  WHISK FILLING",
+    "en": "Whisk eggs, brown sugar, syrup, melted butter, vanilla, and salt together.",
+    "say_en": "Whisk eggs, brown sugar, syrup, butter, and vanilla until smooth.",
+    "q": [
+     "mixing batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  피칸 넣기",
+    "ko": "고소하게 살짝 볶은 피칸을 필링에 듬뿍 섞어 주기.",
+    "say_ko": "살짝 볶은 고소한 피칸을 달콤한 필링에 듬뿍 섞어요.",
+    "lab_en": "2  ADD PECANS",
+    "en": "Stir toasted pecans directly into the sweet egg mixture.",
+    "say_en": "Stir the toasted pecans into the custard.",
+    "q": [
+     "pecans",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  틀에 채우기",
+    "ko": "파이 틀에 깔아둔 생지 위에 필링과 피칸을 남김없이 붓기.",
+    "say_ko": "파이 생지에 피칸 필링을 아낌없이 부어 주세요.",
+    "lab_en": "3  POUR CRUST",
+    "en": "Pour the pecan mixture evenly into the unbaked pie crust.",
+    "say_en": "Pour the whole mixture into the pie crust.",
+    "q": [
+     "pie crust",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  노릇하게 굽기",
+    "ko": "175도 오븐에서 45~50분간 속이 굳을 때까지 굽기.",
+    "say_ko": "175도에서 50분 정도 구워내면 쫀득하게 완성돼요.",
+    "lab_en": "4  BAKE SET",
+    "en": "Bake at 350°F for 45 to 50 minutes until the center is set.",
+    "say_en": "Bake until puffed and just set in the middle.",
+    "speak_en": "Bake at three fifty for forty-five to fifty minutes until set.",
+    "q": [
+     "pie baking",
+     "baked pie",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 피칸을 먼저 마른 팬에 3분 볶아서 넣으면 고소함이 두 배예요.",
+  "tip_en": "Tip: toast pecans in a dry skillet first for maximum nutty crunch.",
+  "end_ko": "바삭 고소한 맛에 오늘 기분도 흑자 전환 완료!",
+  "end_en": "Pure nutty comfort with guaranteed high yields.",
+  "q_hero": [
+   "pie",
+   "pecan pie",
+   "baked pecan pie"
+  ],
+  "q_ing": [
+   "pecans",
+   "pie ingredients",
+   "baking nuts",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "glazeddonut": {
+  "ko": "글레이즈드 도넛",
+  "en": "Classic Glazed Donuts",
+  "season": [],
+  "info_ko": "보통 · 45분 + 발효 1시간 · 12개",
+  "info_en": "Medium · 45 min + 1 hr proof · makes 12",
+  "why_ko": "갓 튀겨 따끈할 때 한 입 베어 물면 사르르 녹아요.",
+  "why_en": "Warm, pillowy, and coated in sweet vanilla glaze.",
+  "ing_ko": [
+   "강력분 320g",
+   "따뜻한 우유 160ml",
+   "무염버터 40g (실온)",
+   "설탕 40g",
+   "인스턴트 드라이이스트 5g",
+   "달걀 1개",
+   "슈가파우더 150g",
+   "우유 3큰술 (글레이즈용)"
+  ],
+  "ing_en": [
+   "2 1/2 cups bread flour",
+   "2/3 cup warm milk",
+   "3 Tbsp butter, soft",
+   "3 Tbsp sugar",
+   "1 1/2 tsp instant yeast",
+   "1 egg",
+   "1 1/4 cups powdered sugar",
+   "3 Tbsp milk (for glaze)"
+  ],
+  "ing_say_ko": "밀가루, 우유, 버터, 설탕, 이스트, 달걀에 달콤한 글레이즈 재료예요.",
+  "ing_say_en": "Flour, warm milk, butter, sugar, yeast, an egg, and powdered sugar for glaze.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 치대기",
+    "ko": "밀가루, 이스트, 설탕, 우유, 달걀, 버터를 넣고 매끄럽게 반죽하기.",
+    "say_ko": "모든 재료를 볼에 넣고 매끈하고 쫄깃하게 치대요.",
+    "lab_en": "1  KNEAD",
+    "en": "Combine flour, yeast, sugar, milk, egg, and butter into a soft dough.",
+    "say_en": "Knead everything together until smooth and stretchy.",
+    "q": [
+     "kneading dough",
+     "donut dough",
+     "bread making",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  발효하고 밀기",
+    "ko": "따뜻한 곳에서 1시간 발효한 뒤, 1cm 두께로 밀어 링 모양으로 찍기.",
+    "say_ko": "1시간 발효 후 도톰하게 밀어서 동그란 도넛 모양으로 콕콕 찍어요.",
+    "lab_en": "2  SHAPE",
+    "en": "Let rise 1 hour, roll to 1/2 inch thick, and cut into rings.",
+    "say_en": "Let it rise for an hour, roll thick, and cut out rings.",
+    "q": [
+     "donut dough",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  노릇하게 튀기기",
+    "ko": "170도 기름에 넣고 앞뒤로 1~2분씩 황금빛이 돌게 튀기기.",
+    "say_ko": "170도 기름에서 앞뒤로 1분씩 노릇노릇 튀겨요.",
+    "lab_en": "3  FRY",
+    "en": "Fry in 340°F oil for 1 to 2 minutes on each side until golden.",
+    "say_en": "Fry in hot oil for about a minute on each side.",
+    "speak_en": "Fry in three-forty oil for one to two minutes on each side until golden.",
+    "q": [
+     "deep frying",
+     "hot oil frying",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  글레이즈 입히기",
+    "ko": "슈가파우더와 우유를 섞어 만든 글레이즈에 도넛을 퐁당 담그기.",
+    "say_ko": "따끈할 때 달콤한 글레이즈에 퐁당 담갔다 꺼내면 완성!",
+    "lab_en": "4  GLAZE",
+    "en": "Whisk powdered sugar with milk, then dip the warm donuts.",
+    "say_en": "Dip the warm donuts right into the sweet glaze.",
+    "q": [
+     "glazed donut",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 기름 온도를 170도로 일정하게 유지해야 기름을 덜 먹어요.",
+  "tip_en": "Tip: keep the oil at 340°F so they fry crisp without getting greasy.",
+  "end_ko": "달콤한 당 충전으로 오늘 텐션 바로 상한가예요.",
+  "end_en": "Sweet sugar rush hitting a new high today.",
+  "q_hero": [
+   "donut",
+   "glazed donut",
+   "doughnuts"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "flour milk sugar",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "waffle": {
+  "ko": "바삭 벨기에 와플",
+  "en": "Crispy Belgian Waffles",
+  "season": [],
+  "info_ko": "쉬움 · 25분 · 6개",
+  "info_en": "Easy · 25 min · makes 6",
+  "why_ko": "깊숙한 격자 속에 메이플 시럽이 쏙쏙 고여요.",
+  "why_en": "Deep golden pockets made for catching pools of maple syrup.",
+  "ing_ko": [
+   "밀가루 250g",
+   "우유 300ml",
+   "녹인 버터 80g",
+   "달걀 2개 (흰자 노른자 분리)",
+   "설탕 30g",
+   "베이킹파우더 2작은술",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "2 cups flour",
+   "1 1/4 cups milk",
+   "1/3 cup melted butter",
+   "2 eggs, separated",
+   "2 Tbsp sugar",
+   "2 tsp baking powder",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "밀가루, 우유, 녹인 버터, 달걀 두 개, 설탕, 베이킹파우더, 소금이에요.",
+  "ing_say_en": "Flour, milk, melted butter, two eggs separated, sugar, baking powder, and salt.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 섞기",
+    "ko": "밀가루, 베이킹파우더, 설탕에 우유, 버터, 노른자를 붓고 매끄럽게 섞기.",
+    "say_ko": "가루 재료에 우유, 녹인 버터, 노른자를 넣고 골고루 섞어요.",
+    "lab_en": "1  MIX BATTER",
+    "en": "Whisk flour, baking powder, sugar, milk, butter, and yolks until smooth.",
+    "say_en": "Whisk the dry ingredients with milk, butter, and egg yolks.",
+    "q": [
+     "mixing bowl",
+     "baking ingredients",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  머랭 올리기",
+    "ko": "달걀 흰자에 소금 한 꼬집을 넣고 단단하게 뿔이 설 때까지 휘핑.",
+    "say_ko": "달걀 흰자에 소금을 넣고 빳빳하게 머랭을 올려요.",
+    "lab_en": "2  WHIP WHITES",
+    "en": "Beat the egg whites with a pinch of salt until stiff peaks form.",
+    "say_en": "Beat the egg whites until stiff peaks form.",
+    "q": [
+     "whisking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  살살 섞기",
+    "ko": "반죽에 흰자 머랭을 넣고 거품이 꺼지지 않게 아래에서 위로 살살 섞기.",
+    "say_ko": "반죽에 머랭을 넣고 거품이 죽지 않게 살살 품어줘요.",
+    "lab_en": "3  FOLD",
+    "en": "Gently fold the whipped whites into the batter in batches.",
+    "say_en": "Fold the fluffy whites gently into the batter.",
+    "q": [
+     "batter bowl",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  바삭하게 굽기",
+    "ko": "뜨겁게 달군 와플기에 반죽을 붓고 4~5분간 노릇하게 굽기.",
+    "say_ko": "달궈진 와플기에 반죽을 붓고 겉이 바삭해질 때까지 구워요.",
+    "lab_en": "4  IRON",
+    "en": "Pour batter into a hot waffle iron and cook 4 to 5 minutes until crisp.",
+    "say_en": "Cook in a hot waffle iron for four to five minutes until crisp.",
+    "speak_en": "Cook in a hot waffle iron for four to five minutes until crisp.",
+    "q": [
+     "crispy waffle",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 흰자 머랭을 따로 쳐서 넣어야 속이 깃털처럼 가벼워져요.",
+  "tip_en": "Tip: folding in beaten egg whites gives them that light, airy crunch.",
+  "end_ko": "오늘 브런치 바삭 지수는 연중 최고치예요.",
+  "end_en": "Crispy brunch index breaking all records today.",
+  "q_hero": [
+   "waffle",
+   "belgian waffle",
+   "waffles"
+  ],
+  "q_ing": [
+   "waffle ingredients",
+   "milk eggs flour",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "custardpudding": {
+  "ko": "커스터드 푸딩",
+  "en": "Caramel Custard Pudding",
+  "season": [],
+  "info_ko": "쉬움 · 35분 + 냉장 3시간 · 4개",
+  "info_en": "Easy · 35 min + 3 hr chill · makes 4",
+  "why_ko": "쌉싸름한 캐러멜 시럽 위로 푸딩이 찰랑찰랑 흔들려요.",
+  "why_en": "Jiggly, silky custard bathed in golden caramel sauce.",
+  "ing_ko": [
+   "우유 350ml",
+   "달걀 3개",
+   "설탕 50g (푸딩용)",
+   "바닐라 익스트랙 1작은술",
+   "설탕 60g (캐러멜용)",
+   "물 2큰술"
+  ],
+  "ing_en": [
+   "1 1/2 cups milk",
+   "3 eggs",
+   "1/4 cup sugar (for custard)",
+   "1 tsp vanilla extract",
+   "1/4 cup sugar (for caramel)",
+   "2 Tbsp water"
+  ],
+  "ing_say_ko": "우유, 달걀, 설탕, 바닐라 익스트랙, 그리고 캐러멜용 설탕과 물이에요.",
+  "ing_say_en": "Milk, eggs, sugar, vanilla extract, plus extra sugar and water for the caramel.",
+  "steps": [
+   {
+    "lab_ko": "1  캐러멜 시럽 끓이기",
+    "ko": "냄비에 설탕과 물을 넣고 끓여 짙은 갈색이 되면 틀 바닥에 붓기.",
+    "say_ko": "설탕과 물을 끓여 진한 호박색이 돌 때 틀 바닥에 깔아줘요.",
+    "lab_en": "1  MAKE CARAMEL",
+    "en": "Boil sugar and water until amber, then quickly pour into ramekins.",
+    "say_en": "Simmer sugar and water until amber, then pour into the ramekins.",
+    "q": [
+     "caramel syrup",
+     "cooking sugar",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  푸딩 액 섞기",
+    "ko": "달걀과 설탕을 살살 풀고, 따뜻하게 데운 우유와 바닐라를 부으며 섞기.",
+    "say_ko": "달걀에 설탕을 섞고 미지근하게 데운 우유를 부어가며 저어요.",
+    "lab_en": "2  MIX CUSTARD",
+    "en": "Whisk eggs and sugar together, then stir in warm milk and vanilla.",
+    "say_en": "Whisk the eggs and sugar, then stir in the warm milk and vanilla.",
+    "q": [
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  체에 두 번 거르기",
+    "ko": "푸딩 액을 고운 체에 두 번 걸러 캐러멜 틀에 나누어 담기.",
+    "say_ko": "고운 체에 두 번 걸러 거품을 빼고 틀에 얌전히 부어요.",
+    "lab_en": "3  STRAIN",
+    "en": "Strain the custard twice through a fine sieve into the ramekins.",
+    "say_en": "Strain the custard twice through a sieve into the ramekins.",
+    "q": [
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  오븐 중탕으로 익히기",
+    "ko": "팬에 따뜻한 물을 붓고 150도 오븐에서 35분간 찐 뒤 차갑게 식히기.",
+    "say_ko": "따뜻한 물을 채운 팬에 올려 150도에서 35분 찐 다음 식혀요.",
+    "lab_en": "4  WATER BATH",
+    "en": "Place in a pan filled with hot water and bake at 300°F for 35 minutes.",
+    "say_en": "Bake in a warm water bath for thirty-five minutes, then chill.",
+    "speak_en": "Bake in a water bath at three hundred for thirty-five minutes, then chill.",
+    "q": [
+     "baking pudding",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 체에 두 번 걸러야 단면이 구멍 없이 도자기처럼 매끈해요.",
+  "tip_en": "Tip: straining twice eliminates air bubbles for a silky, glass-smooth texture.",
+  "end_ko": "오늘 하루도 푸딩처럼 부드럽게 꿀수익 안착이에요.",
+  "end_en": "Landing soft, silky gains at the close of the day.",
+  "q_hero": [
+   "pudding",
+   "caramel pudding",
+   "custard pudding"
+  ],
+  "q_ing": [
+   "pudding ingredients",
+   "milk eggs sugar",
+   "baking",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "lavacake": {
+  "ko": "초콜릿 라바 케이크",
+  "en": "Chocolate Lava Cake",
+  "season": [],
+  "info_ko": "보통 · 25분 · 4개",
+  "info_en": "Medium · 25 min · makes 4",
+  "why_ko": "숟가락으로 톡 가르면 따뜻한 초콜릿이 흘러내려요.",
+  "why_en": "Cut into it and warm chocolate flows right out.",
+  "ing_ko": [
+   "다크초콜릿 120g",
+   "버터 100g",
+   "달걀 2개",
+   "달걀노른자 2개",
+   "설탕 50g",
+   "밀가루 30g",
+   "소금 한 꼬집"
+  ],
+  "ing_en": [
+   "4 oz dark chocolate",
+   "1/2 cup butter",
+   "2 eggs",
+   "2 egg yolks",
+   "1/4 cup sugar",
+   "1/4 cup flour",
+   "pinch of salt"
+  ],
+  "ing_say_ko": "다크초콜릿, 버터, 달걀, 노른자, 설탕, 밀가루, 소금이에요.",
+  "ing_say_en": "Dark chocolate, butter, eggs, extra yolks, sugar, and flour.",
+  "steps": [
+   {
+    "lab_ko": "1  초콜릿 녹이기",
+    "ko": "다크초콜릿과 버터를 전자레인지나 중탕으로 부드럽게 녹이기.",
+    "say_ko": "초콜릿과 버터를 함께 부드럽게 녹여 주세요.",
+    "lab_en": "1  MELT",
+    "en": "Melt dark chocolate and butter together until smooth and glossy.",
+    "say_en": "Melt the dark chocolate and butter until glossy.",
+    "q": [
+     "melting chocolate",
+     "dark chocolate",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  달걀 거품 내기",
+    "ko": "달걀과 노른자에 설탕, 소금을 넣고 뽀얗게 될 때까지 섞기.",
+    "say_ko": "달걀과 설탕을 뽀얗게 거품이 날 때까지 섞어요.",
+    "lab_en": "2  WHISK EGGS",
+    "en": "Whisk eggs, yolks, sugar, and salt until pale and thick.",
+    "say_en": "Whisk the eggs, sugar, and salt until thick and pale.",
+    "q": [
+     "baking bowl",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  반죽 섞기",
+    "ko": "녹인 초콜릿을 달걀물에 붓고, 밀가루를 체 쳐서 가볍게 섞기.",
+    "say_ko": "초콜릿을 붓고 밀가루를 솔솔 넣어 살살 섞어 줘요.",
+    "lab_en": "3  FOLD",
+    "en": "Fold the warm chocolate into the eggs, then sift in the flour.",
+    "say_en": "Fold in the melted chocolate, then add the flour.",
+    "q": [
+     "mixing batter",
+     "chocolate batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  틀에 붓고 굽기",
+    "ko": "버터 바른 라메킨에 붓고 200도 오븐에서 10~12분 굽기.",
+    "say_ko": "라메킨에 담아 200도에서 10분에서 12분만 구워요.",
+    "lab_en": "4  BAKE",
+    "en": "Pour into ramekins. Bake at 400°F for 10 to 12 minutes.",
+    "say_en": "Bake at 400 for ten to twelve minutes.",
+    "speak_en": "Bake at four hundred, ten to twelve minutes.",
+    "q": [
+     "chocolate dessert",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 가장자리는 단단하고 가운데가 찰랑거릴 때 꺼내세요.",
+  "tip_en": "Tip: pull them out while the center still jiggles slightly.",
+  "end_ko": "달콤한 초코 폭포처럼, 행복도 넘쳐흐르는 하루예요.",
+  "end_en": "Warm chocolate dividends, straight to your soul.",
+  "q_hero": [
+   "chocolate dessert",
+   "lava cake",
+   "molten chocolate cake"
+  ],
+  "q_ing": [
+   "dark chocolate",
+   "baking butter",
+   "baking ingredients",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "pannacotta": {
+  "ko": "바닐라 판나코타",
+  "en": "Vanilla Panna Cotta",
+  "season": [],
+  "info_ko": "쉬움 · 20분 + 냉장 4시간 · 4인분",
+  "info_en": "Easy · 20 min + 4 hr chill · serves 4",
+  "why_ko": "입안에서 사르르 녹아내리는 우아한 디저트예요.",
+  "why_en": "The silky Italian dessert that melts on your tongue.",
+  "ing_ko": [
+   "생크림 300ml",
+   "우유 150ml",
+   "설탕 50g",
+   "판젤라틴 4g (약 2장)",
+   "바닐라빈 1개",
+   "베리 퓌레 약간"
+  ],
+  "ing_en": [
+   "1 1/4 cups heavy cream",
+   "2/3 cup whole milk",
+   "1/4 cup sugar",
+   "2 gelatin sheets",
+   "1 vanilla bean",
+   "berry sauce to serve"
+  ],
+  "ing_say_ko": "생크림, 우유, 설탕, 젤라틴, 향긋한 바닐라빈이에요.",
+  "ing_say_en": "Heavy cream, milk, sugar, gelatin sheets, and real vanilla.",
+  "steps": [
+   {
+    "lab_ko": "1  젤라틴 불리기",
+    "ko": "판젤라틴을 찬물에 5~10분 담가 말랑하게 불리기.",
+    "say_ko": "찬물에 젤라틴을 넣어 말랑말랑하게 불려 주세요.",
+    "lab_en": "1  BLOOM",
+    "en": "Soak gelatin sheets in cold water for 5 to 10 minutes.",
+    "say_en": "Soak the gelatin sheets in cold water until soft.",
+    "q": [
+     "water bowl",
+     "baking prep",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  크림 데우기",
+    "ko": "냄비에 생크림, 우유, 설탕, 바닐라를 넣고 약불에서 따뜻하게 데우기.",
+    "say_ko": "냄비에 크림과 설탕, 바닐라를 넣고 은근하게 데워요.",
+    "lab_en": "2  WARM CREAM",
+    "en": "Heat cream, milk, sugar, and vanilla over low until warm.",
+    "say_en": "Warm the cream, milk, sugar, and vanilla on low.",
+    "q": [
+     "heating milk",
+     "cooking cream",
+     "saucepan milk",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  젤라틴 녹이기",
+    "ko": "불을 끄고 불린 젤라틴 물기를 꼭 짜서 넣고 저어 녹이기.",
+    "say_ko": "불을 끄고 불린 젤라틴을 넣어 완전히 녹여 줍니다.",
+    "lab_en": "3  DISSOLVE",
+    "en": "Take off heat, squeeze water from gelatin, stir until dissolved.",
+    "say_en": "Off the heat, stir in the soft gelatin until smooth.",
+    "q": [
+     "stirring pot",
+     "cooking dessert",
+     "liquid cream",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  굳히고 과일 올리기",
+    "ko": "유리잔에 부어 냉장고에서 4시간 굳힌 뒤 베리 소스 올리기.",
+    "say_ko": "잔에 담아 4시간 굳히고, 베리 소스를 사뿐히 얹어요.",
+    "lab_en": "4  CHILL & TOP",
+    "en": "Pour into glasses, chill 4 hours, and top with berry sauce.",
+    "say_en": "Chill for four hours, then top with berry sauce!",
+    "speak_en": "Chill for four hours, then top with berries!",
+    "q": [
+     "berry dessert",
+     "dessert cup",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 크림이 팔팔 끓으면 젤라틴 응고력이 약해지니 미지근할 때 불을 끄세요.",
+  "tip_en": "Tip: never boil the cream, just warm it enough to dissolve the gelatin.",
+  "end_ko": "탱글탱글 흔들리는 젤리처럼 기분도 유연해져요.",
+  "end_en": "Smooth returns with zero market resistance.",
+  "q_hero": [
+   "italian dessert",
+   "panna cotta",
+   "vanilla panna cotta"
+  ],
+  "q_ing": [
+   "heavy cream",
+   "vanilla bean",
+   "milk",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
  }
 }

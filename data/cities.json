@@ -4013,6 +4013,265 @@
     "ocean"
    ],
    "auto": "2026-12-31"
+  },
+  "houston": {
+   "name_en": "Houston",
+   "where_en": "SOUTH",
+   "season": [
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ],
+   "line_en": "Space exploration, giant parks, and world-class food.",
+   "say_en": "Houston is big, bold, and full of amazing flavors.",
+   "q_hero": [
+    "houston",
+    "houston texas",
+    "houston skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Space Center Houston",
+     "en": "The official visitor center of NASA, featuring real spacecraft and genuine moon rocks.",
+     "say_en": "Touch a real moon rock at Space Center Houston.",
+     "q": [
+      "space center",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Buffalo Bayou Park",
+     "en": "A 160-acre green trail along the water offering clear views of the skyline.",
+     "say_en": "Rent a bike and enjoy the skyline views along Buffalo Bayou.",
+     "q": [
+      "houston park",
+      "houston skyline",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Museum of Fine Arts",
+     "en": "A vast collection of world art connected by glowing underground light tunnels.",
+     "say_en": "Walk through glowing neon tunnels between the museum halls.",
+     "q": [
+      "art museum",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "houston downtown",
+    "houston aerial",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Scale",
+     "One of America's largest cities, spread wide across the plains"
+    ],
+    [
+     "Transit",
+     "A rental car is best for hopping between food hubs"
+    ],
+    [
+     "Must eat",
+     "Slow-smoked Texas brisket and spicy Viet-Cajun crawfish"
+    ]
+   ],
+   "know_say_en": "Feast on tender smoked brisket or spicy Viet-Cajun crawfish.",
+   "q_end": [
+    "houston skyline night",
+    "houston sunset",
+    "city",
+    "travel"
+   ],
+   "end_en": "Invest your appetite wisely because portions here are Texas-sized!",
+   "ban": [
+    "mountains",
+    "snow",
+    "skiing",
+    "glacier",
+    "desert canyon"
+   ],
+   "auto": "2026-12-31"
+  },
+  "stlouis": {
+   "name_en": "St. Louis",
+   "where_en": "MIDWEST",
+   "season": [
+    4,
+    5,
+    9,
+    10
+   ],
+   "line_en": "The historic gateway to the American West.",
+   "say_en": "The historic gateway to the American West.",
+   "q_hero": [
+    "gateway arch",
+    "st louis",
+    "st louis skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Gateway Arch",
+     "en": "America's tallest monument stands 630 feet high above the Mississippi River.",
+     "say_en": "Ride the tram to the top of the Gateway Arch.",
+     "q": [
+      "gateway arch",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Forest Park",
+     "en": "A massive city park nearly 500 acres larger than Central Park in New York.",
+     "say_en": "Forest Park is even bigger than Central Park.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "City Museum",
+     "en": "An imaginative playground built inside an old shoe warehouse using recycled parts.",
+     "say_en": "Climb through slides and caves inside City Museum.",
+     "q": [
+      "city museum",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "st louis missouri",
+    "st louis skyline",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to STL, about 3.5 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Crispy toasted ravioli"
+    ]
+   ],
+   "know_say_en": "Dip warm toasted ravioli in fresh marinara sauce.",
+   "q_end": [
+    "st louis arch night",
+    "st louis riverfront",
+    "city",
+    "travel"
+   ],
+   "end_en": "Keep your camera ready for the Arch at sunset.",
+   "ban": [
+    "beach",
+    "ocean",
+    "palm tree",
+    "desert",
+    "tropical"
+   ],
+   "auto": "2026-12-31"
+  },
+  "saltlakecity": {
+   "name_en": "Salt Lake City",
+   "where_en": "WEST COAST",
+   "season": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    9
+   ],
+   "line_en": "Mountain peaks right beside a modern capital.",
+   "say_en": "Mountain peaks right beside a modern capital.",
+   "q_hero": [
+    "utah mountains",
+    "salt lake city",
+    "salt lake city skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Temple Square",
+     "en": "Ten manicured acres of gardens and historic pioneer architecture in downtown.",
+     "say_en": "Walk the peaceful gardens around Temple Square.",
+     "q": [
+      "temple square",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Great Salt Lake",
+     "en": "The largest saltwater lake in the Western Hemisphere, so buoyant you can float.",
+     "say_en": "The lake water is salty enough to float with ease.",
+     "q": [
+      "salt lake landscape",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Big Cottonwood Canyon",
+     "en": "Rugged alpine views and clear mountain air just twenty minutes from the city.",
+     "say_en": "Head into the canyons for dramatic mountain views.",
+     "q": [
+      "utah canyon",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "salt lake city downtown",
+    "salt lake city aerial",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to SLC, under 2 hours"
+    ],
+    [
+     "Time",
+     "1 hour ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Crispy fries with tangy fry sauce"
+    ]
+   ],
+   "know_say_en": "Dip hot fries in the legendary local fry sauce.",
+   "q_end": [
+    "wasatch mountains sunset",
+    "salt lake city night",
+    "city",
+    "travel"
+   ],
+   "end_en": "Layer up. The mountain air cools down fast!",
+   "ban": [
+    "tropical",
+    "palm tree",
+    "beach",
+    "ocean",
+    "surfboard"
+   ],
+   "auto": "2026-12-31"
   }
  }
 }
