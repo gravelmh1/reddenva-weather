@@ -66,5 +66,9 @@
 {
 "date": "2026-12-30",
 "key": "tacos"
+},
+{
+"date": "2026-12-31",
+"key": "quesadilla"
 }
 ]
