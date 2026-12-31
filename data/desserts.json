@@ -2151,5 +2151,336 @@
    "dessert"
   ],
   "auto": "2026-12-29"
+ },
+ "creampuff": {
+  "ko": "바삭 슈크림",
+  "en": "Classic Cream Puffs",
+  "season": [],
+  "info_ko": "보통 · 45분 · 12개",
+  "info_en": "Medium · 45 min · makes 12",
+  "why_ko": "바삭한 슈 안에 부드러운 바닐라 크림이 가득하죠.",
+  "why_en": "Crisp airy shells packed with cool vanilla cream are pure magic.",
+  "ing_ko": [
+   "밀가루 70g",
+   "물 60ml",
+   "우유 60ml",
+   "버터 50g",
+   "달걀 2개",
+   "설탕 1작은술",
+   "소금 한 꼬집",
+   "생크림 200ml",
+   "설탕 2큰술 (크림용)"
+  ],
+  "ing_en": [
+   "1/2 cup flour",
+   "1/4 cup water",
+   "1/4 cup milk",
+   "3 1/2 Tbsp butter",
+   "2 eggs",
+   "1 tsp sugar",
+   "pinch of salt",
+   "1 cup heavy cream",
+   "2 Tbsp sugar (for cream)"
+  ],
+  "ing_say_ko": "밀가루, 물, 우유, 버터, 달걀, 소금, 설탕과 생크림이에요.",
+  "ing_say_en": "Flour, water, milk, butter, eggs, a pinch of salt, sugar, and heavy cream.",
+  "steps": [
+   {
+    "lab_ko": "1  슈 반죽 볶기",
+    "ko": "냄비에 물, 우유, 버터를 끓이다가 밀가루를 넣고 한 덩이가 될 때까지 1분 볶기.",
+    "say_ko": "물, 우유, 버터를 끓이고 밀가루를 넣어 한 덩이로 볶아요.",
+    "lab_en": "1  COOK DOUGH",
+    "en": "Boil water, milk, and butter. Add flour and stir over heat for 1 minute.",
+    "say_en": "Boil liquids and butter, add flour, and stir until a dough ball forms.",
+    "q": [
+     "cooking dough",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  달걀 섞어 짜기",
+    "ko": "식힌 반죽에 달걀을 나눠 섞고 베이킹 팬에 둥글게 짜기.",
+    "say_ko": "식힌 반죽에 달걀을 나눠 넣고, 팬에 둥글게 짜 줘요.",
+    "lab_en": "2  PIPE ROUNDS",
+    "en": "Beat in eggs gradually until glossy, then pipe rounds onto a baking sheet.",
+    "say_en": "Mix in eggs gradually, then pipe round mounds onto parchment.",
+    "q": [
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  오븐에 굽기",
+    "ko": "190도 오븐에서 25분 굽기. 굽는 동안 문을 열지 않기.",
+    "say_ko": "190도에서 25분 구워요. 중간에 문을 열면 안 돼요!",
+    "lab_en": "3  BAKE & PUFF",
+    "en": "Bake at 375°F for 25 minutes without opening the oven door.",
+    "say_en": "Bake twenty-five minutes without opening the oven door.",
+    "speak_en": "Bake at three seventy-five for twenty-five minutes. Don't open the door!",
+    "q": [
+     "golden pastries",
+     "oven baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  크림 채우기",
+    "ko": "생크림에 설탕을 넣고 단단히 올려 식은 슈 바닥에 듬뿍 채우기.",
+    "say_ko": "생크림을 단단하게 올려서 슈 바닥에 가득 짜 넣어요.",
+    "lab_en": "4  FILL CREAM",
+    "en": "Whip heavy cream with sugar. Poke a hole in each shell and fill inside.",
+    "say_en": "Whip cream until firm, poke the bottom of each puff, and fill completely.",
+    "q": [
+     "cream puff",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 굽는 도중에 오븐 문을 열면 부푼 슈가 푹 꺼져요.",
+  "tip_en": "Tip: never open the oven while baking or the shells will deflate.",
+  "end_ko": "바삭하게 부풀어 오른 행복 지수, 오늘 전고점 돌파예요.",
+  "end_en": "Puffed up to all-time highs with sweet vanilla cream.",
+  "q_hero": [
+   "cream puff",
+   "choux pastry",
+   "profiteroles"
+  ],
+  "q_ing": [
+   "baking ingredients",
+   "heavy cream",
+   "butter eggs",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "churros": {
+  "ko": "바삭 츄러스",
+  "en": "Crispy Churros",
+  "season": [],
+  "info_ko": "보통 · 35분 · 4인분",
+  "info_en": "Medium · 35 min · 4 servings",
+  "why_ko": "놀이공원 그 냄새, 집에서도 나요.",
+  "why_en": "Theme park magic, right in your kitchen.",
+  "ing_ko": [
+   "물 240ml",
+   "버터 60g",
+   "설탕 2큰술",
+   "소금 반 작은술",
+   "밀가루 150g",
+   "달걀 2개",
+   "시나몬 가루 1큰술",
+   "설탕 100g (굴림용)",
+   "튀김유 넉넉히"
+  ],
+  "ing_en": [
+   "1 cup water",
+   "4 Tbsp butter",
+   "2 Tbsp sugar",
+   "1/2 tsp salt",
+   "1 cup flour",
+   "2 eggs",
+   "1 Tbsp cinnamon",
+   "1/2 cup sugar (for coating)",
+   "oil for frying"
+  ],
+  "ing_say_ko": "물, 버터, 설탕, 소금, 밀가루, 달걀에 굴릴 시나몬 설탕만 있으면 돼요.",
+  "ing_say_en": "Water, butter, sugar, salt, flour, eggs, and cinnamon sugar.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 끓이기",
+    "ko": "냄비에 물, 버터, 설탕, 소금을 끓이다가 밀가루를 넣고 한 덩이로 볶기.",
+    "say_ko": "물과 버터를 끓인 뒤, 밀가루를 넣고 볶아서 뭉쳐요.",
+    "lab_en": "1  COOK DOUGH",
+    "en": "Boil water, butter, sugar, and salt. Stir in flour until a dough ball forms.",
+    "say_en": "Boil water and butter, then stir in flour until smooth.",
+    "q": [
+     "boiling pot",
+     "dough",
+     "cooking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  달걀 섞기",
+    "ko": "한 김 식힌 반죽에 달걀을 하나씩 넣으며 매끈하게 섞기.",
+    "say_ko": "한 김 식히고 달걀을 하나씩 넣어서 부드럽게 풀어요.",
+    "lab_en": "2  BEAT EGGS",
+    "en": "Cool slightly, then beat in eggs one at a time until glossy.",
+    "say_en": "Let it cool a bit, then beat in the eggs.",
+    "q": [
+     "mixing dough",
+     "batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  짜서 튀기기",
+    "ko": "별 깍지 낀 짤주머니로 180도 기름에 짜 넣고 3~4분 바삭하게 튀기기.",
+    "say_ko": "별 깍지로 짜서 노릇하게 바삭 튀겨내요.",
+    "lab_en": "3  PIPE & FRY",
+    "en": "Pipe into 350°F oil using a star tip. Fry 3 to 4 minutes until golden.",
+    "say_en": "Pipe into hot oil and fry until crisp and golden.",
+    "speak_en": "Pipe into three fifty oil and fry until crisp and golden.",
+    "q": [
+     "deep frying",
+     "frying",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  설탕 굴리기",
+    "ko": "기름을 살짝 빼고 시나몬 설탕에 데굴데굴 굴려 완성.",
+    "say_ko": "기름을 빼고 시나몬 설탕에 듬뿍 굴려 주세요.",
+    "lab_en": "4  COAT",
+    "en": "Drain briefly, then roll in cinnamon sugar while warm.",
+    "say_en": "Roll them warm in cinnamon sugar!",
+    "q": [
+     "cinnamon sugar",
+     "dessert",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 뜨거울 때 설탕에 굴려야 옷이 착 달라붙어요.",
+  "tip_en": "Tip: toss them in sugar right away so it sticks.",
+  "end_ko": "달콤 바삭한 행복, 확실한 우상향이에요.",
+  "end_en": "A sweet trade with guaranteed returns.",
+  "q_hero": [
+   "dessert",
+   "churros",
+   "fried churros"
+  ],
+  "q_ing": [
+   "butter",
+   "eggs",
+   "flour",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
+ },
+ "carrotcake": {
+  "ko": "촉촉 당근 케이크",
+  "en": "Moist Carrot Cake",
+  "season": [
+   9,
+   10,
+   11
+  ],
+  "info_ko": "보통 · 50분 · 8조각",
+  "info_en": "Medium · 50 min · 8 slices",
+  "why_ko": "가을엔 당근과 시나몬의 포근함이죠.",
+  "why_en": "Warm spices and rich cream cheese for cozy days.",
+  "ing_ko": [
+   "강판에 간 당근 250g",
+   "밀가루 200g",
+   "달걀 3개",
+   "설탕 150g",
+   "식용유 160ml",
+   "시나몬 가루 1작은술",
+   "베이킹파우더 1작은술",
+   "크림치즈 200g",
+   "슈가파우더 60g"
+  ],
+  "ing_en": [
+   "2 cups grated carrots",
+   "1 1/2 cups flour",
+   "3 eggs",
+   "3/4 cup sugar",
+   "2/3 cup vegetable oil",
+   "1 tsp cinnamon",
+   "1 tsp baking powder",
+   "8 oz cream cheese",
+   "1/2 cup powdered sugar"
+  ],
+  "ing_say_ko": "당근, 밀가루, 달걀, 설탕, 오일, 시나몬과 프로스팅용 크림치즈예요.",
+  "ing_say_en": "Grated carrots, flour, eggs, sugar, oil, spices, and cream cheese.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 섞기",
+    "ko": "달걀과 설탕, 오일을 잘 섞고 가루 재료를 체 쳐서 넣기.",
+    "say_ko": "달걀, 설탕, 오일을 섞고 가루를 체 쳐서 넣어요.",
+    "lab_en": "1  MIX BATTER",
+    "en": "Whisk eggs, sugar, and oil. Gently fold in the dry ingredients.",
+    "say_en": "Whisk eggs, sugar, and oil, then fold in the flour.",
+    "q": [
+     "cake batter",
+     "baking",
+     "mixing bowl",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  당근 넣기",
+    "ko": "잘게 간 당근을 넣고 실리콘 주걱으로 고르게 섞기.",
+    "say_ko": "갈아둔 당근을 듬뿍 넣고 부드럽게 섞어줘요.",
+    "lab_en": "2  FOLD CARROTS",
+    "en": "Add grated carrots and fold gently until combined.",
+    "say_en": "Fold in the grated carrots until just combined.",
+    "q": [
+     "cake batter",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  오븐에 굽기",
+    "ko": "175도 오븐에서 35~40분 굽고 완전히 식히기.",
+    "say_ko": "175도에서 35분간 구운 뒤 완전히 식혀주세요.",
+    "lab_en": "3  BAKE",
+    "en": "Bake at 350°F for 35 to 40 minutes. Let it cool completely.",
+    "say_en": "Bake at three fifty for thirty-five minutes, then cool.",
+    "speak_en": "Bake at three fifty for thirty-five minutes, then cool.",
+    "q": [
+     "baking cake",
+     "oven baking",
+     "cake",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  프로스팅 바르기",
+    "ko": "크림치즈와 슈가파우더를 섞어 케이크 위에 듬뿍 펴 바르기.",
+    "say_ko": "크림치즈 프로스팅을 위에 듬뿍 발라주면 끝!",
+    "lab_en": "4  FROST",
+    "en": "Beat cream cheese with powdered sugar and spread generously on top.",
+    "say_en": "Spread the cream cheese frosting all over the top.",
+    "q": [
+     "cake frosting",
+     "cake",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 케이크가 완전히 식어야 크림치즈가 녹아내리지 않아요.",
+  "tip_en": "Tip: let the cake cool fully so the frosting doesn’t melt.",
+  "end_ko": "채소 케이크니까 죄책감도 손절이에요.",
+  "end_en": "Carrots count as salad, right? Pure profit.",
+  "q_hero": [
+   "cake slice",
+   "dessert",
+   "carrot cake"
+  ],
+  "q_ing": [
+   "carrots",
+   "flour",
+   "eggs",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2026-12-31"
  }
 }

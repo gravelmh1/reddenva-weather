@@ -3409,6 +3409,610 @@
     "desert"
    ],
    "auto": "2026-12-29"
+  },
+  "phoenix": {
+   "name_en": "Phoenix",
+   "where_en": "SOUTHWEST",
+   "season": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ],
+   "line_en": "Endless sunshine across the desert valley.",
+   "say_en": "Endless sunshine across the desert valley.",
+   "q_hero": [
+    "phoenix",
+    "sonoran desert phoenix",
+    "phoenix skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Desert Botanical Garden",
+     "en": "Thousands of desert plants and towering saguaro cacti bloom along red-dirt paths.",
+     "say_en": "See giant saguaro cacti blooming along peaceful desert paths.",
+     "q": [
+      "saguaro cactus arizona",
+      "phoenix desert trail",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Camelback Mountain",
+     "en": "A distinctive mountain ridge offering panoramic summit views over the Valley of the Sun.",
+     "say_en": "Hike early in the morning for sweeping valley views.",
+     "q": [
+      "phoenix hiking trail",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Papago Park",
+     "en": "Red sandstone formations frame scenic desert lagoons and easy sunset trails.",
+     "say_en": "Climb up to Hole-in-the-Rock right before the sun sets.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "phoenix skyline sunset",
+    "sonoran desert sunset",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Sun",
+     "Basks in sunshine for most of the entire year"
+    ],
+    [
+     "Hydration",
+     "Carry plenty of water on every desert hike"
+    ],
+    [
+     "Must eat",
+     "Bacon-wrapped Sonoran hot dogs with pinto beans"
+    ]
+   ],
+   "know_say_en": "Pack your sunscreen and catch a glowing desert sunset.",
+   "q_end": [
+    "phoenix desert sunset",
+    "saguaro cactus silhouette",
+    "city",
+    "travel"
+   ],
+   "end_en": "Invest in good shades and soak in that desert golden hour!",
+   "ban": [
+    "snow",
+    "blizzard",
+    "rainstorm",
+    "ocean",
+    "beach"
+   ],
+   "auto": "2026-12-31"
+  },
+  "philadelphia": {
+   "name_en": "Philadelphia",
+   "where_en": "EAST COAST",
+   "season": [
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "line_en": "The historic birthplace of America.",
+   "say_en": "Welcome to the historic birthplace of America.",
+   "q_hero": [
+    "pennsylvania",
+    "philadelphia",
+    "philadelphia skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Independence Hall",
+     "en": "Where the Declaration of Independence and the Constitution were signed.",
+     "say_en": "Independence Hall is where American history was made.",
+     "q": [
+      "historic landmark",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Philadelphia Museum of Art",
+     "en": "Run up the iconic stone steps just like Rocky Balboa did.",
+     "say_en": "Run up the famous museum steps just like Rocky.",
+     "q": [
+      "philadelphia",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Reading Terminal Market",
+     "en": "One of America's oldest public markets, packed with local food stalls.",
+     "say_en": "Taste fresh local treats at Reading Terminal Market.",
+     "q": [
+      "food market",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "philadelphia city hall",
+    "philadelphia skyline",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to PHL, about 5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A hot Philly cheesesteak with melted cheese"
+    ]
+   ],
+   "know_say_en": "Order a classic cheesesteak with fried onions and melted cheese.",
+   "q_end": [
+    "philadelphia street",
+    "philadelphia sunset",
+    "city",
+    "travel"
+   ],
+   "end_en": "Bring comfy shoes for historic brick sidewalks!",
+   "ban": [
+    "beach",
+    "desert",
+    "palm trees",
+    "mountains",
+    "tropical"
+   ],
+   "auto": "2026-12-31"
+  },
+  "sanantonio": {
+   "name_en": "San Antonio",
+   "where_en": "SOUTH",
+   "season": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "line_en": "The historic heart of Texas.",
+   "say_en": "The historic heart of Texas with riverside charm.",
+   "q_hero": [
+    "texas",
+    "san antonio",
+    "san antonio river walk"
+   ],
+   "spots": [
+    {
+     "name_en": "The River Walk",
+     "en": "Miles of stone paths along the river lined with cypress trees and cafes.",
+     "say_en": "Stroll along the scenic stone paths of the River Walk.",
+     "q": [
+      "san antonio river walk",
+      "river walk texas",
+      "river walk",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "The Alamo",
+     "en": "An 18th-century Spanish mission and famous battleground in Texas history.",
+     "say_en": "Explore the legendary grounds of the Alamo.",
+     "q": [
+      "san antonio texas",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Historic Market Square",
+     "en": "The largest Mexican market in the country, filled with music and color.",
+     "say_en": "Enjoy music and folk art at Historic Market Square.",
+     "q": [
+      "mexican market",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "san antonio skyline",
+    "san antonio night",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to SAT, about 3 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Crispy puffy tacos and warm churros"
+    ]
+   ],
+   "know_say_en": "Try crispy puffy tacos and sweet warm churros.",
+   "q_end": [
+    "san antonio river walk",
+    "texas sunset",
+    "city",
+    "travel"
+   ],
+   "end_en": "Hop on a river barge tour for the best evening views!",
+   "ban": [
+    "snow",
+    "winter",
+    "skyscrapers",
+    "ocean",
+    "surf"
+   ],
+   "auto": "2026-12-31"
+  },
+  "orlando": {
+   "name_en": "Orlando",
+   "where_en": "SOUTHEAST",
+   "season": [
+    1,
+    2,
+    3,
+    11,
+    12
+   ],
+   "line_en": "The theme park capital of the world.",
+   "say_en": "The theme park capital filled with sunshine and fun.",
+   "q_hero": [
+    "florida",
+    "orlando",
+    "orlando skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Lake Eola Park",
+     "en": "A downtown park with green lawns, swan pedal boats, and a fountain.",
+     "say_en": "Rent a swan pedal boat on Lake Eola in downtown.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "ICON Park",
+     "en": "An entertainment hub with an observation wheel offering panoramic views.",
+     "say_en": "Ride the giant observation wheel high above ICON Park.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Winter Park",
+     "en": "A peaceful nearby city with tree-shaded canals and scenic boat tours.",
+     "say_en": "Take a scenic boat tour along quiet waterways in Winter Park.",
+     "q": [
+      "florida canal",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "orlando florida aerial",
+    "orlando skyline",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to MCO, about 5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Tart Key lime pie and fresh citrus juice"
+    ]
+   ],
+   "know_say_en": "Save room for a tart slice of cold Key lime pie.",
+   "q_end": [
+    "orlando sunset",
+    "florida palm trees",
+    "city",
+    "travel"
+   ],
+   "end_en": "Pack sunscreen and a light rain poncho!",
+   "ban": [
+    "snow",
+    "winter",
+    "mountains",
+    "desert",
+    "glacier"
+   ],
+   "auto": "2026-12-31"
+  },
+  "savannah": {
+   "name_en": "Savannah",
+   "where_en": "SOUTHEAST",
+   "season": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "line_en": "Southern charm under mossy oak trees.",
+   "say_en": "A charming Southern city draped in Spanish moss.",
+   "q_hero": [
+    "savannah",
+    "savannah georgia",
+    "historic savannah"
+   ],
+   "spots": [
+    {
+     "name_en": "Forsyth Park",
+     "en": "A 30-acre green park famous for its white fountain and live oaks.",
+     "say_en": "Visit the iconic fountain under the oaks in Forsyth Park.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "River Street",
+     "en": "Historic cobblestone promenade by the river with sweet shops and boats.",
+     "say_en": "Watch cargo ships and riverboats cruise down River Street.",
+     "q": [
+      "savannah river",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Historic Squares",
+     "en": "Twenty-two shaded public squares filled with garden statues and benches.",
+     "say_en": "Take a slow stroll through the quiet historic squares.",
+     "q": [
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "savannah georgia aerial",
+    "savannah street sunset",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "Connect from LAX, about 6 hours total"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Warm shrimp and grits with peach cobbler"
+    ]
+   ],
+   "know_say_en": "Do not leave without trying warm shrimp and grits.",
+   "q_end": [
+    "spanish moss savannah",
+    "savannah sunset",
+    "city",
+    "travel"
+   ],
+   "end_en": "Take your time and enjoy the relaxed Southern pace!",
+   "ban": [
+    "snow",
+    "blizzard",
+    "desert",
+    "mountains",
+    "skyscrapers"
+   ],
+   "auto": "2026-12-31"
+  },
+  "pittsburgh": {
+   "name_en": "Pittsburgh",
+   "where_en": "MID-ATLANTIC",
+   "season": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "line_en": "The City of Bridges with a big heart.",
+   "say_en": "The City of Bridges with a big heart.",
+   "q_hero": [
+    "pittsburgh",
+    "pittsburgh skyline",
+    "pittsburgh bridges"
+   ],
+   "spots": [
+    {
+     "name_en": "Mount Washington",
+     "en": "Ride the red wooden incline car up for the best view in town.",
+     "say_en": "Ride the incline car up for the best city view.",
+     "q": [
+      "pittsburgh",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Point State Park",
+     "en": "Where three great rivers meet around a giant splashing fountain.",
+     "say_en": "Watch three rivers meet at Point State Park.",
+     "q": [
+      "pittsburgh skyline",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "The Strip District",
+     "en": "A lively strip of old warehouses filled with food markets and cafes.",
+     "say_en": "Explore the bustling food stalls of the Strip District.",
+     "q": [
+      "pittsburgh",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "pittsburgh aerial",
+    "pittsburgh night",
+    "pittsburgh",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to PIT, about 4.5 hours"
+    ],
+    [
+     "Time",
+     "3 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "A sandwich stuffed with french fries"
+    ]
+   ],
+   "know_say_en": "Grab a sandwich packed with fries and coleslaw.",
+   "q_end": [
+    "pittsburgh yellow bridge",
+    "pittsburgh skyline",
+    "pittsburgh",
+    "city",
+    "travel"
+   ],
+   "end_en": "Cross a bridge or two. There are over four hundred!",
+   "ban": [
+    "beach",
+    "tropical",
+    "palm trees",
+    "desert",
+    "ocean"
+   ],
+   "auto": "2026-12-31"
+  },
+  "dallas": {
+   "name_en": "Dallas",
+   "where_en": "SOUTH",
+   "season": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "line_en": "Big city lights and bold Texas flavor.",
+   "say_en": "Big city lights and bold Texas flavor.",
+   "q_hero": [
+    "dallas",
+    "dallas downtown",
+    "dallas skyline"
+   ],
+   "spots": [
+    {
+     "name_en": "Reunion Tower",
+     "en": "The iconic glowing ball tower offering wide skyline views.",
+     "say_en": "Head up Reunion Tower for panoramic skyline views.",
+     "q": [
+      "dallas",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Dallas Arts District",
+     "en": "A vibrant neighborhood filled with world-class museums and halls.",
+     "say_en": "Walk through world-class museums in the Arts District.",
+     "q": [
+      "dallas downtown",
+      "dallas",
+      "city",
+      "travel"
+     ]
+    },
+    {
+     "name_en": "Klyde Warren Park",
+     "en": "A green deck park built over a highway with daily food trucks.",
+     "say_en": "Grab lunch from the food trucks at Klyde Warren Park.",
+     "q": [
+      "dallas",
+      "city",
+      "travel"
+     ]
+    }
+   ],
+   "q_know": [
+    "dallas highway night",
+    "dallas skyline",
+    "dallas",
+    "city",
+    "travel"
+   ],
+   "know_en": [
+    [
+     "Flight",
+     "LAX to DFW, about 3 hours"
+    ],
+    [
+     "Time",
+     "2 hours ahead of LA"
+    ],
+    [
+     "Must eat",
+     "Smoked Texas beef brisket"
+    ]
+   ],
+   "know_say_en": "Order a plate of tender, slow-smoked beef brisket.",
+   "q_end": [
+    "dallas skyline night",
+    "dallas aerial",
+    "dallas",
+    "city",
+    "travel"
+   ],
+   "end_en": "Everything really is bigger in Texas!",
+   "ban": [
+    "snow",
+    "winter",
+    "mountain",
+    "beach",
+    "ocean"
+   ],
+   "auto": "2026-12-31"
   }
  }
 }

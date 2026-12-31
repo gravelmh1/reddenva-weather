@@ -2821,5 +2821,422 @@
    "kitchen"
   ],
   "auto": "2026-12-30"
+ },
+ "meatloaf": {
+  "ko": "클래식 미트로프",
+  "en": "Classic Meatloaf",
+  "regions": [
+   "us",
+   "kr"
+  ],
+  "info_ko": "보통 · 55분 · 4인분",
+  "info_en": "Medium · 55 min · serves 4",
+  "why_ko": "촉촉한 고기 반죽에 달콤짭짤한 글레이즈를 얹은 소울푸드예요.",
+  "why_en": "Juicy seasoned beef topped with a sweet, tangy glaze.",
+  "ing_ko": [
+   "다진 소고기 600g",
+   "빵가루 1컵",
+   "우유 1/2컵",
+   "다진 양파 1/2개",
+   "달걀 1개",
+   "케첩 소스 4큰술"
+  ],
+  "ing_en": [
+   "1.5 lbs ground beef",
+   "1 cup breadcrumbs",
+   "1/2 cup milk",
+   "1/2 onion, diced",
+   "1 egg",
+   "1/4 cup ketchup glaze"
+  ],
+  "ing_say_ko": "다진 고기에 빵가루와 우유, 양파랑 케첩 글레이즈면 준비 끝이에요.",
+  "ing_say_en": "Ground beef, breadcrumbs, milk, onion, and a simple ketchup glaze.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽",
+    "ko": "볼에 고기, 빵가루, 우유, 볶은 양파, 달걀을 넣고 살살 섞기.",
+    "say_ko": "볼에 고기와 재료들을 넣고 가볍게 섞어 반죽을 뭉쳐요.",
+    "lab_en": "1  MIX",
+    "en": "Mix beef, breadcrumbs, milk, sauteed onion, and egg gently.",
+    "say_en": "Gently mix the beef with breadcrumbs, milk, onions, and egg.",
+    "q": [
+     "ground beef",
+     "bowl",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  모양",
+    "ko": "팬에 반죽을 도톰한 식빵 모양으로 빚어 올리기.",
+    "say_ko": "베이킹 팬에 고기 반죽을 식빵 모양으로 도톰하게 빚어 올려요.",
+    "lab_en": "2  SHAPE",
+    "en": "Shape the mixture into a thick loaf on a baking pan.",
+    "say_en": "Shape the mixture into a neat loaf on your baking sheet.",
+    "q": [
+     "baking tray",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  소스",
+    "ko": "케첩과 흑설탕을 섞은 소스를 윗면에 듬뿍 바르기.",
+    "say_ko": "케첩과 설탕을 섞은 달콤한 소스를 윗면에 듬뿍 발라주세요.",
+    "lab_en": "3  GLAZE",
+    "en": "Brush the top generously with a mix of ketchup and brown sugar.",
+    "say_en": "Brush a tangy ketchup glaze all over the top.",
+    "q": [
+     "ketchup",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "180도 오븐에서 45분 굽고, 10분 식힌 뒤 썰기.",
+    "say_ko": "오븐에서 노릇하게 굽고, 잠깐 식힌 뒤 도톰하게 썰어 드세요!",
+    "lab_en": "4  BAKE",
+    "en": "Bake at 350°F (180°C) for 45 minutes. Rest 10 minutes before slicing.",
+    "say_en": "Bake until cooked through, let it rest, and slice thick!",
+    "q": [
+     "baked meat",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 반죽을 너무 치대면 퍽퍽해지니 가볍게 뭉쳐주세요.",
+  "tip_en": "Tip: don't overmix the meat, gentle hands keep it tender.",
+  "end_ko": "든든하게 채운 고기 한 판, 하루치 행복 배당금이에요.",
+  "end_en": "A hearty slice that pays massive comfort dividends.",
+  "q_hero": [
+   "dinner",
+   "meatloaf",
+   "baked meatloaf",
+   "meatloaf slice"
+  ],
+  "q_ing": [
+   "ground beef",
+   "breadcrumbs",
+   "onion",
+   "ketchup",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-31"
+ },
+ "quesadilla": {
+  "ko": "치킨 퀘사디아",
+  "en": "Cheesy Chicken Quesadilla",
+  "regions": [
+   "us",
+   "kr"
+  ],
+  "info_ko": "쉬움 · 15분 · 2인분",
+  "info_en": "Easy · 15 min · serves 2",
+  "why_ko": "바삭한 또띠아 속 녹아내리는 치즈와 닭고기의 환상 조합이에요.",
+  "why_en": "Crispy folded tortillas loaded with melted cheese and juicy chicken.",
+  "ing_ko": [
+   "또띠아 2장",
+   "익힌 닭가슴살 1컵 (잘게 찢기)",
+   "슈레드 치즈 1.5컵",
+   "파프리카 1/2개",
+   "버터 1큰술",
+   "살사 소스"
+  ],
+  "ing_en": [
+   "2 flour tortillas",
+   "1 cup shredded cooked chicken",
+   "1.5 cups shredded cheese",
+   "1/2 bell pepper, diced",
+   "1 tbsp butter",
+   "Salsa"
+  ],
+  "ing_say_ko": "또띠아, 치킨, 듬뿍 넣을 치즈와 파프리카만 있으면 돼요.",
+  "ing_say_en": "Flour tortillas, shredded chicken, plenty of cheese, and bell pepper.",
+  "steps": [
+   {
+    "lab_ko": "1  채우기",
+    "ko": "또띠아 반쪽에 치즈, 닭고기, 파프리카를 올리고 치즈 더 얹기.",
+    "say_ko": "또띠아 반쪽에 치즈, 치킨, 채소를 얹고 치즈를 한 번 더 덮어요.",
+    "lab_en": "1  FILL",
+    "en": "Layer cheese, chicken, and peppers on half of each tortilla, then more cheese.",
+    "say_en": "Layer chicken, peppers, and double cheese over half the tortilla.",
+    "q": [
+     "shredded cheese",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  접기",
+    "ko": "빈 반쪽을 접어 반달 모양으로 덮기.",
+    "say_ko": "빈 쪽을 반으로 접어 깔끔한 반달 모양을 만들어요.",
+    "lab_en": "2  FOLD",
+    "en": "Fold the empty half over the filling into a half-moon shape.",
+    "say_en": "Fold the tortilla over to make a snug pocket.",
+    "q": [
+     "tortilla",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  굽기",
+    "ko": "버터 두른 팬에 중약불로 앞뒤를 바삭하고 노릇하게 굽기.",
+    "say_ko": "버터 두른 팬에서 약불로 치즈가 녹을 때까지 노릇하게 구워요.",
+    "lab_en": "3  SEAR",
+    "en": "Cook in melted butter over medium-low heat until golden and crispy on both sides.",
+    "say_en": "Cook in melted butter until golden brown and crispy on both sides.",
+    "q": [
+     "frying pan",
+     "melted cheese",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  썰기",
+    "ko": "먹기 좋게 세모로 썰어 살사나 사워크림 곁들이기.",
+    "say_ko": "먹기 좋게 썰어서 살사 소스 콕 찍어 드세요!",
+    "lab_en": "4  SERVE",
+    "en": "Slice into triangles and serve warm with salsa or sour cream.",
+    "say_en": "Slice into wedges and serve hot with cool salsa!",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 치즈를 아래위로 깔아줘야 또띠아가 딱 붙어서 안 터져요.",
+  "tip_en": "Tip: sandwich filling between two layers of cheese to seal it tight.",
+  "end_ko": "치즈가 쭉 늘어날 때마다 기분 좋은 수익률이 올라가요.",
+  "end_en": "Crispy crust and gooey cheese: peak comfort growth.",
+  "q_hero": [
+   "mexican food",
+   "quesadilla",
+   "chicken quesadilla",
+   "cheese quesadilla"
+  ],
+  "q_ing": [
+   "tortilla",
+   "cheddar cheese",
+   "cooked chicken",
+   "bell pepper",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-31"
+ },
+ "stroganoff": {
+  "ko": "비프 스트로가노프",
+  "en": "Creamy Beef Stroganoff",
+  "regions": [
+   "us",
+   "kr"
+  ],
+  "info_ko": "보통 · 25분 · 3인분",
+  "info_en": "Medium · 25 min · serves 3",
+  "why_ko": "부드러운 소고기와 버섯, 고소하고 진한 크림소스의 정석이에요.",
+  "why_en": "Tender seared beef and earthy mushrooms in a rich sour cream gravy.",
+  "ing_ko": [
+   "소고기 등심 350g (채 썰기)",
+   "양송이버섯 6개 (편 썰기)",
+   "양파 1/2개",
+   "사워크림 1/2컵",
+   "소고기 육수 1컵",
+   "에그누들 200g"
+  ],
+  "ing_en": [
+   "12 oz sirloin steak, sliced",
+   "6 mushrooms, sliced",
+   "1/2 onion, sliced",
+   "1/2 cup sour cream",
+   "1 cup beef broth",
+   "7 oz egg noodles"
+  ],
+  "ing_say_ko": "소고기, 버섯, 양파, 그리고 부드러운 사워크림을 준비해요.",
+  "ing_say_en": "Tender beef strips, fresh mushrooms, onion, broth, and sour cream.",
+  "steps": [
+   {
+    "lab_ko": "1  굽기",
+    "ko": "센 불에 소고기를 빠르게 겉면만 노릇하게 구워 덜어두기.",
+    "say_ko": "센 불에서 소고기를 재빨리 구워 육즙을 가두고 꺼내둬요.",
+    "lab_en": "1  SEAR",
+    "en": "Sear beef strips in a hot skillet for 2 minutes until browned, then set aside.",
+    "say_en": "Quickly sear the beef strips over high heat, then transfer to a plate.",
+    "q": [
+     "searing beef",
+     "skillet",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  볶기",
+    "ko": "같은 팬에 버터를 녹이고 양파와 버섯을 갈색빛 돌게 볶기.",
+    "say_ko": "팬에 버터를 넣고 양파와 양송이버섯을 노릇하게 볶아주세요.",
+    "lab_en": "2  SAUTE",
+    "en": "Melt butter in the same pan, saute onions and mushrooms until tender and browned.",
+    "say_en": "Saute the sliced mushrooms and onions in butter until browned and fragrant.",
+    "q": [
+     "cooking skillet",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  조리기",
+    "ko": "육수를 붓고 졸이다 불을 끈 뒤, 사워크림과 고기 넣고 섞기.",
+    "say_ko": "육수를 붓고 졸이다가, 불을 끄고 사워크림과 고기를 섞어줘요.",
+    "lab_en": "3  SIMMER",
+    "en": "Pour in broth to reduce, remove from heat, and stir in sour cream and beef.",
+    "say_en": "Pour in broth, simmer gently, then turn off heat and stir in sour cream and beef.",
+    "q": [
+     "cream sauce cooking",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  완성",
+    "ko": "삶은 에그누들 위에 진한 소스를 듬뿍 얹어내기.",
+    "say_ko": "따뜻한 에그누들 위에 소스를 듬뿍 얹어 맛있게 드세요!",
+    "lab_en": "4  SERVE",
+    "en": "Spoon the rich beef gravy generously over hot buttered egg noodles.",
+    "say_en": "Ladle that creamy beef gravy over warm egg noodles and enjoy!",
+    "q": [
+     "beef stroganoff",
+     "comfort food",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 사워크림은 불을 끈 상태에서 섞어야 몽글몽글 분리되지 않아요.",
+  "tip_en": "Tip: stir sour cream off the heat so the creamy sauce stays silky smooth.",
+  "end_ko": "한 입 먹는 순간 피로가 전액 상환되는 기분이에요.",
+  "end_en": "One bite pays off all your daily stress in full.",
+  "q_hero": [
+   "stroganoff",
+   "beef stroganoff",
+   "beef dinner",
+   "creamy pasta"
+  ],
+  "q_ing": [
+   "sirloin beef",
+   "mushrooms",
+   "sour cream",
+   "egg noodles",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-31"
+ },
+ "potpie": {
+  "ko": "치킨 팟파이",
+  "en": "Classic Chicken Pot Pie",
+  "regions": [
+   "us",
+   "kr"
+  ],
+  "info_ko": "보통 · 40분 · 4인분",
+  "info_en": "Medium · 40 min · serves 4",
+  "why_ko": "바삭한 파이지를 톡 깨면 따끈하고 고소한 치킨 스튜가 가득해요.",
+  "why_en": "A flaky golden crust over a bubbling, creamy chicken and vegetable filling.",
+  "ing_ko": [
+   "파이 생지 1장",
+   "익힌 닭가슴살 2컵 (깍둑썰기)",
+   "혼합 채소(완두콩, 당근, 옥수수) 1.5컵",
+   "버터 3큰술",
+   "밀가루 3큰술",
+   "치킨 육수 1.5컵",
+   "우유 1/2컵"
+  ],
+  "ing_en": [
+   "1 puff pastry sheet",
+   "2 cups cooked chicken, diced",
+   "1.5 cups mixed peas and carrots",
+   "3 tbsp butter",
+   "3 tbsp flour",
+   "1.5 cups chicken broth",
+   "1/2 cup milk"
+  ],
+  "ing_say_ko": "바삭한 파이지와 닭가슴살, 채소, 부드러운 화이트루 소스예요.",
+  "ing_say_en": "Puff pastry, cooked chicken, peas and carrots, and a rich gravy.",
+  "steps": [
+   {
+    "lab_ko": "1  소스",
+    "ko": "버터에 밀가루를 볶아 루를 만들고, 육수와 우유를 부어 끓이기.",
+    "say_ko": "팬에 버터와 밀가루를 볶다가 육수와 우유를 넣어 걸쭉하게 끓여요.",
+    "lab_en": "1  ROUX",
+    "en": "Melt butter, whisk in flour, then slowly pour in broth and milk until thick.",
+    "say_en": "Melt butter and flour into a roux, then whisk in broth and milk until thick.",
+    "q": [
+     "white sauce",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  스튜",
+    "ko": "닭고기와 채소를 넣고 소금, 후추로 간해 스튜 완성하기.",
+    "say_ko": "닭고기와 채소를 넣고 소금 후추 간을 해 촉촉한 스튜를 만들어요.",
+    "lab_en": "2  STIR",
+    "en": "Fold in diced chicken and veggies. Season with salt and black pepper.",
+    "say_en": "Fold in the tender chicken and mixed vegetables with a pinch of salt.",
+    "q": [
+     "creamy stew",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  덮기",
+    "ko": "오븐 그릇에 스튜를 담고, 파이지를 덮은 뒤 칼집 내기.",
+    "say_ko": "그릇에 스튜를 붓고 파이지로 덮은 뒤 숨구멍 칼집을 쏙 내줘요.",
+    "lab_en": "3  COVER",
+    "en": "Pour filling into baking dish, top with pastry, and cut tiny steam vents.",
+    "say_en": "Pour into a baking dish, cover with pastry, and cut small steam vents.",
+    "q": [
+     "pie preparation",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  굽기",
+    "ko": "200도 오븐에서 파이가 부풀고 황금빛이 될 때까지 25분 굽기.",
+    "say_ko": "오븐에서 겉면이 황금빛으로 바삭하게 부풀어 오를 때까지 구워요!",
+    "lab_en": "4  BAKE",
+    "en": "Bake at 400°F (200°C) for 25 minutes until puffed and deep golden brown.",
+    "say_en": "Bake until the crust puffs up golden brown and bubbly!",
+    "q": [
+     "golden pie",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 파이지 위에 달걀물을 살짝 바르면 윤기가 반짝거려요.",
+  "tip_en": "Tip: brush the crust with an egg wash for a glossy golden sheen.",
+  "end_ko": "파이 껍질을 깬 순간, 오늘 저녁 투자는 대성공이에요.",
+  "end_en": "Cracking that crust is an instant high-yield win.",
+  "q_hero": [
+   "baked pie",
+   "comfort food",
+   "pot pie",
+   "chicken pot pie"
+  ],
+  "q_ing": [
+   "puff pastry",
+   "cooked chicken",
+   "peas carrots",
+   "milk broth",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2026-12-31"
  }
 }
