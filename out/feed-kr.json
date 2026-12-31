@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-31T04:08:19Z",
+ "updated": "2026-12-31T04:10:25Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2026-12-31.jpg"
    ],
    "video": "gp5EpxhvvOE"
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2026-12-31",
+   "date_label": "2026.12.31 (목)",
+   "title": "오늘의 디저트: 노오븐 티라미수 🍰",
+   "text": "오븐 없이 카페 분위기 내기 딱 좋죠. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2026-12-31.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "dish",
