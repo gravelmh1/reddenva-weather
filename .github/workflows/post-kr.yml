@@ -152,8 +152,8 @@ jobs:
         run: |
           gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f "inputs[slot]=$( [ "$(TZ=Asia/Seoul date +%F)" \< 2026-12-27 ] && echo living || echo gadget )" -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
           gh api -X POST repos/${{ github.repository }}/actions/workflows/pick-daily.yml/dispatches -f ref=main -f 'inputs[slot]=kitchen' -F 'inputs[dry_run]=false' -F 'inputs[wait]=true' || true
-      - name: 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
-        if: ${{ always() && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
+      - name: (12/31 형 "Ai도 빼자" "다빼" → 꺼 둠) 21시 AI 지식 깨우기 (12/19 GitHub 예약이 6~12시간 늦어 미국 12/17·12/18 누락) 미국 = 13시 요일 시리즈 때(LA 20시), 한국 = 마감·주말 감성 때(KST 16시)
+        if: ${{ false && !inputs.dry_run && inputs.back_hours == '' && (steps.slot.outputs.slot == 'weekly' || steps.slot.outputs.slot == 'close' || steps.slot.outputs.mood == '1') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
