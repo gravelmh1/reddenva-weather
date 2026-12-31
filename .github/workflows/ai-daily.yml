@@ -6,12 +6,7 @@ name: ai-daily
 # Instagram = 릴스(실패 시 캐러셀), Threads = 캐러셀 3장, YouTube Shorts = 같은 영상. 영상이 안 만들어지면 올리지 않음.
 # 같은 날 두 번 올리지 않음(state/{region}_ig_ai.txt).
 on:
-  schedule:
-    - cron: "15 11 * * *"   # 한국 20:15 KST
-    - cron: "40 11 * * *"   # 한국 20:40 KST (예비)
-    - cron: "15 4 * * *"    # 미국 20:15 PST
-    - cron: "40 4 * * *"    # 미국 20:40 PST (예비)
-    - cron: "15 3 * * *"    # 미국 20:15 PDT
+  # 12/31 형 "Ai도 빼자" / "다빼": 오늘의 AI 지식 전부 중단 (예약 실행 지움, 손으로만 실행 가능)
   workflow_dispatch:
     inputs:
       region:
