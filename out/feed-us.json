@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2026-12-31T14:33:23Z",
+ "updated": "2026-12-31T14:36:11Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2026-12-31",
+   "date_label": "Thu, Dec 31, 2026",
+   "title": "Today's baby animal: Zebra foal",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2026-12-31.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "brief",
    "label": "Morning Brief",
