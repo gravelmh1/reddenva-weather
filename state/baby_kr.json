@@ -33,14 +33,15 @@
   "pbv:174105",
   "pbv:83227",
   "pbv:269919",
-  "pbv:2776"
+  "pbv:2776",
+  "pbv:76055"
  ],
  "recent": [
-  "lamb",
   "calf highland cattle",
   "duckling",
   "baby monkey",
-  "baby squirrel"
+  "baby squirrel",
+  "cygnet swan"
  ],
  "recent_groups": [
   "rabbit",
@@ -74,31 +75,32 @@
   "cow",
   "duckling",
   "baby monkey",
-  "baby squirrel"
+  "baby squirrel",
+  "cygnet swan"
  ],
  "pick": {
-  "week": "kr-2026-12-31",
-  "id": "pbv:2776",
-  "artist": "jLasWilson",
+  "week": "kr-2027-01-01",
+  "id": "pbv:76055",
+  "artist": "Pixatraumnutzer",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.58,
-  "focus_y": 0.28,
-  "name_ko": "아기 다람쥐",
-  "name_en": "Baby squirrel",
+  "focus_x": 0.67,
+  "focus_y": 0.42,
+  "name_ko": "아기 백조",
+  "name_en": "Cygnet",
   "lines_ko": [
-   "나무 기둥에 살짝 기대어 서 있음.",
-   "호기심 가득한 눈빛으로 세상을 봄."
+   "둥지 위에서 주변을 살피는 중.",
+   "세상 구경이 제일 재미있음."
   ],
   "lines_en": [
-   "Leaning against the tree trunk.",
-   "Looking around with curious eyes."
+   "Observing the world from the nest.",
+   "Curiosity is at an all-time high."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2016/04/11/2776-162397040_large.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/06/01/76055-557904776_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 23
+  "dur": 15
  }
 }
