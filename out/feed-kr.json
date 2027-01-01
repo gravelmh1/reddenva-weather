@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2026-12-31T22:05:01Z",
+ "updated": "2027-01-01T04:02:41Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2027-01-01.jpg"
+   ],
+   "video": "URh0bb5aBe0"
+  },
+  {
+   "series": "trip",
+   "label": "주말 여행",
+   "date": "2027-01-01",
+   "date_label": "2027.01.01 (금)",
+   "title": "이번 주말 서울 나들이: 익선동 한옥거리 (서울 종로구)",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2027-01-01-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2027-01-01-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2027-01-01-3.jpg"
    ],
    "video": ""
   },
