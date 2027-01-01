@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2027-01-01T23:45:16Z",
+ "updated": "2027-01-01T23:49:51Z",
  "categories": [
   {
    "series": "books",
@@ -102,6 +102,18 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2027-01-01.jpg"
    ],
+   "video": "jlWjnsgmwO4"
+  },
+  {
+   "series": "dish",
+   "label": "What's for dinner",
+   "date": "2027-01-01",
+   "date_label": "Fri, Jan 1, 2027",
+   "title": "What's for dinner? Classic Beef Lasagna 🍳",
+   "text": "Layers of rich meat sauce, creamy ricotta, and melted mozzarella. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-us-2027-01-01.jpg"
+   ],
    "video": ""
   },
   {
@@ -116,7 +128,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2027-01-01-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2027-01-01-3.jpg"
    ],
-   "video": ""
+   "video": "CYNqD99_J-Q"
   },
   {
    "series": "animal",
