@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-01T23:41:20Z",
+ "updated": "2027-01-01T23:43:47Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "오늘의 아기 동물",
+   "date": "2027-01-02",
+   "date_label": "2027.01.02 (토)",
+   "title": "오늘의 아기 동물: 아기 캥거루",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2027-01-02.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "brief",
    "label": "주간 정리",
