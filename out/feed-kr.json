@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-01T04:02:41Z",
+ "updated": "2027-01-01T04:06:00Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2027-01-01.jpg"
    ],
    "video": "URh0bb5aBe0"
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2027-01-01",
+   "date_label": "2027.01.01 (금)",
+   "title": "오늘의 요리: 감바스 알 아히요 🍳",
+   "text": "통통한 새우와 향긋한 마늘 오일의 환상 조합이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2027-01-01.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "trip",
