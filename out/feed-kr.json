@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-01T04:06:00Z",
+ "updated": "2027-01-01T04:07:37Z",
  "categories": [
   {
    "series": "books",
@@ -93,6 +93,18 @@
    "video": "URh0bb5aBe0"
   },
   {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2027-01-01",
+   "date_label": "2027.01.01 (금)",
+   "title": "오늘의 디저트: 달콤한 크레페 🍰",
+   "text": "얇고 쫄깃해서 과일이나 잼 어디에나 어울려요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2027-01-01.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "dish",
    "label": "오늘의 요리",
    "date": "2027-01-01",
@@ -116,7 +128,7 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2027-01-01-2.jpg",
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-kr-2027-01-01-3.jpg"
    ],
-   "video": ""
+   "video": "vXH1vbyLY-s"
   },
   {
    "series": "animal",
