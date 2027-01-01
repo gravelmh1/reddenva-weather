@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2027-01-01T14:34:55Z",
+ "updated": "2027-01-01T23:40:50Z",
  "categories": [
   {
    "series": "books",
@@ -89,6 +89,20 @@
    "text": "",
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2027-01-01.jpg"
+   ],
+   "video": "UER2BJ4ssGE"
+  },
+  {
+   "series": "trip",
+   "label": "Weekend trip",
+   "date": "2027-01-01",
+   "date_label": "Fri, Jan 1, 2027",
+   "title": "Weekend pick from LA: The Huntington (San Marino, CA)",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2027-01-01-1.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2027-01-01-2.jpg",
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/trip-us-2027-01-01-3.jpg"
    ],
    "video": ""
   },
