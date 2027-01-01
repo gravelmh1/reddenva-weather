@@ -34,14 +34,15 @@
   "pbv:129011",
   "pbv:267194",
   "pbv:146699",
-  "pbv:80274"
+  "pbv:80274",
+  "pbv:3344"
  ],
  "recent": [
-  "koala joey",
   "baby goat kid",
   "kangaroo joey",
   "owlet owl",
-  "zebra foal"
+  "zebra foal",
+  "seal pup"
  ],
  "recent_groups": [
   "chick",
@@ -76,29 +77,30 @@
   "goat",
   "kangaroo joey",
   "owlet owl",
-  "zebra foal"
+  "zebra foal",
+  "seal pup"
  ],
  "pick": {
-  "week": "us-2026-12-31",
-  "id": "pbv:80274",
-  "artist": "NickyPe",
+  "week": "us-2027-01-01",
+  "id": "pbv:3344",
+  "artist": "brigachtal",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.28,
-  "focus_y": 0.58,
-  "name_ko": "아기 얼룩말",
-  "name_en": "Zebra foal",
+  "focus_x": 0.58,
+  "focus_y": 0.42,
+  "name_ko": "아기 물범",
+  "name_en": "Seal pup",
   "lines_ko": [
-   "엄마 곁에서 아늑한 오후 보내는 중.",
-   "줄무늬마저 사랑스러운 발걸음."
+   "얼음 위에서 낮잠 즐기는 중.",
+   "세상 편안한 자세."
   ],
   "lines_en": [
-   "Enjoying a cozy afternoon nearby.",
-   "Every tiny stripe is pure magic."
+   "Enjoying a nap on the ice.",
+   "The most comfortable posture."
   ],
-  "aside_ko": "심쿵",
-  "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/07/05/80274-572838316_small.mp4",
+  "aside_ko": "부럽다",
+  "aside_en": "Jealous",
+  "video": "https://cdn.pixabay.com/video/2016/06/01/3344-169076045_large.mp4",
   "vw": 1920,
   "vh": 1080,
   "dur": 22
