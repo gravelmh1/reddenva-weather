@@ -1,8 +1,83 @@
 {
  "date": "2027-01-01",
- "redo": {},
- "checked": "09:25",
- "items": [],
+ "redo": {
+  "post-us.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "15:39",
+   "ts": "2027-01-01T15:39-08:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브",
+    "13시 요일 시리즈 인스타",
+    "주말 여행 Threads"
+   ]
+  },
+  "dessert-daily.yml:{\"dry_run\": \"false\", \"region\": \"us\"}": {
+   "at": "15:39",
+   "ts": "2027-01-01T15:39-08:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "디저트 Threads",
+    "디저트 유튜브",
+    "디저트 인스타"
+   ]
+  }
+ },
+ "checked": "15:39",
+ "items": [
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "trip",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  }
+ ],
  "stray": {},
  "manual": {}
 }

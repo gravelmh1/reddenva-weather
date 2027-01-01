@@ -1,8 +1,39 @@
 {
  "date": "2027-01-02",
- "redo": {},
- "checked": "02:25",
- "items": [],
+ "redo": {
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"wrap\"}": {
+   "at": "08:38",
+   "ts": "2027-01-02T08:38+09:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "주간 정리 Threads",
+    "주간 정리 유튜브",
+    "주간 정리 인스타"
+   ]
+  }
+ },
+ "checked": "08:38",
+ "items": [
+  {
+   "s": "wrap",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "wrap",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "wrap",
+   "pf": "youtube",
+   "st": "missing",
+   "note": "재게시 실행함"
+  }
+ ],
  "stray": {},
  "manual": {}
 }
