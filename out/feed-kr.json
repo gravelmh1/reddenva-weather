@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-01T06:44:49Z",
+ "updated": "2027-01-01T23:41:20Z",
  "categories": [
   {
    "series": "books",
@@ -81,6 +81,18 @@
  ],
  "items": [
   {
+   "series": "brief",
+   "label": "주간 정리",
+   "date": "2027-01-02",
+   "date_label": "2027.01.02 (토)",
+   "title": "삼성전자 -4.02%, 피곤하네요.",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/wrap-kr-2027-01-02.jpg"
+   ],
+   "video": ""
+  },
+  {
    "series": "animal",
    "label": "오늘의 아기 동물",
    "date": "2027-01-01",
@@ -114,7 +126,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2027-01-01.jpg"
    ],
-   "video": ""
+   "video": "p0bCMBpNz5w"
   },
   {
    "series": "trip",
