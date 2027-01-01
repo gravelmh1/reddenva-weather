@@ -34,14 +34,15 @@
   "pbv:83227",
   "pbv:269919",
   "pbv:2776",
-  "pbv:76055"
+  "pbv:76055",
+  "pbv:80672"
  ],
  "recent": [
-  "calf highland cattle",
   "duckling",
   "baby monkey",
   "baby squirrel",
-  "cygnet swan"
+  "cygnet swan",
+  "kangaroo joey"
  ],
  "recent_groups": [
   "rabbit",
@@ -76,31 +77,32 @@
   "duckling",
   "baby monkey",
   "baby squirrel",
-  "cygnet swan"
+  "cygnet swan",
+  "kangaroo joey"
  ],
  "pick": {
-  "week": "kr-2027-01-01",
-  "id": "pbv:76055",
-  "artist": "Pixatraumnutzer",
+  "week": "kr-2027-01-02",
+  "id": "pbv:80672",
+  "artist": "NickyPe",
   "license": "",
   "src": "Pixabay",
-  "focus_x": 0.67,
-  "focus_y": 0.42,
-  "name_ko": "아기 백조",
-  "name_en": "Cygnet",
+  "focus_x": 0.52,
+  "focus_y": 0.68,
+  "name_ko": "아기 캥거루",
+  "name_en": "Kangaroo joey",
   "lines_ko": [
-   "둥지 위에서 주변을 살피는 중.",
-   "세상 구경이 제일 재미있음."
+   "엄마 주머니가 가장 편한",
+   "아늑한 세상 속 풍경."
   ],
   "lines_en": [
-   "Observing the world from the nest.",
-   "Curiosity is at an all-time high."
+   "Peeking from a cozy pouch.",
+   "Watching the world go by."
   ],
   "aside_ko": "심쿵",
   "aside_en": "Adorable",
-  "video": "https://cdn.pixabay.com/video/2021/06/01/76055-557904776_small.mp4",
+  "video": "https://cdn.pixabay.com/video/2021/07/08/80672-572853714_small.mp4",
   "vw": 1920,
   "vh": 1080,
-  "dur": 15
+  "dur": 26
  }
 }
