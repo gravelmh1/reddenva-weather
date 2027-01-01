@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2027-01-01T14:32:26Z",
+ "updated": "2027-01-01T14:34:55Z",
  "categories": [
   {
    "series": "books",
@@ -80,6 +80,18 @@
   }
  ],
  "items": [
+  {
+   "series": "animal",
+   "label": "Today's baby animal",
+   "date": "2027-01-01",
+   "date_label": "Fri, Jan 1, 2027",
+   "title": "Today's baby animal: Seal pup",
+   "text": "",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2027-01-01.jpg"
+   ],
+   "video": ""
+  },
   {
    "series": "animal",
    "label": "Today's baby animal",
