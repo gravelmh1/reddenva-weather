@@ -1,6 +1,6 @@
 {
  "region": "us",
- "updated": "2027-01-01T23:40:50Z",
+ "updated": "2027-01-01T23:45:16Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-us-2027-01-01.jpg"
    ],
    "video": "UER2BJ4ssGE"
+  },
+  {
+   "series": "dessert",
+   "label": "Today's dessert",
+   "date": "2027-01-01",
+   "date_label": "Fri, Jan 1, 2027",
+   "title": "Today's dessert: Portuguese Egg Tart 🍰",
+   "text": "Flaky puff pastry cradling creamy, caramelized custard. Full recipe at the end!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-us-2027-01-01.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "trip",
