@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-02T06:21:29Z",
+ "updated": "2027-01-02T06:22:30Z",
  "categories": [
   {
    "series": "books",
@@ -91,6 +91,18 @@
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/baby-kr-2027-01-02.jpg"
    ],
    "video": "kzQJa2jzjvQ"
+  },
+  {
+   "series": "dessert",
+   "label": "오늘의 디저트",
+   "date": "2027-01-02",
+   "date_label": "2027.01.02 (토)",
+   "title": "오늘의 디저트: 글레이즈드 도넛 🍰",
+   "text": "갓 튀겨 따끈할 때 한 입 베어 물면 사르르 녹아요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2027-01-02.jpg"
+   ],
+   "video": ""
   },
   {
    "series": "netflix",
