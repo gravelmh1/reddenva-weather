@@ -1,6 +1,6 @@
 {
  "region": "kr",
- "updated": "2027-01-02T06:22:30Z",
+ "updated": "2027-01-02T06:26:49Z",
  "categories": [
   {
    "series": "books",
@@ -102,6 +102,18 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dessert-kr-2027-01-02.jpg"
    ],
+   "video": "ZfSEGjvSyfY"
+  },
+  {
+   "series": "dish",
+   "label": "오늘의 요리",
+   "date": "2027-01-02",
+   "date_label": "2027.01.02 (토)",
+   "title": "오늘의 요리: 크림 까르보나라 떡볶이 🍳",
+   "text": "쫄깃한 떡과 고소하고 부드러운 크림소스의 완벽한 만남이에요. 레시피는 마지막 장면에!",
+   "images": [
+    "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/dish-kr-2027-01-02.jpg"
+   ],
    "video": ""
   },
   {
@@ -114,7 +126,7 @@
    "images": [
     "https://raw.githubusercontent.com/gravelmh1/reddenva-weather/main/out/netflix-kr-2027-01-02.jpg"
    ],
-   "video": ""
+   "video": "WG2h9_oSvPU"
   },
   {
    "series": "brief",
