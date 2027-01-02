@@ -11,24 +11,95 @@
     "주간 정리 유튜브",
     "주간 정리 인스타"
    ]
+  },
+  "post-kr.yml:{\"dry_run\": \"false\", \"ig\": \"true\", \"slot\": \"weekly\"}": {
+   "at": "15:17",
+   "ts": "2027-01-02T15:17+09:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "13시 요일 시리즈 유튜브"
+   ]
+  },
+  "threads-redo.yml:{\"kind\": \"netflix-\", \"region\": \"kr\"}": {
+   "at": "15:17",
+   "ts": "2027-01-02T15:17+09:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "넷플릭스 Threads"
+   ]
+  },
+  "dessert-daily.yml:{\"dry_run\": \"false\", \"region\": \"kr\"}": {
+   "at": "15:17",
+   "ts": "2027-01-02T15:17+09:00",
+   "n": 1,
+   "ok": true,
+   "what": [
+    "디저트 Threads",
+    "디저트 유튜브",
+    "디저트 인스타"
+   ]
   }
  },
- "checked": "08:38",
+ "checked": "15:17",
  "items": [
   {
    "s": "wrap",
    "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "wrap",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "wrap",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "instagram",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "threads",
+   "st": "ok"
+  },
+  {
+   "s": "baby",
+   "pf": "youtube",
+   "st": "ok"
+  },
+  {
+   "s": "weekly",
+   "pf": "youtube",
    "st": "missing",
    "note": "재게시 실행함"
   },
   {
-   "s": "wrap",
+   "s": "netflix",
    "pf": "threads",
    "st": "missing",
    "note": "재게시 실행함"
   },
   {
-   "s": "wrap",
+   "s": "dessert",
+   "pf": "instagram",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
+   "pf": "threads",
+   "st": "missing",
+   "note": "재게시 실행함"
+  },
+  {
+   "s": "dessert",
    "pf": "youtube",
    "st": "missing",
    "note": "재게시 실행함"
