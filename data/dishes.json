@@ -3238,5 +3238,222 @@
    "kitchen"
   ],
   "auto": "2026-12-31"
+ },
+ "chickenparm": {
+  "ko": "치킨 파르미지아나",
+  "en": "Crispy Chicken Parmesan",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 25분 · 2인분",
+  "info_en": "Medium · 25 min · serves 2",
+  "why_ko": "바삭하게 튀긴 치킨 위에 마리나라 소스와 치즈가 사르르 녹아요.",
+  "why_en": "Crisp breaded cutlets smothered in rich marinara and bubbling melted cheese.",
+  "ing_ko": [
+   "닭가슴살 2장 (반 포 뜨기)",
+   "밀가루 3큰술",
+   "달걀 1개",
+   "빵가루 1컵",
+   "파마산 치즈가루 3큰술",
+   "마리나라 소스 1컵",
+   "모차렐라 치즈 120g",
+   "바질"
+  ],
+  "ing_en": [
+   "2 chicken breasts, halved",
+   "3 tbsp flour",
+   "1 beaten egg",
+   "1 cup breadcrumbs",
+   "3 tbsp grated parmesan",
+   "1 cup marinara sauce",
+   "4 oz sliced mozzarella",
+   "Fresh basil"
+  ],
+  "ing_say_ko": "닭가슴살, 빵가루, 토마토소스와 모차렐라 치즈를 준비해요.",
+  "ing_say_en": "Chicken cutlets, seasoned breadcrumbs, marinara, and plenty of mozzarella.",
+  "steps": [
+   {
+    "lab_ko": "1  옷 입히기",
+    "ko": "닭고기를 밀가루, 달걀물, 파마산 섞은 빵가루 순으로 묻히기.",
+    "say_ko": "닭가슴살에 밀가루, 달걀, 빵가루 순으로 튀김옷을 입혀요.",
+    "lab_en": "1  BREAD",
+    "en": "Dredge cutlets in flour, beaten egg, then parmesan breadcrumbs.",
+    "say_en": "Dredge each cutlet in flour, whisked egg, and seasoned breadcrumbs.",
+    "q": [
+     "breading chicken",
+     "raw cutlet",
+     "food prep kitchen",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  굽기",
+    "ko": "팬에 기름을 두르고 닭고기를 앞뒤로 노릇바삭하게 튀기듯 굽기.",
+    "say_ko": "기름 두른 팬에 닭고기를 겉면이 황금빛이 돌도록 바삭하게 구워요.",
+    "lab_en": "2  FRY",
+    "en": "Pan-fry cutlets in hot oil until golden brown and super crispy.",
+    "say_en": "Pan-fry the cutlets in hot oil until golden and crunchy on both sides.",
+    "q": [
+     "skillet frying",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  토핑",
+    "ko": "구운 치킨 위에 마리나라 소스와 모차렐라 치즈를 듬뿍 올리기.",
+    "say_ko": "바삭한 치킨 위에 토마토소스와 치즈를 푸짐하게 얹어줘요.",
+    "lab_en": "3  TOPPING",
+    "en": "Spoon warm marinara over chicken and top generously with mozzarella.",
+    "say_en": "Spoon rich marinara over the crispy cutlets and pile on mozzarella.",
+    "q": [
+     "baking pan",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  녹이기",
+    "ko": "오븐이나 뚜껑 덮은 팬에서 치즈가 지글지글 녹을 때까지 굽기.",
+    "say_ko": "오븐이나 팬 뚜껑을 덮어 치즈가 완전히 녹을 때까지 익히면 완성!",
+    "lab_en": "4  MELT",
+    "en": "Bake or broil until cheese melts into bubbly, golden bliss.",
+    "say_en": "Bake or broil until the cheese is melted and bubbling hot!",
+    "q": [
+     "melted cheese",
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 닭가슴살을 고르게 두드려 얇게 펴주면 식감이 훨씬 부드러워요.",
+  "tip_en": "Tip: pound cutlets to even thickness so they cook quickly and evenly.",
+  "end_ko": "바삭함과 치즈의 조합은 언제나 확실한 수익률을 줘요.",
+  "end_en": "Crisp meets cheesy: a guaranteed blue-chip dinner.",
+  "q_hero": [
+   "italian dinner",
+   "chicken parmesan",
+   "chicken parm",
+   "melted cheese cutlet"
+  ],
+  "q_ing": [
+   "chicken cutlets",
+   "breadcrumbs bowl",
+   "marinara sauce",
+   "mozzarella cheese",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2027-01-02"
+ },
+ "beefstew": {
+  "ko": "비프 스튜",
+  "en": "Classic Beef Stew",
+  "regions": [
+   "kr",
+   "us"
+  ],
+  "info_ko": "보통 · 50분 · 4인분",
+  "info_en": "Medium · 50 min · serves 4",
+  "why_ko": "부드러운 소고기와 달큰한 뿌리채소가 진한 육수에 푹 녹아들어요.",
+  "why_en": "Tender braised beef chunks and vegetables in rich, savory gravy.",
+  "ing_ko": [
+   "소고기 척아이롤 400g (깍둑썰기)",
+   "감자 2개",
+   "당근 1개",
+   "양파 1개",
+   "토마토 페이스트 2큰술",
+   "소고기 육수 3컵",
+   "다진 마늘 1큰술",
+   "월계수 잎 1장"
+  ],
+  "ing_en": [
+   "1 lb beef chuck, cubed",
+   "2 potatoes, diced",
+   "1 large carrot, sliced",
+   "1 onion, chopped",
+   "2 tbsp tomato paste",
+   "3 cups beef broth",
+   "1 tbsp minced garlic",
+   "1 bay leaf"
+  ],
+  "ing_say_ko": "소고기 깍둑썰기, 감자, 당근, 그리고 진한 육수를 챙겨요.",
+  "ing_say_en": "Beef chuck cubes, potatoes, carrots, and beef broth make this hearty.",
+  "steps": [
+   {
+    "lab_ko": "1  고기 굽기",
+    "ko": "센 불 냄비에 소고기를 겉면만 노릇하게 구워 그릇에 덜어두기.",
+    "say_ko": "센 불에 소고기 겉면을 짙은 갈색이 나도록 구워 잠시 꺼내둬요.",
+    "lab_en": "1  SEAR",
+    "en": "Sear beef cubes on high heat until browned; set aside on a plate.",
+    "say_en": "Sear beef cubes over high heat until browned, then set them aside.",
+    "q": [
+     "browning meat",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "2  채소 볶기",
+    "ko": "남은 육즙에 양파, 당근, 토마토 페이스트를 넣고 달달 볶기.",
+    "say_ko": "남은 냄비 기름에 양파와 당근, 토마토 페이스트를 볶아줘요.",
+    "lab_en": "2  VEGGIES",
+    "en": "Cook onions, carrots, and tomato paste in the pan drippings.",
+    "say_en": "Toss in onions, carrots, and tomato paste, stirring until fragrant.",
+    "q": [
+     "sautéing vegetables",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "3  푹 끓이기",
+    "ko": "소고기를 다시 넣고 육수와 월계수 잎, 감자를 부어 약불로 푹 끓이기.",
+    "say_ko": "고기와 감자를 넣고 육수를 부어 뚜껑 덮고 뭉근하게 끓여요.",
+    "lab_en": "3  BRAISE",
+    "en": "Return beef, add broth, potatoes, and bay leaf; simmer on low.",
+    "say_en": "Return the beef, add broth, potatoes, and bay leaf, then simmer gently.",
+    "q": [
+     "simmering stew",
+     "pot stew boiling",
+     "braising meat",
+     "cooking",
+     "kitchen"
+    ]
+   },
+   {
+    "lab_ko": "4  완성",
+    "ko": "국물이 걸쭉해지고 고기가 부드러워지면 소금 후추로 간하기.",
+    "say_ko": "국물이 진하게 졸아들고 감자가 익으면 후추 뿌려 완성해요!",
+    "lab_en": "4  THICKEN",
+    "en": "Cook until the gravy turns rich and meat is tender; season to taste.",
+    "say_en": "Simmer until the gravy is thick and glossy, then serve piping hot!",
+    "q": [
+     "cooking",
+     "kitchen"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 소고기 겉면을 짙게 시어링해야 국물에 깊은 감칠맛이 돌아요.",
+  "tip_en": "Tip: sear the beef thoroughly for deep caramelization in the sauce.",
+  "end_ko": "천천히 뭉근하게 끓여낸 시간만큼 풍미가 축적돼요.",
+  "end_en": "Slow-simmered comfort that pays compound interest in every spoonful.",
+  "q_hero": [
+   "meat stew",
+   "dinner bowl",
+   "beef stew",
+   "braised beef"
+  ],
+  "q_ing": [
+   "beef chuck",
+   "raw potatoes carrots",
+   "tomato paste",
+   "cooking broth",
+   "cooking",
+   "kitchen"
+  ],
+  "auto": "2027-01-02"
  }
 }

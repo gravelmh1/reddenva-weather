@@ -3746,5 +3746,112 @@
    "dessert"
   ],
   "auto": "2027-01-01"
+ },
+ "biscotti": {
+  "ko": "아몬드 비스코티",
+  "en": "Almond Biscotti",
+  "season": [],
+  "info_ko": "쉬움 · 50분 · 20개",
+  "info_en": "Easy · 50 min · makes 20",
+  "why_ko": "커피 한 잔에 콕 찍어 먹는 이탈리아식 바삭함.",
+  "why_en": "Twice-baked and made for dunking in hot coffee.",
+  "ing_ko": [
+   "밀가루 250g",
+   "설탕 150g",
+   "통아몬드 100g",
+   "달걀 2개",
+   "베이킹파우더 1작은술",
+   "바닐라 익스트랙 1작은술",
+   "소금 반 작은술"
+  ],
+  "ing_en": [
+   "2 cups flour",
+   "3/4 cup sugar",
+   "3/4 cup whole almonds",
+   "2 eggs",
+   "1 tsp baking powder",
+   "1 tsp vanilla extract",
+   "1/2 tsp salt"
+  ],
+  "ing_say_ko": "밀가루, 설탕, 통아몬드, 달걀, 베이킹파우더와 바닐라예요.",
+  "ing_say_en": "Flour, sugar, whole almonds, two eggs, baking powder, and vanilla.",
+  "steps": [
+   {
+    "lab_ko": "1  반죽 뭉치기",
+    "ko": "달걀과 설탕을 섞고 가루류와 고소한 통아몬드를 넣어 뭉치기.",
+    "say_ko": "달걀과 설탕에 가루와 통아몬드를 넣고 한 덩어리로 뭉쳐요.",
+    "lab_en": "1  MIX DOUGH",
+    "en": "Beat eggs with sugar, then fold in dry ingredients and whole almonds.",
+    "say_en": "Beat eggs with sugar, then mix in dry ingredients and almonds.",
+    "q": [
+     "cookie dough",
+     "baking",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "2  1차 굽기",
+    "ko": "납작한 통나무 모양으로 빚어 175도에서 25분 굽기.",
+    "say_ko": "통나무 모양으로 길게 빚어서 175도에 25분 구워요.",
+    "lab_en": "2  FIRST BAKE",
+    "en": "Shape into a flat log and bake at 350°F for 25 minutes.",
+    "say_en": "Shape into a flat log and bake for twenty-five minutes.",
+    "speak_en": "Shape into a flat log and bake at three fifty for twenty-five minutes.",
+    "q": [
+     "baking dough",
+     "baking sheet",
+     "oven",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "3  비스듬히 썰기",
+    "ko": "10분간 식힌 뒤 빵칼로 1.5cm 두께로 비스듬히 썰기.",
+    "say_ko": "살짝 식힌 다음 빵칼로 비스듬하게 썰어 줍니다.",
+    "lab_en": "3  SLICE",
+    "en": "Cool 10 minutes, then slice diagonally into 1/2-inch pieces.",
+    "say_en": "Cool slightly, then slice diagonally with a serrated knife.",
+    "q": [
+     "baked bread",
+     "baking",
+     "dessert"
+    ]
+   },
+   {
+    "lab_ko": "4  바삭하게 2차 굽기",
+    "ko": "단면이 위로 오게 눕혀 150도에서 15분 더 바삭하게 굽기.",
+    "say_ko": "단면을 펼쳐 놓고 150도에서 15분 더 바삭하게 구워요!",
+    "lab_en": "4  SECOND BAKE",
+    "en": "Lay slices flat and bake at 300°F for 15 minutes until crisp.",
+    "say_en": "Lay them flat and bake fifteen more minutes until crisp.",
+    "speak_en": "Lay them flat and bake at three hundred for fifteen minutes until crisp.",
+    "q": [
+     "biscotti",
+     "almond biscotti",
+     "coffee cookies",
+     "baking",
+     "dessert"
+    ]
+   }
+  ],
+  "tip_ko": "꿀팁: 완전히 식혀야 특유의 오독오독한 식감이 살아요.",
+  "tip_en": "Tip: let them cool completely on a rack for maximum crunch.",
+  "end_ko": "두 번 구워 바삭함도 고소한 수익도 두 배예요.",
+  "end_en": "Twice-baked for double the crunchy returns.",
+  "q_hero": [
+   "biscotti",
+   "almond biscotti",
+   "italian cookies"
+  ],
+  "q_ing": [
+   "almonds",
+   "baking ingredients",
+   "flour",
+   "baking",
+   "dessert"
+  ],
+  "auto": "2027-01-02"
  }
 }
